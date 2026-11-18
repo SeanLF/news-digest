@@ -235,7 +235,7 @@ describe("threadsLink", () => {
       "ACTIVE THREADS:\n  [1] Iran nuclear talks open -> Iran nuclear talks\n\nTODAY'S STORIES:\n  (0) Iran talks in Geneva\n  (1) EU AI act\n\nMap each today-story to a thread id or NEW.",
     );
     expect(s.calls[0]!.options.model).toBe("claude-haiku-5-5");
-    expect(s.calls[0]!.options.outputFormat).toBeUndefined();
+    expect(s.calls[0]!.options.outputFormat).toMatchObject({ type: "json_schema" });
     expect(await s.rows(`SELECT id, label, last_run_id FROM ${THREADS} ORDER BY id`)).toEqual([
       { id: 1, label: "Iran talks in Geneva", last_run_id: RUN },
       { id: 2, label: "EU AI act", last_run_id: RUN },
@@ -298,6 +298,13 @@ describe("threadsLink", () => {
       [tid, RUN],
     );
     await expect(s.acts.threadsLink(RUN)).rejects.toThrow(/refusing to link again/);
+  });
+
+  it("a link answer outside the schema retries while attempts remain", async () => {
+    const s = await setup({ answers: { link: [{ links: [{ story: 0, thread: "NEW" }] }] }, attempt: 1 });
+    await seedThread(s.db);
+    await expect(s.acts.threadsLink(RUN)).rejects.toThrow();
+    expect(s.usage.map((u) => u.outcome)).toEqual(["invalid"]);
   });
 
   it("a linker failure retries while attempts remain", async () => {
@@ -444,25 +451,33 @@ describe("threadSynthesis", () => {
     expect(s.calls.map((c) => c.stage)).toEqual(["link", "audit"]);
   });
 
-  it("re-asks once when the verdicts do not cover the claims", async () => {
+  it("asks every stage for structured output", async () => {
     const s = await linked({
       synthesis: [installment],
-      audit: [
-        { verdicts: [{ id: 1, supported: true }] },
-        {
-          verdicts: [
-            { id: 1, supported: true },
-            { id: 2, supported: true },
-          ],
-        },
-      ],
+      audit: [{ verdicts: [1, 2].map((id) => ({ id, supported: true })) }],
     });
-    expect(await s.acts.threadSynthesis(RUN, s.plan)).toEqual({ threadId: 1, auditFailed: false });
-    const audits = s.calls.filter((c) => c.stage === "audit");
-    expect(audits).toHaveLength(2);
-    expect(audits[1]!.prompt).toContain(
-      "IMPORTANT: an earlier attempt at these exact claims came back unusable (verdicts missing/misaligned for claim(s) [2] (1 element(s), 1 usable, ids [1])). Return EXACTLY 2 verdicts",
-    );
+    await s.acts.threadSynthesis(RUN, s.plan);
+    expect(s.calls.map((c) => [c.stage, c.options.outputFormat?.type])).toEqual([
+      ["link", "json_schema"],
+      ["synthesis", "json_schema"],
+      ["audit", "json_schema"],
+    ]);
+  });
+
+  it("fails open without a second call when the verdicts do not cover the claims, recorded as invalid", async () => {
+    const s = await linked({ synthesis: [installment], audit: [{ verdicts: [{ id: 1, supported: true }] }] });
+    expect(await s.acts.threadSynthesis(RUN, s.plan)).toEqual({ threadId: 1, auditFailed: true });
+    expect(s.calls.filter((c) => c.stage === "audit")).toHaveLength(1);
+    expect(s.usage.filter((u) => u.stage === "thread_audit").map((u) => u.outcome)).toEqual(["invalid"]);
+  });
+
+  it("a synthesis outside the schema is thrown for the retry policy, leaving nothing applied or kept", async () => {
+    const s = await linked({ synthesis: [{ whats_new: "Talks resumed." }] });
+    await expect(s.acts.threadSynthesis(RUN, s.plan)).rejects.toThrow();
+    expect(await s.rows(`SELECT content FROM thread_updates WHERE thread_id = 1 AND run_id = ${RUN}`)).toEqual([
+      { content: null },
+    ]);
+    expect(await s.store.find(RUN, "thread_synthesis_t1.json")).toBeUndefined();
   });
 
   it("drops a fact that cites only another story's articles, whatever the audit says, and counts it", async () => {

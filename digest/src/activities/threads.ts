@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Context } from "@temporalio/activity";
 import { ApplicationFailure } from "@temporalio/common";
+import { z } from "zod";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 import { log } from "../log.ts";
 import { stageInputKey } from "../runner/input-key.ts";
@@ -15,7 +16,7 @@ import type { UsageRow } from "../store/usage.ts";
 import {
   assignThreads,
   linkPrompt,
-  parseLinks,
+  LinksSchema,
   selectedLabels,
   validateLinks,
   type Assignment,
@@ -24,13 +25,14 @@ import {
 } from "../threads/link.ts";
 import { ThreadStore, type ActiveThread, type RenderContext } from "../threads/store.ts";
 import {
+  answerFor,
   applyInstallment,
   auditPrompt,
-  auditReask,
+  AuditSchema,
+  describeMismatch,
   expandNeighbourhood,
+  InstallmentSchema,
   offThread,
-  parseInstallment,
-  readAudit,
   synthesisPrompt,
   whatsNewOf,
   type Art,
@@ -248,14 +250,16 @@ export function threadsActivities(deps: ThreadsDeps) {
     return s ? AbortSignal.any([s, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms);
   };
   const spec = (name: string) => parseAgentSpec(readFileSync(join(deps.agentsDir, `${name}.md`), "utf8"));
-  const run = async (
+  const run = async <T>(
     name: string,
     runId: number,
     stage: string,
     prompt: string,
     ms: number,
+    schema: z.ZodType<T>,
     detail: Record<string, unknown> = {},
-  ): Promise<string> => {
+    check: (answer: T) => void = () => undefined,
+  ): Promise<T> => {
     const s = spec(name);
     const clean = scrubUrls(prompt);
     assertNoUrls(clean);
@@ -268,12 +272,14 @@ export function threadsActivities(deps: ThreadsDeps) {
         runId,
         record: { onUsage: deps.onUsage, stage, runId, detail },
         signal: signal(ms),
+        outputSchema: z.toJSONSchema(schema, { target: "draft-07" }),
+        accept: (out) => check(schema.parse(out.structured)),
         ...(deps.query ? { query: deps.query } : {}),
         ...(deps.heartbeat ? { heartbeat: deps.heartbeat } : {}),
       },
     );
     deps.heartbeat?.();
-    return r.text;
+    return schema.parse(r.structured);
   };
 
   async function link(
@@ -284,8 +290,13 @@ export function threadsActivities(deps: ThreadsDeps) {
     if (!active.length || !labels.length)
       return { mapping: labels.map(() => null), health: { ok: true, proposed: 0, validated: 0 } };
     try {
-      const links = parseLinks(
-        await run("thread-link", runId, "thread_link", linkPrompt(active, labels), LINK_TIMEOUT_MS),
+      const links = await run(
+        "thread-link",
+        runId,
+        "thread_link",
+        linkPrompt(active, labels),
+        LINK_TIMEOUT_MS,
+        LinksSchema,
       );
       if (!links.links.length) throw new Error("the linker returned no links");
       return validateLinks(links, active, labels.length);
@@ -413,8 +424,14 @@ export function threadsActivities(deps: ThreadsDeps) {
       );
       if (kept) installment = JSON.parse(await store.get(kept)) as Installment;
       else {
-        installment = parseInstallment(
-          await run("thread-synthesis", runId, "thread_synthesis", prompt, SONNET_TIMEOUT_MS, { thread: tid }),
+        installment = await run(
+          "thread-synthesis",
+          runId,
+          "thread_synthesis",
+          prompt,
+          SONNET_TIMEOUT_MS,
+          InstallmentSchema,
+          { thread: tid },
         );
         await storeOutput(store, runId, synthName(tid), JSON.stringify(installment), synthKey, false);
       }
@@ -425,42 +442,19 @@ export function threadsActivities(deps: ThreadsDeps) {
       let auditFailed = false;
       if (n) {
         try {
-          const base = auditPrompt(facts, arts);
-          let problem = "";
-          for (const round of [1, 2]) {
-            const answer = readAudit(
-              await run(
-                "thread-audit",
-                runId,
-                "thread_audit",
-                round === 1 ? base : base + auditReask(problem, n),
-                SONNET_TIMEOUT_MS,
-                { thread: tid, round },
-              ),
-              n,
-            );
-            if ("supported" in answer) {
-              if (answer.unreadable)
-                log.warn({
-                  stage: "threads",
-                  runId,
-                  thread: tid,
-                  warning: "audit verdicts with an unreadable `supported`, read as unsupported",
-                  count: answer.unreadable,
-                });
-              supported = answer.supported;
-              break;
-            }
-            problem = answer.problem;
-            log.warn({
-              stage: "threads",
-              runId,
-              thread: tid,
-              warning: `audit reply unusable on attempt ${round}/2`,
-              problem,
-            });
-          }
-          if (supported.length !== n) throw new Error(`audit ${problem}`);
+          const audit = await run(
+            "thread-audit",
+            runId,
+            "thread_audit",
+            auditPrompt(facts, arts),
+            SONNET_TIMEOUT_MS,
+            AuditSchema,
+            { thread: tid },
+            (a) => {
+              if (!answerFor(a, n)) throw new Error(`audit ${describeMismatch(a, n)}`);
+            },
+          );
+          supported = answerFor(audit, n)!;
         } catch (e) {
           if (deps.signal?.()?.aborted) throw e;
           log.error({

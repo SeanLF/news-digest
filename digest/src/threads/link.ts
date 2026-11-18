@@ -34,35 +34,10 @@ export interface LinkTrace {
   stories: StoryTrace[];
 }
 
-export interface Links {
-  links: { story: number | null; thread: number | null }[];
-}
-
-export function asIndex(v: unknown): number | null {
-  if (typeof v === "number") return Number.isInteger(v) ? v : null;
-  if (typeof v === "string" && /^\s*\d+\s*$/.test(v)) return Number(v.trim());
-  return null;
-}
-
-export function parseLinks(text: string): Links {
-  const s = text.indexOf("{");
-  const e = text.lastIndexOf("}");
-  let raw: unknown;
-  try {
-    raw = s >= 0 && e > s ? (JSON.parse(text.slice(s, e + 1)) as unknown) : undefined;
-  } catch {
-    raw = undefined;
-  }
-  const parsed = z.object({ links: z.array(z.unknown()) }).safeParse(raw);
-  if (!parsed.success) throw new Error(`the linker returned no parseable links: ${JSON.stringify(text.slice(0, 300))}`);
-  return {
-    links: parsed.data.links.flatMap((ln) => {
-      if (!ln || typeof ln !== "object" || Array.isArray(ln)) return [];
-      const { story, thread } = ln as { story?: unknown; thread?: unknown };
-      return [{ story: asIndex(story), thread: asIndex(thread) }];
-    }),
-  };
-}
+export const LinksSchema = z.object({
+  links: z.array(z.object({ story: z.number().int(), thread: z.number().int().nullable() })),
+});
+export type Links = z.infer<typeof LinksSchema>;
 
 interface Cluster {
   story?: unknown;
@@ -143,8 +118,7 @@ export function validateLinks(
   const valid = new Set(active.map((t) => t.thread_id));
   const mapping: (number | null)[] = Array.from({ length: n }, () => null);
   for (const ln of links.links)
-    if (ln.story !== null && ln.story >= 0 && ln.story < n && ln.thread !== null && valid.has(ln.thread))
-      mapping[ln.story] = ln.thread;
+    if (ln.story >= 0 && ln.story < n && ln.thread !== null && valid.has(ln.thread)) mapping[ln.story] = ln.thread;
   const proposed = links.links.filter((ln) => ln.thread !== null).length;
   const validated = mapping.filter((v) => v !== null).length;
   if (proposed > validated)

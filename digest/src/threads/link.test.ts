@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asIndex, parseLinks, selectedLabels, validateLinks } from "./link.ts";
+import { LinksSchema, selectedLabels, validateLinks } from "./link.ts";
 
 const clusters = (...groups: [string, string[]][]) => ({
   clusters: groups.map(([story, article_ids]) => ({ story, article_ids })),
@@ -88,36 +88,18 @@ describe("validateLinks", () => {
   });
 });
 
-describe("parseLinks", () => {
-  it("reads the links out of fences and prose, a quoted id as the number", () => {
+describe("LinksSchema", () => {
+  it("takes a bare id or null for NEW, and refuses a quoted id or a NEW string", () => {
     expect(
-      parseLinks(
-        'Here you go:\n```json\n{"links": [{"story": 0, "thread": "261"}, {"story": "1", "thread": null}, {"story": 2, "thread": "NEW"}]}\n```',
-      ),
-    ).toEqual({
-      links: [
-        { story: 0, thread: 261 },
-        { story: 1, thread: null },
-        { story: 2, thread: null },
-      ],
-    });
-  });
-  it("skips entries that are not objects", () => {
-    expect(parseLinks('{"links": [1, "x", null, [0, 3], {"story": 0, "thread": 3}]}')).toEqual({
-      links: [{ story: 0, thread: 3 }],
-    });
-  });
-  it("throws on an answer with nothing to read, so the attempt is re-sampled", () => {
-    expect(() => parseLinks("I cannot help with that.")).toThrow(/no parseable links/);
-    expect(() => parseLinks('{"links": {"0": 3}}')).toThrow(/no parseable links/);
-  });
-  it.each([
-    [1.5, null],
-    [true, null],
-    ["-5", null],
-    [" 7 ", 7],
-    [null, null],
-  ])("asIndex(%j) is %j", (v, want) => {
-    expect(asIndex(v)).toBe(want);
+      LinksSchema.safeParse({
+        links: [
+          { story: 0, thread: 3 },
+          { story: 1, thread: null },
+        ],
+      }).success,
+    ).toBe(true);
+    expect(LinksSchema.safeParse({ links: [{ story: 0, thread: "3" }] }).success).toBe(false);
+    expect(LinksSchema.safeParse({ links: [{ story: 0, thread: "NEW" }] }).success).toBe(false);
+    expect(LinksSchema.safeParse({ links: [{ story: 0.5, thread: 3 }] }).success).toBe(false);
   });
 });

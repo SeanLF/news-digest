@@ -1,4 +1,4 @@
-import { firstJsonObject, jsonObjects } from "./json.ts";
+import { z } from "zod";
 import { log } from "../log.ts";
 import type { ThreadStore } from "./store.ts";
 import { cited, cleanQuestions } from "./text.ts";
@@ -112,36 +112,17 @@ const list = (v: unknown): unknown[] => (Array.isArray(v) ? v : []);
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 export const whatsNewOf = (inst: Installment): unknown[] => list(inst["whats_new"]);
 
-export const parseInstallment = (text: string): Installment => firstJsonObject(text);
+export const InstallmentSchema = z.object({
+  whats_new: z.array(z.object({ fact: z.string(), sources: z.array(z.string()) })),
+  resolved: z.array(z.object({ question: z.string(), how: z.string() })),
+  new_questions: z.array(z.string()),
+  still_open: z.array(z.string()),
+});
 
-export function pyRepr(s: string): string {
-  const q = s.includes("'") && !s.includes('"') ? '"' : "'";
-  const body = Array.from(s, (c) => {
-    if (c === "\\" || c === q) return `\\${c}`;
-    if (c === "\n") return "\\n";
-    if (c === "\r") return "\\r";
-    if (c === "\t") return "\\t";
-    const code = c.codePointAt(0)!;
-    return code < 0x20 || code === 0x7f ? `\\x${code.toString(16).padStart(2, "0")}` : c;
-  }).join("");
-  return `${q}${body}${q}`;
-}
-const pyList = (xs: unknown[]): string =>
-  `[${xs.map((x) => (typeof x === "string" ? pyRepr(x) : String(x))).join(", ")}]`;
-const pyType = (v: unknown): string =>
-  v === null
-    ? "NoneType"
-    : Array.isArray(v)
-      ? "list"
-      : typeof v === "string"
-        ? "str"
-        : typeof v === "boolean"
-          ? "bool"
-          : typeof v === "number"
-            ? Number.isInteger(v)
-              ? "int"
-              : "float"
-            : "dict";
+export const AuditSchema = z.object({
+  verdicts: z.array(z.object({ id: z.number().int(), supported: z.boolean(), issue: z.string().optional() })),
+});
+export type Audit = z.infer<typeof AuditSchema>;
 
 export function auditPrompt(whatsNew: unknown[], arts: Arts): string {
   return whatsNew
@@ -162,66 +143,18 @@ export function auditPrompt(whatsNew: unknown[], arts: Arts): string {
     .join("\n\n");
 }
 
-export const auditReask = (problem: string, n: number): string =>
-  `\n\nIMPORTANT: an earlier attempt at these exact claims came back unusable (${problem}). Return EXACTLY ${n} verdicts, ids 1 through ${n}, one per CLAIM above, each carrying "supported": true or false. Output ONE JSON object and nothing else -- no prose, no second attempt inside the same reply.`;
+const claimIds = (n: number): number[] => Array.from({ length: n }, (_, i) => i + 1);
 
-const TRUTHY = new Set(["true", "yes", "y", "1"]);
-const FALSY = new Set(["false", "no", "n", "0"]);
-export function readSupported(v: unknown): boolean | undefined {
-  if (typeof v === "boolean") return v;
-  if (v === 0 || v === 1) return v === 1;
-  if (typeof v === "string") {
-    const t = v.trim().toLowerCase();
-    if (TRUTHY.has(t)) return true;
-    if (FALSY.has(t)) return false;
-  }
-  return undefined;
+export function answerFor(audit: Audit, n: number): boolean[] | undefined {
+  const byId = new Map(audit.verdicts.map((v) => [v.id, v.supported]));
+  if (audit.verdicts.length !== n || byId.size !== n || !claimIds(n).every((i) => byId.has(i))) return undefined;
+  return claimIds(n).map((i) => byId.get(i)!);
 }
 
-function verdictPairs(raw: unknown[]): { pairs: [unknown, boolean][]; unreadable: number } {
-  const pairs: [unknown, boolean][] = [];
-  let unreadable = 0;
-  for (const v of raw) {
-    if (!isObject(v) || !("id" in v) || !("supported" in v)) continue;
-    let s = readSupported(v["supported"]);
-    if (s === undefined) {
-      s = false;
-      unreadable++;
-    }
-    pairs.push([v["id"], s]);
-  }
-  return { pairs, unreadable };
-}
-
-export function answerFor(
-  obj: Record<string, unknown>,
-  n: number,
-): { supported: boolean[]; unreadable: number } | undefined {
-  const raw = obj["verdicts"] === undefined ? [] : obj["verdicts"];
-  if (!Array.isArray(raw) || raw.length !== n) return undefined;
-  const { pairs, unreadable } = verdictPairs(raw);
-  const byId = new Map(pairs);
-  if (pairs.length !== n || byId.size !== n || !Array.from({ length: n }, (_, i) => i + 1).every((i) => byId.has(i)))
-    return undefined;
-  return { supported: Array.from({ length: n }, (_, i) => byId.get(i + 1)!), unreadable };
-}
-
-export function describeMismatch(obj: Record<string, unknown>, n: number): string {
-  const raw = obj["verdicts"] === undefined ? [] : obj["verdicts"];
-  if (!Array.isArray(raw)) return `\`verdicts\` was ${pyType(raw)}, not a list of ${n}`;
-  const { pairs } = verdictPairs(raw);
-  const byId = new Map(pairs);
-  const missing = Array.from({ length: n }, (_, i) => i + 1).filter((i) => !byId.has(i));
-  const ids = [...byId.keys()].toSorted((a, b) => (String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0));
-  return `verdicts missing/misaligned for claim(s) ${missing.length ? pyList(missing) : "none"} (${raw.length} element(s), ${pairs.length} usable, ids ${pyList(ids)})`;
-}
-
-export function readAudit(text: string, n: number): { supported: boolean[]; unreadable: number } | { problem: string } {
-  const objects = jsonObjects(text);
-  if (!objects.length)
-    return { problem: `no JSON object in the reply, which began ${pyRepr(Array.from(text).slice(0, 60).join(""))}` };
-  const usable = objects.flatMap((o) => answerFor(o, n) ?? []);
-  return usable.length ? usable.at(-1)! : { problem: describeMismatch(objects.at(-1)!, n) };
+export function describeMismatch(audit: Audit, n: number): string {
+  const ids = new Set(audit.verdicts.map((v) => v.id));
+  const missing = claimIds(n).filter((i) => !ids.has(i));
+  return `verdicts missing/misaligned for claim(s) ${missing.length ? JSON.stringify(missing) : "none"} (${audit.verdicts.length} verdict(s), ids ${JSON.stringify([...ids].toSorted((a, b) => a - b))})`;
 }
 
 export function offThread(facts: unknown[], own: Set<string>, others: Set<string>): boolean[] {
