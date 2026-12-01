@@ -6,8 +6,8 @@ Automated news digest: RSS feeds → Claude curation → HTML email via Resend, 
 TypeScript on Temporal since the cut-over of 2026-09-25; the Python pipeline (`newsroom/`) and the Rust
 web server (`circulation/`) are deleted (the last tree with both is `ce74307b`).
 
-Where things were decided: `docs/2026-09-24-web-tier-and-ops-decisions.md` (the decision record, which
-wins over the spec it supersedes), `docs/2026-09-21-four-systems-rewrite-design.md` (the
+Where things were decided: `docs/decisions.md` (dated entries since 2026-12-01; a later entry wins),
+`docs/2026-09-24-web-tier-and-ops-decisions.md` (the decision record before it, which wins over the spec it supersedes), `docs/2026-09-21-four-systems-rewrite-design.md` (the
 spec), `docs/2026-09-23-temporal-cutover-runbook.md` (operating the Temporal side on the box),
 `docs/2026-09-23-data-model-design.md` (the Postgres schema).
 
@@ -70,6 +70,10 @@ a patch or a new worker build (`digest/src/deployment.ts`, the runbook's "Strand
 
 - `docs/lessons/` — reusable lessons, one per file, named for the lesson. Write one when closing an
   incident or landing a non-obvious fix, as its own commit. Convention in `docs/lessons/README.md`.
+- `docs/decisions.md` — a decision no test can express is a dated, append-only entry here; a changed
+  decision is a new entry that supersedes the old one.
+- `docs/mistakes.md` — every agent mistake the user or a reviewer corrects is a row here; its second
+  occurrence becomes a check in `bin/ci` or a hook, in the same change.
 - `docs/operations.md` — command reference and environment notes.
 - `docs/postmortems/` — incident narratives.
 - `docs/` (dated files) — the decision docs live files cite; history, stale by default. Older design
