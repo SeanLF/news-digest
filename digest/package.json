@@ -44,7 +44,7 @@
     "parse5": "8.1.1",
     "pg": "8.23.1",
     "pino": "10.4.0",
-    "posthog-node": "5.74.0",
+    "posthog-node": "6.2.0",
     "resend": "6.41.0",
     "turndown": "7.2.5",
     "yaml": "2.9.1",
