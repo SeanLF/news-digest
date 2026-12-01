@@ -25,6 +25,11 @@ describe("startOptions", () => {
     expect(o.workflowIdConflictPolicy).toBe(WorkflowIdConflictPolicy.FAIL);
     expect(o.args).toEqual([{ runDate: "2026-09-21", force: true, resumeRun: 303 }]);
   });
+  it("passes an article limit to the workflow, and nothing when there is none", () => {
+    expect(startOptions("2026-09-21", { articleLimit: 40 }).args).toEqual([
+      { runDate: "2026-09-21", articleLimit: 40 },
+    ]);
+  });
 });
 
 describe("make digest-start's arguments", () => {
@@ -45,6 +50,14 @@ describe("make digest-start's arguments", () => {
       date: "2026-09-18",
       opts: { force: false, resumeRun: 300 },
     });
+  });
+  it("--limit N caps the articles a run sees, for a cheap test run", () => {
+    expect(parseStartArgs(["--force", "--limit", "40"], today)).toEqual({
+      date: today,
+      opts: { force: true, articleLimit: 40 },
+    });
+    expect(() => parseStartArgs(["--limit", "0"], today)).toThrow(/--limit/);
+    expect(() => parseStartArgs(["--limit"], today)).toThrow(/--limit/);
   });
   it("refuses what is not a date or not a run number", () => {
     expect(() => parseStartArgs(["24-09-2026"], today)).toThrow(/YYYY-MM-DD/);

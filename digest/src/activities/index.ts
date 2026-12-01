@@ -6,6 +6,7 @@ export interface DigestInput {
   runDate: string;
   resumeRun?: number;
   force?: boolean;
+  articleLimit?: number;
   failStage?: "select";
 }
 export interface ExtractBatch {
@@ -82,7 +83,12 @@ export interface DigestOutput {
 export interface Activities extends LinkDecoder {
   startRun(input: DigestInput): Promise<{ runId: number; sourceIds: string[]; lastRun: string | null }>;
   fetchFeed(runId: number, sourceId: string, lastRun: string | null): Promise<FetchSummary>;
-  prepare(runId: number, fetched: FetchSummary[], force?: boolean): Promise<{ articles: Pointer[]; index: Pointer }>;
+  prepare(
+    runId: number,
+    fetched: FetchSummary[],
+    force?: boolean,
+    articleLimit?: number,
+  ): Promise<{ articles: Pointer[]; index: Pointer }>;
   planBatches(runId: number, articles: Pointer[]): Promise<{ batches: ExtractBatch[] }>;
   extractBatch(runId: number, batch: ExtractBatch, force?: boolean): Promise<Pointer>;
   joinClusters(runId: number, tagBatches: (Pointer | null)[], force?: boolean): Promise<Pointer>;

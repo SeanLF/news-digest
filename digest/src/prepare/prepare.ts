@@ -40,6 +40,22 @@ export interface Prepared {
   urlDuplicates: number;
 }
 
+export function capAcrossSources<T>(fetched: Map<string, T[]>, limit: number | undefined): Map<string, T[]> {
+  const total = [...fetched.values()].reduce((n, rows) => n + rows.length, 0);
+  if (limit === undefined || total <= limit) return fetched;
+  const kept = new Map<string, T[]>([...fetched.keys()].map((k) => [k, []]));
+  let taken = 0;
+  for (let depth = 0; taken < limit; depth++)
+    for (const [source, rows] of fetched) {
+      if (taken === limit) break;
+      const row = rows[depth];
+      if (row === undefined) continue;
+      kept.get(source)!.push(row);
+      taken++;
+    }
+  return new Map([...kept].filter(([, rows]) => rows.length > 0));
+}
+
 export function prepareArticles(
   sources: Source[],
   fetched: Map<string, Fetched[]>,

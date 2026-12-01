@@ -11,7 +11,7 @@ import type { DigestInput } from "./activities/index.js";
 import { TASK_QUEUE, temporalNamespace } from "./worker.js";
 import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT, workflowIdFor } from "./workflow/digest.workflow.js";
 
-export type StartOpts = { resumeRun?: number; force?: boolean };
+export type StartOpts = { resumeRun?: number; force?: boolean; articleLimit?: number };
 export const SCHEDULE_ID = "digest-daily";
 const DEFAULT_ADDRESS = "localhost:7233";
 
@@ -20,6 +20,7 @@ export function startOptions(runDate: string, opts: StartOpts): WorkflowStartOpt
     runDate,
     ...(opts.force ? { force: true } : {}),
     ...(opts.resumeRun !== undefined ? { resumeRun: opts.resumeRun } : {}),
+    ...(opts.articleLimit !== undefined ? { articleLimit: opts.articleLimit } : {}),
   };
   return {
     taskQueue: TASK_QUEUE,
@@ -41,6 +42,7 @@ export function parseStartArgs(
   let date: string | undefined;
   let force = false;
   let resumeRun: number | undefined;
+  let articleLimit: number | undefined;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     if (a === "--force") force = true;
@@ -48,8 +50,12 @@ export function parseStartArgs(
       const n = Number(argv[++i]);
       if (!Number.isInteger(n) || n <= 0) throw new Error("--resume takes a run number, e.g. --resume 300");
       resumeRun = n;
+    } else if (a === "--limit") {
+      const n = Number(argv[++i]);
+      if (!Number.isInteger(n) || n <= 0) throw new Error("--limit takes a number of articles, e.g. --limit 40");
+      articleLimit = n;
     } else if (!a.startsWith("--") && date === undefined) date = a;
-    else throw new Error(`unknown argument ${a}; usage: start [YYYY-MM-DD] [--force] [--resume N]`);
+    else throw new Error(`unknown argument ${a}; usage: start [YYYY-MM-DD] [--force] [--resume N] [--limit N]`);
   }
   if (resumeRun !== undefined && date === undefined)
     throw new Error("--resume needs the day of the run it resumes, e.g. start 2026-09-18 --resume 300");
@@ -58,7 +64,14 @@ export function parseStartArgs(
     throw new Error(
       `a new run's issue is dated the day it starts, ${today} (UTC), not ${date}; start it today (with --force to run today again), or name a past day only with --resume N`,
     );
-  return { date: date ?? today, opts: { force, ...(resumeRun !== undefined ? { resumeRun } : {}) } };
+  return {
+    date: date ?? today,
+    opts: {
+      force,
+      ...(resumeRun !== undefined ? { resumeRun } : {}),
+      ...(articleLimit !== undefined ? { articleLimit } : {}),
+    },
+  };
 }
 
 export function scheduleOptions(): ScheduleOptions {

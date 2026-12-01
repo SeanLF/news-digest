@@ -104,8 +104,8 @@ dev-mail-clear: ## Empty resend-fake: caught mail and the dev audience's contact
 digest-approve digest-reject digest-retry digest-abort: DATE ?= $(shell date -u +%Y-%m-%d)
 digest-retry digest-abort: WORKFLOW ?= digest-$(DATE)
 
-digest-start: ## Start today's (UTC) DigestWorkflow on the dev stack and wait for it (ARGS=--force: run today again, published, never re-sent; DATE=2026-09-18 ARGS="--resume 300")
-	$(COMPOSE) run --rm --no-deps digest-worker node dist/cli/start.js $(DATE) $(ARGS)
+digest-start: ## Start today's (UTC) DigestWorkflow on the dev stack and wait for it (ARGS=--force: run today again, published, never re-sent; DATE=2026-09-18 ARGS="--resume 300"; LIMIT=40: a cheap test run on 40 articles, one per source in turn)
+	$(COMPOSE) run --rm --no-deps digest-worker node dist/cli/start.js $(DATE) $(ARGS) $(if $(LIMIT),--limit $(LIMIT))
 
 digest-approve: ## Send a held run now instead of at the hold's end (DATE defaults to today, UTC; a resumed run's is the DATE it was started with)
 	$(COMPOSE) exec -T temporal temporal workflow signal --workflow-id digest-$(DATE) --name approve --input '{"decision":"approve"}'

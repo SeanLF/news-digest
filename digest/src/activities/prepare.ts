@@ -12,6 +12,7 @@ import {
 } from "../prepare/context.js";
 import {
   ARTICLE_HEADER,
+  capAcrossSources,
   DEDUP_SIMILARITY_THRESHOLD,
   prepareArticles,
   toCsv,
@@ -27,6 +28,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
     runId: number,
     _fetched: FetchSummary[],
     force = false,
+    articleLimit?: number,
   ): Promise<{ articles: Pointer[]; index: Pointer }> => {
     const { store } = deps;
     const sourcesPtr = await store.find(runId, "sources.csv");
@@ -46,7 +48,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
       const recent = await previousHeadlines(db, at);
       const prepared = prepareArticles(
         sources,
-        fetched,
+        capAcrossSources(fetched, articleLimit),
         recent.map((h) => h.headline),
       );
       log.info({

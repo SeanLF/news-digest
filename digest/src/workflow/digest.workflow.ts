@@ -239,7 +239,7 @@ async function runDigest(input: DigestInput, state: RunState): Promise<DigestOut
       (r) => (r.status === "fulfilled" ? [r.value] : []),
     );
     await alertOn(() => ops.checkFeeds(runId, sourceIds));
-    const { articles } = await once.prepare(runId, fetched, input.force);
+    const { articles } = await once.prepare(runId, fetched, input.force, input.articleLimit);
     await bestEffort(() => ops.healthcheckLog(`curation start: run ${runId}`));
     const weeklyP = bestEffort(() => weekly.weeklyRecap(runId, input.force));
     weeklyP.catch(() => undefined);

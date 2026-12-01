@@ -1,7 +1,7 @@
 import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.js";
 import { describe, expect, it } from "vitest";
 import { TfidfMatcher, tokenize } from "./dedup.js";
-import { prepareArticles, toCsv, ARTICLE_HEADER } from "./prepare.js";
+import { capAcrossSources, prepareArticles, toCsv, ARTICLE_HEADER } from "./prepare.js";
 import { canonicalUrl, escapeHtml, stripHtml, truncate } from "./text.js";
 
 describe("prepare text helpers", () => {
@@ -143,5 +143,27 @@ describe("wire detection", () => {
     expect(wireFromFullText("Storm hits coast MANILA (AP) — A storm")).toBeNull();
     expect(wireFromFullText("the vote on Sept 24 (AP) - which side wins is unclear")).toBeNull();
     expect(wireFromFullText("Officials said on Sept 24 (Reuters) - talks continue mid-article")).toBeNull();
+  });
+});
+
+describe("capAcrossSources (make digest-start LIMIT=N)", () => {
+  const fetched = new Map([
+    ["a", ["a1", "a2", "a3", "a4"]],
+    ["b", ["b1"]],
+    ["c", ["c1", "c2"]],
+  ]);
+  it("takes one article per source in turn, keeping each source's order, until the limit", () => {
+    expect([...capAcrossSources(fetched, 4)]).toEqual([
+      ["a", ["a1", "a2"]],
+      ["b", ["b1"]],
+      ["c", ["c1"]],
+    ]);
+  });
+  it("still sees every source when the limit is at least the number of sources", () => {
+    expect([...capAcrossSources(fetched, 3).keys()]).toEqual(["a", "b", "c"]);
+  });
+  it("leaves everything when there is no limit or it is above the total", () => {
+    expect(capAcrossSources(fetched, undefined)).toBe(fetched);
+    expect([...capAcrossSources(fetched, 50)]).toEqual([...fetched]);
   });
 });
