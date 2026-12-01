@@ -1,6 +1,11 @@
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  JUDGE_CODE,
   cachedControl,
+  judgeFiles,
   judgeKey,
   judgeProviders,
   parseControlLines,
@@ -177,5 +182,54 @@ describe("settleControls", () => {
     const { control, lines } = settleControls(plan, new Map(), [plant], meta);
     expect(control["claude-opus-5-5"]?.pass).toBe(false);
     expect(lines[0]).toMatchObject({ judge: "claude-opus-5-5", pass: false, total: 0 });
+  });
+});
+
+const tree = () => {
+  const root = mkdtempSync(join(tmpdir(), "judge-files-"));
+  const gate = join(root, "digest", "gate");
+  const planted = join(root, "evals", "fixtures", "gate", "day-345", "planted");
+  mkdirSync(join(planted, "inputs"), { recursive: true });
+  mkdirSync(join(root, "digest", "dist", "gate"), { recursive: true });
+  mkdirSync(join(root, "digest", "dist", "contracts"), { recursive: true });
+  writeFileSync(join(gate, "..", "gate.keep"), "");
+  mkdirSync(gate, { recursive: true });
+  writeFileSync(join(gate, "judges.yaml"), config);
+  writeFileSync(join(gate, "rubric.md"), "# rubric");
+  for (const f of ["gate/judge-prompt.js", ...JUDGE_CODE.map((c) => c.replace("../dist/", ""))])
+    writeFileSync(join(root, "digest", "dist", f), `// ${f}`);
+  writeFileSync(join(planted, "plants.json"), "{}");
+  writeFileSync(join(planted, "digest.html"), "<p>");
+  writeFileSync(join(planted, "inputs", "articles_1.csv"), "id,title\nA1,x");
+  return { gate, fixtures: join(root, "evals", "fixtures", "gate"), planted };
+};
+const keyOf = (t: ReturnType<typeof tree>) =>
+  judgeKey({
+    provider: claude,
+    files: judgeFiles({ configPath: join(t.gate, "judges.yaml"), fixtures: t.fixtures, fixture: "day-345" }),
+    versions,
+    fixture: "day-345",
+  });
+describe("judgeFiles", () => {
+  it("changes the judge's key when an article file the judge checks claims against changes", () => {
+    const t = tree();
+    const before = keyOf(t);
+    writeFileSync(join(t.planted, "inputs", "articles_1.csv"), "id,title\nA1,y");
+    expect(keyOf(t)).not.toBe(before);
+  });
+  it("changes the judge's key when the compiled code that builds the prompt or scores the verdict changes", () => {
+    for (const code of JUDGE_CODE) {
+      const t = tree();
+      const before = keyOf(t);
+      writeFileSync(join(t.gate, code), "// changed");
+      expect(keyOf(t)).not.toBe(before);
+    }
+  });
+  it("names every local module the judge prompt imports", () => {
+    const source = readFileSync(new URL("./judge-prompt.ts", import.meta.url), "utf8");
+    const local = [...source.matchAll(/from "(\.\.?\/[^"]+)"/g)].map(
+      (m) => `../dist/${m[1]!.replace(/^\.\.\//, "").replace(/^\.\//, "gate/")}`,
+    );
+    expect(JUDGE_CODE).toEqual(expect.arrayContaining(local));
   });
 });

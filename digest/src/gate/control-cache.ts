@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { parse } from "yaml";
 import { controlResult } from "./control.js";
 import type { Plant } from "./plant.js";
@@ -8,6 +10,33 @@ export const JUDGE_PACKAGES: Readonly<Record<string, readonly string[]>> = {
   "anthropic:claude-agent-sdk": ["promptfoo", "@anthropic-ai/claude-agent-sdk"],
   "openai:codex-sdk": ["promptfoo", "@openai/codex-sdk", "codex"],
 };
+
+export const JUDGE_CODE: readonly string[] = [
+  "../dist/contracts/ids.js",
+  "../dist/gate/control.js",
+  "../dist/gate/verdict.js",
+];
+
+const read = (f: string): string => readFileSync(f, "utf8");
+
+export function judgeFiles(input: { configPath: string; fixtures: string; fixture: string }): Record<string, string> {
+  const { configPath, fixtures, fixture } = input;
+  const configText = read(configPath);
+  const gate = dirname(configPath);
+  const prompts = ((parse(configText) as { prompts?: unknown[] }).prompts ?? [])
+    .filter((p): p is string => typeof p === "string" && p.startsWith("file://"))
+    .map((p) => p.slice("file://".length));
+  const planted = join(fixtures, fixture, "planted");
+  const fixtureFiles = readdirSync(planted, { recursive: true, withFileTypes: true })
+    .filter((d) => d.isFile())
+    .map((d) => join(d.parentPath, d.name));
+  return {
+    "gate/judges.yaml": configText,
+    "gate/rubric.md": read(join(gate, "rubric.md")),
+    ...Object.fromEntries([...prompts, ...JUDGE_CODE].map((p) => [p, read(join(gate, p))])),
+    ...Object.fromEntries(fixtureFiles.map((f) => [`${fixture}/planted/${relative(planted, f)}`, read(f)])),
+  };
+}
 
 export interface JudgeProvider {
   id: string;

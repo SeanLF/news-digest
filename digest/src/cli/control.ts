@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, dirname, join } from "node:path";
+import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
-import { parse } from "yaml";
 import {
   JUDGE_PACKAGES,
+  judgeFiles,
   judgeKey,
   judgeProviders,
   parseControlLines,
@@ -50,18 +50,7 @@ function plan(): void {
   if (!values.fixture || !values.out) usage();
   const fixture = values.fixture!;
   const configText = read(values.config);
-  const gate = dirname(values.config);
-  const prompts = ((parse(configText) as { prompts?: unknown[] }).prompts ?? [])
-    .filter((p): p is string => typeof p === "string" && p.startsWith("file://"))
-    .map((p) => p.slice("file://".length));
-  const planted = join(values.fixtures, fixture, "planted");
-  const files: Record<string, string> = {
-    [values.config]: configText,
-    [join(gate, "rubric.md")]: read(join(gate, "rubric.md")),
-    ...Object.fromEntries(prompts.map((p) => [p, read(join(gate, p))])),
-    [`${fixture}/planted/plants.json`]: read(join(planted, "plants.json")),
-    [`${fixture}/planted/digest.html`]: read(join(planted, "digest.html")),
-  };
+  const files = judgeFiles({ configPath: values.config, fixtures: values.fixtures, fixture });
   const pins = Object.fromEntries(values.pin.map((p) => p.split("=", 2) as [string, string]));
   const packages = new Set(Object.values(JUDGE_PACKAGES).flat());
   const versions: Record<string, string> = { ...pins };

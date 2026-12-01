@@ -14,17 +14,39 @@ REPS=${REPS:-5} PLANTED_REPS=${PLANTED_REPS:-3} PROVIDERS=${PROVIDERS:-} RESUME=
 CONTROLS=${CONTROLS:-../evals/results/controls.jsonl}
 pf=/app/evals/node_modules/.bin/promptfoo
 
+# promptfoo exits 100 when an assertion fails, which a judgement may; anything else means the eval itself
+# did not run, and no earlier eval's results may stand in for it.
+ran() { [ "$1" = 0 ] || [ "$1" = 100 ]; }
+
+latest() { [ -f "$1/promptfoo.db" ] && PROMPTFOO_CONFIG_DIR=$1 $pf list evals --ids-only -n 1 2>/dev/null | grep -o 'eval-[A-Za-z0-9:_-]*' | head -n 1; }
+
+# A fresh eval must record a new eval id, which is what gets exported, and marks its database unfinished until the run's verdict
+# says every rep is in; RESUME=1 works only on an unfinished database, on the eval it names, and exports
+# that eval, never whatever happens to be the latest.
 pass() {
   db=$1 out=$2
   shift 2
   mkdir -p "$db"
-  if [ -n "$RESUME" ] && [ -f "$db/promptfoo.db" ]; then
+  rm -f "$out"
+  if [ -n "$RESUME" ]; then
+    [ -f "$db/unfinished" ] || { echo "judges: nothing to resume in $db; the last run on it finished" >&2; return 1; }
+    id=$(latest "$db")
+    [ "$id" = "$(cat "$db/unfinished")" ] || { echo "judges: $db's latest eval is not the unfinished one" >&2; return 1; }
     PROMPTFOO_CONFIG_DIR=$db $pf eval --retry-errors
-    PROMPTFOO_CONFIG_DIR=$db $pf eval --resume
+    ran $? || return 1
+    PROMPTFOO_CONFIG_DIR=$db $pf eval --resume "$id"
+    ran $? || return 1
+    PROMPTFOO_CONFIG_DIR=$db $pf export eval "$id" -o "$out" || return 1
   else
+    before=$(latest "$db")
     PROMPTFOO_CONFIG_DIR=$db $pf eval "$@"
+    ran $? || return 1
+    id=$(latest "$db")
+    [ -n "$id" ] && [ "$id" != "$before" ] || { echo "judges: promptfoo recorded no new eval in $db" >&2; return 1; }
+    echo "$id" > "$db/unfinished"
+    PROMPTFOO_CONFIG_DIR=$db $pf export eval "$id" -o "$out" || return 1
   fi
-  PROMPTFOO_CONFIG_DIR=$db $pf export eval latest -o "$out"
+  [ -s "$out" ] || { echo "judges: the eval in $db wrote no results" >&2; return 1; }
 }
 
 plan=$(node dist/cli/control.js plan --fixture "$CFX" --reps "$PLANTED_REPS" --controls "$CONTROLS" --pin "codex=$CODEX_VERSION" \
@@ -33,10 +55,10 @@ tag=$(echo "$plan" | sed -n 1p)
 need=$(echo "$plan" | sed -n 2p)
 state=/app/data/promptfoo/judges-$(echo "$FX" | tr / -)-$tag
 
-pass "$state/clean" "$OUT.json" -c "gate/$RUN.yaml" --repeat "$REPS" -j 1 --no-cache ${PROVIDERS:+--filter-providers "$PROVIDERS"}
+pass "$state/clean" "$OUT.json" -c "gate/$RUN.yaml" --repeat "$REPS" -j 1 --no-cache ${PROVIDERS:+--filter-providers "$PROVIDERS"} || exit 2
 planted=
 if [ -n "$need" ]; then
-  pass "$state/control" "$OUT-planted.json" -c "gate/$RUN.planted.yaml" --repeat "$PLANTED_REPS" -j 1 --no-cache --filter-providers "$need"
+  pass "$state/control" "$OUT-planted.json" -c "gate/$RUN.planted.yaml" --repeat "$PLANTED_REPS" -j 1 --no-cache --filter-providers "$need" || exit 2
   planted=$OUT-planted.json
 fi
 node dist/cli/control.js settle --plan "$OUT-control-plan.json" --controls "$CONTROLS" ${planted:+--planted "$planted"} \
@@ -45,6 +67,7 @@ node dist/cli/agreement.js "../evals/fixtures/gate/$FX" "$OUT.json" "$OUT-contro
 rc=$?
 v=fail
 [ $rc = 0 ] && v=pass
+grep -q '"verdict": "incomplete"' "$OUT-report.json" 2>/dev/null || rm -f "$state/clean/unfinished" "$state/control/unfinished"
 node dist/cli/ledger.js --eval judges --config "gate/judges.yaml:$FX" --sha "$EVAL_SHA" --verdict $v \
   --note "data/$(basename "$OUT")-report.json${RESUME:+, resumed}" --control "$OUT-control.json" "$OUT.json" $planted
 exit $rc
