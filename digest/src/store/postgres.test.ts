@@ -28,7 +28,7 @@ describe.skipIf(!ADMIN)("on real Postgres", () => {
       .map((f) => ({ version: f.slice(0, 14) }));
     expect(versions[0]).toEqual({ version: "20260923200000" });
     expect(await openDb(url).all("SELECT version FROM schema_migrations ORDER BY version")).toEqual(versions);
-    expect((await openDb(url).one<{ v: string }>("SELECT current_setting('server_version') AS v"))!.v).toMatch(/^18\./);
+    expect((await openDb(url).one<{ v: string }>("SELECT current_setting('server_version') AS v"))!.v).toMatch(/^19\./);
   });
 
   it("five executions starting the same day at once make one run, and the rest are refused", async () => {

@@ -16,7 +16,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 BACKUP_ROOT="${NEWS_DIGEST_BACKUP_ROOT:-$HOME/Backups/seanfloyd-hetzner}"
-PG_IMAGE="postgres:18.6-alpine3.24"
+PG_IMAGE="postgres:19.0-alpine3.24"
 PG_CONTAINER="news-digest-temporal-postgres"
 
 # shellcheck source=lib/log.sh
