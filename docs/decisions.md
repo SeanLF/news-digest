@@ -1,9 +1,22 @@
 # Decisions
 
-Dated, append-only. A changed decision is a new entry that supersedes the old one. Decisions from before
-this file are in `docs/2026-09-24-web-tier-and-ops-decisions.md` and the other dated docs.
+Dated, append-only. A changed decision is a new entry that supersedes the old one. Entries before 2026-12-01 were
+backfilled from session notes; the fuller record of that time is `docs/2026-09-24-web-tier-and-ops-decisions.md`
+and the other dated docs.
 
+- 2026-07-18: No narrated-audio edition. It was explored and shown feasible on the box, then dropped before any code.
+- 2026-07-22: COHERENCE repairs a flagged story instead of dropping it (`REPAIR_ENABLED=true`), and fails closed. Kept on after the week-one review on 2026-08-01 (6 of 6 repairs kept).
+- 2026-07-26: WRITE does not get the thread delta, and the story-ordering refactor is off: the PoC showed no effect, and WRITE already had the fact in its own summary.
+- 2026-07-28: The 14 thread relabels proposed after the article-id leak were refused (Sean's call).
+- 2026-08-21: A source that stops working is parked with `active: false` in `digest/catalogue/sources.json`, not deleted.
+- 2026-09-03: should_know stories carry no `why_it_matters` (Sean's call, run 285 review).
+- 2026-09-16: Jev (TypeSafe) is not used for COHERENCE, clustering or SELECT; measured and dropped. Don't re-evaluate it without new facts.
+- 2026-09-25: Model calls are traced to PostHog AI Observability in privacy mode; the `model_calls` table stays the record. Supersedes the 2026-08-30 decision to adopt no tracing backend.
+- 2026-09-29: Duplicate stories are prevented by an issue budget at WRITE; the SELECT merge rule tried for it is reverted.
+- 2026-09-29: No "also" sidebar folding stories under a lead: the grouper PoC failed its pre-registered gates; parked.
+- 2026-10-07: Haiku 5.5 runs eight stages (bd17960); kept after ten runs (2026-10-17, about $2.49 an issue).
 - 2026-10-27: Dependencies move to their newest release at least three days old (Dependabot `cooldown: 3` and the manual bumps' `--before`/`exclude-newer` cutoff). A security advisory bypasses the cooldown, since the deploy's osv-scanner refuses the day it lands.
+- 2026-11-01: No clips stage for repeated stories: it failed a fresh 37-run gate; parked on branch `poc/clips-check`.
 - 2026-12-01: Production bills model calls to the API credit (`ANTHROPIC_API_KEY` on the box, from 1Password); the dev stack and `make judges` stay on the Claude plan's OAuth token. A green local run therefore says nothing about production's authentication; the prod worker's SDK init (`apiKeySource`) does.
 - 2026-12-01: Postgres major upgrades run in place with pgautoupgrade's one-shot mode (`pg_upgrade --link`), rehearsed first on a restored backup with Temporal on top, in a stop window outside 10:00-11:45 UTC. The rollback is a copy of the volume taken just before; logical replication is not worth its moving parts for a once-a-day pipeline.
 - 2026-12-01: The Codex judge's version moves by hand within the range promptfoo's codex-sdk provider accepts (`bin/tests/test_codex_judge_pins.py`); the CLI and the SDK share one version.

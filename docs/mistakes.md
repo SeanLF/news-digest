@@ -4,10 +4,23 @@ One row per agent mistake that the user or a reviewer corrected. On the second o
 
 | Date | Mistake | Count | Check |
 |---|---|---|---|
+| 2026-08-31 | A prompt's frontmatter cited a recall figure as settled fact when the labels behind it were model-generated and later revised; prose asserting a measurement goes stale. Corrected by the user. | 1 | the comment ban in `npm run lint` (code, templates, design) |
+| 2026-09-03 | Ran `rm -rf` on shell variables with globs in the same command. Interrupted by the user ("too risky"). | 1 | — |
+| 2026-09-03 | Ran a harness after the gate it depended on failed, then tried to push eleven commits nobody was waiting on. Corrected by the user. | 1 | — |
+| 2026-09-03 | Cloned the 176 MB prod database to read a shipped digest when the MCP tools serve it. Questioned by the user. | 1 | — |
+| 2026-09-18 | Two open-ended adversarial reviews on a 25-line fix took an hour of wall clock. Corrected by the user. | 1 | — |
+| 2026-09-21 | Asked about routine decisions the user had delegated: whether to push commits (four times on 2026-09-21), and blocking on approval while the user was away (2026-09-28, "you're gating on me again"). | 2 | No matcher can see a needless question; second occurrence, rule kept in the agent's memory. |
+| 2026-09-22 | Hand-rolled a band runner, a gate CLI and a judge runner when promptfoo does all three. Corrected by the user. | 1 | — |
+| 2026-09-23 | Agents' leftovers swamped the Mac: worktrees, images and database copies filled the disk (ENOSPC, OrbStack down) on 2026-09-23; agent CI databases and parallel full CI held load at 40-66 on 2026-12-01. Found by the user both times. | 2 | Needs a check: second occurrence on 2026-12-01. |
+| 2026-09-24 | Reported a subagent's unverified result as fact ("it has run end to end"), then removed the compose project that held the evidence. Found by the user. | 1 | — |
+| 2026-09-25 | Edited package.json with a script and let npm rewrite the lock unread, which silently downgraded `@anthropic-ai/sdk`. Caught by the user. | 1 | — |
+| 2026-09-28 | Deployed on "what now" and "you stopped", which are not deploy requests. Corrected by the user. | 1 | — |
+| 2026-10-07 | Ran 18 independent replays one at a time (about 50 minutes). Corrected by the user. | 1 | — |
+| 2026-10-07 | Measured subscription concurrency with full replays instead of tiny calls, and kept inherited memory and concurrency caps the 48 GB Mac does not need. Corrected by the user. | 1 | — |
+| 2026-11-05 | The commit hook took about 2 minutes, partly a test waiting out Temporal's own timeout to prove Temporal's behaviour. Corrected by the user. | 1 | vitest projects: the hook runs `--project unit`; server-backed tests are `*.temporal.test.ts`, pre-push only |
 | 2026-12-01 | Held trafilatura 2.4 on its release notes alone ("tables are now removed") instead of measuring; a $0 extraction comparison on 64 real pages showed no article text lost. Questioned by the user. | 1 | — |
 | 2026-12-01 | Kept the Codex judge on an old version "so the pending gate stays comparable" when promptfoo already accepted a newer one. Corrected by the user. | 1 | — |
 | 2026-12-01 | `digest/scripts/judges.sh` ignored promptfoo's exit code and exported the eval named "latest", so a run that failed to start scored the previous run's results and recorded a pass under the new sha. Found by an adversarial reviewer. | 1 | — |
 | 2026-12-01 | The judge-version fingerprint left out the planted fixture's article files and the code that builds the prompt and scores the control, so a stale control could be reused. Found by an adversarial reviewer. | 1 | `control-cache.test.ts`: the key covers every local module `judge-prompt` imports |
 | 2026-12-01 | Proposed a token-spending smoke run before every deploy, when the tests, the deploy's polling check and the first production run already carry it. Corrected by the user. | 1 | — |
 | 2026-12-01 | Started a full 39-source local run without looking for the article cap the Python pipeline had; the user pointed at it, and it is now `make digest-start LIMIT=N`. | 1 | — |
-| 2026-12-01 | Worktree agents left their CI databases running and ran full parallel CI, holding the Mac at load 40-66 while the user watched TV. Reported by the user through the third-cut session. | 1 | — |
