@@ -1,7 +1,9 @@
 # Two whole-digest judges from two families (spec §7.2), each run --repeat 5 on the same digest so
-# its self-agreement is known, and on the fixture's planted copy (planted/, plantDefects) as the
+# its self-agreement is known, and on a control fixture's planted copy (planted/, plantDefects) as the
 # negative control: a judge must name the planted specifics (control.ts) before any score counts.
-# Run with `make judges`, which runs this file twice, once per copy, then dist/cli/agreement.js.
+# Run with `make judges` (scripts/judges.sh), which runs this file on the digest, and on the planted
+# copy only for a judge whose version (this file, the rubric, the prompt, the SDK and CLI versions:
+# control-cache.ts) has no passing control yet, then dist/cli/agreement.js.
 description: whole-digest judges, band first
 prompts: [file://../dist/gate/judge-prompt.js]
 providers:

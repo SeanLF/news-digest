@@ -1,6 +1,5 @@
 import { selfAgreement } from "./band.js";
-import { controlResult } from "./control.js";
-import type { Plant } from "./plant.js";
+import type { ControlResult } from "./control-cache.js";
 import { parseVerdicts, type JudgeVerdict } from "./verdict.js";
 
 type Rep = JudgeVerdict[] | null;
@@ -86,13 +85,12 @@ export interface JudgeReport {
     }
   >;
   disagreements: { story: number; criterion: number; votes: Record<string, string>; reasons: Record<string, string> }[];
-  control: Record<string, ReturnType<typeof controlResult>>;
+  control: Record<string, ControlResult>;
   verdict: "pass" | "fail";
 }
 
-export function judgeReport(clean: unknown, planted: unknown, plants: Plant[], mustKnow: number): JudgeReport {
+export function judgeReport(clean: unknown, controls: Record<string, ControlResult>, mustKnow: number): JudgeReport {
   const cleanReps = repsByJudge(clean);
-  const plantedReps = repsByJudge(planted);
   const names = [...cleanReps.keys()];
   const readable = (n: string) => (cleanReps.get(n) ?? []).filter((r): r is JudgeVerdict[] => r !== null);
   const judges: JudgeReport["judges"] = {};
@@ -123,7 +121,8 @@ export function judgeReport(clean: unknown, planted: unknown, plants: Plant[], m
     }
     disagreements.sort((p, q) => p.story - q.story || p.criterion - q.criterion);
   }
-  const control = Object.fromEntries(names.map((n) => [n, controlResult(plants, plantedReps.get(n) ?? [])]));
+  const none: ControlResult = { caught: 0, total: 0, recall: 0, pass: false };
+  const control = Object.fromEntries(names.map((n) => [n, controls[n] ?? none]));
   const verdict = names.length >= 2 && Object.values(control).every((c) => c.pass) ? "pass" : "fail";
   return { judges, disagreements, control, verdict };
 }

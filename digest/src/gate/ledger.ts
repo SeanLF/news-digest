@@ -12,6 +12,7 @@ export interface LedgerMeta {
   sha: string;
   verdict?: string;
   note?: string;
+  controls?: Record<string, string>;
 }
 
 export function ledgerLine(docs: unknown[], meta: LedgerMeta): string {
@@ -39,6 +40,7 @@ export function ledgerLine(docs: unknown[], meta: LedgerMeta): string {
     cost_usd: Math.round(cost * 100) / 100,
     calls,
     ...(meta.note ? { note: meta.note } : {}),
+    ...(meta.controls ? { controls: meta.controls } : {}),
   };
   return `${JSON.stringify(line)}\n`;
 }

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { controlResult } from "./control.js";
 import { judgeReport, repsByJudge } from "./judge-report.js";
 import type { Plant } from "./plant.js";
+import type { Criterion } from "./verdict.js";
 
-const cell = (story: number, criterion: number, pass: boolean, reason = "r") => ({ story, criterion, pass, reason });
+const cell = (story: number, criterion: Criterion, pass: boolean, reason = "r") => ({ story, criterion, pass, reason });
 const out = (cells: ReturnType<typeof cell>[]) => ({ response: { output: `here:\n${JSON.stringify(cells)}` } });
 const promptfoo = (rows: { label: string; cells: ReturnType<typeof cell>[] | "junk" }[]) => ({
   results: {
@@ -45,27 +47,21 @@ describe("judgeReport", () => {
     { label: "codex", cells: [cell(0, 1, false, "no"), cell(1, 1, false)] },
     { label: "codex", cells: [cell(0, 1, false, "no"), cell(1, 1, false)] },
   ]);
-  it("passes only when every judge catches the planted copy's defects", () => {
-    const planted = promptfoo([
-      { label: "opus", cells: caughtBy },
-      { label: "codex", cells: caughtBy },
-    ]);
-    expect(judgeReport(clean, planted, [plant], 1).verdict).toBe("pass");
-    const oneMisses = promptfoo([
-      { label: "opus", cells: caughtBy },
-      { label: "codex", cells: missedBy },
-    ]);
-    const r = judgeReport(clean, oneMisses, [plant], 1);
+  const caught = { ...controlResult([plant], [caughtBy]), key: "k", source: "this run" };
+  const missed = controlResult([plant], [missedBy]);
+  it("passes only when every judge on the digest has a passing control, fresh or cached", () => {
+    expect(judgeReport(clean, { opus: caught, codex: caught }, 1).verdict).toBe("pass");
+    const r = judgeReport(clean, { opus: caught, codex: missed }, 1);
     expect(r.verdict).toBe("fail");
     expect(r.control.codex).toMatchObject({ caught: 0, total: 1, pass: false });
   });
-  it("fails a judge with no planted reps at all", () => {
-    const r = judgeReport(clean, promptfoo([{ label: "opus", cells: caughtBy }]), [plant], 1);
+  it("fails a judge with no control at all", () => {
+    const r = judgeReport(clean, { opus: caught }, 1);
     expect(r.control.codex?.pass).toBe(false);
     expect(r.verdict).toBe("fail");
   });
   it("reports each judge's band, pass rate, and the cells where the families' majorities differ", () => {
-    const r = judgeReport(clean, clean, [plant], 1);
+    const r = judgeReport(clean, { opus: caught, codex: caught }, 1);
     expect(r.judges.opus).toMatchObject({
       reps: 2,
       unreadable: 0,

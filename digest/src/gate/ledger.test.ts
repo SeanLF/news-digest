@@ -40,6 +40,17 @@ describe("ledgerLine", () => {
     ) as Record<string, unknown>;
     expect(judged).toMatchObject({ verdict: "fail", cost_usd: 0.75, calls: 3, note: "control" });
   });
+  it("names the negative control each judge relied on, this run's or a cached one", () => {
+    const line = JSON.parse(
+      ledgerLine([results([1])], {
+        eval: "judges",
+        config: "c",
+        sha: "s",
+        controls: { codex: "2026-11-18T18:01:52Z eb77b283", "claude-opus-5-5": "this run" },
+      }),
+    ) as Record<string, unknown>;
+    expect(line.controls).toEqual({ codex: "2026-11-18T18:01:52Z eb77b283", "claude-opus-5-5": "this run" });
+  });
   it("refuses what is not promptfoo output rather than record a zero-cost run", () => {
     expect(() => ledgerLine([{}], { eval: "e", config: "c", sha: "s" })).toThrow(/promptfoo/);
   });
