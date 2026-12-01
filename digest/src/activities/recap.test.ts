@@ -57,6 +57,20 @@ describe("recap activity", () => {
     expect(calls.options?.systemPrompt).not.toContain("Read tool");
     expect(beats.length).toBe(4);
   });
+  it("with no digest in the week before the run, writes a recap that says so, without a model call", async () => {
+    const store = new ArtifactStore(await freshDb([300]));
+    await store.put(300, "article_index.json", "{}");
+    const calls: { n: number; prompt?: string; options?: Options } = { n: 0 };
+    const recap = recapActivity({ store, agentsDir: AGENTS, query: fakeQuery("unused", calls) });
+    const p = await recap(300);
+    expect(await store.get(p)).toMatch(/no digest/i);
+    expect(calls.n).toBe(0);
+  });
+  it("still refuses when prepare has not run at all", async () => {
+    const store = new ArtifactStore(await freshDb([300]));
+    const recap = recapActivity({ store, agentsDir: AGENTS, query: fakeQuery("unused", { n: 0 }) });
+    await expect(recap(300)).rejects.toThrow(/prepare has not run/);
+  });
   it("is idempotent on output: a valid archived recap is returned without a model call", async () => {
     const { store, calls, recap } = await setup();
     const first = await recap(300);

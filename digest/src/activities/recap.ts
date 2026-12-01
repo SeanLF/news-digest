@@ -10,6 +10,8 @@ import type { ArtifactStore, Pointer } from "../store/artifacts.js";
 
 export const RECAP_INPUT = "recent_rss_titles.csv";
 export const RECAP_OUTPUT = "recap.txt";
+export const NO_RECENT_DIGEST =
+  "No digest was sent in the 7 days before this run, so there is no recent coverage to recap.";
 
 export function validRecap(text: string): boolean {
   return text.trim().length > 0;
@@ -33,6 +35,10 @@ export function recapActivity(deps: RecapDeps): (runId: number, force?: boolean)
       await store.quarantine(runId, RECAP_OUTPUT);
     }
     const input = await store.find(runId, RECAP_INPUT);
+    if (!input && (await store.find(runId, "article_index.json")))
+      return force
+        ? await store.replace(runId, RECAP_OUTPUT, NO_RECENT_DIGEST)
+        : await store.put(runId, RECAP_OUTPUT, NO_RECENT_DIGEST);
     if (!input)
       throw ApplicationFailure.nonRetryable(`run ${runId} has no ${RECAP_INPUT}; prepare has not run`, "MissingInput");
     const titles = await store.get(input);
