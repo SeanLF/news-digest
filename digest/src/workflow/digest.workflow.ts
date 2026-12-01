@@ -244,6 +244,7 @@ async function runDigest(input: DigestInput, state: RunState): Promise<DigestOut
     const weeklyP = bestEffort(() => weekly.weeklyRecap(runId, input.force));
     weeklyP.catch(() => undefined);
     const recapP = model.recap(runId, input.force);
+    recapP.catch(() => undefined);
     const { batches } = await once.planBatches(runId, articles);
     const settled = await mapBounded(batches, MODEL_FANOUT_LIMIT, (b) => model.extractBatch(runId, b, input.force));
     const tagBatches = settled.map((s) => (s.status === "fulfilled" ? s.value : null));

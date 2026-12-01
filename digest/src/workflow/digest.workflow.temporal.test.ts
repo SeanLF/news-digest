@@ -448,6 +448,20 @@ describe("DigestWorkflow", () => {
       });
       expect((req as Extract<AlertRequest, { kind: "run-failed" }>).reason).toContain("write s00: the model is gone");
     }, 120_000);
+    it("a recap that fails before the batches are planned fails the run and alerts, rather than wedging it", async () => {
+      const { calls, acts } = recorder({
+        recap: () => nonRetryable("recap: no input"),
+        planBatches: async (runId, articles) => {
+          await new Promise((r) => setTimeout(r, 1500));
+          return stubActivities().planBatches(runId, articles);
+        },
+      });
+      const err = await withWorker(async () => (await start("2026-11-08")).result().catch((e: unknown) => e), acts);
+      expect(err).toBeInstanceOf(WorkflowFailedError);
+      const [[, req]] = named(calls, "alert") as [[string, AlertRequest]];
+      expect(req).toMatchObject({ kind: "run-failed" });
+      expect((req as Extract<AlertRequest, { kind: "run-failed" }>).reason).toContain("recap: no input");
+    }, 60_000);
     it("a run that hangs fails loudly at its own deadline, before the server's run timeout can kill it silently", async () => {
       const { calls, acts } = recorder();
       const err = await withWorker(
