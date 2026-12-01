@@ -41,7 +41,7 @@ if [ -n "$need" ]; then
 fi
 node dist/cli/control.js settle --plan "$OUT-control-plan.json" --controls "$CONTROLS" ${planted:+--planted "$planted"} \
   --sha "$EVAL_SHA" --out "$OUT-control.json" || exit 2
-node dist/cli/agreement.js "../evals/fixtures/gate/$FX" "$OUT.json" "$OUT-control.json" "$OUT-report.json"
+node dist/cli/agreement.js "../evals/fixtures/gate/$FX" "$OUT.json" "$OUT-control.json" "$REPS" "$OUT-report.json"
 rc=$?
 v=fail
 [ $rc = 0 ] && v=pass

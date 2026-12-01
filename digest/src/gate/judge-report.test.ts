@@ -50,18 +50,34 @@ describe("judgeReport", () => {
   const caught = { ...controlResult([plant], [caughtBy]), key: "k", source: "this run" };
   const missed = controlResult([plant], [missedBy]);
   it("passes only when every judge on the digest has a passing control, fresh or cached", () => {
-    expect(judgeReport(clean, { opus: caught, codex: caught }, 1).verdict).toBe("pass");
-    const r = judgeReport(clean, { opus: caught, codex: missed }, 1);
+    expect(judgeReport(clean, { opus: caught, codex: caught }, 1, 2).verdict).toBe("pass");
+    const r = judgeReport(clean, { opus: caught, codex: missed }, 1, 2);
     expect(r.verdict).toBe("fail");
     expect(r.control.codex).toMatchObject({ caught: 0, total: 1, pass: false });
   });
+  it("calls a run incomplete, never a pass, when a judge has fewer readable reps than were asked for", () => {
+    const r = judgeReport(clean, { opus: caught, codex: caught }, 1, 3);
+    expect(r.verdict).toBe("incomplete");
+    expect(r.incomplete).toEqual({ opus: "2/3", codex: "2/3" });
+  });
+  it("counts an unreadable rep as missing", () => {
+    const short = promptfoo([
+      { label: "opus", cells: [cell(0, 1, true)] },
+      { label: "opus", cells: "junk" },
+      { label: "codex", cells: [cell(0, 1, true)] },
+      { label: "codex", cells: [cell(0, 1, true)] },
+    ]);
+    const r = judgeReport(short, { opus: caught, codex: caught }, 1, 2);
+    expect(r.verdict).toBe("incomplete");
+    expect(r.incomplete).toEqual({ opus: "1/2" });
+  });
   it("fails a judge with no control at all", () => {
-    const r = judgeReport(clean, { opus: caught }, 1);
+    const r = judgeReport(clean, { opus: caught }, 1, 2);
     expect(r.control.codex?.pass).toBe(false);
     expect(r.verdict).toBe("fail");
   });
   it("reports each judge's band, pass rate, and the cells where the families' majorities differ", () => {
-    const r = judgeReport(clean, { opus: caught, codex: caught }, 1);
+    const r = judgeReport(clean, { opus: caught, codex: caught }, 1, 2);
     expect(r.judges.opus).toMatchObject({
       reps: 2,
       unreadable: 0,

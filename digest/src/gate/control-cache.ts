@@ -125,8 +125,10 @@ export function settleControls(
   }
   for (const judge of plan.need) {
     const runs = fresh.get(judge) ?? [];
-    const result = controlResult(plants, runs);
-    const base = { key: plan.keys[judge]!, fixture: plan.fixture, reps: runs.length };
+    const readable = runs.filter((r) => r !== null).length;
+    const scored = controlResult(plants, runs);
+    const result = { ...scored, pass: scored.pass && readable >= plan.reps };
+    const base = { key: plan.keys[judge]!, fixture: plan.fixture, reps: readable };
     control[judge] = { ...result, ...base, source: "this run" };
     lines.push({ ...meta, judge, ...base, ...result });
   }

@@ -167,6 +167,12 @@ describe("settleControls", () => {
       },
     ]);
   });
+  it("fails a fresh control with fewer readable planted reps than were asked for, so it is never cached as passing", () => {
+    const twice = { ...plan, reps: 2 };
+    const { control, lines } = settleControls(twice, new Map([["claude-opus-5-5", [caught, null]]]), [plant], meta);
+    expect(control["claude-opus-5-5"]).toMatchObject({ pass: false, reps: 1 });
+    expect(lines[0]).toMatchObject({ judge: "claude-opus-5-5", pass: false, reps: 1 });
+  });
   it("fails and records a judge the control was due for but that has no planted reps", () => {
     const { control, lines } = settleControls(plan, new Map(), [plant], meta);
     expect(control["claude-opus-5-5"]?.pass).toBe(false);
