@@ -186,7 +186,7 @@ fulltext-fork: $(PROMPTFOO) ## Fulltext fork: every extractor arm over a saved c
 # explicitly: npx's own resolution sometimes drops that optional dependency (npm/cli#4828), and the
 # judge then fails with "Unable to locate Codex CLI binaries". judges.yaml points codex_path_override here. Each make judges writes its configs under a name of its
 # own (digest/gate/judges.<fixture>.<stamp>*.yaml) and mounts those, so runs on several fixtures go in parallel.
-CODEX_VERSION = 0.156.1
+CODEX_VERSION = 0.169.1
 CODEX_INSTALL = arch=\$$(uname -m | sed 's/aarch64/arm64/;s/x86_64/x64/') && npm i --silent --prefix /tmp/cx @openai/codex@$(CODEX_VERSION) @openai/codex-linux-\$$arch@npm:@openai/codex@$(CODEX_VERSION)-linux-\$$arch && test -x /tmp/cx/node_modules/.bin/codex
 JUDGE_RUN = $(COMPOSE) run --rm --build --no-deps $(EVAL_MOUNTS) -v "$(CURDIR)/digest/gate/$$run.yaml:/app/digest/gate/$$run.yaml:ro" -v "$(CURDIR)/digest/gate/$$run.planted.yaml:/app/digest/gate/$$run.planted.yaml:ro" -v "$(HOME)/.codex/auth.json:/run/codex-auth.json:ro" -e CODEX_HOME=/tmp/codex -e PROMPTFOO_EVAL_TIMEOUT_MS=1200000 digest-judge
 # The eval runner, pinned by evals/package-lock.json (its own lock: its advisories stay out of the deploy's

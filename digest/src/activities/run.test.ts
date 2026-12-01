@@ -12,7 +12,7 @@ type Acts = ReturnType<typeof runActivities>;
 type Started = Awaited<ReturnType<Acts["startRun"]>>;
 
 function startIn(env: MockActivityEnvironment, acts: Acts, input: Parameters<Acts["startRun"]>[0]): Promise<Started> {
-  return env.run<[], Started, () => Promise<Started>>(() => acts.startRun(input));
+  return env.run<() => Promise<Started>>(() => acts.startRun(input));
 }
 
 const RSS = `<rss version="2.0"><channel><title>T</title>

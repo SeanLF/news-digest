@@ -441,7 +441,9 @@ def _collect_inline(
 def _worker_command() -> list[str]:
     """The argv for the fetch worker. A separate function so a test can substitute a stand-in
     child and exercise the kill path without a network or a parser."""
-    return [sys.executable, "-m", "fulltext", _WORKER_FLAG]
+    # The child's stderr becomes log lines, and urllib3's optional-dependency warning (raised when
+    # trafilatura probes for SOCKS support) carries a docs URL; courlan 1.4 silenced it, 1.5 no longer does.
+    return [sys.executable, "-W", "ignore:SOCKS support in urllib3", "-m", "fulltext", _WORKER_FLAG]
 
 
 def _relay_worker_logs(stderr: bytes) -> None:

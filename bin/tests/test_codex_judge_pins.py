@@ -1,7 +1,7 @@
 """The Codex judge's three pins move together, or `make judges` loses a family.
 
-promptfoo 0.125.1's openai:codex-sdk provider refuses any @openai/codex-sdk outside ^0.156.1 (the run
-errors on every Codex call), and the Makefile installs the Codex CLI that SDK drives. A bump of
+promptfoo 0.126.0's openai:codex-sdk provider refuses any @openai/codex-sdk outside >=0.156.1 <0.170.0
+(the run errors on every Codex call), and the Makefile installs the Codex CLI that SDK drives. A bump of
 promptfoo fails the first test until its required range is read again; a bump of either Codex pin
 fails the second.
 """
@@ -23,11 +23,11 @@ def _codex_cli() -> str:
     return m[1]
 
 
-def test_codex_sdk_sits_in_the_range_promptfoo_0_125_1_requires():
+def test_codex_sdk_sits_in_the_range_promptfoo_0_126_0_requires():
     deps = _evals_deps()
-    assert deps["promptfoo"] == "0.125.1", "promptfoo moved: read its codex-sdk range again and update this test"
+    assert deps["promptfoo"] == "0.126.0", "promptfoo moved: read its codex-sdk range again and update this test"
     major, minor, patch = (int(x) for x in deps["@openai/codex-sdk"].split("."))
-    assert (major, minor) == (0, 156) and patch >= 1
+    assert major == 0 and (major, minor, patch) >= (0, 156, 1) and minor < 170
 
 
 def test_the_codex_cli_the_judge_runs_is_the_sdks_own_version():

@@ -1,8 +1,8 @@
 # bin/deploy-digest refuses on any finding; each ignore names why it cannot reach production and expires.
 [[IgnoredVulns]]
-id = "GHSA-3g3m-2fjr-6pw4"
+id = "GHSA-qxr8-q827-836c"
 ignoreUntil = 2026-12-10
-reason = "glob 13.0.7, fixed only in the 14 major; mjml 6.0.0-alpha.1's CLIs (mjml-cli, js-beautify's cli.js) are the only code that loads it, and the worker calls mjml's library API, which does not"
+reason = "glob 13.0.7, fixed only in the 14 major (14.0.6); mjml 6.0.0-alpha.1's CLIs (mjml-cli, js-beautify's cli.js) are the only code that loads it, and the worker calls mjml's library API, which does not"
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2026-12-10
