@@ -142,7 +142,7 @@
   {
     "id": "financial_times",
     "name": "Financial Times",
-    "url": "https://news.google.com/rss/search?q=site:ft.com+when:1d&hl=en-US&gl=US&ceid=US:en",
+    "url": "https://www.ft.com/news-feed?format=rss",
     "bias": "center",
     "factuality": "high",
     "credibility": "high",
