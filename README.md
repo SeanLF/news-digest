@@ -60,7 +60,7 @@ Mail in the dev stack goes to `resend-fake` and nowhere else, whatever `.env` sa
 
 ### 3. Schedule
 
-A Temporal schedule starts the run each day: `make digest-schedule` creates it on the dev stack. Production's fires at 11:25 UTC.
+A Temporal schedule starts the run each day: `make digest-schedule` creates it on the dev stack. Its time is `DIGEST_RUN_AT` (HH:MM UTC), set in production by seanfloyd-infra's `news_digest_run_at`.
 
 ## Sources
 

@@ -1,24 +1,30 @@
-import type { Client } from "@temporalio/client";
+import { ScheduleNotFoundError, type Client } from "@temporalio/client";
 import { describe, expect, it } from "vitest";
-import { guard, inRunWindow, runningDigests } from "./deploy-guard.js";
+import { guard, runningDigests } from "./deploy-guard.js";
 
-describe("inRunWindow", () => {
-  it.each([
-    ["2026-07-15T10:59:00Z", false],
-    ["2026-07-15T11:00:00Z", true],
-    ["2026-07-15T12:44:00Z", true],
-    ["2026-07-15T12:45:00Z", false],
-    ["2026-01-15T11:00:00Z", true],
-    ["2026-01-15T12:50:00Z", false],
-  ])("%s -> %s: 11:00 to 12:45 UTC, all year", (iso, want) => {
-    expect(inRunWindow(new Date(iso))).toBe(want);
-  });
-});
+type Schedule = { paused?: boolean; next?: string } | "missing" | "down";
 
-const listing = (runs: { workflowId: string; stuck?: boolean }[], seen: string[] = []) =>
+const listing = (
+  runs: { workflowId: string; stuck?: boolean }[] | "down",
+  seen: string[] = [],
+  schedule: Schedule = {},
+) =>
   ({
+    schedule: {
+      getHandle: () => ({
+        describe: () => {
+          if (schedule === "missing") return Promise.reject(new ScheduleNotFoundError("gone", "digest-daily"));
+          if (schedule === "down") return Promise.reject(new Error("14 UNAVAILABLE"));
+          return Promise.resolve({
+            state: { paused: schedule.paused ?? false },
+            info: { nextActionTimes: schedule.next ? [new Date(schedule.next)] : [] },
+          });
+        },
+      }),
+    },
     workflow: {
       list: ({ query }: { query: string }) => {
+        if (runs === "down") throw new Error("14 UNAVAILABLE");
         seen.push(query);
         return (async function* () {
           for (const r of runs)
@@ -44,24 +50,26 @@ describe("runningDigests", () => {
 });
 
 describe("guard", () => {
-  const quiet = new Date("2026-07-15T15:00:00Z");
-  it("passes outside the window with nothing running", async () => {
-    expect(await guard(listing([]), quiet)).toEqual([]);
+  const now = new Date("2026-07-15T11:00:00Z");
+  it("passes with nothing running and the next scheduled run 25 min or more away", async () => {
+    expect(await guard(listing([], [], { next: "2026-07-15T11:25:00Z" }), now)).toEqual([]);
   });
-  it("refuses inside the window and while a digest runs, naming both", async () => {
-    expect(await guard(listing([{ workflowId: "digest-2026-07-15" }]), new Date("2026-07-15T11:30:00Z"))).toEqual([
-      "11:30 UTC is inside the run window (11:00-12:45 UTC)",
+  it("refuses when the schedule's next run starts within 25 min, and while a digest runs, naming both", async () => {
+    expect(
+      await guard(listing([{ workflowId: "digest-2026-07-15" }], [], { next: "2026-07-15T11:24:00Z" }), now),
+    ).toEqual([
+      "the schedule's next run starts at 11:24 UTC, within 25 min",
       "digest workflow(s) running: digest-2026-07-15",
     ]);
   });
-  it("refuses when the running digests cannot be listed, rather than guessing", async () => {
-    const broken = {
-      workflow: {
-        list: () => {
-          throw new Error("14 UNAVAILABLE");
-        },
-      },
-    } as unknown as Client;
-    expect(await guard(broken, quiet)).toEqual(["could not list the running digest workflows: Error: 14 UNAVAILABLE"]);
+  it("a paused or missing schedule starts no run, so it refuses nothing", async () => {
+    expect(await guard(listing([], [], { paused: true, next: "2026-07-15T11:05:00Z" }), now)).toEqual([]);
+    expect(await guard(listing([], [], "missing"), now)).toEqual([]);
+  });
+  it("refuses when the schedule or the running digests cannot be read, rather than guessing", async () => {
+    expect(await guard(listing("down", [], "down"), now)).toEqual([
+      "could not read the schedule: Error: 14 UNAVAILABLE",
+      "could not list the running digest workflows: Error: 14 UNAVAILABLE",
+    ]);
   });
 });

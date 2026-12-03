@@ -137,6 +137,8 @@ services:
       # resend-fake. make band turns it off: a curation band has no send.
       BROADCAST_ENABLED: "${BROADCAST_ENABLED:-true}"
       HOLD_ALWAYS_THROUGH: "${HOLD_ALWAYS_THROUGH:-}" # the cut-over hold, off unless set
+      # The dev schedule's time; production's is seanfloyd-infra's news_digest_run_at.
+      DIGEST_RUN_AT: "${DIGEST_RUN_AT:-06:00}"
       HEALTH_ALERT_EMAIL: operator@dev.invalid
       DIGEST_NAME: "${DIGEST_NAME:-News Digest}"
       # The email's "view in browser" and archive links go to the dev site.

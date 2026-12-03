@@ -119,7 +119,7 @@ digest-retry: ## Run a parked run's failed stage again (the [Alert] ... parked m
 digest-abort: ## End a parked run unsent (WORKFLOW as for digest-retry)
 	$(COMPOSE) exec -T temporal temporal workflow signal --workflow-id $(WORKFLOW) --name retry --input '{"decision":"abort"}'
 
-digest-schedule: ## Create or update the daily 11:25Z schedule on the dev stack's Temporal
+digest-schedule: ## Create or update the daily schedule (at DIGEST_RUN_AT) on the dev stack's Temporal
 	$(COMPOSE) run --rm --no-deps digest-worker node dist/cli/schedule.js
 
 schema-types: ## Regenerate digest/src/store/schema.gen.ts, the product schema's row types, from the migrations on a fresh database in ci-pg (CI fails while it is stale)

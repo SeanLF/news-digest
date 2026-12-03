@@ -1,13 +1,19 @@
-import type { Client } from "@temporalio/client";
+import { ScheduleNotFoundError, type Client } from "@temporalio/client";
+import { SCHEDULE_ID } from "./client.js";
 
-const WINDOW = { from: 1100, to: 1245 };
+const LEAD_MINUTES = 25;
 
-const utcHhmm = (now: Date): number => now.getUTCHours() * 100 + now.getUTCMinutes();
+const hhmm = (d: Date): string => d.toISOString().slice(11, 16);
 
-export const inRunWindow = (now: Date): boolean => {
-  const t = utcHhmm(now);
-  return t >= WINDOW.from && t < WINDOW.to;
-};
+async function nextScheduledRun(client: Client): Promise<Date | undefined> {
+  try {
+    const d = await client.schedule.getHandle(SCHEDULE_ID).describe();
+    return d.state.paused ? undefined : d.info.nextActionTimes[0];
+  } catch (e) {
+    if (e instanceof ScheduleNotFoundError) return undefined;
+    throw e;
+  }
+}
 
 export const RUNNING_DIGESTS_QUERY = 'WorkflowType="DigestWorkflow" AND ExecutionStatus="Running"';
 
@@ -22,9 +28,12 @@ export async function runningDigests(client: Client): Promise<string[]> {
 
 export async function guard(client: Client, now = new Date()): Promise<string[]> {
   const problems: string[] = [];
-  if (inRunWindow(now)) {
-    const t = String(utcHhmm(now)).padStart(4, "0");
-    problems.push(`${t.slice(0, 2)}:${t.slice(2)} UTC is inside the run window (11:00-12:45 UTC)`);
+  try {
+    const next = await nextScheduledRun(client);
+    if (next && next.getTime() - now.getTime() < LEAD_MINUTES * 60_000)
+      problems.push(`the schedule's next run starts at ${hhmm(next)} UTC, within ${LEAD_MINUTES} min`);
+  } catch (e) {
+    problems.push(`could not read the schedule: ${String(e)}`);
   }
   try {
     const running = await runningDigests(client);

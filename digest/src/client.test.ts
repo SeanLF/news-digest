@@ -1,7 +1,7 @@
 import { ScheduleAlreadyRunning, ScheduleOverlapPolicy, type Client } from "@temporalio/client";
 import { WorkflowIdConflictPolicy, WorkflowIdReusePolicy } from "@temporalio/common";
 import { describe, expect, it } from "vitest";
-import { ensureSchedule, parseStartArgs, SCHEDULE_ID, scheduleOptions, startOptions } from "./client.js";
+import { ensureSchedule, parseStartArgs, runAt, SCHEDULE_ID, scheduleOptions, startOptions } from "./client.js";
 import { temporalNamespace } from "./worker.js";
 import { WORKFLOW_RUN_TIMEOUT } from "./workflow/digest.workflow.js";
 
@@ -68,19 +68,31 @@ describe("make digest-start's arguments", () => {
   });
 });
 
+describe("the daily run time", () => {
+  it("is DIGEST_RUN_AT, HH:MM in UTC", () => {
+    expect(runAt({ DIGEST_RUN_AT: "11:25" })).toEqual({ hour: 11, minute: 25 });
+    expect(runAt({ DIGEST_RUN_AT: "00:05" })).toEqual({ hour: 0, minute: 5 });
+  });
+  it.each([undefined, "", "11", "24:00", "11:60", "1:25", "11:25 UTC"])("refuses DIGEST_RUN_AT=%s", (v) => {
+    expect(() => runAt(v === undefined ? {} : { DIGEST_RUN_AT: v })).toThrow(/DIGEST_RUN_AT/);
+  });
+});
+
+const AT = { hour: 6, minute: 5 };
+
 describe("the daily schedule", () => {
-  it("runs at 11:25 UTC all year, skips overlap, catches up one day", () => {
-    const o = scheduleOptions();
+  it("runs at the run time in UTC all year, skips overlap, catches up one day", () => {
+    const o = scheduleOptions(AT);
     expect(o.scheduleId).toBe(SCHEDULE_ID);
-    expect(o.spec.calendars).toEqual([{ hour: 11, minute: 25 }]);
+    expect(o.spec.calendars).toEqual([AT]);
     expect(o.spec.timezone).toBe("UTC");
     expect(o.policies).toEqual({ overlap: ScheduleOverlapPolicy.SKIP, catchupWindow: "1 day" });
   });
   it("is created paused: only the live-pipeline switch unpauses it", () => {
-    expect(scheduleOptions().state).toMatchObject({ paused: true });
+    expect(scheduleOptions(AT).state).toMatchObject({ paused: true });
   });
   it("a scheduled start has the same run budget as a manual one, which the hold and the deadline are cut to", () => {
-    expect(scheduleOptions().action).toMatchObject({ workflowRunTimeout: WORKFLOW_RUN_TIMEOUT });
+    expect(scheduleOptions(AT).action).toMatchObject({ workflowRunTimeout: WORKFLOW_RUN_TIMEOUT });
     expect(startOptions("2026-09-21", {}).workflowRunTimeout).toBe(WORKFLOW_RUN_TIMEOUT);
   });
   it("ensureSchedule creates once and updates in place when the schedule already exists", async () => {
@@ -101,20 +113,20 @@ describe("the daily schedule", () => {
               spec: unknown;
               state: unknown;
             };
-            expect(next.spec).toEqual(scheduleOptions().spec);
+            expect(next.spec).toEqual(scheduleOptions(AT).spec);
             expect(next.state).toEqual({ paused: false, note: "live pipeline: temporal" });
             return Promise.resolve();
           },
         }),
       },
     } as unknown as Client;
-    expect(await ensureSchedule(fake)).toBe("created");
-    expect(await ensureSchedule(fake)).toBe("updated");
+    expect(await ensureSchedule(fake, AT)).toBe("created");
+    expect(await ensureSchedule(fake, AT)).toBe("updated");
     expect(calls).toEqual(["create", "create", `update:${SCHEDULE_ID}`]);
   });
   it("ensureSchedule rethrows anything but already-running", async () => {
     const fake = { schedule: { create: () => Promise.reject(new Error("connection refused")) } } as unknown as Client;
-    await expect(ensureSchedule(fake)).rejects.toThrow(/connection refused/);
+    await expect(ensureSchedule(fake, AT)).rejects.toThrow(/connection refused/);
   });
 });
 

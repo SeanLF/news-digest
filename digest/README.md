@@ -13,7 +13,7 @@ the Agent SDK for model stages, Temporal for sequencing, signals and the run bud
 - `src/runner` — one model stage over the Agent SDK: tools scoped to Read and Grep, result as the final message.
 - `src/workflow` — `DigestWorkflow`, the three signals, identity per day, one 4 h budget, the 15 min hold of a run that fails a pre-send check (every run, through `HOLD_ALWAYS_THROUGH`, the cut-over hold).
 - `src/activities` — the activity interface plan A2 fills; stubs today.
-- `src/cli` — `start` (one workflow, waits for the result), `schedule` (create or update the daily 11:25Z schedule).
+- `src/cli` — `start` (one workflow, waits for the result), `schedule` (create or update the daily schedule, at `DIGEST_RUN_AT`).
 
 ## Commands
 

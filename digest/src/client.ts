@@ -74,10 +74,22 @@ export function parseStartArgs(
   };
 }
 
-export function scheduleOptions(): ScheduleOptions {
+export type RunAt = { hour: number; minute: number };
+
+export function runAt(env: Record<string, string | undefined> = process.env): RunAt {
+  const v = env["DIGEST_RUN_AT"];
+  const m = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(v ?? "");
+  if (!m)
+    throw new Error(
+      `DIGEST_RUN_AT is ${v === undefined ? "unset" : `'${v}'`}: set it to the daily run's UTC time, HH:MM`,
+    );
+  return { hour: Number(m[1]), minute: Number(m[2]) };
+}
+
+export function scheduleOptions(at: RunAt = runAt()): ScheduleOptions {
   return {
     scheduleId: SCHEDULE_ID,
-    spec: { calendars: [{ hour: 11, minute: 25 }], timezone: "UTC" },
+    spec: { calendars: [at], timezone: "UTC" },
     policies: { overlap: ScheduleOverlapPolicy.SKIP, catchupWindow: "1 day" },
     state: { paused: true, note: "created paused; the live-pipeline switch unpauses it" },
     action: {
@@ -99,8 +111,8 @@ export async function startDigest(client: Client, runDate: string, opts: StartOp
   return client.workflow.start(DigestWorkflow, startOptions(runDate, opts));
 }
 
-export async function ensureSchedule(client: Client): Promise<"created" | "updated"> {
-  const options = scheduleOptions();
+export async function ensureSchedule(client: Client, at: RunAt = runAt()): Promise<"created" | "updated"> {
+  const options = scheduleOptions(at);
   try {
     await client.schedule.create(options);
     return "created";
