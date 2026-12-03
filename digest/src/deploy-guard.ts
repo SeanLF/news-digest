@@ -1,6 +1,6 @@
 import type { Client } from "@temporalio/client";
 
-const WINDOW = { from: 1000, to: 1145 };
+const WINDOW = { from: 1100, to: 1245 };
 
 const utcHhmm = (now: Date): number => now.getUTCHours() * 100 + now.getUTCMinutes();
 
@@ -24,7 +24,7 @@ export async function guard(client: Client, now = new Date()): Promise<string[]>
   const problems: string[] = [];
   if (inRunWindow(now)) {
     const t = String(utcHhmm(now)).padStart(4, "0");
-    problems.push(`${t.slice(0, 2)}:${t.slice(2)} UTC is inside the run window (10:00-11:45 UTC)`);
+    problems.push(`${t.slice(0, 2)}:${t.slice(2)} UTC is inside the run window (11:00-12:45 UTC)`);
   }
   try {
     const running = await runningDigests(client);

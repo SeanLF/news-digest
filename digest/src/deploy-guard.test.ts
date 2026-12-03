@@ -4,13 +4,13 @@ import { guard, inRunWindow, runningDigests } from "./deploy-guard.js";
 
 describe("inRunWindow", () => {
   it.each([
-    ["2026-07-15T09:59:00Z", false],
-    ["2026-07-15T10:00:00Z", true],
-    ["2026-07-15T11:44:00Z", true],
-    ["2026-07-15T11:45:00Z", false],
-    ["2026-01-15T10:00:00Z", true],
-    ["2026-01-15T11:50:00Z", false],
-  ])("%s -> %s: 10:00 to 11:45 UTC, all year", (iso, want) => {
+    ["2026-07-15T10:59:00Z", false],
+    ["2026-07-15T11:00:00Z", true],
+    ["2026-07-15T12:44:00Z", true],
+    ["2026-07-15T12:45:00Z", false],
+    ["2026-01-15T11:00:00Z", true],
+    ["2026-01-15T12:50:00Z", false],
+  ])("%s -> %s: 11:00 to 12:45 UTC, all year", (iso, want) => {
     expect(inRunWindow(new Date(iso))).toBe(want);
   });
 });
@@ -49,8 +49,8 @@ describe("guard", () => {
     expect(await guard(listing([]), quiet)).toEqual([]);
   });
   it("refuses inside the window and while a digest runs, naming both", async () => {
-    expect(await guard(listing([{ workflowId: "digest-2026-07-15" }]), new Date("2026-07-15T10:30:00Z"))).toEqual([
-      "10:30 UTC is inside the run window (10:00-11:45 UTC)",
+    expect(await guard(listing([{ workflowId: "digest-2026-07-15" }]), new Date("2026-07-15T11:30:00Z"))).toEqual([
+      "11:30 UTC is inside the run window (11:00-12:45 UTC)",
       "digest workflow(s) running: digest-2026-07-15",
     ]);
   });

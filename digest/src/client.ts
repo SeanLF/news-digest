@@ -77,7 +77,7 @@ export function parseStartArgs(
 export function scheduleOptions(): ScheduleOptions {
   return {
     scheduleId: SCHEDULE_ID,
-    spec: { calendars: [{ hour: 10, minute: 25 }], timezone: "UTC" },
+    spec: { calendars: [{ hour: 11, minute: 25 }], timezone: "UTC" },
     policies: { overlap: ScheduleOverlapPolicy.SKIP, catchupWindow: "1 day" },
     state: { paused: true, note: "created paused; the live-pipeline switch unpauses it" },
     action: {

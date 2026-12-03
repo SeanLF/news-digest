@@ -69,10 +69,10 @@ describe("make digest-start's arguments", () => {
 });
 
 describe("the daily schedule", () => {
-  it("runs at 10:25 UTC all year, skips overlap, catches up one day", () => {
+  it("runs at 11:25 UTC all year, skips overlap, catches up one day", () => {
     const o = scheduleOptions();
     expect(o.scheduleId).toBe(SCHEDULE_ID);
-    expect(o.spec.calendars).toEqual([{ hour: 10, minute: 25 }]);
+    expect(o.spec.calendars).toEqual([{ hour: 11, minute: 25 }]);
     expect(o.spec.timezone).toBe("UTC");
     expect(o.policies).toEqual({ overlap: ScheduleOverlapPolicy.SKIP, catchupWindow: "1 day" });
   });
