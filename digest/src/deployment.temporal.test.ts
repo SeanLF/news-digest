@@ -119,7 +119,7 @@ describe("worker versioning on a dev server", () => {
     await a.runUntil(async () => {
       await setCurrentVersion(env.client, "build-a", TASK_QUEUE);
       const schedule = await env.client.schedule.create({
-        ...scheduleOptions(),
+        ...scheduleOptions({ hour: 6, minute: 5 }),
         scheduleId: "digest-daily-versioning-test",
       });
       await schedule.trigger();
