@@ -142,7 +142,7 @@
   {
     "id": "financial_times",
     "name": "Financial Times",
-    "url": "https://www.ft.com/news-feed?format=rss",
+    "url": "https://news.google.com/rss/search?q=site:ft.com+when:1d&hl=en-US&gl=US&ceid=US:en",
     "bias": "center",
     "factuality": "high",
     "credibility": "high",
@@ -341,7 +341,8 @@
     "factuality": "high",
     "credibility": "high",
     "perspective": "western",
-    "region": "Europe"
+    "region": "Europe",
+    "user_agent": "news-digest/1.0 (+https://seanfloyd.dev)"
   },
   {
     "id": "the_hindu",

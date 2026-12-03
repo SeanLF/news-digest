@@ -16,11 +16,12 @@ import { EMAIL_OUTPUT } from "./render.js";
 export const SOURCES_HEADER = ["id", "name", "bias", "factuality", "perspective"] as const;
 export const FETCH_TIMEOUT_MS = 15_000;
 export const FEED_MAX_BYTES = 5 * 2 ** 20;
-const getFeed = (url: string): Promise<BoundedResponse> =>
+export const FEED_USER_AGENT = "Mozilla/5.0";
+const getFeed = (url: string, userAgent: string): Promise<BoundedResponse> =>
   fetchBounded(url, {
     timeoutMs: FETCH_TIMEOUT_MS,
     maxBytes: FEED_MAX_BYTES,
-    headers: { "User-Agent": "Mozilla/5.0" },
+    headers: { "User-Agent": userAgent },
   });
 const SENT = "id IN (SELECT run_id FROM sent_runs)";
 const lastSent = async (db: Sql, before?: string): Promise<string | null> =>
@@ -34,7 +35,7 @@ export interface RunDeps {
   store: ArtifactStore;
   dbUrl: string;
   sourcesFile: string;
-  get?: (url: string) => Promise<Pick<BoundedResponse, "status" | "body">>;
+  get?: (url: string, userAgent: string) => Promise<Pick<BoundedResponse, "status" | "body">>;
   maxAttempts?: number;
   track?: Track;
 }
@@ -173,7 +174,7 @@ export function runActivities(deps: RunDeps) {
       if (!source) throw ApplicationFailure.nonRetryable(`${sourceId} is not an active source`, "BadInput");
       let body: string;
       try {
-        const res = await (deps.get ?? getFeed)(source.url);
+        const res = await (deps.get ?? getFeed)(source.url, source.user_agent ?? FEED_USER_AGENT);
         if (res.status < 200 || res.status > 299) throw new Error(`HTTP ${res.status}`);
         body = res.body;
       } catch (e) {

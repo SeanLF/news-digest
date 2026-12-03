@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { ArtifactStore } from "../store/artifacts.js";
 import { openDb } from "../store/db.js";
 import { freshDb } from "../store/test-db.js";
-import { runActivities } from "./run.js";
+import { FEED_USER_AGENT, runActivities } from "./run.js";
 
 type Acts = ReturnType<typeof runActivities>;
 type Started = Awaited<ReturnType<Acts["startRun"]>>;
@@ -81,6 +81,32 @@ describe("run lifecycle", () => {
       status: "completed",
       outcome: "sent",
     });
+  });
+  it("fetches a feed as its catalogue user_agent, or as the default when it names none", async () => {
+    const url = await freshDb([]);
+    const sourcesFile = join(mkdtempSync(join(tmpdir(), "src-")), "sources.json");
+    const src = { name: "F", bias: "center", factuality: "high", perspective: "global" };
+    writeFileSync(
+      sourcesFile,
+      JSON.stringify([
+        { ...src, id: "plain", url: "https://plain.test/rss" },
+        { ...src, id: "named", url: "https://named.test/rss", user_agent: "news-digest/1.0" },
+      ]),
+    );
+    const seen: Record<string, string> = {};
+    const acts = runActivities({
+      store: new ArtifactStore(url),
+      dbUrl: url,
+      sourcesFile,
+      get: (u, userAgent) => {
+        seen[u] = userAgent;
+        return Promise.resolve({ status: 200, body: RSS });
+      },
+    });
+    const { runId } = await acts.startRun({ runDate: "2026-09-19" });
+    await acts.fetchFeed(runId, "plain", null);
+    await acts.fetchFeed(runId, "named", null);
+    expect(seen).toEqual({ "https://plain.test/rss": FEED_USER_AGENT, "https://named.test/rss": "news-digest/1.0" });
   });
   it("a feed that cannot be reached records a failed health row on its last attempt", async () => {
     const url = await freshDb([]);

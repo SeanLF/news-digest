@@ -12,6 +12,7 @@ export interface CatalogueSource {
   inactive_reason?: string;
   fulltext?: boolean;
   fulltext_reason?: string;
+  user_agent?: string;
 }
 
 export function notFetchedSources(catalogue: unknown): Set<string> {
@@ -36,6 +37,8 @@ export function activeSources(catalogue: unknown): CatalogueSource[] {
     if (!/^[a-z0-9_]+$/.test(s.id)) throw new Error(`sources.json[${i}] invalid id '${s.id}'`);
     if (s.active !== undefined && typeof s.active !== "boolean")
       throw new Error(`sources.json[${i}] '${s.id}' has a non-boolean 'active'`);
+    if (s.user_agent !== undefined && (typeof s.user_agent !== "string" || !s.user_agent.trim()))
+      throw new Error(`sources.json[${i}] '${s.id}' has an empty or non-string 'user_agent'`);
     if (s.active === false && !s.inactive_reason)
       throw new Error(`sources.json[${i}] '${s.id}' is inactive but gives no inactive_reason`);
     return s.active !== false;

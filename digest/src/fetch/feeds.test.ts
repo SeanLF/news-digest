@@ -54,5 +54,7 @@ describe("feeds", () => {
     expect(() => notFetchedSources([s("c", { fulltext: false })])).toThrow(/fulltext_reason/);
     expect(() => notFetchedSources([s("d", { fulltext: "no" })])).toThrow(/non-boolean/);
     expect(() => activeSources([s("Bad-Id")])).toThrow(/invalid id/);
+    expect(() => activeSources([s("e", { user_agent: "" })])).toThrow(/user_agent/);
+    expect(() => activeSources([s("g", { user_agent: 1 })])).toThrow(/user_agent/);
   });
 });
