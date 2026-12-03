@@ -7,3 +7,7 @@ reason = "glob 13.0.7, fixed only in the 14 major (14.0.6); mjml 6.0.0-alpha.1's
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2026-12-10
 reason = "minimatch 10.2.6, fixed only in the 11 major; reached through mjml-cli and js-beautify's cli.js (editorconfig), neither of which the worker's render loads"
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2026-12-10
+reason = "minimatch 10.2.6, fixed only in the 11 major (11.0.8); the same path as GHSA-g3hv-75wg-m249: reached through mjml-cli and js-beautify's cli.js (editorconfig), neither of which the worker's render loads"
