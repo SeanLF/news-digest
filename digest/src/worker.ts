@@ -3,6 +3,7 @@ import { NativeConnection, Runtime, Worker } from "@temporalio/worker";
 import { workerActivities } from "./activities/real.ts";
 import { deploymentOptions } from "./deployment.ts";
 import { log } from "./log.ts";
+import { envProblems } from "./contracts/env.ts";
 import { operationsEnvWarning } from "./ops/env.ts";
 import { temporalLogger } from "./temporal-logger.ts";
 import { dbUrl } from "./store/db.ts";
@@ -20,6 +21,11 @@ export function touchWhileRunning(worker: Pick<Worker, "getState">, path = ALIVE
   return () => clearInterval(timer);
 }
 export async function runWorker(address = process.env["TEMPORAL_ADDRESS"] ?? "localhost:7233"): Promise<void> {
+  const problems = envProblems(process.env);
+  if (problems.length) {
+    for (const p of problems) log.error(`ERROR environment: ${p}`);
+    process.exit(1);
+  }
   const warning = operationsEnvWarning(process.env);
   if (warning) log.warn(`WARN ${warning}`);
   dbUrl();

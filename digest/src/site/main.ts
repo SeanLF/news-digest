@@ -1,5 +1,6 @@
 import { serve } from "@hono/node-server";
 import { Resend } from "resend";
+import { envProblems } from "../contracts/env.ts";
 import { log } from "../log.ts";
 import { dbUrl, openDb } from "../store/db.ts";
 import { siteApp } from "./app.ts";
@@ -7,6 +8,12 @@ import { loadAssets } from "./assets.ts";
 import { ConfigError, siteConfig, subscriptionsEnabled } from "./config.ts";
 import { loadCatalogue } from "./sources.ts";
 import { siteStore } from "./store.ts";
+
+const problems = envProblems(process.env);
+if (problems.length) {
+  for (const p of problems) log.error({ site: "config", error: p });
+  process.exit(1);
+}
 
 let cfg;
 try {
