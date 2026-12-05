@@ -1,5 +1,5 @@
-import { writeFileSync } from "node:fs";
-import { NativeConnection, Runtime, Worker } from "@temporalio/worker";
+import { existsSync, writeFileSync } from "node:fs";
+import { NativeConnection, Runtime, Worker, type WorkerOptions } from "@temporalio/worker";
 import { workerActivities } from "./activities/real.ts";
 import { deploymentOptions } from "./deployment.ts";
 import { log } from "./log.ts";
@@ -7,9 +7,7 @@ import { envProblems } from "./contracts/env.ts";
 import { operationsEnvWarning } from "./ops/env.ts";
 import { temporalLogger } from "./temporal-logger.ts";
 import { dbUrl } from "./store/db.ts";
-export const TASK_QUEUE = "digest";
-export const temporalNamespace = (env: Record<string, string | undefined> = process.env): string =>
-  env["TEMPORAL_NAMESPACE"] ?? "default";
+import { TASK_QUEUE, temporalNamespace } from "./temporal-names.ts";
 export const ALIVE_FILE = "/tmp/worker-alive";
 export function touchWhileRunning(worker: Pick<Worker, "getState">, path = ALIVE_FILE, everyMs = 5_000): () => void {
   const timer = setInterval(() => {
@@ -19,6 +17,14 @@ export function touchWhileRunning(worker: Pick<Worker, "getState">, path = ALIVE
     } catch {}
   }, everyMs);
   return () => clearInterval(timer);
+}
+export function workflowSource(
+  moduleUrl: string,
+  exists: (path: string) => boolean = existsSync,
+): Pick<WorkerOptions, "workflowBundle"> | Pick<WorkerOptions, "workflowsPath"> {
+  const codePath = new URL("./workflow-bundle.js", moduleUrl).pathname;
+  if (exists(codePath)) return { workflowBundle: { codePath } };
+  return { workflowsPath: new URL("./workflow/digest.workflow.ts", moduleUrl).pathname };
 }
 export async function runWorker(address = process.env["TEMPORAL_ADDRESS"] ?? "localhost:7233"): Promise<void> {
   const problems = envProblems(process.env);
@@ -34,7 +40,7 @@ export async function runWorker(address = process.env["TEMPORAL_ADDRESS"] ?? "lo
     connection,
     namespace: temporalNamespace(),
     taskQueue: TASK_QUEUE,
-    workflowsPath: new URL("./workflow/digest.workflow.ts", import.meta.url).pathname,
+    ...workflowSource(import.meta.url),
     activities: workerActivities(),
     workerDeploymentOptions: deploymentOptions(),
   });

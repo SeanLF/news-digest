@@ -2,7 +2,7 @@ import { ScheduleAlreadyRunning, ScheduleOverlapPolicy, type Client } from "@tem
 import { WorkflowIdConflictPolicy, WorkflowIdReusePolicy } from "@temporalio/common";
 import { describe, expect, it } from "vitest";
 import { ensureSchedule, parseStartArgs, runAt, SCHEDULE_ID, scheduleOptions, startOptions } from "./client.ts";
-import { temporalNamespace } from "./worker.ts";
+import { temporalNamespace } from "./temporal-names.ts";
 import { WORKFLOW_RUN_TIMEOUT } from "./workflow/digest.workflow.ts";
 
 describe("startOptions", () => {

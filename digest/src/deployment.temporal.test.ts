@@ -7,7 +7,7 @@ import { stubActivities } from "./activities/stub.ts";
 import { scheduleOptions, startOptions } from "./client.ts";
 import { DEPLOYMENT_NAME, deploymentOptions, setCurrentVersion, strandedRuns, waitingRuns } from "./deployment.ts";
 import { missingPollers } from "./pollers.ts";
-import { TASK_QUEUE } from "./worker.ts";
+import { TASK_QUEUE } from "./temporal-names.ts";
 import { approveSignal } from "./workflow/signals.ts";
 import { PYTHON_TASK_QUEUE } from "./workflow/policy.ts";
 

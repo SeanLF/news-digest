@@ -73,7 +73,7 @@ def _start(tmp_path: Path, migrate_rc: int) -> tuple[int, list[str]]:
 
 
 def test_the_worker_migrates_the_schema_then_polls(tmp_path):
-    assert _start(tmp_path, 0) == (0, ["src/cli/migrate.ts", "src/worker.ts"])
+    assert _start(tmp_path, 0) == (0, ["src/cli/migrate.ts", "dist/worker/main.js"])
 
 
 def test_a_failed_migration_exits_non_zero_and_never_starts_the_worker(tmp_path):

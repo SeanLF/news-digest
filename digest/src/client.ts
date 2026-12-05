@@ -8,7 +8,7 @@ import {
 } from "@temporalio/client";
 import { WorkflowIdConflictPolicy, WorkflowIdReusePolicy } from "@temporalio/common";
 import type { DigestInput } from "./activities/index.ts";
-import { TASK_QUEUE, temporalNamespace } from "./worker.ts";
+import { TASK_QUEUE, temporalNamespace } from "./temporal-names.ts";
 import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT, workflowIdFor } from "./workflow/digest.workflow.ts";
 
 export type StartOpts = { resumeRun?: number; force?: boolean; articleLimit?: number };

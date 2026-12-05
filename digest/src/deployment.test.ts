@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import type { Client } from "@temporalio/client";
 import { describe, expect, it, vi } from "vitest";
 import { DEPLOYMENT_NAME, deploymentOptions, setCurrentVersion, waitingLine } from "./deployment.ts";
-import { TASK_QUEUE } from "./worker.ts";
+import { TASK_QUEUE } from "./temporal-names.ts";
 
 describe("deploymentOptions", () => {
   it("pins every workflow to the build that started it; the build id is the image's GIT_SHA", () => {

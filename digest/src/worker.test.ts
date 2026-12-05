@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ALIVE_FILE, runWorker, touchWhileRunning } from "./worker.ts";
+import { ALIVE_FILE, runWorker, touchWhileRunning, workflowSource } from "./worker.ts";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -42,5 +42,23 @@ describe("touchWhileRunning", () => {
     } finally {
       stop();
     }
+  });
+});
+
+describe("workflowSource", () => {
+  it("uses the prebuilt bundle beside the module when it exists", () => {
+    expect(
+      workflowSource(
+        "file:///app/digest/dist/worker/main.js",
+        (p) => p === "/app/digest/dist/worker/workflow-bundle.js",
+      ),
+    ).toEqual({
+      workflowBundle: { codePath: "/app/digest/dist/worker/workflow-bundle.js" },
+    });
+  });
+  it("bundles the workflow source at start when there is no prebuilt bundle", () => {
+    expect(workflowSource("file:///app/digest/src/worker.ts", () => false)).toEqual({
+      workflowsPath: "/app/digest/src/workflow/digest.workflow.ts",
+    });
   });
 });

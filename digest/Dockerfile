@@ -31,9 +31,10 @@ COPY digest/package.json digest/package-lock.json ./
 RUN npm ci
 COPY digest/ ./
 # esbuild for the site, the site's SBOM from the lockfile and the bundle's
-# metafile (an image with no node_modules gives a scanner nothing to read), then drop the dev toolchain;
-# the worker takes its node_modules from prod-deps.
-RUN npm run bundle:site && npm run sbom:site && rm -rf node_modules
+# metafile (an image with no node_modules gives a scanner nothing to read), the worker's bundle (react
+# and react-email are inlined and tree-shaken; the dependencies stay external) and Temporal's prebuilt
+# workflow bundle, then drop the dev toolchain; the worker takes its node_modules from prod-deps.
+RUN npm run bundle:site && npm run sbom:site && npm run bundle:worker && rm -rf node_modules
 
 # The web tier: the bundle, its assets and the two files it reads, and no node_modules. It needs node
 # and nothing else (no shell, npm or apt), so it runs on distroless's Node, which is the same Debian and
@@ -66,13 +67,19 @@ ARG GIT_SHA
 ENV GIT_SHA=${GIT_SHA}
 ARG OCI_REVISION=""
 LABEL org.opencontainers.image.revision="${OCI_REVISION}"
+# The worker runs the bundle (worker.ts picks workflow-bundle.js beside it); the CLIs the deploy and
+# compose run (src/cli, src/devmail) stay on src/ with the production node_modules, and a dependency-cruiser
+# rule keeps react out of their reach.
+COPY --from=build /app/digest/bundle/dist/worker ./dist/worker
 USER appuser
-CMD ["node", "src/worker.ts"]
+CMD ["node", "dist/worker/main.js"]
 
 # Local only: the Codex judge is a native binary, and the slim image has no system CA store for it
 # (Node and the Bun-built Claude CLI carry their own).
 FROM app AS dev
 USER root
+# Dev-stack CLIs run from src/ and some render emails, so this image carries every dependency, react included.
+RUN npm ci --no-audit --no-fund
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 # The eval runner (make band/planted/judges/replay), from evals/'s own lockfile: promptfoo's tree has
 # advisories the deploy's osv-scanner would refuse, so it stays out of digest/'s lock and the worker image.
@@ -86,6 +93,9 @@ FROM app AS worker
 # The start period covers the migration below.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=300s --start-interval=2s \
   CMD test -n "$(find /tmp/worker-alive -mmin -1)"
+# Renders a real email with the bundle and the production node_modules, so a bundle that cannot render
+# fails the image build instead of the first run.
+RUN node dist/worker/email-smoke.js
 # The schema first: a failed migration exits the container before the worker polls, so it never turns
 # healthy and Kamal stops the deploy with the old worker still running.
-CMD ["sh", "-c", "node src/cli/migrate.ts && exec node src/worker.ts"]
+CMD ["sh", "-c", "node src/cli/migrate.ts && exec node dist/worker/main.js"]

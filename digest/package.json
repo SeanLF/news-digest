@@ -15,7 +15,8 @@
     "check-injections": "node src/cli/check-injections.ts",
     "sbom": "npx --yes @cyclonedx/cyclonedx-npm --output-format JSON --output-file sbom.cdx.json",
     "format": "oxfmt src",
-    "format:check": "oxfmt --check src"
+    "format:check": "oxfmt --check src",
+    "bundle:worker": "node scripts/bundle-worker.ts"
   },
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.332",

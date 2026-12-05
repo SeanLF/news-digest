@@ -35,6 +35,12 @@ module.exports = {
       to: { pathNot: ["^src/render/model/", "^src/contracts/", "^node_modules/zod/", "^(node_modules/)?csv-stringify/"] },
     },
     {
+      name: "cli-and-devmail-do-not-reach-react",
+      severity: "error",
+      from: { path: ["^src/cli/(deploy-guard|set-current|pollers|schedule|migrate|start)\\.ts$", "^src/devmail/"], pathNot: TEST },
+      to: { path: "^(node_modules/)?(react|react-dom|react-email)(/|$)", reachable: true },
+    },
+    {
       name: "site-does-not-import-activities",
       severity: "error",
       from: { path: "^src/site/" },
