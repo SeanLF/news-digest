@@ -10,7 +10,7 @@ import { buildExtractPrompt, clusterActivities, planBatches, type Article } from
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const CSV =
-  'article_id,title,summary,source_id\nA1,Sweden votes,"Centre-left wins, SVT says",reuters\nA2,Swedish election result,Opposition ahead in count,bbc\nA3,Kane on Ballon d\'Or list,Striker shortlisted,guardian\nA4,Sweden count continues,Late ballots,dn\nA5,Sweden far right stalls,Analysis,svt\n';
+  'article_id,title,summary,source_id\nA1,Sweden votes,"Centre-left wins, SVT says",reuters\nA2,Swedish election result,Opposition ahead in count,bbc\nA3,Kane on Ballon d&#x27;Or list,Striker shortlisted,guardian\nA4,Sweden count continues,Late ballots,dn\nA5,Sweden far right stalls,Analysis,svt\n';
 
 function fakeQuery(structured: unknown, seen: { prompts: string[]; options?: Options }): SdkQuery {
   return (({ prompt, options }: { prompt: string; options?: Options }) => {
@@ -126,7 +126,7 @@ describe("cluster activities", () => {
     const c = await acts.joinClusters(300, [p]);
     const { clusters } = JSON.parse(await store.get(c)) as { clusters: { story: string; article_ids: string[] }[] };
     expect(clusters.map((x) => x.article_ids)).toEqual([["A1", "A2", "A4", "A5"], ["A3"]]);
-    expect(clusters[1]!.story).toBe("Kane on Ballon d'Or list");
+    expect(clusters[1]!.story).toBe("Kane on Ballon d&#x27;Or list");
     expect(JSON.parse(await store.content(300, "cluster_health.json"))).toEqual({
       articles: 5,
       title_only_fallback: 1,

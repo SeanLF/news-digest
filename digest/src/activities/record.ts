@@ -2,6 +2,7 @@ import { ApplicationFailure } from "@temporalio/common";
 import type { Selections } from "../render/render.ts";
 import { webArchiveHtml } from "../render/web-archive.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { escapeHtml } from "../prepare/text.ts";
 import { hasCorpus, loadCorpus } from "../store/corpus.ts";
 import { openDb, type RowOf } from "../store/db.ts";
 import { MARKDOWN_OUTPUT } from "./render.ts";
@@ -85,7 +86,7 @@ export function recordActivities(deps: RecordDeps) {
       const index = Object.fromEntries(
         (await loadCorpus(store, runId)).map((a) => [
           a.id,
-          { source_id: a.sourceId, original_title: a.ninjs.headlines[0]!.value },
+          { source_id: a.sourceId, original_title: escapeHtml(a.ninjs.headlines[0]!.value) },
         ]),
       );
       const rows = shownHeadlines(await selectionsOf(selections), index);

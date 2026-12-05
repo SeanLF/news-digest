@@ -94,7 +94,11 @@ async function setup(structured: unknown) {
   await store.put(300, "articles_1.csv", csv);
   await store.put(300, "article_index.json", articleIndexFor(csv));
   await store.put(300, "clusters.json", JSON.stringify(clusters));
-  await store.put(300, "article_fulltext.json", JSON.stringify({ A1: "full one", A3: "full three" }));
+  await store.put(
+    300,
+    "article_fulltext.json",
+    JSON.stringify({ A1: { text: "full one" }, A3: { text: "full three" } }),
+  );
   await store.put(300, "recap.txt", "recap");
   const sel = await store.put(
     300,
@@ -191,7 +195,7 @@ describe("writeStory activity", () => {
     expect(seen.csv).toContain("A2,bbc,T2");
     expect(seen.csv).not.toContain("A3");
     expect(seen.csv).toContain("[link]");
-    expect(JSON.parse(seen.ft ?? "{}")).toEqual({ A1: "full one" });
+    expect(JSON.parse(seen.ft ?? "{}")).toEqual({ A1: { text: "full one" } });
     expect(JSON.parse(seen.selected ?? "{}")).toEqual({
       must_know: [{ article_ids: ["A1"], cluster_index: 0 }],
       should_know: [],

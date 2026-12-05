@@ -451,9 +451,9 @@ describe("DigestWorkflow", () => {
     it("a recap that fails before the batches are planned fails the run and alerts, rather than wedging it", async () => {
       const { calls, acts } = recorder({
         recap: () => nonRetryable("recap: no input"),
-        planBatches: async (runId, articles) => {
+        planBatches: async (runId) => {
           await new Promise((r) => setTimeout(r, 1500));
-          return stubActivities().planBatches(runId, articles);
+          return stubActivities().planBatches(runId);
         },
       });
       const err = await withWorker(async () => (await start("2026-11-08")).result().catch((e: unknown) => e), acts);

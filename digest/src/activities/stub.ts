@@ -13,7 +13,7 @@ export function stubActivities(): Activities {
         lastRun: null,
       }),
     fetchFeed: (_runId, sourceId) => Promise.resolve({ sourceId, ok: true, fetched: 1, kept: 1 }),
-    prepare: (runId) => Promise.resolve({ articles: [ptr(runId, "corpus.json")] }),
+    prepare: () => Promise.resolve(),
     planBatches: () => Promise.resolve({ batches: [{ index: 0, ids: ["A1"] }] }),
     extractBatch: (runId, b) => Promise.resolve(ptr(runId, `cluster_tags_b${b.index}.json`)),
     joinClusters: (runId) => Promise.resolve(ptr(runId, "clusters.json")),

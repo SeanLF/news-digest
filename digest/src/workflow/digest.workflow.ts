@@ -239,13 +239,13 @@ async function runDigest(input: DigestInput, state: RunState): Promise<DigestOut
       (r) => (r.status === "fulfilled" ? [r.value] : []),
     );
     await alertOn(() => ops.checkFeeds(runId, sourceIds));
-    const { articles } = await once.prepare(runId, fetched, input.force, input.articleLimit);
+    await once.prepare(runId, fetched, input.force, input.articleLimit);
     await bestEffort(() => ops.healthcheckLog(`curation start: run ${runId}`));
     const weeklyP = bestEffort(() => weekly.weeklyRecap(runId, input.force));
     weeklyP.catch(() => undefined);
     const recapP = model.recap(runId, input.force);
     recapP.catch(() => undefined);
-    const { batches } = await once.planBatches(runId, articles);
+    const { batches } = await once.planBatches(runId);
     const settled = await mapBounded(batches, MODEL_FANOUT_LIMIT, (b) => model.extractBatch(runId, b, input.force));
     const tagBatches = settled.map((s) => (s.status === "fulfilled" ? s.value : null));
     const [clusters, recap] = await Promise.all([once.joinClusters(runId, tagBatches, input.force), recapP]);

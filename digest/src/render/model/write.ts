@@ -1,4 +1,5 @@
 import { stringify } from "csv-stringify/sync";
+import type { Article } from "../../contracts/article.ts";
 import { assertNoUrls, scrubUrls } from "../../contracts/ids.ts";
 import type { StoryPlan } from "../../contracts/plan.ts";
 import type { Selected } from "../../contracts/selected.ts";
@@ -40,6 +41,12 @@ export function modelFulltext(
         k,
         entry !== null && typeof entry === "object" && "text" in entry ? { text: entry.text } : entry,
       ]),
+  );
+}
+
+export function corpusFulltext(corpus: readonly Article[]): Record<string, { text: string }> {
+  return Object.fromEntries(
+    corpus.flatMap((a) => (a.ninjs.bodies?.[0] ? [[a.id, { text: a.ninjs.bodies[0].value }] as const] : [])),
   );
 }
 

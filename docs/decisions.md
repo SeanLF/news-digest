@@ -129,3 +129,12 @@ export, grounding, stage replay, cited files) render the CSV the model saw from 
 
 Sean: "lessons can probably be stopped in favour of decisions/mistakes". `docs/lessons/` stays as read-only history
 (code and docs cite its files); a new lesson is a decision entry or a mistakes row.
+
+## 2026-12-05 — The corpus holds plain text; WRITE's full text comes from the corpus (supersedes part of step 6)
+
+Sean asked for the remaining smells to go. Prepare stores titles and summaries unescaped; the model-input renders
+escape, so what models read is unchanged except two kinds of difference, both accepted without a replay: two
+summaries of run 378 (legacy data) lose half an entity the old pipeline's cut left (`&quo`), which `loadCorpus` now
+drops from legacy fields, and the full-text object in two WRITE inputs is in numeric id order (same keys, same values).
+WRITE renders its full-text file from the corpus and no longer reads `article_fulltext.json`. `planBatches` loses the
+argument it ignored and prepare returns nothing; activity arguments are not part of Temporal's determinism check.

@@ -3,9 +3,11 @@ import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.ts";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { TfidfMatcher, tokenize } from "./dedup.ts";
-import { capAcrossSources, indexRow, prepareArticles, MAX_SUMMARY_LENGTH } from "./prepare.ts";
+import { parse } from "csv-parse/sync";
+import { capAcrossSources, indexRow, prepareArticles, MAX_SUMMARY_LENGTH, MAX_TITLE_LENGTH } from "./prepare.ts";
 import { ArticleSchema, TRUNCATED } from "../contracts/article.ts";
 import { articleFiles } from "../render/model/articles.ts";
+import fc from "fast-check";
 import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate } from "./text.ts";
 
 describe("prepare text helpers", () => {
@@ -78,14 +80,14 @@ describe("prepareArticles", () => {
     expect(kept.length).toBeLessThanOrEqual(MAX_SUMMARY_LENGTH);
     expect(kept).not.toMatch(/http|github|\[li(?!nk\])/);
   });
-  it("keeps a summary whole up to the cap, and an apostrophe survives the length check unescaped", () => {
+  it("keeps a summary whole up to the cap, and an apostrophe stays an apostrophe", () => {
     const summary = `<p>${"Le RN se dit prêt à ne pas bloquer le budget l'an prochain. ".repeat(10).trim()}</p>`;
     const out = prepareArticles(
       [src("le_monde")],
       new Map([["le_monde", [{ title: "T", url: "https://lm.test/1", published: "", summary }]]]),
       [],
     );
-    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe(escapeHtml(stripHtml(summary)));
+    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe(stripHtml(summary));
   });
   it("drops the Guardian's trailing Continue reading link text", () => {
     const out = prepareArticles(
@@ -272,7 +274,7 @@ describe("fetch to prepare", () => {
     const body = `<rss version="2.0"><channel><title>G</title><item><title>City of broken glass</title><link>https://g.test/k</link><description>${escapeHtml(`<p>${para.repeat(6)}</p> <a href="https://g.test/k">Continue reading...</a>`)}</description></item></channel></rss>`;
     const fetched = parseArticles(body);
     const out = prepareArticles([src("the_guardian")], new Map([["the_guardian", fetched]]), []);
-    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe(escapeHtml(para.repeat(6).trim()));
+    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe(para.repeat(6).trim());
   });
 });
 
@@ -300,5 +302,32 @@ describe("prepareArticles as a corpus", () => {
     expect(whole!.truncated).toBeUndefined();
     expect(whole!.ninjs.firstCreated).toBeUndefined();
     expect(articleFiles(out.articles).get("articles_1.csv")).toContain(`${TRUNCATED}\n`);
+  });
+});
+
+describe("the corpus holds plain text and the model's CSV escapes it", () => {
+  const unit = fc.constantFrom("a", "&", "<", ">", '"', "'", " ", "é", "amp;", "&amp;", "&#x27;", "x");
+  const text = fc.array(unit, { minLength: 1, maxLength: 40 }).map((p) => p.join(""));
+  it("for any title and summary, corpus.json holds them unescaped and articles_1.csv holds them escaped exactly as before", () => {
+    fc.assert(
+      fc.property(text, text, (title, summary) => {
+        const out = prepareArticles(
+          [src("hn")],
+          new Map([["hn", [{ title, url: "https://hn.test/1", published: "", summary }]]]),
+          [],
+          { scrubLinks: false },
+        );
+        const article = out.articles[0]!;
+        const plainTitle = truncate(stripHtml(title), MAX_TITLE_LENGTH);
+        const plainSummary = fitSummary(stripHtml(summary), MAX_SUMMARY_LENGTH).text;
+        expect(article.ninjs.headlines[0]!.value).toBe(plainTitle);
+        expect(article.ninjs.descriptions?.[0]?.value).toBe(plainSummary || undefined);
+        const row = parse<Record<string, string>>(articleFiles(out.articles).get("articles_1.csv")!, {
+          columns: true,
+        })[0]!;
+        expect(row["title"]).toBe(escapeHtml(plainTitle));
+        expect(row["summary"]).toBe(escapeHtml(plainSummary));
+      }),
+    );
   });
 });

@@ -32,7 +32,7 @@ module.exports = {
       name: "model-input-render-is-pure",
       severity: "error",
       from: { path: "^src/render/model/", pathNot: TEST },
-      to: { pathNot: ["^src/render/model/", "^src/contracts/", "^node_modules/zod/", "^(node_modules/)?csv-stringify/"] },
+      to: { pathNot: ["^src/render/model/", "^src/contracts/", "^src/prepare/text\\.ts$", "^node_modules/zod/", "^(node_modules/)?csv-stringify/"] },
     },
     {
       name: "cli-and-devmail-do-not-reach-react",

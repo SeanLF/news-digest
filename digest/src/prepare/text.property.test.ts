@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { fitSummary } from "./text.ts";
+import { escapeHtml, fitSummary, unescapeHtml } from "./text.ts";
 
 const SOURCE_CUT = /\s*(?:\.\.\.|…)$/;
 const pieces = fc.constantFrom("a", "bc", "word", " ", "  ", "\n", "...", "…", "é", "😀", ".", "x".repeat(40));
@@ -39,6 +39,30 @@ describe("fitSummary", () => {
       fc.property(text, max, (input, m) => {
         const { body } = parts(input, m);
         expect(points(body)).toBeLessThanOrEqual(m);
+      }),
+    );
+  });
+});
+
+const entityish = fc
+  .array(fc.constantFrom("a", "&", "<", ">", '"', "'", " ", "é", "amp;", "lt;", "#x27;", "&amp;", "&#x27;", "😀"), {
+    maxLength: 60,
+  })
+  .map((p) => p.join(""));
+const anyText = fc.oneof(fc.string({ maxLength: 200 }), entityish);
+
+describe("unescapeHtml", () => {
+  it("undoes escapeHtml for any text, including text that already looks escaped", () => {
+    fc.assert(
+      fc.property(anyText, (t) => {
+        expect(unescapeHtml(escapeHtml(t))).toBe(t);
+      }),
+    );
+  });
+  it("escapes every special character, so escaped text holds none of & < > \" ' except as an entity", () => {
+    fc.assert(
+      fc.property(anyText, (t) => {
+        expect(escapeHtml(t)).not.toMatch(/[<>"']|&(?!(?:amp|lt|gt|quot|#x27);)/);
       }),
     );
   });

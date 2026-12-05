@@ -1,5 +1,6 @@
 import { stringify } from "csv-stringify/sync";
 import { z } from "zod";
+import { escapeHtml } from "../../prepare/text.ts";
 import { ARTICLE_HEADER, ArticleSchema, TRUNCATED, type Article } from "../../contracts/article.ts";
 
 export const MAX_TOKENS_PER_FILE = 10_000;
@@ -7,7 +8,7 @@ export const MAX_TOKENS_PER_FILE = 10_000;
 const estimateTokens = (text: string): number => Math.floor(Array.from(text).length / 4);
 
 export function modelSummary(a: Article): string {
-  return (a.ninjs.descriptions?.[0]?.value ?? "") + (a.truncated?.summary ? TRUNCATED : "");
+  return escapeHtml(a.ninjs.descriptions?.[0]?.value ?? "") + (a.truncated?.summary ? TRUNCATED : "");
 }
 
 export function articleRows(articles: readonly Article[]): Record<string, string>[] {
@@ -15,7 +16,7 @@ export function articleRows(articles: readonly Article[]): Record<string, string
     const row = {
       article_id: a.id,
       source_id: a.sourceId,
-      title: a.ninjs.headlines[0]!.value,
+      title: escapeHtml(a.ninjs.headlines[0]!.value),
       published: a.ninjs.firstCreated ?? "",
       summary: modelSummary(a),
     };

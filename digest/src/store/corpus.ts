@@ -1,6 +1,7 @@
 import { parse } from "csv-parse/sync";
 import { z } from "zod";
 import { ArticleSchema, TRUNCATED, type Article, type Ninjs } from "../contracts/article.ts";
+import { unescapeHtml } from "../prepare/text.ts";
 import type { ArtifactStore } from "./artifacts.ts";
 
 interface Row {
@@ -10,6 +11,9 @@ interface Row {
   published: string;
   summary: string;
 }
+const DANGLING_ENTITY = /&[#a-zA-Z0-9]{0,8}$/;
+const legacyText = (s: string): string =>
+  unescapeHtml(DANGLING_ENTITY.test(s) ? s.replace(DANGLING_ENTITY, "").trimEnd() : s);
 type Index = Record<string, { url: string; author?: string }>;
 type Fulltext = Record<string, { text?: string; by?: string; genre?: string; publisher?: string; free?: boolean }>;
 
@@ -70,11 +74,11 @@ export async function loadCorpus(
       const entry = index[r.article_id];
       if (!entry) throw new Error(`article ${r.article_id} has no entry in article_index.json`);
       const marked = r.summary.endsWith(TRUNCATED);
-      const summary = marked ? r.summary.slice(0, -TRUNCATED.length) : r.summary;
+      const summary = legacyText(marked ? r.summary.slice(0, -TRUNCATED.length) : r.summary);
       const ninjs: Ninjs = {
         uri: entry.url,
         altIds: [{ role: "digest-article-id", value: r.article_id }],
-        headlines: [{ role: "main", value: r.title }],
+        headlines: [{ role: "main", value: legacyText(r.title) }],
         ...(summary ? { descriptions: [{ role: "summary" as const, value: summary }] } : {}),
         ...(entry.author ? { by: entry.author } : {}),
         ...(r.published ? { firstCreated: r.published } : {}),

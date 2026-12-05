@@ -22,12 +22,7 @@ import { openDb } from "../store/db.ts";
 import type { FetchSummary } from "./index.ts";
 
 export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
-  return async (
-    runId: number,
-    _fetched: FetchSummary[],
-    force = false,
-    articleLimit?: number,
-  ): Promise<{ articles: Pointer[] }> => {
+  return async (runId: number, _fetched: FetchSummary[], force = false, articleLimit?: number): Promise<void> => {
     const { store } = deps;
     const sourcesPtr = await store.find(runId, "sources.csv");
     if (!sourcesPtr)
@@ -69,7 +64,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
           throw e;
         }
       };
-      const corpus = await write("corpus.json", JSON.stringify(prepared.articles, null, 2));
+      await write("corpus.json", JSON.stringify(prepared.articles, null, 2));
       await db.tx(async (t) => {
         if ((await t.one("SELECT 1 FROM dedup_matches WHERE run_id=$1 LIMIT 1", [runId])) !== undefined) return;
         for (const d of prepared.filtered)
@@ -83,7 +78,6 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
       if (yesterday.length) await write("yesterday_headlines.txt", yesterdayTxt(yesterday));
       const recentDigest = await recentDigestHeadlines(db, at);
       if (recentDigest.length) await write("recent_digest_headlines.txt", recentTxt(recentDigest));
-      return { articles: [corpus] };
     }
   };
 }

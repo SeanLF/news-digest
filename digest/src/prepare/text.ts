@@ -16,6 +16,11 @@ export function escapeHtml(text: string): string {
     .replaceAll("'", "&#x27;");
 }
 
+const ENTITY_CHAR: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'" };
+
+export const unescapeHtml = (text: string): string =>
+  text.replace(/&(?:amp|lt|gt|quot|#x27);/g, (e) => ENTITY_CHAR[e]!);
+
 export const truncate = (text: string, n: number): string => Array.from(text).slice(0, n).join("");
 
 export const isSafeUrl = (url: string): boolean => url.startsWith("http://") || url.startsWith("https://");

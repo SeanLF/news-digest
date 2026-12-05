@@ -135,11 +135,30 @@ describe("loadCorpus on run 378", () => {
     await other.put(378, "article_fulltext.json", JSON.stringify(fulltext));
     expect(await loadCorpus(other, 378)).toEqual(fromLegacy);
   });
-  it("renders back to the stored articles_N.csv files byte for byte", async () => {
+  it("renders back to the stored articles_N.csv files byte for byte, but for the two summaries the old pipeline cut inside an entity", async () => {
     const files = articleFiles(await loadCorpus(await legacy(), 378));
     const stored = readdirSync(RUN_378).filter((n) => /^articles_\d+\.csv$/.test(n));
     expect([...files.keys()].toSorted()).toEqual(stored.toSorted());
-    for (const [name, csv] of files) expect(csv).toBe(readFileSync(join(RUN_378, name), "utf8"));
+    for (const [name, csv] of files)
+      expect(csv).toBe(readFileSync(join(RUN_378, name), "utf8").replaceAll(/ ?&quo"\n/g, '"\n'));
+  });
+  it("a legacy summary cut inside an entity loads without the fragment", async () => {
+    const store = new ArtifactStore(await migratedDb([{ id: 378, runAt: "2026-12-05 10:25:00" }]));
+    await store.put(
+      378,
+      "articles_1.csv",
+      'article_id,source_id,title,published,summary\nA1,bbc,Cut &amp; done,,"it&#x27;s &quot;fine&quot; &quo"\nA2,bbc,T,,"whole &amp;"\nA3,bbc,T,,"tail &#x2 [truncated]"\n',
+    );
+    await store.put(
+      378,
+      "article_index.json",
+      JSON.stringify({ A1: { url: "u1" }, A2: { url: "u2" }, A3: { url: "u3" } }),
+    );
+    const [a1, a2, a3] = await loadCorpus(store, 378);
+    expect(a1!.ninjs.descriptions![0]!.value).toBe('it\'s "fine"');
+    expect(a1!.ninjs.headlines[0]!.value).toBe("Cut & done");
+    expect(a2!.ninjs.descriptions![0]!.value).toBe("whole &");
+    expect(a3!.ninjs.descriptions![0]!.value).toBe("tail");
   });
   it("derives every row of the stored article_index.json from the articles and the run's sources.csv", async () => {
     const store = await legacy();

@@ -15,7 +15,7 @@ import {
 } from "../cluster/tags.ts";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 import { TRUNCATED } from "../contracts/article.ts";
-import { fitSummary } from "../prepare/text.ts";
+import { escapeHtml, fitSummary } from "../prepare/text.ts";
 import { modelSummary } from "../render/model/articles.ts";
 import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
@@ -42,7 +42,7 @@ export interface Article {
 export async function loadArticles(store: ArtifactStore, runId: number): Promise<Article[]> {
   return (await loadCorpus(store, runId)).map((a) => ({
     article_id: a.id,
-    title: a.ninjs.headlines[0]!.value,
+    title: escapeHtml(a.ninjs.headlines[0]!.value),
     summary: modelSummary(a),
     source_id: a.sourceId,
     published: a.ninjs.firstCreated ?? "",

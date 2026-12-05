@@ -42,12 +42,12 @@ export function indexRow(article: Article, source: Pick<Source, "name" | "bias" 
     url: ninjs.uri,
     source_id: article.sourceId,
     bias: source.bias,
-    original_title: ninjs.headlines[0]!.value,
+    original_title: escapeHtml(ninjs.headlines[0]!.value),
     name: source.name,
     wire,
     wire_agency:
       wireAgency(ninjs.by) ??
-      wireFromDateline(article.truncated?.summary ? summary + TRUNCATED : summary) ??
+      wireFromDateline(escapeHtml(article.truncated?.summary ? summary + TRUNCATED : summary)) ??
       (wire ? wireAgency(source.name) : null),
     ...(ninjs.by ? { author: ninjs.by } : {}),
   };
@@ -97,9 +97,9 @@ export function prepareArticles(
         continue;
       }
       seen.add(canonical);
-      const title = truncate(escapeHtml(scrub(stripHtml(a.title ?? ""))), MAX_TITLE_LENGTH);
+      const title = truncate(scrub(stripHtml(a.title ?? "")), MAX_TITLE_LENGTH);
       const fit = fitSummary(dropReadMore(scrub(stripHtml(a.summary ?? ""))), MAX_SUMMARY_LENGTH);
-      const summary = escapeHtml(fit.text);
+      const summary = fit.text;
       if (matcher && title) {
         const m = matcher.findMostSimilar(title);
         if (m.score >= DEDUP_SIMILARITY_THRESHOLD) {

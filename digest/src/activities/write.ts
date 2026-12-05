@@ -11,7 +11,7 @@ import { SelectedSchema } from "../contracts/selected.ts";
 import { log } from "../log.ts";
 import { inputMessage } from "../render/model/message.ts";
 import { articleRows } from "../render/model/articles.ts";
-import { type BudgetLine, WRITE_SHARED, writeFiles } from "../render/model/write.ts";
+import { type BudgetLine, WRITE_SHARED, corpusFulltext, writeFiles } from "../render/model/write.ts";
 import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
@@ -123,7 +123,6 @@ export function writeActivities(deps: WriteDeps) {
       const name = draftName(plan.index);
       const sel = SelectedSchema.parse(JSON.parse(await store.get(selected)));
       const corpus = await loadCorpus(store, runId);
-      const ft = await store.find(runId, "article_fulltext.json");
       const shared = new Map<string, string>();
       for (const f of WRITE_SHARED) {
         const p = await store.find(runId, f);
@@ -135,7 +134,7 @@ export function writeActivities(deps: WriteDeps) {
         plan,
         header: [...ARTICLE_HEADER],
         rows: articleRows(corpus),
-        ...(ft ? { fulltext: JSON.parse(await store.get(ft)) as Record<string, unknown> } : {}),
+        fulltext: corpusFulltext(corpus),
         shared,
         ...(budget ? { budget: JSON.parse(await store.get(budget)) as BudgetLine[] } : {}),
       });
