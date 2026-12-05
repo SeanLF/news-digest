@@ -198,8 +198,8 @@ export function runActivities(deps: RunDeps) {
       await db().tx(async (t) => {
         for (const a of kept)
           await t.run(
-            "INSERT INTO articles (run_id, source_id, title, url, published_raw, summary) VALUES ($1, $2, $3, $4, $5, $6)",
-            [runId, sourceId, a.title, a.url, a.published, a.summary],
+            "INSERT INTO articles (run_id, source_id, title, url, published_raw, summary, author) VALUES ($1, $2, $3, $4, $5, $6, NULLIF($7, ''))",
+            [runId, sourceId, a.title, a.url, a.published, a.summary, a.author],
           );
         await t.run(
           "INSERT INTO source_fetches (source_id, is_success, error, articles_fetched, articles_kept, run_id) VALUES ($1, $2, $3, $4, $5, $6)",

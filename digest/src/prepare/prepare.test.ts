@@ -129,6 +129,30 @@ describe("prepareArticles", () => {
   });
 });
 
+const entries = (rows: Parameters<typeof f>[0][], authors: (string | null)[]) =>
+  prepareArticles(
+    [src("a")],
+    new Map([["a", rows.map((t, i) => ({ ...f(t, `https://a.test/${i}`), author: authors[i] ?? null }))]]),
+    [],
+  ).index;
+
+describe("index author", () => {
+  it("an entry has author when the stored row has a non-empty one, and none otherwise", () => {
+    const index = entries(["One", "Two", "Three", "Four"], ["Jane Doe", "", null, null]);
+    expect(index["A1"]!.author).toBe("Jane Doe");
+    for (const id of ["A2", "A3", "A4"]) expect("author" in index[id]!).toBe(false);
+  });
+  it("an index from rows without authors is byte-identical to one from rows that never had the field", () => {
+    const withNull = entries(["One", "Two"], [null, null]);
+    const without = prepareArticles(
+      [src("a")],
+      new Map([["a", [f("One", "https://a.test/0"), f("Two", "https://a.test/1")]]]),
+      [],
+    ).index;
+    expect(JSON.stringify(withNull)).toBe(JSON.stringify(without));
+  });
+});
+
 describe("wire detection", () => {
   it("matches an agency exactly, never as a substring", () => {
     expect(wireAgency("  The Associated Press. ")).toBe("associated press");

@@ -40,6 +40,7 @@ export interface IndexEntry {
   name: string;
   wire: boolean;
   wire_agency: string | null;
+  author?: string;
 }
 export interface Prepared {
   files: { name: string; rows: string[][] }[];
@@ -106,6 +107,7 @@ export function prepareArticles(
         name: source.name,
         wire,
         wire_agency: wireAgency(a.author) ?? wireFromDateline(summary) ?? (wire ? wireAgency(source.name) : null),
+        ...(a.author ? { author: a.author } : {}),
       };
       rows.push([id, source.id, title, a.published ?? "", summary]);
     }

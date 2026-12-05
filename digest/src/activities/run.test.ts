@@ -54,6 +54,18 @@ async function setup(body = RSS) {
 }
 
 describe("run lifecycle", () => {
+  it("stores the feed's byline with the article, and NULL when the entry has none", async () => {
+    const body = `<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel><title>T</title>
+<item><title>By</title><link>https://f.test/by</link><dc:creator>Jane Doe</dc:creator><pubDate>Thu, 18 Sep 2026 12:00:00 GMT</pubDate></item>
+<item><title>Anon</title><link>https://f.test/anon</link><pubDate>Thu, 18 Sep 2026 12:01:00 GMT</pubDate></item></channel></rss>`;
+    const { db, acts } = await setup(body);
+    const { runId, lastRun } = await acts.startRun({ runDate: "2026-09-19" });
+    await acts.fetchFeed(runId, "f", lastRun);
+    expect(await db.all("SELECT title, author FROM articles WHERE run_id=$1 ORDER BY id", [runId])).toEqual([
+      { title: "By", author: "Jane Doe" },
+      { title: "Anon", author: null },
+    ]);
+  });
   it("starts a run with its source list, fetches newer entries once, and finishes only when sent", async () => {
     const { db, store, acts, calls } = await setup();
     await db.exec("INSERT INTO runs (started_at, status, outcome) VALUES ('2026-09-18 10:25:40', 'completed', 'sent')");

@@ -50,6 +50,17 @@ describe("loadCorpus", () => {
       headlines: [{ role: "main", value: "Two" }],
     });
   });
+  it("sets by from the index entry's author, and leaves it absent without one", async () => {
+    const store = await storeWith({
+      "articles_1.csv": `${HEADER}\nA1,a,One,,\nA2,b,Two,,\nA3,c,Three,,\n`,
+      "article_index.json": JSON.stringify({
+        ...INDEX,
+        A1: { url: "https://example.org/1", author: "Jane Doe" },
+        A3: { url: "https://example.org/3", author: "" },
+      }),
+    });
+    expect((await loadCorpus(store, 1)).map((a) => a.ninjs.by)).toEqual(["Jane Doe", undefined, undefined]);
+  });
   it("loads without full text when article_fulltext.json is absent", async () => {
     const store = await storeWith({
       "articles_1.csv": `${HEADER}\nA1,a,One,,s\n`,

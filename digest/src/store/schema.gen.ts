@@ -22,6 +22,7 @@ export type JsonPrimitive = boolean | number | string | null;
 export type JsonValue = JsonArray | JsonObject | JsonPrimitive;
 
 export interface Articles {
+  author: string | null;
   fetched_at: Generated<string>;
   id: Generated<number>;
   published_raw: string | null;

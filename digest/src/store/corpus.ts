@@ -9,7 +9,7 @@ interface Row {
   published: string;
   summary: string;
 }
-type Index = Record<string, { url: string }>;
+type Index = Record<string, { url: string; author?: string }>;
 type Fulltext = Record<string, { text?: string }>;
 
 export async function loadCorpus(store: ArtifactStore, runId: number): Promise<Article[]> {
@@ -43,6 +43,7 @@ export async function loadCorpus(store: ArtifactStore, runId: number): Promise<A
         headlines: [{ role: "main", value: r.title }],
         ...(r.summary ? { descriptions: [{ role: "summary" as const, value: r.summary }] } : {}),
         ...(body ? { bodies: [{ role: "main" as const, contentType: "text/plain" as const, value: body }] } : {}),
+        ...(entry.author ? { by: entry.author } : {}),
         ...(r.published ? { firstCreated: r.published } : {}),
       };
       articles.push(ArticleSchema.parse({ id: r.article_id, sourceId: r.source_id, ninjs }));

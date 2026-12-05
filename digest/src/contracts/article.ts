@@ -12,6 +12,7 @@ export const NinjsSchema = z.strictObject({
     .array(z.strictObject({ role: z.literal("main"), contentType: z.literal("text/plain"), value: z.string() }))
     .optional(),
   firstCreated: z.string().optional(),
+  by: z.string().optional(),
 });
 export type Ninjs = z.infer<typeof NinjsSchema>;
 

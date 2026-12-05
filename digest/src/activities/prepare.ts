@@ -39,7 +39,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
     {
       const fetched = new Map<string, Fetched[]>();
       for (const r of await db.all<Fetched & { source_id: string }>(
-        "SELECT source_id, title, url, published_raw AS published, summary FROM articles WHERE run_id=$1 ORDER BY id",
+        "SELECT source_id, title, url, published_raw AS published, summary, author FROM articles WHERE run_id=$1 ORDER BY id",
         [runId],
       ))
         fetched.set(r.source_id, [...(fetched.get(r.source_id) ?? []), r]);
