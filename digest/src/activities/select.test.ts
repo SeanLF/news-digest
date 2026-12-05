@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { freshDb } from "../store/test-db.ts";
-import { checkSelected, selectActivity, SELECT_OUTPUT } from "./select.ts";
+import { checkSelected } from "../contracts/selected.ts";
+import { selectActivity, SELECT_OUTPUT } from "./select.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const p0 = { runId: 300, name: "x", sha256: "0".repeat(64) };

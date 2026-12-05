@@ -8,3 +8,15 @@ export const SelectedSchema = z.object({
 });
 export type Selected = z.infer<typeof SelectedSchema>;
 export const selectedJsonSchema = (): Record<string, unknown> => z.toJSONSchema(SelectedSchema, { target: "draft-07" });
+
+export function checkSelected(s: Selected, knownIds: ReadonlySet<string>): string[] {
+  const problems: string[] = [];
+  for (const tier of ["must_know", "should_know"] as const)
+    s[tier].forEach((p, i) => {
+      if (p.article_ids.length === 0) problems.push(`${tier}[${i}] cites no articles`);
+      const unknown = p.article_ids.filter((a) => !knownIds.has(a));
+      if (unknown.length) problems.push(`${tier}[${i}] cites unknown ids ${unknown.slice(0, 5).join(",")}`);
+    });
+  if (s.must_know.length + s.should_know.length === 0) problems.push("selected nothing");
+  return problems;
+}

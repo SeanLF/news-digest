@@ -29,6 +29,12 @@ module.exports = {
       to: { path: "^src/(cli|gate)/", pathNot: "^src/gate/grounding(-inputs)?\\.ts$" },
     },
     {
+      name: "model-input-render-is-pure",
+      severity: "error",
+      from: { path: "^src/render/model/", pathNot: TEST },
+      to: { pathNot: ["^src/render/model/", "^src/contracts/", "^node_modules/zod/"] },
+    },
+    {
       name: "site-does-not-import-activities",
       severity: "error",
       from: { path: "^src/site/" },

@@ -4,29 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
-import { SelectedSchema, selectedJsonSchema, type Selected } from "../contracts/selected.ts";
+import { checkSelected, SelectedSchema, selectedJsonSchema } from "../contracts/selected.ts";
+import { isArticleCsv, SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles, selectMessage } from "../render/model/select.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 import { recordOperatorNote } from "./operator-note.ts";
 
 export const SELECT_OUTPUT = "selected.json";
-export const REQUIRED = ["clusters.json", "recap.txt", "sources.csv"];
-const OPTIONAL = ["weekly_recap.txt", "yesterday_headlines.txt"];
-
-export function checkSelected(s: Selected, knownIds: ReadonlySet<string>): string[] {
-  const problems: string[] = [];
-  for (const tier of ["must_know", "should_know"] as const)
-    s[tier].forEach((p, i) => {
-      if (p.article_ids.length === 0) problems.push(`${tier}[${i}] cites no articles`);
-      const unknown = p.article_ids.filter((a) => !knownIds.has(a));
-      if (unknown.length) problems.push(`${tier}[${i}] cites unknown ids ${unknown.slice(0, 5).join(",")}`);
-    });
-  if (s.must_know.length + s.should_know.length === 0) problems.push("selected nothing");
-  return problems;
-}
-
 const articleIds = (csv: string): string[] =>
   parse<Record<string, string>>(csv, { columns: true, skip_empty_lines: true, relax_column_count: true }).flatMap((r) =>
     r["article_id"] ? [r["article_id"]] : [],
@@ -58,23 +43,21 @@ export function selectActivity(deps: SelectDeps) {
       await store.quarantine(runId, SELECT_OUTPUT);
     }
     const names = await store.names(runId);
-    const csvs = names.filter((n) => /^articles_\d+\.csv$/.test(n));
-    for (const r of REQUIRED)
+    for (const r of SELECT_REQUIRED)
       if (!names.includes(r)) throw ApplicationFailure.nonRetryable(`run ${runId} has no ${r}`, "MissingInput");
+    const stored = new Map<string, string>();
+    for (const name of [...SELECT_REQUIRED, ...SELECT_OPTIONAL, ...names.filter(isArticleCsv)]) {
+      const p = await store.find(runId, name);
+      if (p) stored.set(name, await store.get(p));
+    }
+    const files = selectFiles(stored);
+    const known = new Set(files.filter(([n]) => isArticleCsv(n)).flatMap(([, text]) => articleIds(text)));
     const dir = mkdtempSync(join(tmpdir(), `select-${runId}-`));
-    const known = new Set<string>();
     try {
-      for (const name of [...REQUIRED, ...OPTIONAL, ...csvs]) {
-        const p = await store.find(runId, name);
-        if (!p) continue;
-        const text = scrubUrls(await store.get(p));
-        assertNoUrls(text);
-        writeFileSync(join(dir, name), text);
-        if (csvs.includes(name)) for (const id of articleIds(text)) known.add(id);
-      }
+      for (const [name, text] of files) writeFileSync(join(dir, name), text);
       const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "select.md"), "utf8"));
       await recordOperatorNote(store, runId, "select", note);
-      const message = `The input directory is ${dir}. Begin.${note ? `\n\nOperator note for this attempt: ${note}` : ""}`;
+      const message = selectMessage(dir, note);
       deps.heartbeat?.();
       const selected = (structured: unknown) => {
         const parsed = SelectedSchema.safeParse(structured);
