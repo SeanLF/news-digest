@@ -51,3 +51,10 @@ escapes with escape-goat either way). So: NFC at prepare becomes a guarantee (it
 stays at whitespace (an `Intl.Segmenter` word cut also moves English cuts to punctuation, changing every model's
 input for 24 summaries); prepare's HTML escaping stays until a replay shows unescaped input matters; `truncated`
 becomes a field with step 7's corpus file, where the clean text is stored.
+
+## 2026-12-05 — Step 8: no conditional feed requests; structured data links only pages that exist
+
+Conditional requests (ETag, If-Modified-Since) would save 36 requests a day, and a 304 on the day after a run that
+failed past fetch would lose that feed's articles for good; not worth it at one fetch per feed per day. The
+schema.org mapping names the site's existing pages (`/sources`, `/privacy`) and no ethics or corrections policy,
+which the site does not have and which is Sean's to write; `correction` waits for stored correction text.

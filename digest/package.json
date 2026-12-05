@@ -72,6 +72,7 @@
     "oxlint": "1.95.0",
     "oxlint-tsgolint": "7.0.2009",
     "protobufjs": "8.8.1",
+    "schema-dts": "2.1.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
