@@ -110,3 +110,9 @@ Zod input and output schemas; `site/mcp.ts` implements them and `@orpc/mcp` 2.0.
 `@modelcontextprotocol/server` 2.4.0, pinned with a canary test. Results are structured (JSON text plus
 `structuredContent`, MCP's form for structured output); a missing issue or thread is a `NOT_FOUND` error. The tool
 metadata (`mcp.tool`) lives on the contract, so `contracts/` may import `@orpc/contract` and `@orpc/mcp`.
+
+## 2026-12-05 — No MCP endpoint until oRPC 2 is stable (supersedes "The MCP tools are an oRPC contract")
+
+Sean: "drop mcp for now until orpc 2 is out". `/mcp`, its contract, the oRPC 2 betas and the MCP server packages are
+removed (the last tree with them is 40a4fc56). When oRPC 2 is stable, restore it from that commit on the stable
+release; the personalised issue (json-render) waits with it. Agents keep `llms.txt`, `llms-full.txt` and the Markdown pages.

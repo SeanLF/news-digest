@@ -1,4 +1,3 @@
-import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
 import { type Context, Hono } from "hono";
 import { log } from "../log.ts";
 import { type ArchivePage, biasMap, fetchArchive, fragmentHtml, DEFAULT_LIMIT } from "./archive.ts";
@@ -14,7 +13,6 @@ import {
   negotiate,
   hiddenPointer,
 } from "./markdown.ts";
-import { mcpServer } from "./mcp.ts";
 import { NOTICES, type IndexScope, indexPage } from "./pages/index.ts";
 import { issuePage } from "./pages/issue.ts";
 import type { PageCtx } from "./pages/chrome.ts";
@@ -71,7 +69,6 @@ function intQuery(c: Context, name: string, unsigned: boolean): number | undefin
 
 const METHODS: [RegExp, string][] = [
   [/^\/subscribe$/, "POST"],
-  [/^\/mcp$/, "POST"],
   [
     /^\/(|confirm|privacy|health|favicon\.ico|robots\.txt|llms\.txt|llms-full\.txt|index\.md|apple-touch-icon(-precomposed)?\.png|og-image\.png|sources|feed\.xml|stats|stats\.json|archive|threads|threads\/more|search|feedback|today|translate|today\/translate|embed\/lead)$/,
     "GET,HEAD",
@@ -109,7 +106,6 @@ export function siteApp(deps: SiteDeps): Hono {
   const link = (p: string) => `${base.replace(/\/+$/, "")}${p}`;
   const bias = biasMap(catalogue);
   const subscribeLimiter = new RateLimiter(5, 3_600_000);
-  const mcpLimiter = new RateLimiter(60, 60_000);
   const names = new Map(catalogue.map((s) => [s.id, s.name]));
   const app = new Hono({ strict: false });
   const ctx: PageCtx = { cfg, assets };
@@ -303,7 +299,6 @@ export function siteApp(deps: SiteDeps): Hono {
     let body = `# ${cfg.digestName}\n\n> An automated daily news briefing on geopolitics, tech, and privacy. It reads feeds across five continents, clusters the day's stories, writes a bias-labelled digest, fact-checks itself against the sources, and sends. Curated and written by Claude; no human edits any issue.\n\n## Read the briefing\n\n`;
     body += `- [Latest issue](${link("/today")}): redirects to the newest dated issue; append \`.md\` or send \`Accept: text/markdown\` for Markdown.\n`;
     body += `- [Archive index](${link("/index.md")}): every issue as Markdown, newest first, each linking to its \`.md\`.\n`;
-    body += `- [MCP server](${link("/mcp")}): a read-only MCP server (Streamable HTTP): list_issues, get_issue, search, list_threads, get_thread.\n`;
     body += "\n## Reference\n\n";
     body += `- [Sources and bias ratings](${link("/sources")}): every source with its Media Bias/Fact Check bias and factuality rating.\n`;
     body += `- [Transparency stats](${link("/stats")}) ([JSON](${link("/stats.json")})): subscriber count, source-spectrum balance, and AI cost per issue.\n`;
@@ -399,16 +394,6 @@ export function siteApp(deps: SiteDeps): Hono {
     if (!d) return text(c, "Thread not found", 404);
     if (d.mergedInto !== null) return redirect(c, `/thread/${d.mergedInto}`, 308);
     return c.html(threadPage(ctx, id, d));
-  });
-
-  app.all("/mcp", async (c) => {
-    if (c.req.method !== "POST") return c.body(null, 405, { allow: "POST" });
-    if (!mcpLimiter.check(clientKey(c.req.header("x-forwarded-for")), nowMs()))
-      return text(c, "Too many requests", 429);
-    const server = await mcpServer(data, cfg);
-    const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
-    await server.connect(transport);
-    return transport.handleRequest(c.req.raw);
   });
 
   app.get("/subscribe", (c) => c.body(null, 405, { allow: "POST" }));

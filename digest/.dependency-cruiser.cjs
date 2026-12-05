@@ -6,7 +6,7 @@ module.exports = {
       name: "contracts-are-pure",
       severity: "error",
       from: { path: "^src/contracts/", pathNot: TEST },
-      to: { pathNot: ["^src/contracts/", "^node_modules/zod/", "^(node_modules/)?@orpc/(contract|mcp)(/|$)"] },
+      to: { pathNot: ["^src/contracts/", "^node_modules/zod/"] },
     },
     {
       name: "workflow-imports-only-what-temporal-may-replay",
