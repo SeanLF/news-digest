@@ -5,3 +5,7 @@ export interface StoryPlan {
   contextIds: string[];
   clusterIndex?: number;
 }
+
+export type StoryId = string;
+export const STORY_ID = /^S\d+$/;
+export const storyIdOf = (plan: Pick<StoryPlan, "index">): StoryId => `S${plan.index + 1}`;

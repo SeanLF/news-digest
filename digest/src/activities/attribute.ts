@@ -5,7 +5,7 @@ import { decodeHTML } from "entities";
 import { z } from "zod";
 import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
+import { storyStates } from "../contracts/story.ts";
 import { log } from "../log.ts";
 import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
@@ -47,8 +47,6 @@ export interface AttributionDoc {
   stories: Record<string, StoryAttribution>;
 }
 
-export const storyKey = (sources: { article_id: string }[], headline: string): string =>
-  `${[...itemIds(sources)].toSorted().join(",")}|${normHeadline(headline)}`;
 export const claimKey = (c: { field: string; text: string }): string => `${c.field}\u0000${c.text}`;
 
 const Reply = z.object({
@@ -104,20 +102,17 @@ export function attributeActivity(deps: AttributeDeps) {
     const { store } = deps;
     const draft = await draftFrom(store, drafts);
     const results = CoherenceReportSchema.parse(JSON.parse(await store.get(report))).results;
-    const rechecks = (JSON.parse(await store.get(repair)) as ResolutionDoc).results.filter(
-      (r) => r.status === "repaired" && r.recheck_pass,
-    );
+    const resolutions = (JSON.parse(await store.get(repair)) as ResolutionDoc).results;
     const jobs: Job[] = [];
-    for (const story of [...draft.must_know, ...draft.should_know]) {
-      const ids = itemIds(story.sources);
-      const idKey = [...ids].toSorted().join(",");
+    for (const held of storyStates(draft, results, resolutions)) {
+      const story = draft[held.tier].find((s) => s.story_id === held.story_id)!;
       const found = [
-        ...results.filter((r) => resultMatches(r, ids, normHeadline(story.headline))).flatMap((r) => r.claims ?? []),
-        ...rechecks.filter((r) => r.article_ids.toSorted().join(",") === idKey).flatMap((r) => r.claims ?? []),
+        ...(held.state === "drafted" ? [] : held.checked),
+        ...(held.state === "repaired" ? held.rechecked : []),
       ];
       const claims = [...new Map(found.map((c) => [claimKey(c), c])).values()];
-      if (claims.length)
-        jobs.push({ key: storyKey(story.sources, story.headline), headline: story.headline, ids: [...ids], claims });
+      const ids = [...new Set(story.sources.map((s) => s.article_id))];
+      if (claims.length) jobs.push({ key: held.story_id, headline: story.headline, ids, claims });
     }
     const input = JSON.stringify(jobs);
     const bodies = new Map<string, string>(

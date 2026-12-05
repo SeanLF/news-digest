@@ -1,14 +1,14 @@
-const ID_RUN = String.raw`A\d+(?:\s*(?:,|;|&|and)\s*A\d+)*`;
-export const ARTICLE_ID_GROUP = new RegExp(String.raw`\s*(?:\[\s*${ID_RUN}\s*\]|\(\s*${ID_RUN}\s*\))`, "g");
+const ID_RUN = String.raw`[AS]\d+(?:\s*(?:,|;|&|and)\s*[AS]\d+)*`;
+export const INTERNAL_ID_GROUP = new RegExp(String.raw`\s*(?:\[\s*${ID_RUN}\s*\]|\(\s*${ID_RUN}\s*\))`, "g");
 const CLUSTER_REF = /\bclusters?\s+\d/i;
 
 export const leaksInternalId = (text: string): boolean =>
-  CLUSTER_REF.test(text) || new RegExp(ARTICLE_ID_GROUP.source).test(text);
+  CLUSTER_REF.test(text) || new RegExp(INTERNAL_ID_GROUP.source).test(text);
 
 export function leakedIds(text: string, cited: readonly string[]): string[] {
   const spans: [number, number][] = [];
   const found: string[] = [];
-  for (const m of text.matchAll(ARTICLE_ID_GROUP)) {
+  for (const m of text.matchAll(INTERNAL_ID_GROUP)) {
     spans.push([m.index, m.index + m[0].length]);
     found.push(m[0].trim());
   }
@@ -19,7 +19,7 @@ export function leakedIds(text: string, cited: readonly string[]): string[] {
   return found;
 }
 
-export function stripArticleIds(text: string): string {
-  const out = text.replace(ARTICLE_ID_GROUP, "");
+export function stripInternalIds(text: string): string {
+  const out = text.replace(INTERNAL_ID_GROUP, "");
   return out === text ? text : out.replace(/\s{2,}/g, " ").trim();
 }

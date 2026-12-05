@@ -1,4 +1,4 @@
-import { stripArticleIds } from "../contracts/leaks.ts";
+import { stripInternalIds } from "../contracts/leaks.ts";
 
 export interface Fact {
   fact?: unknown;
@@ -15,7 +15,7 @@ export function cited(sources: unknown): string[] {
 }
 
 export function scrubProse(raw: unknown, sources: unknown): string {
-  const text = typeof raw === "string" ? tidy(stripArticleIds(raw)) : "";
+  const text = typeof raw === "string" ? tidy(stripInternalIds(raw)) : "";
   if (!text) return "";
   return cited(sources).some((s) => bounded(s).test(text)) ? "" : text;
 }

@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { breaches, scoreAttribute, scoreCluster, scoreCoherence, scoreSelect } from "./replay-score.ts";
 
-const claim = (s: string[], d: string[]) => ({
+const claim = (s: string[], d: string[], text = "t") => ({
   field: "summary",
-  text: "t",
+  text,
   supported_by: s,
   differs: d.map((article_id) => ({ article_id })),
 });
@@ -57,9 +57,38 @@ describe("replay scores against the run's own artifact", () => {
   });
 
   it("attribute: a claim is identical only when both its supporting and differing sets match", () => {
-    const ref = { stories: { k: { claims: [claim(["A1", "A2"], [])] }, j: { claims: [claim(["A3"], ["A4"])] } } };
-    const out = { stories: { k: { claims: [claim(["A2", "A1"], [])] }, j: { claims: [claim(["A3"], [])] } } };
+    const ref = { stories: { S1: { claims: [claim(["A1", "A2"], [])] }, S2: { claims: [claim(["A3"], ["A4"])] } } };
+    const out = { stories: { S1: { claims: [claim(["A2", "A1"], [])] }, S2: { claims: [claim(["A3"], [])] } } };
     expect(scoreAttribute(out, ref)).toEqual({ claims: 2, identical: 0.5, differs: 0, refDiffers: 1 });
+  });
+
+  it("attribute: a reference stored before story ids, keyed by articles and headline, is scored claim by claim across the replay's stories", () => {
+    const ref = {
+      stories: {
+        "A1,A2|vote": { claims: [claim(["A1", "A2"], [], "x")] },
+        "A3|yen": { claims: [claim(["A3"], ["A4"], "y")] },
+      },
+    };
+    const out = {
+      stories: { S1: { claims: [claim(["A2", "A1"], [], "x")] }, S2: { claims: [claim(["A3"], [], "y")] } },
+    };
+    expect(scoreAttribute(out, ref)).toEqual({ claims: 2, identical: 0.5, differs: 0, refDiffers: 1 });
+  });
+
+  it("coherence: results that both carry story ids match by id, whatever articles they echo", () => {
+    const ref = {
+      results: [
+        { story_id: "S1", article_ids: ["A1"], pass: false, headline: "a" },
+        { story_id: "S2", article_ids: ["A1"], pass: true, headline: "b" },
+      ],
+    };
+    const out = {
+      results: [
+        { story_id: "S2", article_ids: ["A9"], pass: true, headline: "b" },
+        { story_id: "S1", article_ids: ["A9"], pass: false, headline: "a" },
+      ],
+    };
+    expect(scoreCoherence(out, ref)).toMatchObject({ stories: 2, disagree: 0, unmatched: 0 });
   });
 
   it("a rule reports each breach, and a score it names that does not exist", () => {

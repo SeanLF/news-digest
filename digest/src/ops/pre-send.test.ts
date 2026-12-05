@@ -46,6 +46,11 @@ describe("leakedIds (eval_graders._leaked_ids)", () => {
     expect(leakedIds("the A19 chip and the A320 fleet", ["A1", "A3"])).toEqual([]);
     expect(leakedIds("as cluster 4 shows", [])).toEqual(["cluster 4"]);
   });
+  it("quotes a story id group as an internal id, alone or beside article ids, and passes a bare S-number", () => {
+    expect(leakedIds("Talks resumed (S3) overnight.", [])).toEqual(["(S3)"]);
+    expect(leakedIds("as covered [S1, S2] and (A4; S5)", [])).toEqual(["[S1, S2]", "(A4; S5)"]);
+    expect(leakedIds("the Galaxy S24 and an S3 bucket", [])).toEqual([]);
+  });
   it("counts an id inside its group once, and the same id again bare as a second place", () => {
     expect(leakedIds("(A7) said A7 later", ["A7"])).toEqual(["(A7)", "A7"]);
   });
@@ -62,6 +67,13 @@ describe("preSendFailures", () => {
     s.preheader = "Per A1, a ceasefire holds.";
     expect(preSendFailures(input({ selections: s }))).toEqual([
       "INTERNAL_ID_LEAK: 3 leak(s): preheader 'A1' | must_know.summary '(A2)' in 'Ceasefire holds' | should_know.reporting_varies.source '(A5)' in 'Chip maker reports'",
+    ]);
+  });
+  it("a story id leaked into a reader-facing field fails as an internal id", () => {
+    const s = clean();
+    s.must_know[0]!.summary = "Talks resumed [S2] overnight.";
+    expect(preSendFailures(input({ selections: s }))).toEqual([
+      "INTERNAL_ID_LEAK: 1 leak(s): must_know.summary '[S2]' in 'Ceasefire holds'",
     ]);
   });
   it("a claim's text, which the sources box shows, is checked for ids", () => {

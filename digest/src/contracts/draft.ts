@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { StoryPlan } from "./plan.ts";
+import type { StoryId, StoryPlan } from "./plan.ts";
 
 const DraftStorySchema = z.object({
   headline: z.string(),
@@ -14,17 +14,18 @@ export const BranchDraftSchema = z.object({
   must_know: z.array(DraftStorySchema).optional(),
   should_know: z.array(DraftStorySchema).optional(),
 });
-export type DraftStory = z.infer<typeof DraftStorySchema>;
+export type WrittenStory = z.infer<typeof DraftStorySchema>;
+export type DraftStory = { story_id: StoryId } & WrittenStory;
 export type Draft = { must_know: DraftStory[]; should_know: DraftStory[]; preheader: string };
 
 export function checkBranch(
   draft: z.infer<typeof BranchDraftSchema>,
   plan: StoryPlan,
-): { story?: DraftStory; problems: string[]; set_aside?: number } {
+): { story?: WrittenStory; problems: string[]; set_aside?: number } {
   const stories = [...(draft.must_know ?? []), ...(draft.should_know ?? [])];
   if (stories.length === 0) return { problems: ["expected a story, found none"] };
   const chosen = new Set(plan.storyIds);
-  const overlap = (s: DraftStory) => s.sources.filter((x) => chosen.has(x.article_id)).length;
+  const overlap = (s: WrittenStory) => s.sources.filter((x) => chosen.has(x.article_id)).length;
   const best = stories.reduce((a, b) => (overlap(b) > overlap(a) ? b : a));
   const story = { ...best };
   const problems: string[] = [];

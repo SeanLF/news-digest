@@ -1,3 +1,4 @@
+import { STORY_ID } from "../contracts/plan.ts";
 import type { Mode } from "./stage-replay.ts";
 
 type Scores = Record<string, number>;
@@ -13,7 +14,7 @@ interface Selected {
   should_know: Pick[];
 }
 interface Report {
-  results: { article_ids: string[]; pass: boolean; headline: string }[];
+  results: { story_id?: string; article_ids: string[]; pass: boolean; headline: string }[];
 }
 interface Attribution {
   stories: Record<
@@ -65,7 +66,7 @@ export function scoreSelect(out: Selected, ref: Selected): Scores {
   };
 }
 
-const storyKey = (r: { article_ids: string[] }): string => r.article_ids.toSorted().join(",");
+const articleKey = (r: { article_ids: string[] }): string => r.article_ids.toSorted().join(",");
 const sameSet = (a: string[], b: string[]): boolean =>
   a.length === b.length && a.toSorted().join() === b.toSorted().join();
 
@@ -79,13 +80,15 @@ export interface CoherenceScores {
   extra: string[];
 }
 export function scoreCoherence(out: Report, ref: Report): CoherenceScores {
-  const o = new Map(out.results.map((r) => [storyKey(r), r]));
+  const byId = out.results.every((r) => r.story_id) && ref.results.every((r) => r.story_id);
+  const key = (r: Report["results"][number]) => (byId ? r.story_id! : articleKey(r));
+  const o = new Map(out.results.map((r) => [key(r), r]));
   let disagree = 0,
     unmatched = 0;
   const missed: string[] = [],
     extra: string[] = [];
   for (const r of ref.results) {
-    const x = o.get(storyKey(r));
+    const x = o.get(key(r));
     if (!x) {
       unmatched++;
       continue;
@@ -111,8 +114,12 @@ export function scoreAttribute(out: Attribution, ref: Attribution): Scores {
     identical = 0,
     differs = 0,
     refDiffers = 0;
+  const sameKeys = Object.keys(ref.stories).every((k) => STORY_ID.test(k));
+  const pooled = Object.values(out.stories).flatMap((s) => s.claims);
   for (const [k, s] of Object.entries(ref.stories)) {
-    const oc = new Map((out.stories[k]?.claims ?? []).map((c) => [`${c.field}\u0000${c.text}`, c]));
+    const oc = new Map(
+      (sameKeys ? (out.stories[k]?.claims ?? []) : pooled).map((c) => [`${c.field}\u0000${c.text}`, c]),
+    );
     for (const c of s.claims) {
       const x = oc.get(`${c.field}\u0000${c.text}`);
       claims++;

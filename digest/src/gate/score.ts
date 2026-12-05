@@ -1,7 +1,10 @@
-import type { CoherenceReport } from "../contracts/coherence.ts";
+import type { CoherenceResult } from "../contracts/coherence.ts";
 import type { Plant } from "./plant.ts";
 
-export function recallOnPlants(plants: Plant[], report: CoherenceReport): { caught: number; total: number } {
+export function recallOnPlants(
+  plants: Plant[],
+  report: { results: Pick<CoherenceResult, "pass" | "failed_fields">[] },
+): { caught: number; total: number } {
   let caught = 0;
   for (const p of plants) {
     const r = report.results[p.storyIndex];

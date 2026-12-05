@@ -1,5 +1,4 @@
-import type { CoherenceReport } from "../contracts/coherence.ts";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
+import { sameStory, withStoryIds } from "./story-match.ts";
 
 type Field = "headline" | "summary" | "why_it_matters";
 export interface PlantedKey {
@@ -7,25 +6,34 @@ export interface PlantedKey {
   clean_fields: { idx: number; field: Field }[];
   found_defects?: { idx: number; field: Field }[];
 }
+interface Report {
+  results: {
+    story_id?: string;
+    article_ids: string[];
+    headline: string;
+    pass: boolean;
+    failed_fields?: Field[] | undefined;
+  }[];
+}
 interface DraftStory {
+  story_id?: string;
   headline: string;
   sources: { article_id: string }[];
 }
 
 export function flaggedFields(
-  report: CoherenceReport,
+  report: Report,
   draft: { must_know: DraftStory[]; should_know?: DraftStory[] },
 ): Set<string>[] {
-  return [...draft.must_know, ...(draft.should_know ?? [])].map((s) => {
-    const hits = report.results.filter(
-      (r) => !r.pass && resultMatches(r, itemIds(s.sources), normHeadline(s.headline)),
-    );
+  const tagged = withStoryIds(draft);
+  return [...tagged.must_know, ...(tagged.should_know ?? [])].map((s) => {
+    const hits = report.results.filter((r) => !r.pass && sameStory(r, s));
     return new Set(hits.flatMap((h) => h.failed_fields ?? []));
   });
 }
 
 export function scorePlanted(
-  report: CoherenceReport,
+  report: Report,
   draft: { must_know: DraftStory[]; should_know?: DraftStory[] },
   key: PlantedKey,
 ) {

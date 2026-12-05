@@ -45,4 +45,27 @@ describe("scorePlanted", () => {
     };
     expect(scorePlanted(report, draft, withFound)).toMatchObject({ falseDrops: 0, clean: 1, found: 1, foundOf: 1 });
   });
+  it("scores a report that echoes story ids by id: S<n> is the draft's n-th story, whatever articles it echoes", () => {
+    const report = {
+      results: [
+        {
+          story_id: "S1",
+          headline: "?",
+          article_ids: ["A9"],
+          pass: false,
+          reason: "r",
+          failed_fields: ["summary" as const],
+        },
+        {
+          story_id: "S3",
+          headline: "?",
+          article_ids: ["A9"],
+          pass: false,
+          reason: "r",
+          failed_fields: ["headline" as const],
+        },
+      ],
+    };
+    expect(scorePlanted(report, draft, key)).toMatchObject({ recall: 2, falseDrops: 0 });
+  });
 });

@@ -67,8 +67,21 @@ async function setup(results: unknown[], resolution: unknown[] = [], preheader: 
     preheader === null ? null : await store.put(300, "preheader.json", JSON.stringify({ input: "x", line: preheader }));
   return () => assemble(store, 300, drafts, report, repair, pre);
 }
-const pass = (h: string, ids: string[]) => ({ headline: h, article_ids: ids, pass: true, reason: "ok" });
+const ID: Record<string, string> = {
+  "Russia votes": "S1",
+  "Talks stall": "S2",
+  "Deal signed": "S3",
+  "Yen jumps": "S4",
+};
+const pass = (h: string, ids: string[]) => ({
+  story_id: ID[h],
+  headline: h,
+  article_ids: ids,
+  pass: true,
+  reason: "ok",
+});
 const fail = (h: string, ids: string[]) => ({
+  story_id: ID[h],
   headline: h,
   article_ids: ids,
   pass: false,
@@ -81,11 +94,19 @@ describe("assemble", () => {
     const run = await setup(
       [
         pass("Russia votes", ["A1", "A2"]),
-        { headline: "Talks stall", article_ids: ["A3"], pass: false, reason: "why", failed_fields: ["why_it_matters"] },
-        { headline: "Deal signed", article_ids: ["A5"], pass: false, reason: "summary", failed_fields: ["summary"] },
-        { headline: "Yen jumps", article_ids: ["A4"], pass: false, reason: "why", failed_fields: ["why_it_matters"] },
+        { ...fail("Talks stall", ["A3"]), reason: "why", failed_fields: ["why_it_matters"] },
+        { ...fail("Deal signed", ["A5"]), reason: "summary" },
+        { ...fail("Yen jumps", ["A4"]), reason: "why", failed_fields: ["why_it_matters"] },
       ],
-      [{ article_ids: ["A5"], status: "repaired", recheck_pass: true, patched_fields: { summary: "Fixed." } }],
+      [
+        {
+          story_id: "S3",
+          article_ids: ["A5"],
+          status: "repaired",
+          recheck_pass: true,
+          patched_fields: { summary: "Fixed." },
+        },
+      ],
     );
     const { selections, report } = await run();
     expect(selections.must_know.map((s) => [s.headline, s.why_it_matters, s.cluster_id])).toEqual([
@@ -110,10 +131,18 @@ describe("assemble", () => {
         [
           pass("Russia votes", ["A1", "A2"]),
           pass("Talks stall", ["A3"]),
-          { headline: "Deal signed", article_ids: ["A5"], pass: false, reason: "s", failed_fields: ["summary"] },
+          fail("Deal signed", ["A5"]),
           pass("Yen jumps", ["A4"]),
         ],
-        [{ article_ids: ["A5"], status: "recheck_failed", recheck_pass: false, patched_fields: { summary: "x" } }],
+        [
+          {
+            story_id: "S3",
+            article_ids: ["A5"],
+            status: "recheck_failed",
+            recheck_pass: false,
+            patched_fields: { summary: "x" },
+          },
+        ],
       )
     )();
     expect(report.dropped).toEqual(["Deal signed"]);
@@ -150,7 +179,7 @@ const attributed = (
 ) => ({
   input: "x",
   stories: {
-    "A1,A2,A3,A4|pope": {
+    S1: {
       complete,
       unverified,
       claims: Object.entries(backs).map(([text, supported_by]) => ({
@@ -204,7 +233,9 @@ async function ledger(
   const report = await store.put(
     300,
     "coherence_report.json",
-    JSON.stringify({ results: [{ headline: "Pope", article_ids: ["A1", "A2", "A3", "A4"], reason: "ok", ...result }] }),
+    JSON.stringify({
+      results: [{ story_id: "S1", headline: "Pope", article_ids: ["A1", "A2", "A3", "A4"], reason: "ok", ...result }],
+    }),
   );
   const repair = await store.put(300, "repair_resolution.json", JSON.stringify({ input: "x", results: resolution }));
   const attr = attribution === null ? null : await store.put(300, "attribution.json", JSON.stringify(attribution));
@@ -323,6 +354,7 @@ describe("assemble: claims and articles that back nothing", () => {
     const { selections } = await (
       await ledger({ pass: false, failed_fields: ["summary"], claims }, [
         {
+          story_id: "S1",
           article_ids: ["A1", "A2", "A3", "A4"],
           status: "repaired",
           recheck_pass: true,

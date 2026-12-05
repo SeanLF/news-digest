@@ -36,7 +36,12 @@ function replying(...replies: Record<string, Verdict[]>[]) {
   return { q, prompts, options };
 }
 
-async function setup(claims: unknown[], resolution: unknown[] = [], corpusOnly = false) {
+async function setup(
+  claims: unknown[],
+  resolution: unknown[] = [],
+  corpusOnly = false,
+  verdict: Record<string, unknown> = { pass: true },
+) {
   const store = new ArtifactStore(await freshDb([300]));
   const csv =
     "article_id,source_id,title,published,summary\nA1,bbc,Pope in Paris,2026-09-26T19:48:00+00:00,An estimated 700&#x27;000 gathered\nA2,f24,Mass in Paris,2026-09-26T20:28:00+00:00,Pope Leo XIV celebrates Mass in front of 800000 people\nA3,aj,Olive tree,2026-09-26T10:00:00+00:00,Mamdani plants a tree\n";
@@ -96,7 +101,9 @@ async function setup(claims: unknown[], resolution: unknown[] = [], corpusOnly =
     300,
     "coherence_report.json",
     JSON.stringify({
-      results: [{ headline: story.headline, article_ids: ["A1", "A2", "A3"], pass: true, reason: "ok", claims }],
+      results: [
+        { story_id: "S1", headline: story.headline, article_ids: ["A1", "A2", "A3"], reason: "ok", claims, ...verdict },
+      ],
     }),
   );
   const repair = await store.put(300, "repair_resolution.json", JSON.stringify({ input: "x", results: resolution }));
@@ -209,15 +216,21 @@ describe("attribute activity", () => {
   });
   it("attributes a repaired story's recheck claims too, and reuses its result for the same input", async () => {
     const fixed = [{ field: "summary", text: "the fixed specific", supported_by: ["A1"] }];
-    const { store, drafts, report, repair } = await setup(CLAIMS, [
-      {
-        article_ids: ["A1", "A2", "A3"],
-        status: "repaired",
-        recheck_pass: true,
-        patched_fields: { summary: "F" },
-        claims: fixed,
-      },
-    ]);
+    const { store, drafts, report, repair } = await setup(
+      CLAIMS,
+      [
+        {
+          story_id: "S1",
+          article_ids: ["A1", "A2", "A3"],
+          status: "repaired",
+          recheck_pass: true,
+          patched_fields: { summary: "F" },
+          claims: fixed,
+        },
+      ],
+      false,
+      { pass: false, failed_fields: ["summary"] },
+    );
     const { q, prompts } = replying({});
     const run = attributeActivity({ store, agentsDir: AGENTS, query: q });
     const p = await run(300, drafts, report, repair);

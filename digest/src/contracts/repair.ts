@@ -2,18 +2,20 @@ import { z } from "zod";
 import type { Claim, CoherenceReport } from "./coherence.ts";
 import type { Draft } from "./draft.ts";
 import { leaksInternalId } from "./leaks.ts";
-import { itemIds, normHeadline, resultMatches } from "./match.ts";
+import type { StoryId } from "./plan.ts";
 
 export const FIELDS = ["headline", "summary", "why_it_matters"] as const;
 export type Field = (typeof FIELDS)[number];
 
 export interface RepairRequest {
+  story_id: StoryId;
   article_ids: string[];
   failed_fields: Field[];
   reason: string;
   fields: Record<Field, string>;
 }
 export interface Resolution {
+  story_id: StoryId;
   article_ids: string[];
   status: "repaired" | "guard_failed" | "recheck_failed";
   recheck_pass: boolean;
@@ -41,8 +43,7 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
   const failed = report.results.filter((r) => !r.pass);
   const out: RepairRequest[] = [];
   for (const item of [...draft.must_know, ...draft.should_know]) {
-    const ids = itemIds(item.sources);
-    const matches = failed.filter((r) => resultMatches(r, ids, normHeadline(item.headline)));
+    const matches = failed.filter((r) => r.story_id === item.story_id);
     if (!matches.length) continue;
     const fields = new Set<Field>();
     let usable = true;
@@ -53,7 +54,8 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
     }
     if (!usable || !fields.size) continue;
     out.push({
-      article_ids: [...ids].toSorted(),
+      story_id: item.story_id,
+      article_ids: [...new Set(item.sources.map((s) => s.article_id))].toSorted(),
       failed_fields: [...fields].toSorted(),
       reason: matches.map((m) => m.reason).join("; "),
       fields: { headline: item.headline, summary: item.summary, why_it_matters: item.why_it_matters ?? "" },
@@ -73,7 +75,7 @@ export function applyRepairs(requests: RepairRequest[], repaired: z.infer<typeof
     merged.set(repairKey(r.article_ids), m);
   }
   return requests.map((req) => {
-    const base = { article_ids: req.article_ids, recheck_pass: false, patched_fields: {} };
+    const base = { story_id: req.story_id, article_ids: req.article_ids, recheck_pass: false, patched_fields: {} };
     const patch = merged.get(repairKey(req.article_ids));
     if (!patch) return { ...base, status: "guard_failed", guard: "missing from repaired output" };
     const present = FIELDS.filter((f) => patch[f] !== undefined);
@@ -97,12 +99,10 @@ export function applyRepairs(requests: RepairRequest[], repaired: z.infer<typeof
 }
 
 export function resolveRepairs(applied: Resolution[], recheck: CoherenceReport, scoped: Draft): Resolution[] {
-  const stories = [...scoped.must_know, ...scoped.should_know];
+  const scopedIds = new Set([...scoped.must_know, ...scoped.should_know].map((s) => s.story_id));
   return applied.map((a) => {
-    if (a.status !== "recheck_failed") return a;
-    const story = stories.find((s) => repairKey(s.sources.map((x) => x.article_id)) === repairKey(a.article_ids));
-    if (!story) return a;
-    const hits = recheck.results.filter((r) => resultMatches(r, itemIds(story.sources), normHeadline(story.headline)));
+    if (a.status !== "recheck_failed" || !scopedIds.has(a.story_id)) return a;
+    const hits = recheck.results.filter((r) => r.story_id === a.story_id);
     if (!hits.length || !hits.every((r) => r.pass)) return a;
     const claims = hits.flatMap((r) => r.claims ?? []);
     return { ...a, status: "repaired", recheck_pass: true, ...(claims.length ? { claims } : {}) };

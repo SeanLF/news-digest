@@ -4,13 +4,27 @@ import { describe, expect, it } from "vitest";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { migratedDb } from "../store/test-db.ts";
 import { captureStageInputs } from "./stage-inputs.ts";
+import { sameStory } from "./story-match.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const FIXTURE = new URL("./fixtures/run-378/", import.meta.url).pathname;
 
+function withStoryIdsFromDrafts(results: Record<string, unknown>[]): Record<string, unknown>[] {
+  const stories = readdirSync(FIXTURE)
+    .filter((n) => /^draft_s\d+\.json$/.test(n))
+    .map((n) => {
+      const { plan, story } = JSON.parse(readFileSync(join(FIXTURE, n), "utf8")) as {
+        plan: { index: number };
+        story: { headline: string; sources: { article_id: string }[] };
+      };
+      return { ...story, story_id: `S${plan.index + 1}` };
+    });
+  return results.map((r) => ({ story_id: stories.find((s) => sameStory(r, s))?.story_id, ...r }));
+}
+
 function failFirstSummary(path: string): unknown {
   const report = JSON.parse(readFileSync(path, "utf8")) as { results: Record<string, unknown>[] };
-  const [first, ...rest] = report.results;
+  const [first, ...rest] = withStoryIdsFromDrafts(report.results);
   return {
     results: [
       {

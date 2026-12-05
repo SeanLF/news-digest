@@ -9,7 +9,6 @@ import type { Draft } from "../contracts/draft.ts";
 import {
   applyRepairs,
   buildRepairRequests,
-  repairKey,
   resolveRepairs,
   RepairedSchema,
   type Resolution,
@@ -94,11 +93,11 @@ export function repairActivity(deps: RepairDeps) {
       applied = applyRepairs(requests, repaired);
       const toCheck = applied.filter((a) => a.status === "recheck_failed");
       if (!toCheck.length) return write({ input, results: applied });
-      const byKey = new Map(toCheck.map((a) => [repairKey(a.article_ids), a.patched_fields]));
+      const byId = new Map(toCheck.map((a) => [a.story_id, a.patched_fields]));
       const scoped: Draft = { must_know: [], should_know: [], preheader: "" };
       for (const tier of ["must_know", "should_know"] as const)
         for (const s of draft[tier]) {
-          const p = byKey.get(repairKey(s.sources.map((x) => x.article_id)));
+          const p = byId.get(s.story_id);
           if (p) scoped[tier].push({ ...s, ...p });
         }
       const checked = await runChecker(deps, runId, JSON.stringify(scoped, null, 2), { stage: "repair_recheck" });

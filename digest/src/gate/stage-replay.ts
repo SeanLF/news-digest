@@ -8,6 +8,7 @@ import { coherenceActivity, draftFrom } from "../activities/coherence.ts";
 import { selectActivity } from "../activities/select.ts";
 import { SELECT_REQUIRED as SELECT_INPUTS } from "../render/model/select.ts";
 import { CoherenceReportSchema } from "../contracts/coherence.ts";
+import { tagStoredOutputs } from "./story-match.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
 import type { SdkQuery } from "../runner/run-stage.ts";
@@ -168,12 +169,14 @@ async function prepare(
     await draftFrom(store, ds);
     return () => coherenceActivity(deps)(run, ds, fulltext, undefined, true);
   }
-  const [report, repair] = [
-    await need(store, run, "coherence_report.json"),
-    await need(store, run, "repair_resolution.json"),
-  ];
-  await draftFrom(store, ds);
-  CoherenceReportSchema.parse(JSON.parse(await store.get(report)));
-  JSON.parse(await store.get(repair));
+  const draft = await draftFrom(store, ds);
+  const tagged = tagStoredOutputs(
+    [...draft.must_know, ...draft.should_know],
+    JSON.parse(await store.get(await need(store, run, "coherence_report.json"))) as { results: [] },
+    JSON.parse(await store.get(await need(store, run, "repair_resolution.json"))) as { results: [] },
+  );
+  CoherenceReportSchema.parse(tagged.report);
+  const report = await store.replace(run, "coherence_report.json", JSON.stringify(tagged.report));
+  const repair = await store.replace(run, "repair_resolution.json", JSON.stringify(tagged.resolution));
   return () => attributeActivity(deps)(run, ds, report, repair, true);
 }

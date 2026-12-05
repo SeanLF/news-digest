@@ -117,8 +117,9 @@ describe("coherence activity", () => {
   it("hands the Read loop the draft and corpus with links scrubbed, stores the assembled draft and the covered report", async () => {
     const report = {
       results: [
-        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
         {
+          story_id: "S2",
           headline: "x",
           article_ids: ["A2"],
           pass: false,
@@ -136,6 +137,11 @@ describe("coherence activity", () => {
       should_know: { headline: string; why_it_matters?: string }[];
     };
     expect(draft.must_know.map((s) => s.headline)).toEqual(["Talks resume"]);
+    expect(Object.keys(draft.must_know[0] ?? {})[0]).toBe("story_id");
+    expect([...draft.must_know, ...draft.should_know].map((s) => (s as { story_id?: string }).story_id)).toEqual([
+      "S1",
+      "S2",
+    ]);
     expect(draft.should_know.map((s) => s.headline)).toEqual(["Yen jumps"]);
     expect(Object.keys(seen.files ?? {}).toSorted()).toEqual(["articles_1.csv", "draft_selections.json"]);
     expect(seen.files?.["articles_1.csv"]).toContain("[link]");
@@ -148,8 +154,8 @@ describe("coherence activity", () => {
   it("hands the checker only the articles the draft cites, across every articles file and the full text", async () => {
     const report = {
       results: [
-        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
-        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S2", headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
       ],
     };
     const { store, seen, act, drafts } = await setup(report);
@@ -177,8 +183,8 @@ describe("coherence activity", () => {
   it("a matching stored draft survives a missing report and is not quarantined", async () => {
     const report = {
       results: [
-        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
-        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S2", headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
       ],
     };
     const { store, act, drafts } = await setup(report);
@@ -191,8 +197,8 @@ describe("coherence activity", () => {
   it("the same draft reuses the stored report without calling the model", async () => {
     const report = {
       results: [
-        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
-        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S2", headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
       ],
     };
     const { seen, act, drafts } = await setup(report);
@@ -203,8 +209,8 @@ describe("coherence activity", () => {
   it("a changed draft runs the checker again and quarantines the old report and draft", async () => {
     const report = {
       results: [
-        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
-        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S2", headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
       ],
     };
     const { store, seen, act, drafts } = await setup(report);
@@ -225,8 +231,8 @@ describe("coherence activity", () => {
   it("a report stored before input keys existed is reused when it covers the draft", async () => {
     const report = {
       results: [
-        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
-        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S2", headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
       ],
     };
     const { store, seen, act, drafts } = await setup(report);
@@ -236,16 +242,26 @@ describe("coherence activity", () => {
   });
   it("a report that leaves a story unchecked is a failure and stores nothing", async () => {
     const { store, act, drafts } = await setup({
-      results: [{ headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" }],
+      results: [{ story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" }],
     });
-    await expect(act(300, drafts, ft)).rejects.toThrow(/no result matches 1 draft story\(ies\): Yen jumps/);
+    await expect(act(300, drafts, ft)).rejects.toThrow(/1 unmatched by story id: S2 has no result: Yen jumps/);
+    expect(await store.find(300, COHERENCE_OUTPUT)).toBeUndefined();
+  });
+  it("a result naming a story id the draft does not hold is a failure, even when its articles and headline match", async () => {
+    const { store, act, drafts } = await setup({
+      results: [
+        { story_id: "S1", headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { story_id: "S7", headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+      ],
+    });
+    await expect(act(300, drafts, ft)).rejects.toThrow(/2 unmatched by story id: S2 has no result.*unknown S7/);
     expect(await store.find(300, COHERENCE_OUTPUT)).toBeUndefined();
   });
   it("unbackedFails counts fails whose reason quotes no Grep pattern of four or more characters", async () => {
     const r = {
       results: [
-        { headline: "a", article_ids: [], pass: false, reason: "tenure absent" },
-        { headline: "b", article_ids: [], pass: false, reason: "58% absent" },
+        { story_id: "S1", headline: "a", article_ids: [], pass: false, reason: "tenure absent" },
+        { story_id: "S2", headline: "b", article_ids: [], pass: false, reason: "58% absent" },
       ],
     };
     expect(

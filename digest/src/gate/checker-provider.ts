@@ -4,6 +4,14 @@ import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.ts";
 import { checkDraft, DRAFT_OUTPUT, type CheckerShape } from "../activities/coherence.ts";
 import type { Draft } from "../contracts/draft.ts";
 import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.ts";
+import { withStoryIds } from "./story-match.ts";
+
+export function draftWithStoryIds(raw: string): string {
+  const text = JSON.stringify(withStoryIds(JSON.parse(raw) as Draft), null, 2);
+  return /[\u0080-\uffff]/.test(raw)
+    ? text
+    : text.replace(/[\u0080-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
+}
 
 interface Config {
   fixtureDir: string;
@@ -31,7 +39,7 @@ export default class CheckerProvider {
   }
   async callApi() {
     const dir = this.config.fixtureDir;
-    const draftText = readFileSync(join(dir, DRAFT_OUTPUT), "utf8");
+    const draftText = draftWithStoryIds(readFileSync(join(dir, DRAFT_OUTPUT), "utf8"));
     const corpus = citedFiles(
       readdirSync(dir)
         .filter(isCorpusFile)

@@ -38,10 +38,12 @@ You are a fact-checking editor running a strict, ADVERSARIAL coherence pass. Ver
 **Output schema (one result per STORY, not per field):**
 {
   "results": [
-    {"headline": "...", "article_ids": ["A1", "A2"], "pass": true, "reason": "Matches source articles", "claims": [{"field": "summary", "text": "Streeting's 'partial picture' quote", "supported_by": ["A2"]}]},
-    {"headline": "...", "article_ids": ["A5"], "pass": false, "reason": "summary: claims 50 killed but cited source says 12", "failed_fields": ["summary"], "failure_kinds": {"summary": "contradicted"}}
+    {"story_id": "S1", "headline": "...", "article_ids": ["A1", "A2"], "pass": true, "reason": "Matches source articles", "claims": [{"field": "summary", "text": "Streeting's 'partial picture' quote", "supported_by": ["A2"]}]},
+    {"story_id": "S2", "headline": "...", "article_ids": ["A5"], "pass": false, "reason": "summary: claims 50 killed but cited source says 12", "failed_fields": ["summary"], "failure_kinds": {"summary": "contradicted"}}
   ]
 }
+
+Echo each story's `story_id` from draft_selections.json in its result.
 
 If HEADLINE, SUMMARY, or WHY_IT_MATTERS fails, the whole story's result is `pass: false`. Prefix `reason` with the failing field's name, e.g. `"why_it_matters: names Biden as president but cited articles describe the Trump administration"`. If more than one field fails, list them all, semicolon-separated. When `pass` is `false`, also include `"failed_fields"`: a list containing exactly which of `"headline"`, `"summary"`, `"why_it_matters"` failed (e.g. `["why_it_matters"]`, or `["summary", "why_it_matters"]` if both failed). This lets downstream code degrade gracefully -- e.g. keep a story and blank only why_it_matters when that is the sole failing field, instead of dropping the whole story over one unsupported specific.
 

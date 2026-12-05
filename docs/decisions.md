@@ -146,3 +146,14 @@ hold the 33 commands in groups (`ci`, `dev:`, `digest:`, `eval:`, `db:`, `web:`,
 model), `prod` (touches production) and `dev` (needs the dev stack). `prod:deploy` and `prod:rollback` confirm and ask
 for Touch ID as seanfloyd.dev's do; `INFRA_DIR` defaults to `../seanfloyd-infra`. Older entries that name `make`
 targets mean the task of the same name.
+
+## 2026-12-05 — Step 3b: stories carry a plan id `S{n}`; COHERENCE echoes it (supersedes "Step 3b deferred")
+
+Sean: "3b can start". Code assigns each planned story `S{n}` from its plan index; WRITE, COHERENCE, REPAIR and ATTRIBUTE
+results and the story's lifecycle (`contracts/story.ts`: drafted, checked, repaired, dropped) are keyed by it, and
+production no longer matches by article set or headline. COHERENCE's output schema requires `story_id`; a missing or
+unknown id rejects the check as an unmatched story did. Gate (planted defects, REPS=3, inline-grep and read-loop): 8/8
+recall on every rep in both arms, false drops 2 in treatment against 5 in control; $6.37 with a skipped replay of run
+378 (the clone predates the `input_key` migration). Story ids are internal ids: stripped and caught by the leak check.
+Open: REPAIR fixes several stories in one call and still matches its patches by article set inside that call; giving
+it the id changes its prompt and needs a REPAIR replay, which `stage-replay` cannot do yet.

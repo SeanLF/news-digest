@@ -8,18 +8,20 @@ import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import type { ResolutionDoc } from "../contracts/repair.ts";
 import { repairActivity, REPAIR_OUTPUT } from "./repair.ts";
 import { describe, expect, it } from "vitest";
+import type { StoryId } from "../contracts/plan.ts";
 import type { RepairRequest } from "../contracts/repair.ts";
 import { applyRepairs, buildRepairRequests, resolveRepairs } from "../contracts/repair.ts";
 
-const s = (h: string, ids: string[]) => ({
+const s = (h: string, ids: string[], story_id: StoryId = "S1") => ({
+  story_id,
   headline: h,
   summary: "S",
   why_it_matters: "W",
   sources: ids.map((article_id) => ({ article_id })),
 });
 const draft = {
-  must_know: [s("Talks resume", ["A1"]), s("Vote passes", ["A2", "A3"])],
-  should_know: [s("Yen jumps", ["A4"])],
+  must_know: [s("Talks resume", ["A1"], "S1"), s("Vote passes", ["A2", "A3"], "S2")],
+  should_know: [s("Yen jumps", ["A4"], "S3")],
   preheader: "",
 };
 
@@ -28,19 +30,21 @@ describe("repair", () => {
     const report = {
       results: [
         {
+          story_id: "S1",
           headline: "Talks resume",
           article_ids: ["A1"],
           pass: false,
           reason: "summary: 58% absent",
           failed_fields: ["summary" as const],
         },
-        { headline: "Vote passes", article_ids: ["A3", "A2"], pass: false, reason: "no fields named" },
-        { headline: "Yen jumps", article_ids: ["A4"], pass: true, reason: "ok" },
+        { story_id: "S2", headline: "Vote passes", article_ids: ["A3", "A2"], pass: false, reason: "no fields named" },
+        { story_id: "S3", headline: "Yen jumps", article_ids: ["A4"], pass: true, reason: "ok" },
       ],
     };
     const reqs = buildRepairRequests(draft, report);
     expect(reqs).toEqual([
       {
+        story_id: "S1",
         article_ids: ["A1"],
         failed_fields: ["summary"],
         reason: "summary: 58% absent",
@@ -49,6 +53,7 @@ describe("repair", () => {
     ]);
   });
   const req: RepairRequest = {
+    story_id: "S1",
     article_ids: ["A1"],
     failed_fields: ["summary"],
     reason: "r",
@@ -82,7 +87,7 @@ describe("repair", () => {
     expect(
       resolveRepairs(
         applied,
-        { results: [{ headline: "H", article_ids: ["A1"], pass: true, reason: "ok" }] },
+        { results: [{ story_id: "S1", headline: "H", article_ids: ["A1"], pass: true, reason: "ok" }] },
         scoped,
       )[0],
     ).toMatchObject({ status: "repaired", recheck_pass: true });
@@ -91,8 +96,8 @@ describe("repair", () => {
         applied,
         {
           results: [
-            { headline: "H", article_ids: ["A1"], pass: true, reason: "ok" },
-            { headline: "H", article_ids: ["A1"], pass: false, reason: "no" },
+            { story_id: "S1", headline: "H", article_ids: ["A1"], pass: true, reason: "ok" },
+            { story_id: "S1", headline: "H", article_ids: ["A1"], pass: false, reason: "no" },
           ],
         },
         scoped,
@@ -102,10 +107,17 @@ describe("repair", () => {
     expect(
       resolveRepairs(
         applied,
+        { results: [{ story_id: "S2", headline: "H", article_ids: ["A1"], pass: true, reason: "ok" }] },
+        scoped,
+      )[0]?.status,
+    ).toBe("recheck_failed");
+    expect(
+      resolveRepairs(
+        applied,
         {
           results: [
-            { headline: "H", article_ids: ["A1"], pass: true, reason: "ok" },
-            { headline: "H", article_ids: [], pass: false, reason: "no", failed_fields: ["summary"] },
+            { story_id: "S1", headline: "H", article_ids: ["A1"], pass: true, reason: "ok" },
+            { story_id: "S1", headline: "H", article_ids: [], pass: false, reason: "no", failed_fields: ["summary"] },
           ],
         },
         scoped,
@@ -119,7 +131,7 @@ describe("repair", () => {
     expect(
       resolveRepairs(
         applied,
-        { results: [{ headline: "H", article_ids: ["A1"], pass: true, reason: "ok", claims }] },
+        { results: [{ story_id: "S1", headline: "H", article_ids: ["A1"], pass: true, reason: "ok", claims }] },
         scoped,
       )[0]?.claims,
     ).toEqual(claims);
@@ -161,7 +173,15 @@ function model(opts: { patch?: unknown; recheckPass?: boolean; fail?: Error }): 
       yield isRepair
         ? ok(opts.patch)
         : ok({
-            results: [{ headline: "Deal signed", article_ids: ["A5"], pass: opts.recheckPass ?? true, reason: "r" }],
+            results: [
+              {
+                story_id: "S1",
+                headline: "Deal signed",
+                article_ids: ["A5"],
+                pass: opts.recheckPass ?? true,
+                reason: "r",
+              },
+            ],
           });
     })();
   }) as unknown as SdkQuery;
@@ -189,6 +209,7 @@ async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
     JSON.stringify({
       results: [
         {
+          story_id: "S1",
           headline: "Deal signed",
           article_ids: ["A5"],
           pass: false,

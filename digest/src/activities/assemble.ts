@@ -1,7 +1,6 @@
 import { ApplicationFailure } from "@temporalio/common";
 import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
-import { leaksInternalId, stripArticleIds } from "../contracts/leaks.ts";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
+import { leaksInternalId, stripInternalIds } from "../contracts/leaks.ts";
 import {
   NOT_COVERED_BLURB_MAX_LEN,
   PREHEADER_MAX_CHARS,
@@ -11,23 +10,14 @@ import {
 import { log } from "../log.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 import { loadCorpus } from "../store/corpus.ts";
-import { claimKey, storyKey, type AttributionDoc } from "./attribute.ts";
+import { storyStates } from "../contracts/story.ts";
+import { claimKey, type AttributionDoc } from "./attribute.ts";
 import { draftFrom } from "./coherence.ts";
 import { preheaderLine, truncateOnWordBoundary } from "./preheader.ts";
 import type { ResolutionDoc } from "../contracts/repair.ts";
 import { SelectedSchema } from "../contracts/selected.ts";
 
 export const SELECTIONS_OUTPUT = "selections.json";
-
-const validPatch = (p: Record<string, unknown>) =>
-  Object.keys(p).length > 0 &&
-  Object.entries(p).every(
-    ([f, v]) =>
-      ["headline", "summary", "why_it_matters"].includes(f) &&
-      typeof v === "string" &&
-      v.trim() !== "" &&
-      !leaksInternalId(v),
-  );
 
 export function clusterFor(ids: string[], owner: Map<string, string>): string | undefined {
   const counts = new Map<string, number>();
@@ -67,11 +57,6 @@ export async function assemble(
   const draft = await draftFrom(store, drafts);
   const results = CoherenceReportSchema.parse(JSON.parse(await store.get(report))).results;
   const resolution = JSON.parse(await store.get(repair)) as ResolutionDoc;
-  const confirmed = resolution.results.filter(
-    (r) => r.status === "repaired" && r.recheck_pass && validPatch(r.patched_fields),
-  );
-  const patches = new Map(confirmed.map((r) => [r.article_ids.toSorted().join(","), r.patched_fields]));
-  const recheckClaims = new Map(confirmed.map((r) => [r.article_ids.toSorted().join(","), r.claims]));
   const bodies = new Map<string, string>(
     (await loadCorpus(store, runId)).flatMap((a) => (a.ninjs.bodies?.[0] ? [[a.id, a.ninjs.bodies[0].value]] : [])),
   );
@@ -96,117 +81,96 @@ export async function assemble(
       for (const a of c.article_ids) owner.set(a, c.story);
   const out: AssembleReport = { shipped: 0, dropped: [], repaired: 0, blanked: 0, removed: 0 };
   const sel: Record<"must_know" | "should_know", Selections["must_know"]> = { must_know: [], should_know: [] };
-  for (const tier of ["must_know", "should_know"] as const)
-    for (const story of draft[tier]) {
-      const item = { ...story, why_it_matters: story.why_it_matters ?? "" };
-      const ids = itemIds(story.sources);
-      const hits = results.filter((r) => !r.pass && resultMatches(r, ids, normHeadline(story.headline)));
-      let repaired = false;
-      if (hits.length) {
-        const flagged = new Set(hits.flatMap((h) => h.failed_fields ?? []));
-        const repairable = hits.every((h) => (h.failed_fields ?? []).length > 0);
-        const patch = patches.get([...ids].toSorted().join(","));
-        if (
-          patch &&
-          repairable &&
-          Object.keys(patch).length === flagged.size &&
-          Object.keys(patch).every((f) => flagged.has(f as never))
-        ) {
-          Object.assign(item, patch);
-          repaired = true;
-          out.repaired++;
-        } else if (hits.every((h) => h.failed_fields?.length === 1 && h.failed_fields[0] === "why_it_matters")) {
-          if (tier === "must_know") {
-            item.why_it_matters = "";
-            out.blanked++;
-          }
-        } else {
-          out.dropped.push(story.headline);
-          continue;
-        }
-      }
-      const idKey = [...ids].toSorted().join(",");
-      const checkedClaims: Claim[] = repaired
-        ? (recheckClaims.get(idKey) ?? [])
-        : results.filter((r) => resultMatches(r, ids, normHeadline(story.headline))).flatMap((r) => r.claims ?? []);
-      const attributed = attributions[storyKey(story.sources, story.headline)];
-      const verified = new Map(attributed?.complete ? attributed.claims.map((c) => [claimKey(c), c.supported_by]) : []);
-      const liveClaims = checkedClaims
-        .filter((c) => c.field !== "why_it_matters" || (tier === "must_know" && item.why_it_matters.trim() !== ""))
-        .map((c) => ({ ...c, supported_by: verified.get(claimKey(c)) ?? c.supported_by }));
-      const backed = new Set(liveClaims.flatMap((c) => c.supported_by));
-      const attributedInFull = attributed?.complete === true && liveClaims.every((c) => verified.has(claimKey(c)));
-      const differing = new Set(
-        (attributed?.claims ?? [])
-          .filter((c) => liveClaims.some((l) => claimKey(l) === claimKey(c)))
-          .flatMap((c) => c.differs.map((d) => d.article_id)),
-      );
-      if (opts.removeUnsupported && attributedInFull && liveClaims.length) {
-        if (!item.sources.some((x) => backed.has(x.article_id)))
-          log.warn({
-            stage: "assemble",
-            runId,
-            headline: story.headline,
-            warning: "no source backs any claim; the check and its claims disagree, nothing removed",
-          });
-        else {
-          const unbacked = item.sources.filter(
-            (x) =>
-              read(x.article_id) === "full" &&
-              !backed.has(x.article_id) &&
-              !differing.has(x.article_id) &&
-              !attributed?.unverified.includes(x.article_id),
-          );
-          if (unbacked.length) {
-            item.sources = item.sources.filter((x) => !unbacked.includes(x));
-            out.removed += unbacked.length;
-            log.info({
-              stage: "assemble",
-              runId,
-              headline: story.headline,
-              removed: unbacked.map((x) => x.article_id),
-              reason: "read in full, backs no claim",
-            });
-          }
-        }
-      }
-      const remaining = new Set(item.sources.map((x) => x.article_id));
-      if (liveClaims.length)
-        (item as { claims?: Claim[] }).claims = liveClaims.map((c) => ({
-          ...c,
-          supported_by: c.supported_by.filter((id) => remaining.has(id)),
-        }));
-      if (item.reporting_varies) {
-        const cited = remaining;
-        const rv = item.reporting_varies
-          .filter((e) => e.article_id !== undefined && cited.has(e.article_id))
-          .map((e) => ({
-            source: stripArticleIds(e.source),
-            angle: stripArticleIds(e.angle),
-            bias: stripArticleIds(e.bias),
-            article_id: e.article_id,
-          }))
-          .filter((e) => e.source && e.angle);
-        const dropped = item.reporting_varies.length - rv.length;
-        if (dropped)
-          log.warn({
-            stage: "assemble",
-            runId,
-            warning: "reporting_varies angles dropped for naming no cited article",
-            headline: story.headline,
-            dropped,
-          });
-        if (rv.length) item.reporting_varies = rv;
-        else delete item.reporting_varies;
-      }
-      const cid = clusterFor(
-        item.sources.map((s) => s.article_id),
-        owner,
-      );
-      const kept = { ...item, ...(cid ? { cluster_id: cid } : {}) };
-      if (tier === "should_know") delete (kept as { why_it_matters?: string }).why_it_matters;
-      sel[tier].push(kept);
+  for (const held of storyStates(draft, results, resolution.results)) {
+    const { tier } = held;
+    if (held.state === "dropped") {
+      out.dropped.push(held.story.headline);
+      continue;
     }
+    if (held.state === "repaired") out.repaired++;
+    if (held.state === "checked" && held.blanked) out.blanked++;
+    const { story_id: _, ...story } = held.story;
+    const item = { ...story, why_it_matters: story.why_it_matters ?? "" };
+    const checkedClaims: Claim[] =
+      held.state === "repaired" ? held.rechecked : held.state === "checked" ? held.checked : [];
+    const attributed = attributions[held.story_id];
+    const verified = new Map(attributed?.complete ? attributed.claims.map((c) => [claimKey(c), c.supported_by]) : []);
+    const liveClaims = checkedClaims
+      .filter((c) => c.field !== "why_it_matters" || (tier === "must_know" && item.why_it_matters.trim() !== ""))
+      .map((c) => ({ ...c, supported_by: verified.get(claimKey(c)) ?? c.supported_by }));
+    const backed = new Set(liveClaims.flatMap((c) => c.supported_by));
+    const attributedInFull = attributed?.complete === true && liveClaims.every((c) => verified.has(claimKey(c)));
+    const differing = new Set(
+      (attributed?.claims ?? [])
+        .filter((c) => liveClaims.some((l) => claimKey(l) === claimKey(c)))
+        .flatMap((c) => c.differs.map((d) => d.article_id)),
+    );
+    if (opts.removeUnsupported && attributedInFull && liveClaims.length) {
+      if (!item.sources.some((x) => backed.has(x.article_id)))
+        log.warn({
+          stage: "assemble",
+          runId,
+          headline: story.headline,
+          warning: "no source backs any claim; the check and its claims disagree, nothing removed",
+        });
+      else {
+        const unbacked = item.sources.filter(
+          (x) =>
+            read(x.article_id) === "full" &&
+            !backed.has(x.article_id) &&
+            !differing.has(x.article_id) &&
+            !attributed?.unverified.includes(x.article_id),
+        );
+        if (unbacked.length) {
+          item.sources = item.sources.filter((x) => !unbacked.includes(x));
+          out.removed += unbacked.length;
+          log.info({
+            stage: "assemble",
+            runId,
+            headline: story.headline,
+            removed: unbacked.map((x) => x.article_id),
+            reason: "read in full, backs no claim",
+          });
+        }
+      }
+    }
+    const remaining = new Set(item.sources.map((x) => x.article_id));
+    if (liveClaims.length)
+      (item as { claims?: Claim[] }).claims = liveClaims.map((c) => ({
+        ...c,
+        supported_by: c.supported_by.filter((id) => remaining.has(id)),
+      }));
+    if (item.reporting_varies) {
+      const cited = remaining;
+      const rv = item.reporting_varies
+        .filter((e) => e.article_id !== undefined && cited.has(e.article_id))
+        .map((e) => ({
+          source: stripInternalIds(e.source),
+          angle: stripInternalIds(e.angle),
+          bias: stripInternalIds(e.bias),
+          article_id: e.article_id,
+        }))
+        .filter((e) => e.source && e.angle);
+      const dropped = item.reporting_varies.length - rv.length;
+      if (dropped)
+        log.warn({
+          stage: "assemble",
+          runId,
+          warning: "reporting_varies angles dropped for naming no cited article",
+          headline: story.headline,
+          dropped,
+        });
+      if (rv.length) item.reporting_varies = rv;
+      else delete item.reporting_varies;
+    }
+    const cid = clusterFor(
+      item.sources.map((s) => s.article_id),
+      owner,
+    );
+    const kept = { ...item, ...(cid ? { cluster_id: cid } : {}) };
+    if (tier === "should_know") delete (kept as { why_it_matters?: string }).why_it_matters;
+    sel[tier].push(kept);
+  }
   if (!sel.must_know.length)
     throw ApplicationFailure.nonRetryable(
       `run ${runId}: no must_know story survived (dropped ${out.dropped.length}); refusing an empty broadcast`,

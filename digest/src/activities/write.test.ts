@@ -189,7 +189,7 @@ describe("writeStory activity", () => {
     const { store, sel, seen, acts } = await setup({ must_know: [story] });
     const p = await acts.writeStory(300, plan, sel);
     expect(p.name).toBe(draftName(0));
-    expect(JSON.parse(await store.get(p))).toEqual({ plan, story });
+    expect(JSON.parse(await store.get(p))).toEqual({ plan, story: { story_id: "S1", ...story } });
     expect(seen.files).toEqual(["article_fulltext.json", "articles_1.csv", "recap.txt", "selected.json"]);
     expect(seen.csv).toContain("A1,hn,T1");
     expect(seen.csv).toContain("A2,bbc,T2");

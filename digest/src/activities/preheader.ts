@@ -10,7 +10,7 @@ import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 import { reusable, storeOutput } from "../store/reuse.ts";
 import type { StoryPlan } from "./index.ts";
-import type { DraftStory } from "../contracts/draft.ts";
+import type { WrittenStory } from "../contracts/draft.ts";
 
 export const PREHEADER_OUTPUT = "preheader.json";
 export const preheaderLine = (text: string): string => (JSON.parse(text) as { line: string }).line;
@@ -66,8 +66,8 @@ export function preheaderActivity(deps: PreheaderDeps) {
   return async (runId: number, drafts: Pointer[], force = false): Promise<Pointer> => {
     const { store } = deps;
     const heads: Record<"must_know" | "should_know", { headline: string }[]> = { must_know: [], should_know: [] };
-    const items: { plan: StoryPlan; story: DraftStory }[] = [];
-    for (const d of drafts) items.push(JSON.parse(await store.get(d)) as { plan: StoryPlan; story: DraftStory });
+    const items: { plan: StoryPlan; story: WrittenStory }[] = [];
+    for (const d of drafts) items.push(JSON.parse(await store.get(d)) as { plan: StoryPlan; story: WrittenStory });
     items.sort((a, b) => a.plan.index - b.plan.index);
     for (const { plan, story } of items) heads[plan.tier].push({ headline: story.headline });
     const input = JSON.stringify(heads);

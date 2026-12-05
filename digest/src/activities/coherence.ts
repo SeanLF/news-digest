@@ -4,11 +4,12 @@ import { join } from "node:path";
 import {
   CoherenceReportSchema,
   coherenceReportJsonSchema,
-  uncovered,
+  unmatched,
   unbackedFails,
   type CoherenceReport,
 } from "../contracts/coherence.ts";
-import type { Draft, DraftStory } from "../contracts/draft.ts";
+import type { Draft, WrittenStory } from "../contracts/draft.ts";
+import { storyIdOf } from "../contracts/plan.ts";
 import {
   buildInlineGrepBody,
   buildReadLoopBody,
@@ -33,10 +34,10 @@ export type { CheckerShape };
 
 export async function draftFrom(store: ArtifactStore, drafts: Pointer[]): Promise<Draft> {
   const out: Draft = { must_know: [], should_know: [], preheader: "" };
-  const items: { plan: StoryPlan; story: DraftStory }[] = [];
-  for (const d of drafts) items.push(JSON.parse(await store.get(d)) as { plan: StoryPlan; story: DraftStory });
+  const items: { plan: StoryPlan; story: WrittenStory }[] = [];
+  for (const d of drafts) items.push(JSON.parse(await store.get(d)) as { plan: StoryPlan; story: WrittenStory });
   items.sort((a, b) => a.plan.index - b.plan.index);
-  for (const { plan, story } of items) out[plan.tier].push(story);
+  for (const { plan, story } of items) out[plan.tier].push({ story_id: storyIdOf(plan), ...story });
   return out;
 }
 
@@ -68,7 +69,7 @@ export function coherenceActivity(deps: CoherenceDeps) {
       key,
       (text) => {
         const parsed = CoherenceReportSchema.safeParse(JSON.parse(text));
-        return parsed.success && uncovered(parsed.data, draft).length === 0;
+        return parsed.success && unmatched(parsed.data, draft).length === 0;
       },
       force,
     );
@@ -81,10 +82,10 @@ export function coherenceActivity(deps: CoherenceDeps) {
       stage: "coherence",
       ...(note ? { note } : {}),
       accept: (report) => {
-        const gaps = uncovered(report, draft);
+        const gaps = unmatched(report, draft);
         if (gaps.length)
           throw new Error(
-            `coherence for run ${runId}: no result matches ${gaps.length} draft story(ies): ${gaps.slice(0, 3).join("; ")}`,
+            `coherence for run ${runId}: ${gaps.length} unmatched by story id: ${gaps.slice(0, 3).join("; ")}`,
           );
       },
     });

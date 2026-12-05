@@ -31,10 +31,12 @@ You are a fact-checking editor running a strict, ADVERSARIAL coherence pass. Ver
 **Output schema (one result per STORY, not per field):**
 {
   "results": [
-    {"headline": "...", "article_ids": ["A1", "A2"], "pass": true, "reason": "Matches source articles", "claims": [{"field": "summary", "text": "Streeting's 'partial picture' quote", "supported_by": ["A2"]}]},
-    {"headline": "...", "article_ids": ["A5"], "pass": false, "reason": "summary: claims 50 killed but cited source says 12", "failed_fields": ["summary"], "failure_kinds": {"summary": "contradicted"}}
+    {"story_id": "S1", "headline": "...", "article_ids": ["A1", "A2"], "pass": true, "reason": "Matches source articles", "claims": [{"field": "summary", "text": "Streeting's 'partial picture' quote", "supported_by": ["A2"]}]},
+    {"story_id": "S2", "headline": "...", "article_ids": ["A5"], "pass": false, "reason": "summary: claims 50 killed but cited source says 12", "failed_fields": ["summary"], "failure_kinds": {"summary": "contradicted"}}
   ]
 }
+
+Echo each story's `story_id` from draft_selections.json in its result.
 
 If HEADLINE, SUMMARY, or WHY_IT_MATTERS fails, the whole story's result is `pass: false`. Prefix `reason` with the failing field's name, e.g. `"why_it_matters: names Biden as president but cited articles describe the Trump administration"`. If more than one field fails, list them all, semicolon-separated. When `pass` is `false`, also include `"failed_fields"`: a list containing exactly which of `"headline"`, `"summary"`, `"why_it_matters"` failed (e.g. `["why_it_matters"]`, or `["summary", "why_it_matters"]` if both failed). This lets downstream code degrade gracefully -- e.g. keep a story and blank only why_it_matters when that is the sole failing field, instead of dropping the whole story over one unsupported specific.
 
@@ -247,6 +249,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
 {
   "must_know": [
     {
+      "story_id": "S1",
       "headline": "US F-16 pilot rescued by drone boat near Hormuz; Iran says US jet shot down another, then Mehr retracts its own claim",
       "summary": "A US Air Force F-16 pilot ejected near the coast of Oman on Friday and was rescued, US Central Command said, adding that the cause is under investigation. Iran's military headquarters said another US F-16 shot the jet down by mistake, while the Mehr news agency withdrew its earlier claim that Iranian air defences did it. President Trump said \"maybe it was hit\" but that it could have been a mechanical problem.",
       "why_it_matters": "The cause decides the US response: a hit by Iranian fire could prompt strikes like those after the June Apache downing, while friendly fire or mechanical failure would leave Washington with nothing to retaliate for.",
@@ -289,6 +292,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S2",
       "headline": "Separatists kill 5 and hold about two dozen hostages at Barrick's Reko Diq mine in Pakistan",
       "summary": "Armed fighters attacked a camp at the Reko Diq copper and gold project in Balochistan's Chagai district. Chief Minister Sarfraz Bugti said four civilians and a security force member were killed, and that security forces had secured more than 950 people, including foreigners. An operation is under way to free about two dozen hostages held in one part of the camp. The hostages include at least two Australians and, reportedly, at least two South Africans. The Balochistan Liberation Front claimed responsibility. Barrick, the Toronto-based operator, confirmed the attack.",
       "why_it_matters": "Reko Diq is one of the world's largest undeveloped copper-gold deposits, and Pakistan is placing heavy hopes on it. A large-scale breach of a heavily fortified camp, with foreign nationals seized, tests whether the state can protect the investment.",
@@ -334,6 +338,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S3",
       "headline": "China fired satellite weapon at a missile in space test, Reuters reports",
       "summary": "Reuters, citing sources, reports that China fired a satellite weapon at a missile in a space test it describes as unprecedented.",
       "why_it_matters": "A test against a missile, rather than a satellite target, would be a different kind of space-weapon trial, though the sole source here gives no further detail to confirm it.",
@@ -346,6 +351,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
   ],
   "should_know": [
     {
+      "story_id": "S4",
       "headline": "Hezbollah calls 'day of rage' as ally Berri declines to back its cabinet walkout",
       "summary": "Hezbollah supporters protested across Lebanon on Friday and clashed with security forces in Beirut. Parliament speaker Nabih Berri, a longtime ally, distanced himself from the group's cabinet walkout under U.S. and Saudi pressure, according to Haaretz and Reuters. Near the Grand Serail, protesters threw stones and fireworks and troops fired tear gas; the army said it arrested 13 people and five soldiers were wounded. The protests, now in their fourth day, began after the cabinet sent a seized Hezbollah explosives shipment to the judiciary, and senior official Wafiq Safa said \"there is no turning back\".",
       "sources": [
@@ -370,6 +376,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S5",
       "headline": "Russian ballistic missiles kill four in Kyiv and Kaniv; Zelenskyy says Ukraine lacks Patriot interceptors",
       "summary": "Four people were killed by Russian attacks overnight and on Saturday morning, Zelenskyy said, after ballistic missiles hit Kyiv and the town of Kaniv. He said all 25 cruise missiles were shot down, along with most of the 123 long-range drones, but Ukraine has no interceptors for ballistic missiles and needs Patriot missiles. Officials had earlier reported two dead and at least 11 wounded in Kyiv on Friday evening. The Cherkasy governor said the dam at Kaniv, the town's only road across the Dnipro, was closed to traffic after structural damage.",
       "sources": [
@@ -388,6 +395,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S6",
       "headline": "Nvidia's Huang said 'I don't recall' 138 times in closed-door testimony, transcript shows",
       "summary": "Released transcripts show Jensen Huang said \"I don't recall\" 138 times and \"I do not know\" 122 times during nearly 12 hours of questioning by two House committees. President Trump defended him a day after the Senate grilling, saying he hopes Huang stays, and Reuters reports Huang will appear before a House intelligence panel on Dec. 10. Nvidia has delayed its 10-Q filing and admitted management failings, according to Reuters.",
       "sources": [
@@ -418,6 +426,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S7",
       "headline": "Iran's president says Tehran is open to US dialogue as Pakistan offers Islamabad talks",
       "summary": "Iran's president said the country is ready for dialogue with the United States, and Pakistan offered to host talks in Islamabad. Tehran is seeking guarantees against further attacks and compensation for damage from earlier strikes. Mediation efforts to end the war have been largely stalled in recent weeks. Separately, President Trump called the war's political toll a \"small price to pay\" and hinted at full-scale war. Many Republicans have blamed the conflict for the party's heavy midterm defeat.",
       "sources": [
@@ -436,6 +445,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S8",
       "headline": "Gambians vote with marbles as President Barrow, favoured to win, seeks third term",
       "summary": "Gambians voted Saturday in a presidential election that incumbent Adama Barrow is favoured to win, despite voter worry about rising prices, jobs and unstable electricity. Barrow says he will revive a push for term limits if he wins a third mandate, while critics say his bid is meant to entrench his power. Voters drop marbles into drums, and final results are expected on Sunday.",
       "sources": [
@@ -460,6 +470,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S9",
       "headline": "Eisenkot rebuffs Netanyahu's unity push and nears ultra-Orthodox deal ahead of Sunday deadline",
       "summary": "Gadi Eisenkot, tasked by President Isaac Herzog with forming a government, is still in talks with the ultra-Orthodox United Torah Judaism party and has rejected a last-minute unity offer from Netanyahu. Israeli media report a deal under which Eisenkot would back a draft exemption for Torah scholars and UTJ would chair the Knesset finance committee, which would reverse his campaign pledge. He has vowed not to seek the two-week extension available to him, and said he hopes to have a government in place within a week.",
       "sources": [
@@ -481,6 +492,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S10",
       "headline": "French PM Lecornu favours 49.3 to pass 2027 budget as National Rally signals it will let it through",
       "summary": "Prime minister Sébastien Lecornu, after weighing the route of ordinances, now prefers using Article 49.3 of the Constitution to adopt the 2027 budget bill, Le Monde reports. The National Rally says it is ready not to block the plan; the source text is cut off before further detail.",
       "sources": [
@@ -490,6 +502,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S11",
       "headline": "US economy loses 6,000 jobs in November as Fed is still seen raising rates next week",
       "summary": "The US lost 6,000 jobs in November against a forecast gain of 86,000, while unemployment dipped to 4.0%. The Bureau of Labour Statistics also cut the previous two months' job growth by a combined 78,000. Reuters says a Fed rate hike is still expected at next week's meeting, with two more seen in 2027, and gold is heading for a second weekly gain as the weak data eased worries about higher rates.",
       "sources": [
@@ -505,6 +518,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S12",
       "headline": "Bitcoin slides toward $50,000 as fears of AI-driven code-breaking hit crypto",
       "summary": "Bitcoin kept falling on Friday after a 9% overnight slump, pulling the global crypto market's value below US$2 trillion. The Globe and Mail links the drop to an unusual call from U.S. technology firms for stronger cryptography. Reuters reports investors moving into quantum-safe assets as bitcoin heads toward $50,000.",
       "sources": [
@@ -517,6 +531,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S13",
       "headline": "Chinese AI firms halt IPO plans after Shanghai party chief's downfall, sources say",
       "summary": "Chinese AI firms have halted their IPO plans following the downfall of Shanghai's party chief, Reuters reports, citing sources.",
       "sources": [
@@ -526,6 +541,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S14",
       "headline": "MI6 chief warns Russia will step up AI-driven 'cognitive warfare' in Europe, says conflict is not inevitable",
       "summary": "Blaise Metreweli, head of Britain's MI6, told the Doha Forum on Saturday that Russia is escalating sabotage, assassination attempts, espionage and cyberattacks in Europe. She said to expect more \"cognitive warfare\" as Moscow raises its misinformation budget and uses AI for personalised manipulation. She cited this week's \"completely fake\" story about a call between Prime Minister Andy Burnham and President Emmanuel Macron. She said the West is not on an \"inexorable path to major conflict\" with Russia, and that Britain has no plan to inflict \"strategic defeat\" on it.",
       "sources": [
@@ -544,6 +560,7 @@ A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘
       ]
     },
     {
+      "story_id": "S15",
       "headline": "Canadian pilot drops leaflets and mashed potatoes over Havana, then lands in Florida",
       "summary": "A small plane flew over Havana on Friday and dropped leaflets calling for the \"independence\" of Cubans, along with packets of instant mashed potatoes. President Miguel Díaz-Canel called it \"a clear counterrevolutionary provocation\" and Cuba condemned a violation of its airspace. The pilot, Canadian Steve Mylrea, flew with his dog and reportedly landed in southern Florida, where he was taken into US custody. A Cuban military jet reportedly flew low over the capital afterward.",
       "sources": [

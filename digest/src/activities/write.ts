@@ -6,7 +6,7 @@ import { ApplicationFailure } from "@temporalio/common";
 import { z } from "zod";
 import { BranchDraftSchema, checkBranch } from "../contracts/draft.ts";
 import { ARTICLE_HEADER } from "../contracts/article.ts";
-import type { StoryPlan } from "../contracts/plan.ts";
+import { storyIdOf, type StoryPlan } from "../contracts/plan.ts";
 import { SelectedSchema } from "../contracts/selected.ts";
 import { log } from "../log.ts";
 import { inputMessage } from "../render/model/message.ts";
@@ -188,7 +188,7 @@ export function writeActivities(deps: WriteDeps) {
             warning: "the writer split its cluster; kept the story on SELECT's articles",
             set_aside,
           });
-        const text = JSON.stringify({ plan, story }, null, 2);
+        const text = JSON.stringify({ plan, story: { story_id: storyIdOf(plan), ...story } }, null, 2);
         return await storeOutput(store, runId, name, text, key, force);
       } finally {
         rmSync(dir, { recursive: true, force: true });
