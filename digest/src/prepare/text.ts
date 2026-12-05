@@ -3,7 +3,8 @@ import { decodeHTML } from "entities";
 export function stripHtml(text: string): string {
   return decodeHTML(text.replace(/<[^>]+>/g, ""))
     .replace(/\s+/g, " ")
-    .trim();
+    .trim()
+    .normalize("NFC");
 }
 
 export function escapeHtml(text: string): string {

@@ -42,3 +42,12 @@ and match results by it, replacing the match by article set or headline. Measure
 stories shared an article set once (run 225) and a headline never, and no coherence call is recorded as rejected
 for an unmatched story. The fix changes the checker's prompt and output schema (a replayed behaviour change) for
 one collision in 172 issues, so it waits until a collision recurs or step 9 removes the old artifacts anyway.
+
+## 2026-12-05 — Step 6 (presentation out of data), measured and narrowed
+
+On the 49,093 articles of runs 301 onward: none is outside NFC, 24 (0.05%) are in a script written without spaces
+(Japanese, Chinese, Thai), and in 172 stored drafts the models never copied an HTML entity into their output (render
+escapes with escape-goat either way). So: NFC at prepare becomes a guarantee (it changes no stored article); the cut
+stays at whitespace (an `Intl.Segmenter` word cut also moves English cuts to punctuation, changing every model's
+input for 24 summaries); prepare's HTML escaping stays until a replay shows unescaped input matters; `truncated`
+becomes a field with step 7's corpus file, where the clean text is stored.

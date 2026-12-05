@@ -7,6 +7,10 @@ import { ARTICLE_HEADER } from "../contracts/article.ts";
 import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate, TRUNCATED } from "./text.ts";
 
 describe("prepare text helpers", () => {
+  it("stores text in NFC, so a decomposed accent from a feed compares equal to a composed one", () => {
+    expect(stripHtml("Cafe\u0301 de Flore")).toBe("Caf\u00e9 de Flore");
+    expect(stripHtml("Caf&eacute;")).toBe("Caf\u00e9");
+  });
   it("strips tags, decodes entities, collapses whitespace; escapes as Python's html.escape", () => {
     expect(stripHtml("<p>Tom &amp; Jerry&nbsp;&#39;s <b>show</b></p>\n ")).toBe("Tom & Jerry 's show");
     expect(escapeHtml(`a & "b" <c> 'd'`)).toBe("a &amp; &quot;b&quot; &lt;c&gt; &#x27;d&#x27;");
