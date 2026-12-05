@@ -39,7 +39,6 @@ import certifi
 import settings
 import trafilatura
 import urllib3
-from protego import Protego
 from trafilatura.utils import detect_encoding
 from urllib3.connection import HTTPConnection, HTTPSConnection
 from urllib3.connectionpool import HTTPConnectionPool, HTTPSConnectionPool
@@ -341,49 +340,6 @@ def strip_tracking(url: str) -> str:
     return parts._replace(query="&".join(kept)).geturl()
 
 
-_ROBOTS_MAX_BYTES = 500 * 1024  # RFC 9309's minimum a crawler must parse
-_ROBOTS_LOCK = threading.Lock()
-
-
-class _RobotsEntry:
-    def __init__(self) -> None:
-        self.lock = threading.Lock()
-        self.source: Protego | bool | None = None
-
-
-_ROBOTS: dict[tuple[str, str], _RobotsEntry] = {}
-
-
-def _fetch_robots(url: str, allow: frozenset[tuple[str, int]] = frozenset()) -> tuple[int, bytes]:
-    """GET `url` (a robots.txt) through the same guard as an article, with no minimum body size.
-    Returns the final status and the body of a 2xx."""
-    return _guarded(url, allow)
-
-
-def _robots_source(scheme: str, netloc: str, allow: frozenset[tuple[str, int]]) -> Protego | bool:
-    """RFC 9309 section 2.3.1: 2xx is parsed, 4xx means no rules, anything else (5xx, a network
-    error, a refused hop) means disallowed."""
-    try:
-        status, body = _fetch_robots(f"{scheme}://{netloc}/robots.txt", allow)
-    except Exception:
-        return False
-    if 200 <= status < 300:
-        return Protego.parse(body[:_ROBOTS_MAX_BYTES].decode("utf-8", errors="replace"))
-    return 400 <= status < 500
-
-
-def _robots_allowed(url: str, allow: frozenset[tuple[str, int]] = frozenset()) -> bool:
-    parts = urlsplit(url)
-    key = (parts.scheme, parts.netloc)
-    with _ROBOTS_LOCK:
-        entry = _ROBOTS.setdefault(key, _RobotsEntry())
-    with entry.lock:
-        if entry.source is None:
-            entry.source = _robots_source(parts.scheme, parts.netloc, allow)
-    source = entry.source
-    return source if isinstance(source, bool) else source.can_fetch(url, _HEADERS["User-Agent"])
-
-
 def _decode(data: bytes) -> str:
     """trafilatura's decode_file without its gunzip, which has no size cap: a body that is still
     compressed after the transfer decoding is not an article."""
@@ -517,9 +473,6 @@ def _fetch_one(
     any failure -- never raises, so one bad article can't take down the batch."""
     url = strip_tracking(url)
     try:
-        if not _robots_allowed(url, allow):
-            logger.info("fulltext: robots.txt disallows %s", _domain(url))
-            return article_id, None, {}
         body = _download(url, allow=allow)
     except FetchRefused as e:
         logger.info("fulltext: fetch refused for %s (%s): %s", article_id, _domain(url), e)

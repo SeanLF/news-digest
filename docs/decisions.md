@@ -96,3 +96,8 @@ tools (esbuild, socket.io, babel) as runtime dependencies, and the worker image 
 install. The worker image now runs `dist/worker/main.js`, an esbuild bundle that inlines dev dependencies, tree-shaken,
 with a prebuilt Temporal `workflowBundle` (Temporal's recommended production path). Development, tests and the CLIs
 the deploy runs in the image still run `src/*.ts` directly; a dependency-cruiser rule keeps those CLIs off react.
+
+## 2026-12-05 — Full text does not honour robots.txt (Sean: "do not honour robots.txt")
+
+Reverses the robots.txt half of 68ff4736: full text fetches the page whatever the host's robots.txt says, as it did
+before. Tracking parameters are still dropped before the fetch. Protego is no longer a dependency.

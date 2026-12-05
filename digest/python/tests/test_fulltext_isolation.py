@@ -240,7 +240,7 @@ class TestTheIsolatedWorkerStillDoesTheJob:
             results, _outcome = _collect({"A1": f"{base}/a"}, exempt=False)
 
         assert results == {}
-        assert any("robots.txt disallows 127.0.0.1" in r.getMessage() for r in caplog.records)
+        assert any("fetch refused for A1" in r.getMessage() for r in caplog.records)
 
     def test_worker_log_lines_reach_the_parents_logger(self, caplog):
         """The child logs to its own stderr; those lines must end up in the run's log (stdout AND
