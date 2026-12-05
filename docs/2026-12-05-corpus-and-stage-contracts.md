@@ -21,7 +21,7 @@ In Sean's words where he gave them ("Sean"); the rest from `CLAUDE.md`, the code
 | F8 | Render web and email; hold 15 minutes for approve or reject when a pre-send check fails; send; archive. | code |
 | F9 | Store the schema.org `NewsArticle` data of the pages we fetch. | Sean |
 | F10 | Say machine-readably, on our own pages, what each thing is (the publication, an issue, a story, its sources, a thread, its open questions), where it came from, and that it is AI-written. | review (gaps 3, 5), Sean ("schema.org for what we already have") |
-| F11 | Lay out an issue per reader with a model, from the stories the run already checked. | Sean |
+| F11 | Let a reader's own agent (Claude, ChatGPT) lay out an issue for them over MCP, from the stories the run already checked; the subscription stays one broadcast. | Sean |
 
 ### Non-functional: how well, within what
 
@@ -187,29 +187,31 @@ In order of what it pays:
    hydration, so a Playwright check keeps the issue page readable with JavaScript off. shadcn gives the
    interactive pieces focus and ARIA handling (N11); its CLI copies components into the tree, so they are
    our code to maintain. oRPC, contract-first with Zod, for every endpoint a client or an agent calls
-   (subscribe, feedback, search, `/sources`, the issue as Markdown), with an OpenAPI document generated
+   (subscribe, feedback, search, `/sources`, the issue as Markdown, the MCP tools), with an OpenAPI document generated
    from it.
 5. **One token source.** With Tailwind v4 (its `@theme` takes CSS variables) on the web and the same values
    in the email, `design/tokens.css` feeds both. Whether React Email's Tailwind support covers v4 is part
    of the step 10 spike.
 
-### A personalised issue
+### A personalised issue, laid out by the reader's own agent
 
-Sean wants a model to lay out an issue per reader. json-render is built for exactly that, and the shape
-fits our trust boundary:
+Sean (2026-12-05): the subscription stays one Resend broadcast; a custom issue goes through MCP, laid out
+by the reader's own Claude or ChatGPT. The model and its cost are the reader's; we serve data, a catalog
+and a renderer.
 
-- **The catalog** is our components with Zod-typed props; `catalog.prompt()` writes the system prompt
-  that tells a model what it may place. Any model that returns JSON can fill it: Claude through the Agent
-  SDK as a stage like the others (N3), or ChatGPT, or any other.
-- **Candidates, not free props.** The model arranges stories the run already wrote and checked (order,
-  grouping, emphasis, what to leave out for this reader); it never writes text, so F4 and F5 hold. This is
-  json-render's own candidate design (`experimental_composeSpec`: "it does not choose arbitrary prop
-  values"); the spec is validated against the catalog before it is rendered.
-- **Renderers:** `@json-render/react-email` for the email, `@json-render/shadcn` or `react` for the web,
-  `@json-render/mcp` to serve the issue as an MCP App, so a reader can open it inside Claude or ChatGPT.
-- **Costs and seams:** one small model call per reader per day (Haiku scale); the send changes from one
-  Resend broadcast to one email per reader (Resend's batch send); a reader's interests become stored data
-  (a privacy decision, N7); the fixed issue stays the default and the fallback when a layout fails its check.
+- **A remote MCP server on the site** (Streamable HTTP, read-only as `digest_ro`, public like the pages):
+  tools that return an issue, a thread or a search as stories with ids, and the catalog of our components
+  with `catalog.prompt()` as the instructions for laying them out.
+- **`@json-render/mcp`** serves the layout tool as an MCP App: the reader's model sends a spec, and the
+  issue renders inside their chat with our components. Claude and ChatGPT both open MCP Apps.
+- **Props are story ids, never text.** The spec chooses order, grouping, emphasis and what to leave out;
+  the server fills every headline, summary and source from the checked issue and rejects an unknown id.
+  A reader's model is untrusted input (N14): with text props it could put words under our name. F4 and
+  F5 hold because nothing it sends becomes copy.
+- **The same handlers as a route** for agents without MCP: oRPC with its generated OpenAPI (the issue as
+  JSON, a spec in and HTML out).
+- **It reverses a decision.** The 2026-09-24 web-tier record deleted the public MCP surface ("the owner
+  runs one locally"); adopting this is a new entry in `docs/decisions.md`.
 
 Whose pain: step 10 is Sean's (an alpha in the send path); readers' clipping is already fixed. Steps 3
 and 4 solve no measured reader pain. They serve maintainability (strings to typed components) and reach
@@ -372,7 +374,7 @@ activities, so the workflow's command sequence does not change.
 | 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
 | 10 | spike, then behaviour | React components typed by contract slices; the email on React Email, adopted only if runs 344-353 and 378 stay under the clip with margin and the screenshots match; then the web pages server-rendered from the same components on Hono | N6 N10 N11 |
 | 11 | only with a feature that needs it | TanStack Start, shadcn, oRPC; the issue page readable with JavaScript off; page weight measured against today | N11 N13 |
-| 12 | spike | The personalised issue: a json-render catalog of the step 10 components; one layout stage choosing among the run's checked stories; the fixed issue as fallback; first for Sean's own address, then per-reader sends | F11 |
+| 12 | spike, then a decision | A read-only remote MCP server on the site: issue, thread and search tools; a json-render catalog of the step 10 components served as an MCP App; specs carry story ids only; tried from Sean's own Claude and ChatGPT; the same handlers as an oRPC route | F11 N14 |
 
 Step 10 needs step 6 first: a component takes contract values, not escaped HTML. Steps 8, 10 and 11 are
 independent of the corpus work and can go in any order after it.
