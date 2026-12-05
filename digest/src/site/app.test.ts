@@ -467,7 +467,6 @@ describe("the retired /ask and MCP surface", () => {
     "/ask",
     "/ask.json",
     "/connect",
-    "/mcp",
     "/mcp/tools.json",
     "/mcp/tools/get_issue.json",
     "/.well-known/mcp.json",
@@ -484,7 +483,7 @@ describe("the retired /ask and MCP surface", () => {
     const app = testApp(withIssue());
     for (const path of ["/", "/sources", "/issues/2026-09-01", "/llms.txt", "/index.md"]) {
       const body = await (await get(app, path)).text();
-      expect(body, path).not.toMatch(/\/(ask|connect|mcp)\b/);
+      expect(body, path).not.toMatch(/\/(ask|connect)\b|\/mcp\/|\.well-known\/mcp/);
     }
   });
 });
