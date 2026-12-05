@@ -1,6 +1,5 @@
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { ARTICLE_HEADER } from "../contracts/article.ts";
 import { log } from "../log.ts";
 import {
   previousHeadlines,
@@ -15,10 +14,10 @@ import {
   capAcrossSources,
   DEDUP_SIMILARITY_THRESHOLD,
   prepareArticles,
-  toCsv,
   type Fetched,
   type Source,
 } from "../prepare/prepare.ts";
+import { articleFiles } from "../render/model/articles.ts";
 import { ConflictError, type ArtifactStore, type Pointer } from "../store/artifacts.ts";
 import { openDb } from "../store/db.ts";
 import type { FetchSummary } from "./index.ts";
@@ -72,7 +71,8 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
         }
       };
       const articles: Pointer[] = [];
-      for (const f of prepared.files) articles.push(await write(f.name, toCsv(ARTICLE_HEADER, f.rows)));
+      await write("corpus.json", JSON.stringify(prepared.articles, null, 2));
+      for (const [name, csv] of articleFiles(prepared.articles)) articles.push(await write(name, csv));
       await db.tx(async (t) => {
         if ((await t.one("SELECT 1 FROM dedup_matches WHERE run_id=$1 LIMIT 1", [runId])) !== undefined) return;
         for (const d of prepared.filtered)

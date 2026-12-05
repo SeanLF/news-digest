@@ -1,21 +1,13 @@
 import { stringify } from "csv-stringify/sync";
+import type { Article } from "../contracts/article.ts";
 import { TfidfMatcher } from "./dedup.ts";
-import { scrubUrls } from "../contracts/ids.ts";
-import {
-  canonicalUrl,
-  dropReadMore,
-  escapeHtml,
-  estimateTokens,
-  fitSummary,
-  isSafeUrl,
-  stripHtml,
-  truncate,
-} from "./text.ts";
+import { parseArticleId, scrubUrls } from "../contracts/ids.ts";
+import { canonicalUrl, dropReadMore, escapeHtml, fitSummary, isSafeUrl, stripHtml, truncate } from "./text.ts";
+import { TRUNCATED } from "../contracts/article.ts";
 import { wireAgency, wireFromDateline } from "./wire.ts";
 
 export const MAX_TITLE_LENGTH = 500;
 export const MAX_SUMMARY_LENGTH = 1500;
-export const MAX_TOKENS_PER_FILE = 10_000;
 export const DEDUP_SIMILARITY_THRESHOLD = 0.8;
 
 export interface Source {
@@ -43,7 +35,7 @@ export interface IndexEntry {
   author?: string;
 }
 export interface Prepared {
-  files: { name: string; rows: string[][] }[];
+  articles: Article[];
   index: Record<string, IndexEntry>;
   filtered: { title: string; source_id: string; matched: string; similarity: number }[];
   urlDuplicates: number;
@@ -74,7 +66,7 @@ export function prepareArticles(
   const scrub = (opts.scrubLinks ?? true) ? scrubUrls : (t: string) => t;
   const matcher = recentTitles.length ? new TfidfMatcher(recentTitles) : undefined;
   const seen = new Set<string>();
-  const rows: string[][] = [];
+  const articles: Article[] = [];
   const index: Record<string, IndexEntry> = {};
   const filtered: Prepared["filtered"] = [];
   let urlDuplicates = 0;
@@ -89,7 +81,8 @@ export function prepareArticles(
       }
       seen.add(canonical);
       const title = truncate(escapeHtml(scrub(stripHtml(a.title ?? ""))), MAX_TITLE_LENGTH);
-      const summary = escapeHtml(fitSummary(dropReadMore(scrub(stripHtml(a.summary ?? ""))), MAX_SUMMARY_LENGTH));
+      const fit = fitSummary(dropReadMore(scrub(stripHtml(a.summary ?? ""))), MAX_SUMMARY_LENGTH);
+      const summary = escapeHtml(fit.text);
       if (matcher && title) {
         const m = matcher.findMostSimilar(title);
         if (m.score >= DEDUP_SIMILARITY_THRESHOLD) {
@@ -97,7 +90,7 @@ export function prepareArticles(
           continue;
         }
       }
-      const id = `A${rows.length + 1}`;
+      const id = `A${articles.length + 1}`;
       const wire = source.perspective === "wire_service";
       index[id] = {
         url,
@@ -106,26 +99,27 @@ export function prepareArticles(
         original_title: title,
         name: source.name,
         wire,
-        wire_agency: wireAgency(a.author) ?? wireFromDateline(summary) ?? (wire ? wireAgency(source.name) : null),
+        wire_agency:
+          wireAgency(a.author) ??
+          wireFromDateline(fit.cut ? summary + TRUNCATED : summary) ??
+          (wire ? wireAgency(source.name) : null),
         ...(a.author ? { author: a.author } : {}),
       };
-      rows.push([id, source.id, title, a.published ?? "", summary]);
+      articles.push({
+        id: parseArticleId(id),
+        sourceId: source.id,
+        ninjs: {
+          uri: url,
+          altIds: [{ role: "digest-article-id", value: id }],
+          headlines: [{ role: "main", value: title }],
+          ...(summary ? { descriptions: [{ role: "summary" as const, value: summary }] } : {}),
+          ...(a.author ? { by: a.author } : {}),
+          ...(a.published ? { firstCreated: a.published } : {}),
+        },
+        ...(fit.cut ? { truncated: { summary: true as const } } : {}),
+      });
     }
-  const files: Prepared["files"] = [];
-  let current: string[][] = [];
-  let tokens = 0;
-  for (const row of rows) {
-    const t = estimateTokens(row.join(","));
-    if (tokens + t > MAX_TOKENS_PER_FILE && current.length) {
-      files.push({ name: `articles_${files.length + 1}.csv`, rows: current });
-      current = [];
-      tokens = 0;
-    }
-    current.push(row);
-    tokens += t;
-  }
-  if (current.length) files.push({ name: `articles_${files.length + 1}.csv`, rows: current });
-  return { files, index, filtered, urlDuplicates };
+  return { articles, index, filtered, urlDuplicates };
 }
 
 export const toCsv = (header: readonly string[], rows: string[][]): string =>

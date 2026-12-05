@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { parseArticleId } from "./ids.ts";
 
+export const TRUNCATED = " [truncated]";
+
 const Entry = <R extends string>(role: R) => z.strictObject({ role: z.literal(role), value: z.string() });
 
 export const NinjsSchema = z.strictObject({
@@ -30,6 +32,7 @@ export const ArticleSchema = z.strictObject({
   sourceId: z.string(),
   ninjs: NinjsSchema,
   accessibleForFree: z.boolean().optional(),
+  truncated: z.strictObject({ summary: z.literal(true) }).optional(),
 });
 export type Article = z.infer<typeof ArticleSchema>;
 

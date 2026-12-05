@@ -1,5 +1,6 @@
 import { parse } from "csv-parse/sync";
-import { ArticleSchema, type Article, type Ninjs } from "../contracts/article.ts";
+import { z } from "zod";
+import { ArticleSchema, TRUNCATED, type Article, type Ninjs } from "../contracts/article.ts";
 import type { ArtifactStore } from "./artifacts.ts";
 
 interface Row {
@@ -12,8 +13,33 @@ interface Row {
 type Index = Record<string, { url: string; author?: string }>;
 type Fulltext = Record<string, { text?: string; by?: string; genre?: string; publisher?: string; free?: boolean }>;
 
+function withPage(a: Article, page: Fulltext[string] | undefined): Article {
+  if (!page) return a;
+  const by = page.by || a.ninjs.by;
+  const ninjs: Ninjs = {
+    ...a.ninjs,
+    ...(page.text ? { bodies: [{ role: "main" as const, contentType: "text/plain" as const, value: page.text }] } : {}),
+    ...(by ? { by } : {}),
+    ...(page.genre ? { genres: [{ name: page.genre }] } : {}),
+    ...(page.publisher ? { infoSources: [{ name: page.publisher, role: "publisher" as const }] } : {}),
+  };
+  return ArticleSchema.parse({
+    ...a,
+    ninjs,
+    ...(typeof page.free === "boolean" ? { accessibleForFree: page.free } : {}),
+  });
+}
+
 export async function loadCorpus(store: ArtifactStore, runId: number): Promise<Article[]> {
   const names = await store.names(runId);
+  const fulltext = names.includes("article_fulltext.json")
+    ? (JSON.parse(await store.content(runId, "article_fulltext.json")) as Fulltext)
+    : {};
+  if (names.includes("corpus.json"))
+    return z
+      .array(ArticleSchema)
+      .parse(JSON.parse(await store.content(runId, "corpus.json")))
+      .map((a) => withPage(a, fulltext[a.id]));
   const csvs = names
     .flatMap((n) => {
       const m = /^articles_(\d+)\.csv$/.exec(n);
@@ -23,9 +49,6 @@ export async function loadCorpus(store: ArtifactStore, runId: number): Promise<A
   if (csvs.length === 0) throw new Error(`run ${runId} has no articles_N.csv`);
   if (!names.includes("article_index.json")) throw new Error(`run ${runId} has no article_index.json`);
   const index = JSON.parse(await store.content(runId, "article_index.json")) as Index;
-  const fulltext = names.includes("article_fulltext.json")
-    ? (JSON.parse(await store.content(runId, "article_fulltext.json")) as Fulltext)
-    : {};
   const articles: Article[] = [];
   for (const { n } of csvs) {
     const rows = parse<Row>(await store.content(runId, n), {
@@ -36,27 +59,26 @@ export async function loadCorpus(store: ArtifactStore, runId: number): Promise<A
     for (const r of rows) {
       const entry = index[r.article_id];
       if (!entry) throw new Error(`article ${r.article_id} has no entry in article_index.json`);
-      const page = fulltext[r.article_id];
-      const body = page?.text;
-      const by = page?.by || entry.author;
+      const marked = r.summary.endsWith(TRUNCATED);
+      const summary = marked ? r.summary.slice(0, -TRUNCATED.length) : r.summary;
       const ninjs: Ninjs = {
         uri: entry.url,
         altIds: [{ role: "digest-article-id", value: r.article_id }],
         headlines: [{ role: "main", value: r.title }],
-        ...(r.summary ? { descriptions: [{ role: "summary" as const, value: r.summary }] } : {}),
-        ...(body ? { bodies: [{ role: "main" as const, contentType: "text/plain" as const, value: body }] } : {}),
-        ...(by ? { by } : {}),
-        ...(page?.genre ? { genres: [{ name: page.genre }] } : {}),
-        ...(page?.publisher ? { infoSources: [{ name: page.publisher, role: "publisher" as const }] } : {}),
+        ...(summary ? { descriptions: [{ role: "summary" as const, value: summary }] } : {}),
+        ...(entry.author ? { by: entry.author } : {}),
         ...(r.published ? { firstCreated: r.published } : {}),
       };
       articles.push(
-        ArticleSchema.parse({
-          id: r.article_id,
-          sourceId: r.source_id,
-          ninjs,
-          ...(typeof page?.free === "boolean" ? { accessibleForFree: page.free } : {}),
-        }),
+        withPage(
+          ArticleSchema.parse({
+            id: r.article_id,
+            sourceId: r.source_id,
+            ninjs,
+            ...(marked ? { truncated: { summary: true } } : {}),
+          }),
+          fulltext[r.article_id],
+        ),
       );
     }
   }

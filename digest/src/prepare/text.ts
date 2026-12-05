@@ -30,18 +30,17 @@ export function canonicalUrl(url: string): string {
 
 export const estimateTokens = (text: string): number => Math.floor(Array.from(text).length / 4);
 
-export const TRUNCATED = " [truncated]";
 const SOURCE_CUT = /\s*(?:\.\.\.|…)$/;
 const READ_MORE = /\s*Continue reading(?:\.\.\.|…)?$/;
 
 export const dropReadMore = (text: string): string => text.replace(READ_MORE, "");
 
-export function fitSummary(text: string, max: number): string {
+export function fitSummary(text: string, max: number): { text: string; cut: boolean } {
   const sourceCut = SOURCE_CUT.test(text);
   const chars = Array.from(sourceCut ? text.replace(SOURCE_CUT, "") : text);
-  if (chars.length <= max) return sourceCut && chars.length ? chars.join("") + TRUNCATED : chars.join("");
+  if (chars.length <= max) return { text: chars.join(""), cut: sourceCut && chars.length > 0 };
   const window = chars.slice(0, max).join("");
-  if (/\s/.test(chars[max]!)) return window.trimEnd() + TRUNCATED;
+  if (/\s/.test(chars[max]!)) return { text: window.trimEnd(), cut: true };
   const space = window.search(/\s\S*$/);
-  return (space > 0 ? window.slice(0, space) : window).trimEnd() + TRUNCATED;
+  return { text: (space > 0 ? window.slice(0, space) : window).trimEnd(), cut: true };
 }

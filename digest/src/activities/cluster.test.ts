@@ -5,7 +5,7 @@ import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import type { UsageRow } from "../store/usage.ts";
 import { articleIndexFor, freshDb } from "../store/test-db.ts";
-import { TRUNCATED } from "../prepare/text.ts";
+import { TRUNCATED } from "../contracts/article.ts";
 import { buildExtractPrompt, clusterActivities, planBatches, type Article } from "./cluster.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;

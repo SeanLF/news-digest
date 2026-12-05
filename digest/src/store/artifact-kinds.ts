@@ -7,6 +7,7 @@ export interface ArtifactKind {
 const EXACT: Record<string, [stage: string, kind: string]> = {
   "sources.csv": ["prepare", "input"],
   "article_index.json": ["prepare", "input"],
+  "corpus.json": ["prepare", "input"],
   "recent_rss_titles.csv": ["prepare", "input"],
   "recent_digest_headlines.txt": ["prepare", "input"],
   "yesterday_headlines.txt": ["prepare", "input"],

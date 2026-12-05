@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { TRUNCATED, fitSummary } from "./text.ts";
+import { fitSummary } from "./text.ts";
 
 const SOURCE_CUT = /\s*(?:\.\.\.|…)$/;
 const pieces = fc.constantFrom("a", "bc", "word", " ", "  ", "\n", "...", "…", "é", "😀", ".", "x".repeat(40));
@@ -12,10 +12,9 @@ const max = fc.oneof(fc.integer({ min: 1, max: 40 }), fc.integer({ min: 1, max: 
 const points = (s: string) => Array.from(s).length;
 
 function parts(input: string, m: number) {
-  const out = fitSummary(input, m);
-  const body = out.endsWith(TRUNCATED) ? out.slice(0, -TRUNCATED.length) : out;
+  const { text: body, cut } = fitSummary(input, m);
   const base = input.replace(SOURCE_CUT, "");
-  return { out, body, base };
+  return { body, cut, base };
 }
 
 describe("fitSummary", () => {
@@ -27,11 +26,11 @@ describe("fitSummary", () => {
       }),
     );
   });
-  it("ends with the truncation marker whenever a non-empty output differs from the input", () => {
+  it("reports a cut whenever a non-empty text differs from the input", () => {
     fc.assert(
       fc.property(text, max, (input, m) => {
-        const { out } = parts(input, m);
-        if (out !== "" && out !== input) expect(out.endsWith(TRUNCATED)).toBe(true);
+        const { body, cut } = parts(input, m);
+        if (body !== "" && body !== input) expect(cut).toBe(true);
       }),
     );
   });

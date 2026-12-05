@@ -14,7 +14,9 @@ import {
   type Tag,
 } from "../cluster/tags.ts";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
+import { TRUNCATED } from "../contracts/article.ts";
 import { fitSummary } from "../prepare/text.ts";
+import { modelSummary } from "../render/model/articles.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
@@ -39,7 +41,7 @@ export async function loadArticles(store: ArtifactStore, runId: number): Promise
   return (await loadCorpus(store, runId)).map((a) => ({
     article_id: a.id,
     title: a.ninjs.headlines[0]!.value,
-    summary: a.ninjs.descriptions?.[0]?.value ?? "",
+    summary: modelSummary(a),
     source_id: a.sourceId,
     published: a.ninjs.firstCreated ?? "",
   }));
@@ -67,7 +69,10 @@ export function buildExtractPrompt(batch: string[], arts: Map<string, Article>):
   const rows = ["article_id\ttitle\tsummary"];
   for (const aid of batch) {
     const a = arts.get(aid);
-    if (a) rows.push(`${aid}\t${clean(a.title)}\t${fitSummary(clean(a.summary), SUMMARY_CAP)}`);
+    if (a) {
+      const fit = fitSummary(clean(a.summary), SUMMARY_CAP);
+      rows.push(`${aid}\t${clean(a.title)}\t${fit.text}${fit.cut ? TRUNCATED : ""}`);
+    }
   }
   return "Extract clustering metadata for these articles:\n\n" + rows.join("\n");
 }

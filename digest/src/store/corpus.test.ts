@@ -1,4 +1,7 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { articleFiles } from "../render/model/articles.ts";
 import { ArtifactStore } from "./artifacts.ts";
 import { loadCorpus } from "./corpus.ts";
 import { migratedDb } from "./test-db.ts";
@@ -103,5 +106,37 @@ describe("loadCorpus", () => {
     await expect(loadCorpus(await storeWith({ "articles_1.csv": `${HEADER}\n` }), 1)).rejects.toThrow(
       "article_index.json",
     );
+  });
+});
+
+const RUN_378 = new URL("../gate/fixtures/run-378/", import.meta.url).pathname;
+
+async function legacy(): Promise<ArtifactStore> {
+  const store = new ArtifactStore(await migratedDb([{ id: 378, runAt: "2026-12-05 10:25:00" }]));
+  for (const name of readdirSync(RUN_378).toSorted())
+    await store.put(378, name, readFileSync(join(RUN_378, name), "utf8"));
+  return store;
+}
+
+describe("loadCorpus on run 378", () => {
+  it("gives the same articles from corpus.json as from the legacy artifacts", async () => {
+    const store = await legacy();
+    const fromLegacy = await loadCorpus(store, 378);
+    const fulltext = JSON.parse(await store.content(378, "article_fulltext.json")) as Record<string, unknown>;
+    const bare = fromLegacy.map((a) => ({
+      ...a,
+      ninjs: { ...a.ninjs, bodies: undefined, genres: undefined, infoSources: undefined },
+      accessibleForFree: undefined,
+    }));
+    const other = new ArtifactStore(await migratedDb([{ id: 378, runAt: "2026-12-05 10:25:00" }]));
+    await other.put(378, "corpus.json", JSON.stringify(bare));
+    await other.put(378, "article_fulltext.json", JSON.stringify(fulltext));
+    expect(await loadCorpus(other, 378)).toEqual(fromLegacy);
+  });
+  it("renders back to the stored articles_N.csv files byte for byte", async () => {
+    const files = articleFiles(await loadCorpus(await legacy(), 378));
+    const stored = readdirSync(RUN_378).filter((n) => /^articles_\d+\.csv$/.test(n));
+    expect([...files.keys()].toSorted()).toEqual(stored.toSorted());
+    for (const [name, csv] of files) expect(csv).toBe(readFileSync(join(RUN_378, name), "utf8"));
   });
 });

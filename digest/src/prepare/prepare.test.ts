@@ -1,10 +1,12 @@
 import { parseArticles } from "../fetch/feeds.ts";
 import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.ts";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { TfidfMatcher, tokenize } from "./dedup.ts";
-import { capAcrossSources, prepareArticles, toCsv, MAX_SUMMARY_LENGTH } from "./prepare.ts";
-import { ARTICLE_HEADER } from "../contracts/article.ts";
-import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate, TRUNCATED } from "./text.ts";
+import { capAcrossSources, prepareArticles, MAX_SUMMARY_LENGTH } from "./prepare.ts";
+import { ArticleSchema, TRUNCATED } from "../contracts/article.ts";
+import { articleFiles } from "../render/model/articles.ts";
+import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate } from "./text.ts";
 
 describe("prepare text helpers", () => {
   it("stores text in NFC, so a decomposed accent from a feed compares equal to a composed one", () => {
@@ -61,7 +63,7 @@ describe("prepareArticles", () => {
       ]),
       [],
     );
-    expect(out.files[0]!.rows[0]![4]).toBe("Article URL: [link]");
+    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe("Article URL: [link]");
   });
   it("scrubs before the cap, so a link straddling the cap leaves no partial URL", () => {
     const summary = `${"x ".repeat((MAX_SUMMARY_LENGTH - 4) / 2)}https://github.com/jemalloc/jemalloc/releases`;
@@ -70,9 +72,10 @@ describe("prepareArticles", () => {
       new Map([["hn", [{ title: "T", url: "https://hn.test/1", published: "", summary }]]]),
       [],
     );
-    const kept = out.files[0]!.rows[0]![4]!;
-    expect(kept.endsWith(TRUNCATED)).toBe(true);
-    expect(kept.length).toBeLessThanOrEqual(MAX_SUMMARY_LENGTH + TRUNCATED.length);
+    const kept = out.articles[0]!.ninjs.descriptions![0]!.value;
+    expect(out.articles[0]!.truncated).toEqual({ summary: true });
+    expect(kept.endsWith(TRUNCATED)).toBe(false);
+    expect(kept.length).toBeLessThanOrEqual(MAX_SUMMARY_LENGTH);
     expect(kept).not.toMatch(/http|github|\[li(?!nk\])/);
   });
   it("keeps a summary whole up to the cap, and an apostrophe survives the length check unescaped", () => {
@@ -82,7 +85,7 @@ describe("prepareArticles", () => {
       new Map([["le_monde", [{ title: "T", url: "https://lm.test/1", published: "", summary }]]]),
       [],
     );
-    expect(out.files[0]!.rows[0]![4]).toBe(escapeHtml(stripHtml(summary)));
+    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe(escapeHtml(stripHtml(summary)));
   });
   it("drops the Guardian's trailing Continue reading link text", () => {
     const out = prepareArticles(
@@ -102,7 +105,7 @@ describe("prepareArticles", () => {
       ]),
       [],
     );
-    expect(out.files[0]!.rows[0]![4]).toBe("Kharkiv clears up.");
+    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe("Kharkiv clears up.");
   });
   it("numbers survivors in source order, drops unsafe and repeated URLs and recent titles", () => {
     const out = prepareArticles(
@@ -121,13 +124,13 @@ describe("prepareArticles", () => {
       ]),
       ["Japan raises rates"],
     );
-    expect(out.files[0]!.rows.map((r) => [r[0], r[2]])).toEqual([
+    expect(out.articles.map((a) => [a.id, a.ninjs.headlines[0]!.value])).toEqual([
       ["A1", "A one"],
       ["A2", "B one"],
     ]);
     expect(out.urlDuplicates).toBe(1);
     expect(out.filtered.map((x) => x.title)).toEqual(["Japan raises rates"]);
-    expect(toCsv(ARTICLE_HEADER, out.files[0]!.rows)).toBe(
+    expect(articleFiles(out.articles).get("articles_1.csv")).toBe(
       "article_id,source_id,title,published,summary\nA1,a,A one,2026-09-18,s\nA2,b,B one,2026-09-18,s\n",
     );
   });
@@ -230,29 +233,33 @@ describe("capAcrossSources (make digest-start LIMIT=N)", () => {
 
 describe("fitSummary", () => {
   it("leaves a summary at or under the cap alone, final punctuation or not", () => {
-    expect(fitSummary("Even history’s greatest investor had lean years", 100)).toBe(
-      "Even history’s greatest investor had lean years",
-    );
+    expect(fitSummary("Even history’s greatest investor had lean years", 100)).toEqual({
+      text: "Even history’s greatest investor had lean years",
+      cut: false,
+    });
   });
   it("a source's own trailing ellipsis is a cut: the ellipsis becomes the marker and every whole word stays", () => {
-    expect(fitSummary("Exports slowed. Shipments rose 12% in November, beating forecasts of...", 1500)).toBe(
-      `Exports slowed. Shipments rose 12% in November, beating forecasts of${TRUNCATED}`,
-    );
-    expect(fitSummary("Running for the National People’s Party, or NPP,…", 1500)).toBe(
-      `Running for the National People’s Party, or NPP,${TRUNCATED}`,
-    );
+    expect(fitSummary("Exports slowed. Shipments rose 12% in November, beating forecasts of...", 1500)).toEqual({
+      text: `Exports slowed. Shipments rose 12% in November, beating forecasts of`,
+      cut: true,
+    });
+    expect(fitSummary("Running for the National People’s Party, or NPP,…", 1500)).toEqual({
+      text: `Running for the National People’s Party, or NPP,`,
+      cut: true,
+    });
   });
   it("over the cap, cuts at the last word boundary inside it, never mid-word, and marks the cut", () => {
-    expect(fitSummary("Le Rassemblement national se dit prêt à ne pas bloquer", 41)).toBe(
-      `Le Rassemblement national se dit prêt à${TRUNCATED}`,
-    );
-    expect(fitSummary("The U.S. envoy said talks would go on", 20)).toBe(`The U.S. envoy said${TRUNCATED}`);
+    expect(fitSummary("Le Rassemblement national se dit prêt à ne pas bloquer", 41)).toEqual({
+      text: `Le Rassemblement national se dit prêt à`,
+      cut: true,
+    });
+    expect(fitSummary("The U.S. envoy said talks would go on", 20)).toEqual({ text: `The U.S. envoy said`, cut: true });
   });
   it("a summary that is only an ellipsis is empty, not a bare marker", () => {
-    expect(fitSummary("...", 1500)).toBe("");
+    expect(fitSummary("...", 1500)).toEqual({ text: "", cut: false });
   });
   it("counts characters, not UTF-16 units", () => {
-    expect(fitSummary("😀😀 😀😀", 2)).toBe(`😀😀${TRUNCATED}`);
+    expect(fitSummary("😀😀 😀😀", 2)).toEqual({ text: `😀😀`, cut: true });
   });
 });
 
@@ -263,6 +270,33 @@ describe("fetch to prepare", () => {
     const body = `<rss version="2.0"><channel><title>G</title><item><title>City of broken glass</title><link>https://g.test/k</link><description>${escapeHtml(`<p>${para.repeat(6)}</p> <a href="https://g.test/k">Continue reading...</a>`)}</description></item></channel></rss>`;
     const fetched = parseArticles(body);
     const out = prepareArticles([src("the_guardian")], new Map([["the_guardian", fetched]]), []);
-    expect(out.files[0]!.rows[0]![4]).toBe(escapeHtml(para.repeat(6).trim()));
+    expect(out.articles[0]!.ninjs.descriptions![0]!.value).toBe(escapeHtml(para.repeat(6).trim()));
+  });
+});
+
+describe("prepareArticles as a corpus", () => {
+  it("returns ArticleSchema-valid articles, a cut one marked truncated with no marker in its text", () => {
+    const long = `${"word ".repeat(400)}end`;
+    const out = prepareArticles(
+      [src("a")],
+      new Map([
+        [
+          "a",
+          [
+            { title: "Cut", url: "https://a.test/1", published: "2026-09-18", summary: long, author: "Jane Doe" },
+            { title: "Whole", url: "https://a.test/2", published: "", summary: "short" },
+          ],
+        ],
+      ]),
+      [],
+    );
+    const [cut, whole] = z.array(ArticleSchema).parse(JSON.parse(JSON.stringify(out.articles)));
+    expect(cut!.truncated).toEqual({ summary: true });
+    expect(cut!.ninjs.descriptions![0]!.value).not.toContain(TRUNCATED);
+    expect(cut!.ninjs.by).toBe("Jane Doe");
+    expect(cut!.ninjs.firstCreated).toBe("2026-09-18");
+    expect(whole!.truncated).toBeUndefined();
+    expect(whole!.ninjs.firstCreated).toBeUndefined();
+    expect(articleFiles(out.articles).get("articles_1.csv")).toContain(`${TRUNCATED}\n`);
   });
 });
