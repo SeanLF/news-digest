@@ -148,6 +148,37 @@ else maintains, or from the code itself so it cannot drift.
 | Context and container diagrams | Mermaid in this doc | GitHub renders it; LikeC4 only if the diagrams outgrow one file | here |
 | Design tokens | `design/tokens.css` | DTCG format + Style Dictionary would generate CSS and email inline values; one consumer pair today, so not worth it yet | later |
 
+## Shapes and paradigms
+
+| Shape | Use it for | Not for |
+|---|---|---|
+| Domain-driven design, strategic | the domains above as bounded contexts, one language per context (a "story" is not a "cluster"), anti-corruption adapters at every outside system | - |
+| Domain-driven design, tactical | value objects (`ArticleId` is already branded); the few things with identity over time: Run, Thread, Issue | aggregates and repositories around a data pipeline; a stage is a function, not an object |
+| Functional core, imperative shell | views, rules and renders as pure functions over immutable, schema-checked values; activities as the shell | - |
+| Declarative | schemas (Zod, ninjs), policy as data, SQL, MJML, prompts | the workflow, which Temporal runs as deterministic code |
+| Object-oriented | adapters with state: `ArtifactStore`, the clients | domain rules |
+| Logic programming, rules engines (Datalog, OPA, CEL) | nothing yet: the deterministic rules are a handful of predicates, and the judgement rules need a model | - |
+| Behaviour-driven | each F requirement gets scenario-named vitest tests ("given a source-cut summary, the story never mentions the source"), traced to its F id | Gherkin tooling (`@amiceli/vitest-cucumber` exists): a second language for one reader |
+| Property-based | the cross-seam invariants (step 4) | - |
+| A build system | the run as a graph of stages whose outputs are keyed by a hash of their inputs (input artifacts, prompt, model, effort), like Make or Nix: reuse only on a matching key | - |
+
+The last row is a gap. Each stage decides reuse by hand, thirteen times, three ways: COHERENCE, REPAIR and
+PREHEADER compare their input; SELECT, WRITE, CLUSTER, RECAP, FULLTEXT, ATTRIBUTE, GNEWS and WEEKLY RECAP reuse
+any stored output; ASSEMBLE and RENDER quarantine on a difference. A run resumed after an upstream
+change can therefore pair a new corpus with an old selection. One keyed reuse in the shell replaces all
+thirteen and makes resume correct by construction.
+
+## Considered and not adopted
+
+- **json-render** (`@json-render/core` 0.23, React peer): a catalog of Zod-typed components that a model
+  fills in. It fits when a model generates UI. Here the models generate content (`SelectionsSchema`), the
+  layout is fixed, the email must be MJML tables, and the site is server-rendered HTML with no React.
+  The shape it teaches, a UI that is a pure render of a typed contract, is the rule in the UI spec above,
+  and needs no library.
+- **oRPC and shadcn:** no client calls a server here (the site renders on the server from the database),
+  and shadcn is a React and Tailwind component set; the design system is our own CSS tokens.
+- **oRPC contracts, schema-dts, ODCS, Anthropic Citations:** see Adopt.
+
 ## Contract inventory (as of 47df6dc0)
 
 | Seam | Input | Output schema | Rules in code | Rules in the prompt only |
@@ -223,6 +254,7 @@ activities, so the workflow's command sequence does not change.
 | 6 | behaviour | Presentation out of data: unescaped text, `truncated` as a field, the marker in render; cuts through `Intl.Segmenter`; NFC at prepare | F4 N6 |
 | 7 | behaviour | prepare writes `corpus.json`; the Python worker adds `by`, `genres`, `infoSources`, `isAccessibleForFree` from schema.org; robots.txt honoured | F6 F9 N9 |
 | 8 | behaviour | Site writes schema.org JSON-LD; conditional feed requests; unsubscribe and disclosure checks; email size as a pre-send check; axe-core on rendered fixtures | F10 N9 N10 N11 N13 |
+| 8b | behaviour (resume only) | One input-keyed reuse in the activity shell replaces the thirteen hand checks; a resume after an upstream change reruns what it must | N4 N5 |
 | 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
 
 Not in scope: the Messages API (N3); Media Topics until steps 1-7 land; changing what SELECT reads beyond
