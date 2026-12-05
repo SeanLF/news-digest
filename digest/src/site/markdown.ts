@@ -67,5 +67,3 @@ export function indexMarkdown(digestName: string, meta: IndexMeta, issues: Issue
 export const markdownLinkTag = (url: string): string => `<link rel="alternate" type="text/markdown" href="${url}">`;
 export const markdownLinkHeader = (url: string): string => `<${url}>; rel="alternate"; type="text/markdown"`;
 export const htmlLinkHeader = (url: string): string => `<${url}>; rel="alternate"; type="text/html"`;
-export const hiddenPointer = (url: string): string =>
-  `<div aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">A Markdown version of this page is available at ${url}.</div>`;

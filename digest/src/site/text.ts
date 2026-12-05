@@ -62,9 +62,3 @@ export function formatDayMonth(date: string): string {
 }
 
 export const thousands = (n: number): string => n.toLocaleString("en-US");
-
-export function brandHtml(name: string): string {
-  const t = name.trim();
-  const i = t.search(/\s\S*$/);
-  return i < 0 ? `<em>${escapeHtml(t)}</em>` : `${escapeHtml(t.slice(0, i))} <em>${escapeHtml(t.slice(i + 1))}</em>`;
-}

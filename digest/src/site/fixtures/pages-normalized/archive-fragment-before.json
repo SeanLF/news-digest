@@ -1,0 +1,309 @@
+{
+ "status": 200,
+ "fragment": [
+  {
+   "tag": "body",
+   "attrs": {}
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-23",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-23"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "295"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "23 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 5"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "5 sources: 2 left, 3 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:40%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:60%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "5 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-22",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-22"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "294"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "22 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 6"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "1 sources: 1 left, 0 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:100%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "1 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-21",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-21"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "293"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "21 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 7"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "2 sources: 1 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "2 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "more-sentinel",
+    "data-next-before": "2026-09-21",
+    "hidden": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,6493 @@
+{
+ "status": 200,
+ "doctype": "html",
+ "head": [
+  {
+   "tag": "head",
+   "attrs": {}
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "charset": "utf-8"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "width=device-width, initial-scale=1",
+    "name": "viewport"
+   }
+  },
+  {
+   "tag": "title",
+   "attrs": {}
+  },
+  {
+   "text": "Digest – Friday, September 18, 2026"
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "light dark",
+    "name": "color-scheme"
+   }
+  },
+  {
+   "tag": "link",
+   "attrs": {
+    "href": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c45a3b'/%3E%3Cline x1='8' y1='10' x2='24' y2='10' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3Cline x1='8' y1='16' x2='20' y2='16' stroke='white' stroke-width='2.5' stroke-linecap='round' opacity='.7'/%3E%3Cline x1='8' y1='22' x2='16' y2='22' stroke='white' stroke-width='2.5' stroke-linecap='round' opacity='.4'/%3E%3C/svg%3E",
+    "rel": "icon",
+    "type": "image/svg+xml"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "News Digest – 2026-09-28",
+    "property": "og:title"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "A day's <news>",
+    "property": "og:description"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "article",
+    "property": "og:type"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "https://digest.example/issues/2026-09-28",
+    "property": "og:url"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "News Digest",
+    "property": "og:site_name"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "A day's <news>",
+    "name": "description"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "https://digest.example/og-image.png",
+    "property": "og:image"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "1200",
+    "property": "og:image:width"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "630",
+    "property": "og:image:height"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "summary_large_image",
+    "name": "twitter:card"
+   }
+  },
+  {
+   "tag": "link",
+   "attrs": {
+    "href": "/issues/2026-09-28.md",
+    "rel": "alternate",
+    "type": "text/markdown"
+   }
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": ":root{--bg:#fafaf8;--ink:#191917;--ink2:#3b3a36;--muted:#6f6d65;--accent:#b1352a;--accent-ink:#8f2a20;--bias-l:#5f7391;--bias-c:#928f86;--bias-r:#b0604e;--serif:\"Source Serif 4\", Georgia, \"Times New Roman\", serif;--sans:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif;--mono:ui-monospace, \"SF Mono\", Menlo, Monaco, monospace;--ease:cubic-bezier(.2,.8,.2,1);--dur-1:.15s;--dur-2:.2s;--dur-3:.3s;--stagger:80ms;--paper:var(--bg);--panel:#fff;--panel-2:#f4f3ee;--line:#1919171f;--line-strong:#19191738;--wash:#19191709;--accent-wash:#b1352a0f;--ok:#2f9b5e;--ok-ink:#1f7a47;--warn:#a8760c;--warn-ink:#8a5f00;--r-input:6px;--r-card:8px;--hair:#dddcd4}@media (prefers-color-scheme:dark){:root{--bg:#16150f;--ink:#eceae1;--ink2:#cbc9bd;--muted:#9d9a8e;--accent:#e2675b;--accent-ink:#ec7d72;--bias-l:#8194b3;--bias-c:#a5a196;--bias-r:#cf7a68;--panel:#1f1e16;--panel-2:#1a1912;--line:#eceae121;--line-strong:#eceae13d;--wash:#eceae10d;--accent-wash:#e2675b17;--ok:#46c184;--ok-ink:#46c184;--warn:#d9b34d;--warn-ink:#d9b34d;--hair:#2d2b22}}:root[data-theme=dark]{--bg:#16150f;--ink:#eceae1;--ink2:#cbc9bd;--muted:#9d9a8e;--accent:#e2675b;--accent-ink:#ec7d72;--bias-l:#8194b3;--bias-c:#a5a196;--bias-r:#cf7a68;--panel:#1f1e16;--panel-2:#1a1912;--line:#eceae121;--line-strong:#eceae13d;--wash:#eceae10d;--accent-wash:#e2675b17;--ok:#46c184;--ok-ink:#46c184;--warn:#d9b34d;--warn-ink:#d9b34d;--hair:#2d2b22}:root[data-theme=light]{--bg:#fafaf8;--ink:#191917;--ink2:#3b3a36;--muted:#6f6d65;--accent:#b1352a;--accent-ink:#8f2a20;--bias-l:#5f7391;--bias-c:#928f86;--bias-r:#b0604e;--panel:#fff;--panel-2:#f4f3ee;--line:#1919171f;--line-strong:#19191738;--wash:#19191709;--accent-wash:#b1352a0f;--ok:#2f9b5e;--ok-ink:#1f7a47;--warn:#a8760c;--warn-ink:#8a5f00;--hair:#dddcd4}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;margin:0;font-size:18px;line-height:1.6}.paper{max-width:660px;margin:0 auto;padding:48px 28px 96px}a{color:var(--accent-ink);text-underline-offset:2px;text-decoration:underline;text-decoration-thickness:.6px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.masthead{border-collapse:collapse;border-bottom:2px solid var(--ink);width:100%;margin:0}.mh-brand{text-align:left;vertical-align:bottom;padding:0 12px 10px 0}.mh-issue{text-align:right;vertical-align:bottom;white-space:nowrap;font-family:var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:0 0 10px;font-size:12px;line-height:1.55}.brand{font-family:var(--serif);letter-spacing:-.01em;margin:0;font-size:27px;font-weight:600;line-height:1}.brand b{color:var(--accent-ink);font-weight:600}.mh-dateline{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 0 40px;font-size:12px}.mh-dateline .tick{color:var(--accent);font-size:12px}.mh-dateline .sep{color:var(--hair);padding:0 6px}.notice{font-family:var(--sans);color:var(--ink2);border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);margin:0 0 40px;padding:12px 0;font-size:13px;line-height:1.6}.notice .tag{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap;margin-right:8px;font-size:12px;font-weight:600}.section{align-items:center;gap:12px;margin:0 0 24px;display:flex}.section .num{font-family:var(--mono);color:var(--accent-ink);letter-spacing:.08em;font-size:12px;font-weight:600}.section .name{font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0;font-size:12px;font-weight:700}.section .rule{background:var(--ink);flex:1;height:1px}article{border-top:1px solid var(--hair);margin-top:32px;padding-top:24px}article.first{border-top:0;margin-top:0;padding-top:0}.eyebrow{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-size:12px}.eyebrow .loc{color:var(--accent-ink);font-weight:600}.eyebrow a{color:inherit;margin:-4px 0;padding:4px 0;text-decoration:none;display:inline-block}.eyebrow a:hover{text-decoration:underline}.head{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;font-size:25px;font-weight:600;line-height:1.24}.lede{color:var(--ink);text-wrap:pretty;hanging-punctuation:first last;margin:0 0 4px}p{color:var(--ink2);text-wrap:pretty;hanging-punctuation:first last;margin:12px 0}.why{border-left:2px solid var(--accent);margin:16px 0;padding-left:16px}.why .lbl{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:4px;font-size:12px;font-weight:600;display:block}.why p{color:var(--ink2);margin:0}.varies{margin:16px 0}.varies .lbl{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px;font-size:12px;font-weight:600;display:block}.varies p{color:var(--ink2);margin:8px 0}.varies b{color:var(--ink);font-weight:600}.brief{border-top:1px solid var(--hair);margin-top:16px;padding-top:16px}.section+.brief{border-top:0;margin-top:0;padding-top:0}.brief h3{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance;margin:0 0 4px;font-size:20px;font-weight:600;line-height:1.3}.brief p.summary{color:var(--ink2);margin:0}.brief .eyebrow{margin-bottom:4px}footer{border-top:1px solid var(--hair);font-family:var(--sans);color:var(--muted);margin-top:56px;padding-top:16px;font-size:12px;line-height:1.7}footer a{color:var(--accent-ink)}footer nav{margin-bottom:8px}footer nav a{padding:4px 0;display:inline-block}.footer-meta{color:var(--muted);margin:0;font-size:13px}.not-covered{color:var(--muted);margin:0 0 8px;font-size:13px}.generated-at{color:var(--muted);margin:8px 0 0;font-size:13px}.head,.brief h3{position:relative}.anchor:before{content:\"#\"}.anchor{box-sizing:border-box;opacity:0;width:1.5em;font-family:var(--mono);color:var(--muted);transition:opacity var(--dur-1) var(--ease),color var(--dur-1) var(--ease);padding-right:.5em;font-weight:400;text-decoration:none;position:absolute;top:.12em;left:-1.5em}.head:hover .anchor,.brief h3:hover .anchor{opacity:1;color:var(--accent-ink)}.anchor:focus-visible{opacity:1;color:var(--accent-ink)}@media (max-width:759px){.anchor{display:none}}.section-gap{margin-top:48px}@media (prefers-reduced-motion:reduce){.anchor{transition:none}}.spread{flex-wrap:wrap;align-items:center;gap:8px;line-height:1;display:flex}.biasbar{border-radius:3px;flex:none;gap:2px;width:150px;height:4px;display:flex;overflow:hidden}.biasbar .seg{min-width:2px;height:100%}.biasbar .l{background:var(--bias-l)}.biasbar .c{background:var(--bias-c)}.biasbar .r{background:var(--bias-r)}.biasbar .u{background:repeating-linear-gradient(135deg,var(--bias-c) 0 2px,transparent 2px 4px)}.vh{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.spread-label{font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-size:12px}.spread-label .n{color:var(--ink2)}.srcbox{margin:16px 0 0}@supports selector(::details-content){.srcbox{interpolate-size:allow-keywords}.srcbox::details-content{block-size:0;transition:block-size var(--dur-3) var(--ease),content-visibility var(--dur-3) var(--ease) allow-discrete;overflow:clip}.srcbox[open]::details-content{block-size:auto}}@media (prefers-reduced-motion:reduce){.srcbox::details-content{transition:none}}.srcbox>summary.spread{cursor:pointer;padding:8px 0;list-style:none}.srcbox>summary.spread::-webkit-details-marker{display:none}.srcbox>summary.spread:after{content:\"▸ see sources\";font-family:var(--sans);color:var(--accent-ink);white-space:nowrap;font-size:13px}.srcbox[open]>summary.spread:after{content:\"▾ hide sources\";color:var(--muted);font-weight:400}.src-groups{font-family:var(--sans);margin-top:-4px}.src-grp{margin-top:20px;padding-left:16px;position:relative}.src-grp:before{content:\"\";background:var(--bias-c);transform-origin:top;border-radius:2px;width:3px;position:absolute;top:4px;bottom:8px;left:0}.src-grp.l:before{background:var(--bias-l)}.src-grp.r:before{background:var(--bias-r)}.src-grp.u:before{background:repeating-linear-gradient(135deg,var(--bias-c) 0 2px,transparent 2px 4px)}.srcbox[open] .src-grp:before{animation:rail-grow var(--dur-3) var(--ease) both}.srcbox[open] .src-grp:nth-child(2):before{animation-delay:var(--stagger)}.srcbox[open] .src-grp:nth-child(n+3):before{animation-delay:calc(var(--stagger) * 2)}@keyframes rail-grow{0%{transform:scaleY(0)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.srcbox[open] .src-grp:before{animation:none}}.src-gh{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-size:12px}.src-list{margin:0;padding:0;list-style:none}.src-list>li{flex-direction:column;padding:8px 0;display:flex}.src-list .nm{order:0}.src-list .arts{order:1}.src-list .bk{order:2}.src-list .nm{color:var(--ink);font-size:14px;font-weight:600;line-height:1.4;display:block}.src-list .via{color:var(--muted);font-weight:400}.src-list .bk{color:var(--muted);margin:4px 0 0;font-size:14px;line-height:1.5;display:block}.src-list .bk-k{font-weight:600}.src-list .carrier{padding:0 0 8px 16px}.src-list .carrier .nm{color:var(--ink2);font-weight:600}.src-list .rp{color:var(--muted);font-weight:400}.src-list .arts{margin:4px 0 0;padding:0;font-size:14px;line-height:1.5;list-style:none}.src-list .arts a{color:var(--accent-ink);display:inline-block}.src-list .arts a:after,.src-list a.out:after{content:\" ↗\" / \"\"}.src-list a.out{color:var(--accent-ink);font-weight:400}@media (max-width:400px){.paper{padding:36px 20px 72px}.brand{white-space:nowrap;font-size:23px}.mh-dateline .sep:last-of-type{height:0;padding:0;display:block;overflow:hidden}.head{font-size:22px}body{font-size:17px}}@media (min-width:760px){.paper{max-width:800px;padding:56px 40px 96px}article,.brief{max-width:680px}body{font-size:20px}.brand{font-size:30px}.head{font-size:29px}.lede{font-size:20px}.brief h3{font-size:22px}}"
+  },
+  {
+   "tag": "script",
+   "attrs": {}
+  },
+  {
+   "text": "if(location.hostname.indexOf(\"translate.goog\")>-1)document.documentElement.className+=\" via-proxy\";"
+  },
+  {
+   "tag": "script",
+   "attrs": {}
+  },
+  {
+   "text": "(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();"
+  },
+  {
+   "tag": "script",
+   "attrs": {
+    "type": "application/ld+json"
+   }
+  },
+  {
+   "text": "{\"@context\":\"https://schema.org\",\"@type\":\"NewsArticle\",\"headline\":\"News Digest – 2026-09-28\",\"description\":\"A day's \\u003cnews>\",\"inLanguage\":\"en\",\"digitalSourceType\":\"https://schema.org/TrainedAlgorithmicMediaDigitalSource\",\"url\":\"https://digest.example/issues/2026-09-28\",\"isAccessibleForFree\":true,\"publisher\":{\"@type\":\"NewsMediaOrganization\",\"name\":\"News Digest\",\"url\":\"https://digest.example\",\"publishingPrinciples\":\"https://digest.example/sources\"}}"
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": "/* pull the paper's top padding in now that a utility bar sits above the masthead */ .paper{padding-top:28px;} /* top utility bar */ .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px;} .topnav{font-family:var(--sans);font-size:13px;line-height:normal;display:flex;align-items:center;flex-wrap:nowrap;} .topnav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:24px;} .topnav a:hover{color:var(--accent-ink);} .topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .topnav .sep{color:var(--hair);padding:0 10px;} .topright{display:flex;align-items:center;gap:12px;} /* translate pill -- a quiet accent-outlined chip (matches the chrome surfaces' `.pill`) */ .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12px; color:var(--accent-ink);text-decoration:none;line-height:normal; border:1px solid var(--accent);border-radius:999px;padding:5px 12px; transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);} .pill .g{font-family:var(--serif);} .pill:hover{background:color-mix(in srgb,var(--accent) 12%,var(--bg));} .pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} /* theme toggle -- shared TOGGLE_BTN markup: two stacked glyphs crossfade on hover (current -> next-state), a visual echo of its \"Switch to {next}\" title. */ .toggle{font-family:var(--sans);font-size:12px;color:var(--muted);background:none; border:1px solid var(--hair);border-radius:6px;padding:6px 10px;cursor:pointer;line-height:normal; display:inline-flex;align-items:center;gap:6px;min-height:24px;} .toggle:hover{color:var(--accent-ink);border-color:var(--accent);} .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .tglyphs{position:relative;display:inline-flex;flex:none;width:1em;height:1em;font-size:13px;line-height:1;} .tglyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1; transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease);} .tg-next{opacity:0;transform:translateY(35%);} .toggle:hover .tg-cur{opacity:0;transform:translateY(-35%);} .toggle:hover .tg-next{opacity:1;transform:translateY(0);} /* Hide the pill once the reader is on Google's translate.goog proxy -- redundant there (Google's own language bar is the backstop). Two signals: Google's own translated-* class on <html>, and the via-proxy hostname flag (head script). */ html.translated-ltr .pill, html.translated-rtl .pill, .via-proxy .pill { display: none; } /* Feedback invitation -- its own line, clearly clickable, so it doesn't read as just another footer link. */ .footer-feedback { margin: 12px 0 4px; color: var(--muted); } .footer-feedback a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } @media (max-width:420px){.tword{display:none;}.toggle{padding:6px 9px;}} article{scroll-margin-top:28px;} .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:5;display:none;} @media (min-width:1040px){.rail{display:block;}} @media print{.rail{display:none !important;}} .rail ol{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:flex-end;} .rail li{--m:1;} .rail li.gap{height:10px;} .rail a{position:relative;display:block;width:44px;height:13px;outline:none;text-decoration:none;} .rail a::after{content:\"\";position:absolute;right:2px;top:5.5px;height:2px;border-radius:2px;width:calc(var(--w,12px) * var(--m)); background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width var(--dur-2) var(--ease),background var(--dur-2) var(--ease);} .rail .mk a{--w:18px;} .rail a[aria-current]{--w:28px;} .rail a[aria-current]::after{background:var(--ink);} .rail li:hover{--m:1.9;} .rail li:has(+ li:hover),.rail li:hover + li{--m:1.4;} .rail li:has(+ li + li:hover),.rail li:hover + li + li{--m:1.15;} .rail li:hover a::after,.rail a:focus-visible::after{background:var(--accent);} .rail a:focus-visible{--m:1.9;} .rail-tip{position:absolute;right:54px;top:50%;width:max-content;max-width:300px;padding:8px 12px 9px;border-radius:9px; background:color-mix(in srgb,var(--bg),var(--ink) 3%);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 10px 28px -10px rgba(0,0,0,.3); font-family:var(--serif);font-size:14px;line-height:1.32;text-wrap:balance;opacity:0;transform:translate(6px,-50%) scale(.98);transform-origin:right center; pointer-events:none;transition:opacity var(--dur-1) var(--ease),transform var(--dur-2) var(--ease);} .rail li:hover .rail-tip,.rail a:focus-visible .rail-tip{opacity:1;transform:translate(0,-50%);transition-delay:var(--stagger);} @media (prefers-reduced-motion:reduce){.rail a::after,.rail-tip{transition:none;}}"
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": "@font-face{font-family:\"Source Serif 4\";font-style:normal;font-weight:380 640;font-display:swap;src:url(\"/assets/fonts/source-serif-4.ea1c5b2a.woff2\") format(\"woff2\");} .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 1000; padding: 0.75rem 1.5rem; background: var(--bg, #fafaf8); color: var(--ruby, #c45a3b); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif; font-size: 14px; text-decoration: none; border: 2px solid var(--ruby, #c45a3b); border-radius: 4px; } .skip-link:focus-visible { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; overflow: visible; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } html { scroll-behavior: auto; } }"
+  }
+ ],
+ "body": [
+  {
+   "tag": "body",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "class": "skip-link",
+    "href": "#main"
+   }
+  },
+  {
+   "text": "Skip to content"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "aria-hidden": "true",
+    "style": "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"
+   }
+  },
+  {
+   "text": "A Markdown version of this page is available at https://digest.example/issues/2026-09-28.md."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "paper"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "topbar"
+   }
+  },
+  {
+   "tag": "nav",
+   "attrs": {
+    "aria-label": "Site navigation",
+    "class": "topnav"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/"
+   }
+  },
+  {
+   "text": "← Archive"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "sep"
+   }
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/sources"
+   }
+  },
+  {
+   "text": "Sources"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "sep"
+   }
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/threads"
+   }
+  },
+  {
+   "text": "Threads"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "sep"
+   }
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/stats"
+   }
+  },
+  {
+   "text": "Stats"
+  },
+  {
+   "tag": "nav",
+   "attrs": {
+    "aria-label": "Reader tools",
+    "class": "topright"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "class": "pill",
+    "href": "/issues/2026-09-28/translate"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "g"
+   }
+  },
+  {
+   "text": "文A"
+  },
+  {
+   "text": "Translate"
+  },
+  {
+   "tag": "button",
+   "attrs": {
+    "aria-label": "Theme",
+    "class": "toggle",
+    "id": "themeBtn",
+    "type": "button"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "tglyphs"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tglyph tg-cur"
+   }
+  },
+  {
+   "text": "◐"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tglyph tg-next"
+   }
+  },
+  {
+   "text": "☀"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tword"
+   }
+  },
+  {
+   "text": "System"
+  },
+  {
+   "tag": "header",
+   "attrs": {}
+  },
+  {
+   "tag": "table",
+   "attrs": {
+    "cellpadding": "0",
+    "cellspacing": "0",
+    "class": "masthead",
+    "role": "presentation",
+    "width": "100%"
+   }
+  },
+  {
+   "tag": "tbody",
+   "attrs": {}
+  },
+  {
+   "tag": "tr",
+   "attrs": {}
+  },
+  {
+   "tag": "td",
+   "attrs": {
+    "class": "mh-brand"
+   }
+  },
+  {
+   "tag": "h1",
+   "attrs": {
+    "class": "brand"
+   }
+  },
+  {
+   "text": "Sean's Daily"
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Digest"
+  },
+  {
+   "tag": "td",
+   "attrs": {
+    "class": "mh-issue"
+   }
+  },
+  {
+   "text": "No. 277"
+  },
+  {
+   "tag": "br",
+   "attrs": {}
+  },
+  {
+   "text": "Filed 10:42 UTC"
+  },
+  {
+   "tag": "tr",
+   "attrs": {}
+  },
+  {
+   "tag": "td",
+   "attrs": {
+    "class": "mh-dateline",
+    "colspan": "2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "tick"
+   }
+  },
+  {
+   "text": "■"
+  },
+  {
+   "text": " "
+  },
+  {
+   "tag": "time",
+   "attrs": {
+    "datetime": "2026-09-18"
+   }
+  },
+  {
+   "text": "Friday, September 18, 2026"
+  },
+  {
+   "text": " "
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "sep"
+   }
+  },
+  {
+   "text": "/"
+  },
+  {
+   "text": "9 min read"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "sep"
+   }
+  },
+  {
+   "text": "/"
+  },
+  {
+   "text": "5 must-know · 11 should-know"
+  },
+  {
+   "tag": "main",
+   "attrs": {
+    "id": "main"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "notice"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tag"
+   }
+  },
+  {
+   "text": "AI-written"
+  },
+  {
+   "text": "Written by Claude, an assistant that can make mistakes - verify anything important against the linked sources. Political leanings from"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example/sources"
+   }
+  },
+  {
+   "text": "independent media assessors"
+  },
+  {
+   "text": "."
+  },
+  {
+   "tag": "section",
+   "attrs": {
+    "aria-labelledby": "s-mk"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "section"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "num"
+   }
+  },
+  {
+   "text": "01"
+  },
+  {
+   "tag": "h2",
+   "attrs": {
+    "class": "name",
+    "id": "s-mk"
+   }
+  },
+  {
+   "text": "Must Know"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "rule"
+   }
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "first",
+    "id": "tech-rout-spreads-to-asia-and-europe-after-s-p-500-falls-4-4"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {
+    "class": "head"
+   }
+  },
+  {
+   "text": "Tech rout spreads to Asia and Europe after S&P 500 falls 4.4% on fears of US AI curbs"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Tech rout spreads to Asia and Europe after S&P 500",
+    "class": "anchor",
+    "href": "#tech-rout-spreads-to-asia-and-europe-after-s-p-500-falls-4-4"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 5 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1255"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 5 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "lede"
+   }
+  },
+  {
+   "text": "The S&P 500 fell 4.4% in its worst day since April 2025 as AI stocks sold off over worries about possible moratoriums on data centres after the Democratic midterm sweep. The Nasdaq posted its biggest daily drop in 19 months on fears of AI regulations, with investors wiping $2.5 trillion off the index, according to Reuters. The Nasdaq slid about 4% into correction territory, and Reuters reported it was set to confirm the correction as AI spending worries mounted."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "why"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Why it matters"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "The sell-off ties the AI trade to US politics: markets are pricing a Democratic Congress that could slow data centre building, the spending that had been propping up tech valuations."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "varies"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "How reporting varies"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Financial Times:"
+  },
+  {
+   "text": "Reports that Donald Trump blamed voters for the tech rout, while futures suggested markets would stabilise at the US open."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "5 reports · 5 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 2 left · 3 center"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "CBC News"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.cbc.ca/news/business/ai-stocks-markets-9.7411079?cmp=rss"
+   }
+  },
+  {
+   "text": "AI stock sell-off sends the S&P 500 down 4.4% in worst day since April 2025"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al Jazeera"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.aljazeera.com/video/newsfeed/2026/11/6/global-tech-stocks-plunge-over-fears-of-ai-curbs-in-us?traffic_source=rss"
+   }
+  },
+  {
+   "text": "Global tech stocks plunge over fears of AI curbs in US"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Financial Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.ft.com/content/b77ebe43-a017-4e63-af84-5bdec8f47648?syn-25a6b1a6=1"
+   }
+  },
+  {
+   "text": "Japanese stocks post biggest one-day fall since ‘liberation day’ chaos"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.ft.com/content/642b32dc-e3a1-4df8-ae91-5c84bdeb89e0"
+   }
+  },
+  {
+   "text": "Wall Street AI sell-off spreads to Asia and Europe"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/legal/transactional/ai-data-center-stocks-slip-democratic-sweep-clouds-expansion-plans-2026-11-05/"
+   }
+  },
+  {
+   "text": "Investors wipe $2.5 trillion off Nasdaq as blue tsunami prompts AI fears"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/business/sp-500-futures-steady-after-midterm-rally-nasdaq-lags-chip-weakness-2026-11-05/"
+   }
+  },
+  {
+   "text": "Nasdaq posts biggest daily drop in 19 months on fears of AI regulations"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/asia-pacific/dollar-holds-yen-gains-equity-rout-saps-risk-appetite-ahead-payrolls-2026-11-06/"
+   }
+  },
+  {
+   "text": "Dollar climbs on haven bid as AI rout grips Asian markets"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "France 24"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.france24.com/en/americas/20261106-live-european-stocks-plunge-after-us-midterm-election-results-shock-markets"
+   }
+  },
+  {
+   "text": "Live: European stocks plunge after US midterm election results shock markets"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.france24.com/en/technology/20261106-tech-stocks-plunge-us-midterm-ai-rules"
+   }
+  },
+  {
+   "text": "Tech stocks plunge as US midterm results fuel fears of tighter AI rules"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "id": "iran-says-it-sent-us-a-nuclear-proposal-via-qatar-but-ties-t"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {
+    "class": "head"
+   }
+  },
+  {
+   "text": "Iran says it sent US a nuclear proposal via Qatar, but ties talks to seven demands as tankers are hit in Hormuz"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Iran says it sent US a nuclear proposal via Qatar,",
+    "class": "anchor",
+    "href": "#iran-says-it-sent-us-a-nuclear-proposal-via-qatar-but-ties-t"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 7 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1226"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 7 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "lede"
+   }
+  },
+  {
+   "text": "Iran has sent the United States a nuclear proposal via Qatar, but a senior Iranian official says it will be discussed only after Washington meets Tehran's seven demands. Tehran has also demanded the lifting of U.S. sanctions, the release of frozen assets and war reparations, according to reporting on its nuclear proposal. Iran reported three more tankers damaged in the Strait of Hormuz on Thursday, and Reuters says shipping will remain in peril while the Gulf war is unresolved."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "why"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Why it matters"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "Iran is offering a nuclear channel while keeping Hormuz shut and attacking shipping, so it holds its main leverage over oil prices even as talks move. Washington has said nuclear issues must be part of any first round, so the two sides disagree on the order of talks."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "varies"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "How reporting varies"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "NYT World:"
+  },
+  {
+   "text": "Says Iran's willingness to re-engage on the nuclear issue suggests Qatar-led efforts to avert full-blown war have had some success."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "5 reports · 6 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 3 left · 2 center"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Haaretz Middle East"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.haaretz.com/middle-east-news/iran/2026-11-06/ty-article/iran-sent-nuclear-proposal-to-u-s-via-qatar-senior-iranian-official-says/000001a1-ae09-dd7a-a3ed-ef4969d10000"
+   }
+  },
+  {
+   "text": "Iran sent nuclear proposal to U.S. via Qatar, senior Iranian official says"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NYT World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/05/world/middleeast/peace-talks-iran-united-states-qatar-nuclear-program.html"
+   }
+  },
+  {
+   "text": "Iran is Reviewing ‘Concrete Proposals’ on Nuclear Program, Officials Say"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al Jazeera"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.aljazeera.com/news/2026/11/6/why-is-iran-exempting-india-china-qatar-iraq-from-hormuz-restrictions?traffic_source=rss"
+   }
+  },
+  {
+   "text": "Why is Iran exempting India, China, Qatar, Iraq from Hormuz restrictions?"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/middle-east/iran-sent-nuclear-proposal-us-via-qatar-senior-iranian-official-tells-reuters-2026-11-05/"
+   }
+  },
+  {
+   "text": "Iran sent nuclear proposal to the US via Qatar, senior Iranian official tells Reuters"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/middle-east/tankers-hit-hormuz-iran-keeps-up-pressure-after-us-vote-2026-11-05/"
+   }
+  },
+  {
+   "text": "Tankers hit in Hormuz as Iran keeps up pressure after US vote"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "carrier"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rp"
+   }
+  },
+  {
+   "text": "Republished by"
+  },
+  {
+   "text": "Al-Monitor"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.al-monitor.com/originals/2026/11/iran-sent-nuclear-proposal-us-qatar-senior-iranian-official-tells-reuters"
+   }
+  },
+  {
+   "text": "Iran sent nuclear proposal to the US via Qatar, senior Iranian official tells Reuters"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.al-monitor.com/originals/2026/11/tankers-hit-hormuz-iran-keeps-pressure-after-us-vote"
+   }
+  },
+  {
+   "text": "Tankers hit in Hormuz as Iran keeps up pressure after US vote"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Financial Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.ft.com/content/d89a6369-7572-42e4-b3eb-413b462c587d?syn-25a6b1a6=1"
+   }
+  },
+  {
+   "text": "Qatar’s emir urges Trump to pursue Iran talks as mediators seek deal to end war"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "id": "eisenkot-wins-67-knesset-endorsements-over-netanyahu-herzog"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {
+    "class": "head"
+   }
+  },
+  {
+   "text": "Eisenkot wins 67 Knesset endorsements over Netanyahu; Herzog to name coalition-builder Sunday"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Eisenkot wins 67 Knesset endorsements over Netanya",
+    "class": "anchor",
+    "href": "#eisenkot-wins-67-knesset-endorsements-over-netanyahu-herzog"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 12 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1186"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 12 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "lede"
+   }
+  },
+  {
+   "text": "President Isaac Herzog will announce on Sunday, November 8, whom he will task with trying to form the next government. 67 Knesset members back opposition leader Gadi Eisenkot's candidacy, a majority of lawmakers endorsing him over Netanyahu for the mandate to form a government. The Arab-majority parties have backed Eisenkot's bid to form the government, which gives him an edge over Netanyahu for the premiership."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "why"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Why it matters"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "Eisenkot's lead rests on Arab-party recommendations, the same votes Netanyahu and his allies have attacked with fraud allegations that election officials say could not have changed the result, so any coalition Eisenkot builds will be contested on legitimacy as well as numbers."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "varies"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "How reporting varies"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "NYT World:"
+  },
+  {
+   "text": "Netanyahu and allies allege Arab voters stole the election; election officials say any foul play under investigation could not have affected the result."
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Globe and Mail:"
+  },
+  {
+   "text": "Stresses that neither Netanyahu nor Eisenkot has a clear path to a parliamentary majority, despite Eisenkot's lead in recommendations."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:4"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "6 reports · 6 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 4 left · 1 center · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al-Monitor"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.al-monitor.com/originals/2026/11/arab-parties-backing-gives-eisenkot-edge-over-netanyahu-pm-what-know"
+   }
+  },
+  {
+   "text": "Arab parties' backing gives Eisenkot edge over Netanyahu for PM: What to know"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "The Guardian"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theguardian.com/world/2026/nov/05/herzog-netanyahu-eisenkot-israel-election-decision"
+   }
+  },
+  {
+   "text": "Israel’s Herzog yet to decide on who should form government as Eisenkot secures significant backing"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NYT World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/05/world/middleeast/israel-election-netanyahu-trump.html"
+   }
+  },
+  {
+   "text": "Netanyahu Alleges Election Fraud in Connection With Arab Turnout"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al Jazeera"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.aljazeera.com/news/2026/11/6/israels-herzog-to-name-a-candidate-to-form-government-on-sunday?traffic_source=rss"
+   }
+  },
+  {
+   "text": "Israel’s President Herzog to name candidate to form government on Sunday"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "France 24"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.france24.com/en/video/20261106-netanyahu-rival-eisenkot-secures-broad-backing-in-bid-to-form-government"
+   }
+  },
+  {
+   "text": "Netanyahu rival Eisenkot secures broad backing in bid to form government"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Globe and Mail"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theglobeandmail.com/world/article-israel-election-netanyahu-eisenkot-leadership-battle/"
+   }
+  },
+  {
+   "text": "Israeli president Herzog pledges to pick candidate to form government on Sunday"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "id": "trump-predicts-big-russia-deal-covering-all-of-europe-after"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {
+    "class": "head"
+   }
+  },
+  {
+   "text": "Trump predicts 'big' Russia deal covering 'all of Europe' after meeting Putin envoy Dmitriev"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Trump predicts 'big' Russia deal covering 'all of ",
+    "class": "anchor",
+    "href": "#trump-predicts-big-russia-deal-covering-all-of-europe-after"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 2 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1297"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 2 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "lede"
+   }
+  },
+  {
+   "text": "After meeting Putin's envoy Kirill Dmitriev at the White House, Trump predicted an imminent deal with Russia covering Ukraine and \"all of Europe.\" Melania Trump hosted Russian and Ukrainian officials at a White House event marking the Oleshky local ceasefire, which ran from Oct. 27 to Nov. 1 and was described as the most significant truce since the war began. The Kremlin said Friday that Europe is struggling to decide who would represent it in any future Ukraine security talks."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "why"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Why it matters"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "A deal Trump describes as covering all of Europe is being shaped in talks where, by the Kremlin's own account, Europeans have not settled who represents them, so terms could be set before they have a voice."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "varies"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "How reporting varies"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Der Spiegel:"
+  },
+  {
+   "text": "Notes Trump recently wanted Russian help to import diesel, and says his turn to a political deal likely alarms Europeans."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "6 reports · 6 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 2 left · 2 center · 2 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "SCMP World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.scmp.com/news/world/united-states-canada/article/3373459/melania-trump-hosts-ukraine-russia-officials-calls-more-enduring-truce"
+   }
+  },
+  {
+   "text": "Trump touts ‘big, beautiful’ deal after meeting Putin’s envoy at White House"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Der Spiegel"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.spiegel.de/ausland/donald-trump-us-praesident-stellt-nach-treffen-mit-kremlberater-abkommen-fuer-ganz-europa-in-aussicht-a-b44601ad-c7f8-4909-8e21-ba38cf8829a7#ref=rss"
+   }
+  },
+  {
+   "text": "Donald Trump: US-Präsident stellt nach Treffen mit Kremlberater Abkommen für »ganz Europa« in Aussicht"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/trump-says-he-met-putin-envoy-dmitriev-2026-11-05/"
+   }
+  },
+  {
+   "text": "Trump says he met Putin envoy Dmitriev"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "BBC World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.bbc.co.uk/news/articles/c9p8g085mz07o?at_medium=RSS&at_campaign=rss"
+   }
+  },
+  {
+   "text": "Melania Trump calls for lasting Ukraine truce as she hosts Russian and Ukrainian officials"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Straits Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/united-states/trump-says-he-met-putin-envoy-dmitriev"
+   }
+  },
+  {
+   "text": "Trump says he met Putin envoy, sees Ukraine deal soon"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/europe/kremlin-accuses-europe-of-struggling-to-decide-who-will-speak-for-it-at-future-ukraine-security"
+   }
+  },
+  {
+   "text": "Kremlin accuses Europe of struggling to decide who will speak for it at future Ukraine security talks"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Globe and Mail"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theglobeandmail.com/world/article-melania-trump-putin-envoy-oleshky-ceasefire/"
+   }
+  },
+  {
+   "text": "Melania Trump joins Russia, Ukraine officials at White House event to mark Oleshky ceasefire"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "id": "democrats-plan-trump-probes-and-eye-2028-as-trump-keeps-cont"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {
+    "class": "head"
+   }
+  },
+  {
+   "text": "Democrats plan Trump probes and eye 2028 as Trump keeps control of foreign policy"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Democrats plan Trump probes and eye 2028 as Trump ",
+    "class": "anchor",
+    "href": "#democrats-plan-trump-probes-and-eye-2028-as-trump-keeps-cont"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 2 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1306"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 2 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "lede"
+   }
+  },
+  {
+   "text": "Democrats seized control of both the House of Representatives and the Senate in the November 3 midterm elections. Democrats had won more than 250 House seats as of the latest count, and some races were still not called. Hakeem Jeffries is tipped to become House Speaker and has said Congress will rein in an executive branch he described as out of control."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "why"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Why it matters"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "Congress can now probe and block domestic policy, but the foreign-policy powers that matter most to Ukraine, Iran and NATO stay with a weakened president who may respond with new excesses, as the Guardian editorial warns."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "varies"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "How reporting varies"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "NYT World:"
+  },
+  {
+   "text": "Europeans feel private relief but show no official glee, because Ukraine, Iran and NATO still depend on Trump."
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "The Guardian:"
+  },
+  {
+   "text": "Voters have given Democrats new powers to constrain Trump, but the defeat could push him to new excesses."
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Reuters:"
+  },
+  {
+   "text": "The Republican losses leave Trump diminished at home, yet he still holds the levers of foreign policy."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "7 reports · 7 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 3 left · 2 center · 2 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "The Guardian"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theguardian.com/us-news/live/2026/nov/06/us-midterm-elections-2026-democrats-blue-wave-congress-latest-news-updates"
+   }
+  },
+  {
+   "text": "US midterm elections 2026 live: Democrats exceed 250 House seats as blue wave sweeping Congress grows"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theguardian.com/commentisfree/2026/nov/05/the-guardian-view-on-the-midterms-and-foreign-policy-american-voters-spoke-and-now-the-world-waits-anxiously"
+   }
+  },
+  {
+   "text": "The Guardian view on the midterms and foreign policy: American voters spoke, and now the world waits anxiously | Editorial"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NYT World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/06/world/europe/europe-trump-midterms.html"
+   }
+  },
+  {
+   "text": "Europe Still Sees Trump As Powerful, Especially in Foreign Policy"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/06/world/europe/russia-ukraine-trump-midterms.html"
+   }
+  },
+  {
+   "text": "Guarded Optimism, and Some Jokes, in Ukraine Over Trump’s Midterm Wipeout"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "SCMP China"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.scmp.com/news/china/diplomacy/article/3373425/facing-two-years-lame-duck-what-can-trump-do-stay-control"
+   }
+  },
+  {
+   "text": "Facing 2 years as a lame duck, what can Trump do to stay in control?"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "carrier"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al-Monitor"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.al-monitor.com/originals/2026/11/analysis-midterms-upended-congress-trump-still-commands-foreign-policy"
+   }
+  },
+  {
+   "text": "Analysis-Midterms upended Congress but Trump still commands foreign policy"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "France 24"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.france24.com/en/video/20261105-us-midterms-donald-trump-s-wings-have-been-more-than-clipped"
+   }
+  },
+  {
+   "text": "US midterms: 'Donald Trump's wings have been more than clipped'"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Globe and Mail"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theglobeandmail.com/world/us-politics/article-democrats-probes-into-trump-corruption/"
+   }
+  },
+  {
+   "text": "‘Lawyer up’: Democrats vow major probes into Trump and corruption in his administration"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theglobeandmail.com/world/us-politics/article-democrats-2028-presidential-race-us-midterm-elections/"
+   }
+  },
+  {
+   "text": "Democrats plunge into wide-open 2028 presidential race after resounding midterm sweep"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Clarín"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.clarin.com/mundo/panorama-internacional-derrota-donald-trump-hora-venganza_0_iZTCb0s6zk.html"
+   }
+  },
+  {
+   "text": "Panorama Internacional: La derrota de Donald Trump y la hora de la venganza"
+  },
+  {
+   "tag": "section",
+   "attrs": {
+    "aria-labelledby": "s-sk",
+    "class": "section-gap"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "section"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "num"
+   }
+  },
+  {
+   "text": "02"
+  },
+  {
+   "tag": "h2",
+   "attrs": {
+    "class": "name",
+    "id": "s-sk"
+   }
+  },
+  {
+   "text": "Should Know"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "rule"
+   }
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "bank-of-england-raises-rates-for-first-time-since-2023-and-s"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Bank of England raises rates for first time since 2023 and says more may come"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Bank of England raises rates for first time since ",
+    "class": "anchor",
+    "href": "#bank-of-england-raises-rates-for-first-time-since-2023-and-s"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 3 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1294"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 3 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "The Bank of England raised interest rates for the first time since 2023 and said more increases may come. The rate rise is the first since the start of the Iran War, a conflict that lifted energy prices, though prices have fallen since the midterms raised hopes for an end to the war."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "2 reports · 2 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 1 center · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/business/bank-england-raises-rates-first-time-since-2023-says-more-may-come-2026-11-05/"
+   }
+  },
+  {
+   "text": "Bank of England raises rates for first time since 2023, says more may come"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "WSJ World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.wsj.com/economy/central-banking/bank-of-england-raises-rates-for-first-time-since-start-of-iran-war-f6353d96?mod=rss_worldnews"
+   }
+  },
+  {
+   "text": "Bank of England Raises Rates for First Time Since Start of Iran War"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "paraguay-s-pe-a-resigns-over-ueno-bank-collapse-lawmakers-im"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Paraguay's Peña resigns over Ueno bank collapse; lawmakers impeach him and reportedly refuse the resignation"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Paraguay's Peña resigns over Ueno bank collapse; l",
+    "class": "anchor",
+    "href": "#paraguay-s-pe-a-resigns-over-ueno-bank-collapse-lawmakers-im"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "Paraguayan President Santiago Peña announced his resignation on Thursday after the collapse of the digital lender Ueno froze access to millions of accounts. The lower house voted to impeach him minutes later. Clarín reports the legislature declined to accept the resignation, so he must face an impeachment trial in the Senate, and he says he will appear and defend himself. Clarín also reports the attorney general opened three criminal cases over the bank's collapse."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "5 reports · 5 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 2 left · 2 center · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NPR World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.npr.org/2026/11/05/nx-s1-6030842/paraguay-president-impeached-bank-collapse"
+   }
+  },
+  {
+   "text": "Paraguay's president is impeached minutes after resigning following a bank collapse"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "SCMP World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.scmp.com/news/world/americas/article/3373458/paraguays-president-pena-resigns-under-mounting-pressure-bank-collapse"
+   }
+  },
+  {
+   "text": "Paraguay’s President Pena resigns as bank collapse sparks crisis"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/americas/paraguay-president-pea-resigns-under-mounting-pressure-bank-collapse-2026-11-05/"
+   }
+  },
+  {
+   "text": "Paraguay's Peña resigns as bank collapse triggers political crisis"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "France 24"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.france24.com/en/americas/20261105-paraguay-s-president-pe%C3%B1a-impeached-moments-after-resigning-amid-banking-scandal"
+   }
+  },
+  {
+   "text": "Paraguay's president Pena impeached after resigning over banking scandal"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Clarín"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.clarin.com/mundo/crisis-paraguay-rechazaron-renuncia-presidente-santiago-pena-escandalo-bancario-debera-enfrentar-juicio-politico_0_zFuBYvwp1H.html"
+   }
+  },
+  {
+   "text": "Crisis en Paraguay: rechazaron la renuncia del presidente Santiago Peña por el escándalo bancario y deberá enfrentar un juicio político"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.clarin.com/mundo/presentare-ejercere-derecho-defensa-santiago-pena-confirmo-acatara-juicio-politico_0_Izw5vZ1caT.html"
+   }
+  },
+  {
+   "text": "\"Me presentaré y ejerceré mi derecho a la defensa\": Santiago Peña confirmó que acatará el juicio político"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.clarin.com/mundo/fiscal-general-paraguay-formulo-cargos-santiago-pena-colapso-banco-ueno_0_G6M9H9Zo02.html"
+   }
+  },
+  {
+   "text": "El fiscal general de Paraguay formuló cargos contra Santiago Peña por el colapso del banco Ueno"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "malaysian-court-orders-najib-moved-to-house-arrest-but-attor"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Malaysian court orders Najib moved to house arrest, but attorney general suspends transfer"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Malaysian court orders Najib moved to house arrest",
+    "class": "anchor",
+    "href": "#malaysian-court-orders-najib-moved-to-house-arrest-but-attor"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "A court issued an order moving jailed ex-PM Najib Razak to house arrest after his party UMNO paid a 50 million ringgit ($12m) fine, his lawyer said on Friday. The attorney general's chambers then said the transfer was temporarily suspended, and that Najib stays in prison while legal questions over his conditional royal pardon are clarified. Najib, jailed since 2022 over the 1MDB scandal, denies wrongdoing; UMNO used crowdfunding to pay the fine because his bank accounts are frozen, and the king agreed to the pardon in September."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "4 reports · 4 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 1 left · 2 center · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al Jazeera"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.aljazeera.com/news/2026/11/6/courts-grant-ex-malaysian-pm-najib-house-arrest-after-12m-royal-pardon?traffic_source=rss"
+   }
+  },
+  {
+   "text": "Court grants ex-Malaysian PM Najib house arrest after $12m royal pardon"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Daily Maverick"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.dailymaverick.co.za/article/2026-11-06-malaysia-ex-pm-najib-razak-set-for-house-arrest-after-party-pays-fine-to/"
+   }
+  },
+  {
+   "text": "Malaysia ex-PM Najib Razak set for house arrest after party pays fine to"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/asia-pacific/malaysia-ex-pm-najib-razak-set-house-arrest-after-party-pays-fine-leave-jail-2026-11-06/"
+   }
+  },
+  {
+   "text": "Malaysia ex-PM Najib Razak set for house arrest after party pays fine to leave jail"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Nikkei Asia"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://asia.nikkei.com/politics/malaysia-ex-pm-najib-set-for-house-arrest-after-party-pays-12m-fine"
+   }
+  },
+  {
+   "text": "Malaysia ex-PM Najib set for house arrest after party pays $12m fine"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "defeated-brazilian-candidate-fl-vio-bolsonaro-says-he-will-k"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Defeated Brazilian candidate Flávio Bolsonaro says he will keep his escape secret; Milei adviser reportedly helped"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Defeated Brazilian candidate Flávio Bolsonaro says",
+    "class": "anchor",
+    "href": "#defeated-brazilian-candidate-fl-vio-bolsonaro-says-he-will-k"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "Speaking from Miami, Flávio Bolsonaro told The New York Times he will take the secret of how he left Brazil \"to the grave\". He also questioned the election result after Lula's win and denied receiving help from other governments. The Times reported, citing three people involved, that a top adviser to Argentine President Javier Milei met him at an Argentine airport. It said his stolen-election claims are unfounded and his party is not challenging the results."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "2 reports · 2 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 1 left · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NYT World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/05/world/americas/flavio-bolsonaro-florida-brazil.html"
+   }
+  },
+  {
+   "text": "How Did Flávio Bolsonaro Flee Brazil? ‘I’ll Take That to the Grave,’ He Says"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/05/world/americas/bolsonaro-escape-brazil-milei-adviser-argentina.html"
+   }
+  },
+  {
+   "text": "Bolsonaro’s Escape From Brazil Was Aided by Milei Adviser at Argentine Airport"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Clarín"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.clarin.com/mundo/llevare-tumba-secreto-fuga-brasil-admitio-flavio-bolsonaro-exclusiva-the-new-york-times_0_iDoOLRdosk.html"
+   }
+  },
+  {
+   "text": "\"Me llevaré a la tumba el secreto sobre la fuga de Brasil\", admitió Flávio Bolsonaro en una exclusiva con The New York Times"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "putin-receives-iran-s-security-chief-rezaei-who-delivers-a-m"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Putin receives Iran's security chief Rezaei, who delivers a message from Supreme Leader Khamenei"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Putin receives Iran's security chief Rezaei, who d",
+    "class": "anchor",
+    "href": "#putin-receives-iran-s-security-chief-rezaei-who-delivers-a-m"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "Russian President Vladimir Putin met Mohsen Rezaei, secretary of Iran's Supreme National Security Council, at the Kremlin on Thursday. Rezaei delivered a letter from Supreme Leader Mojtaba Khamenei, whose contents he did not disclose. He said they discussed post-war regional security and a gas pipeline from Russia to Iran, and repeated that Tehran will not open the Strait of Hormuz or hold talks until the US meets seven conditions. Separately, the Guardian reported, citing leaked documents, that Russia arranged to supply Iran with 90 launchers for advanced guided missiles, and Der Spiegel said Moscow reportedly promised Tehran military equipment."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "5 reports · 6 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 3 left · 1 center · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Al Jazeera"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.aljazeera.com/news/2026/11/6/irans-security-chief-meets-putin-delivers-message-from-khamenei?traffic_source=rss"
+   }
+  },
+  {
+   "text": "Iran’s security chief meets Putin, delivers message from Khamenei"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Der Spiegel"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.spiegel.de/ausland/russland-wladimir-putin-hat-mit-iran-ueber-bau-einer-gaspipeline-gesprochen-a-0886923d-f1a9-496d-865d-748abf75d6e8#ref=rss"
+   }
+  },
+  {
+   "text": "Russland: Wladimir Putin hat mit Iran über Bau einer Gaspipeline gesprochen"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "The Guardian"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theguardian.com/world/2026/nov/05/russia-agreed-to-supply-iran-90-helicopter-missile-launchers"
+   }
+  },
+  {
+   "text": "Russia agreed to supply Iran with 90 helicopter missile launchers"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/middle-east/putin-met-iranian-security-council-chief-rezaei-moscow-2026-11-05/"
+   }
+  },
+  {
+   "text": "Iran's security chief discusses regional, bilateral affairs with Putin"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "carrier"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rp"
+   }
+  },
+  {
+   "text": "Republished by"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "class": "out",
+    "href": "https://www.al-monitor.com/originals/2026/11/irans-security-chief-discusses-regional-bilateral-affairs-putin"
+   }
+  },
+  {
+   "text": "Al-Monitor"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· Lean left"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Straits Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/irans-security-chief-discusses-regional-bilateral-affairs-with-putin"
+   }
+  },
+  {
+   "text": "Iran’s security chief discusses regional, bilateral affairs with Putin"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "xi-heads-into-shenzhen-apec-summit-with-us-truce-likely-to-b"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Xi heads into Shenzhen Apec summit with US truce likely to be extended and a purged party elite"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Xi heads into Shenzhen Apec summit with US truce l",
+    "class": "anchor",
+    "href": "#xi-heads-into-shenzhen-apec-summit-with-us-truce-likely-to-b"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "Trump and Xi are expected to meet at the Apec summit in Shenzhen later this month, and one Tsinghua scholar writing in the South China Morning Post expects their trade truce to be extended. The truce, agreed in South Korea last October, suspended US port fees on Chinese-built ships and Chinese rare-earth export controls. The New York Times says a China summit that also involved Putin would pose uncomfortable choices for Xi on Ukraine and nuclear arms limits. Meanwhile, The Diplomat reports that the party's fifth plenum, which closed Oct. 29, was missing 43 full members and 54 alternates, after 33 expulsions."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "3 reports · 3 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 2 left · 1 center"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "SCMP China"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.scmp.com/opinion/china-opinion/article/3373140/chances-are-us-china-truce-will-be-extended-shenzhen-apec-summit"
+   }
+  },
+  {
+   "text": "Chances are, US-China truce will be extended at Shenzhen Apec summit"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NYT World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/06/world/asia/china-trump-putin-xi-summit.html"
+   }
+  },
+  {
+   "text": "A Summit in China With Trump and Putin? That Might be Awkward for Xi."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "The Diplomat"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://thediplomat.com/2026/11/what-chinas-half-empty-5th-plenum-says-about-its-next-leaders/"
+   }
+  },
+  {
+   "text": "What China’s Half-Empty 5th Plenum Says About Its Next Leaders"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "putin-orders-seizure-of-japan-tobacco-s-russian-business-tok"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Putin orders seizure of Japan Tobacco's Russian business; Tokyo demands reversal"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Putin orders seizure of Japan Tobacco's Russian bu",
+    "class": "anchor",
+    "href": "#putin-orders-seizure-of-japan-tobacco-s-russian-business-tok"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "President Putin ordered Russia to take control of Japan Tobacco's Russian assets, including its factories, and Japan has demanded Moscow reverse the move. Japan Tobacco runs the largest cigarette company in the Russian market, according to the Financial Times, and is the latest foreign firm to lose control of its operations in a widening Kremlin crackdown. The Wall Street Journal reports the move follows a Russian pattern of targeting Western firms over Ukraine and of punishing Tokyo."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "5 reports · 5 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 2 center · 3 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Financial Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.ft.com/content/5397eabe-5c04-4851-a216-9a269f69682c?syn-25a6b1a6=1"
+   }
+  },
+  {
+   "text": "Putin orders seizure of Japan Tobacco’s Russian business"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/asia-pacific/putin-places-japan-tobaccos-russian-assets-under-temporary-administration-2026-11-05/"
+   }
+  },
+  {
+   "text": "Putin seizes control of Japan Tobacco's Russian assets"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Nikkei Asia"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://asia.nikkei.com/politics/international-relations/japan-demands-russia-reverse-seizure-of-japan-tobacco-units"
+   }
+  },
+  {
+   "text": "Japan demands Russia reverse seizure of Japan Tobacco units"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Straits Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/putin-seizes-control-of-japan-tobaccos-russian-assets"
+   }
+  },
+  {
+   "text": "Putin seizes control of Japan Tobacco’s Russian assets"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "WSJ World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.wsj.com/business/japan-urges-russia-to-return-control-of-japan-tobacco-assets-cfe0723e?mod=rss_worldnews"
+   }
+  },
+  {
+   "text": "Moscow Seizes Japan Tobacco’s Russia Factories"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "us-extends-suspension-of-export-restrictions-on-chinese-firm"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "US extends suspension of export restrictions on Chinese firms"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: US extends suspension of export restrictions on Ch",
+    "class": "anchor",
+    "href": "#us-extends-suspension-of-export-restrictions-on-chinese-firm"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Ongoing · day 2 ↗ how this story developed",
+    "href": "https://news-digest.seanfloyd.dev/thread/1317"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 2 ↗"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "The US has extended its suspension of export restrictions on Chinese firms. Democrats won control of the US Congress in the midterm elections, and Chinese analysts interviewed do not expect a sea change in US foreign policy as a result. China's top legislature passed a law targeting cross-border corruption, giving Beijing broader tools to pursue illicit offshore assets."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "2 reports · 2 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 1 left · 1 right"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "SCMP China"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.scmp.com/opinion/china-opinion/article/3373171/us-china-tech-contest-has-moved-gatekeeping-product-testers"
+   }
+  },
+  {
+   "text": "The US-China tech contest has moved – to the gatekeeping product testers"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Nikkei Asia"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://asia.nikkei.com/politics/international-relations/us-china-tensions/us-extends-suspension-of-export-restrictions-on-chinese-firms"
+   }
+  },
+  {
+   "text": "US extends suspension of export restrictions on Chinese firms"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "pope-leo-leaves-for-12-day-south-america-tour-weeks-after-lu"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Pope Leo leaves for 12-day South America tour weeks after lung cancer surgery"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Pope Leo leaves for 12-day South America tour week",
+    "class": "anchor",
+    "href": "#pope-leo-leaves-for-12-day-south-america-tour-weeks-after-lu"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "Pope Leo XIV, 71, left on Friday for Uruguay, Argentina and Peru, his first major trip since part of a lung was removed last month. Reuters reports crowds in the millions are expected as the first US-born pope returns to a Catholic stronghold. A US-based clergy abuse watchdog used the eve of the visit to call for a truth commission on Church abuse in Peru."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg r",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg u",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "7 reports · 7 outlets"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 3 left · 2 center · 1 right · 1 unrated"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Der Spiegel"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.spiegel.de/ausland/papst-leo-beginnt-trotz-krebs-op-seine-reise-durch-suedamerika-a-5fb8dece-d632-449a-b52b-6d2dbf2d2ab5#ref=rss"
+   }
+  },
+  {
+   "text": "Papst Leo beginnt trotz Krebs-OP seine Reise durch Südamerika"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NPR World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.npr.org/2026/11/06/nx-s1-6032454/pope-leo-latin-america-trip"
+   }
+  },
+  {
+   "text": "After cancer surgery, Pope Leo embarks on Latin America trip"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "NYT World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/06/world/europe/12-planes-in-12-days-pope-begins-major-latin-america-tour-weeks-after-surgery.html"
+   }
+  },
+  {
+   "text": "12 Planes in 12 Days: Pope Begins Major Latin America Tour, Weeks After Surgery"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.nytimes.com/2026/11/06/world/americas/pope-leo-uruguay-argentina-peru.html"
+   }
+  },
+  {
+   "text": "Pope Leo’s Trip to Latin America: What to Know"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp c"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "BBC World"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.bbc.co.uk/news/articles/cqn06j0y61k6o?at_medium=RSS&at_campaign=rss"
+   }
+  },
+  {
+   "text": "Pope begins lengthy trip to Latin America weeks after lung cancer surgery"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Reuters"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· wire"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.reuters.com/world/americas/pope-leo-starts-south-america-homecoming-tour-month-after-lung-surgery-2026-11-06/"
+   }
+  },
+  {
+   "text": "Pope Leo starts South America 'homecoming' tour a month after lung surgery"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp r"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Straits Times"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/pope-leo-on-emotional-south-america-tour-weeks-after-cancer-surgery"
+   }
+  },
+  {
+   "text": "Pope Leo on emotional South America tour weeks after cancer surgery"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/europe/us-watchdog-calls-for-truth-commission-to-investigate-church-abuses-cases-in-peru"
+   }
+  },
+  {
+   "text": "US watchdog calls for truth commission to investigate Church abuses cases in Peru"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp u"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Unrated"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Shared copy"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "carrier"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Daily Maverick"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· Centre"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.dailymaverick.co.za/article/2026-11-06-pope-leo-starts-south-america-homecoming-tour-a-month-after-lung-surgery/"
+   }
+  },
+  {
+   "text": "Pope Leo starts South America ‘homecoming’ tour a month after lung surgery"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "carrier"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Straits Times"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "via"
+   }
+  },
+  {
+   "text": "· Lean right"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.straitstimes.com/world/europe/pope-leo-starts-south-america-homecoming-tour-a-month-after-lung-surgery"
+   }
+  },
+  {
+   "text": "Pope Leo starts South America ‘homecoming’ tour a month after lung surgery"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "meloni-asks-eu-to-settle-who-speaks-for-europe-in-ukraine-ta"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "Meloni asks EU to settle who speaks for Europe in Ukraine talks after Stubb and Støre call Putin"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: Meloni asks EU to settle who speaks for Europe in ",
+    "class": "anchor",
+    "href": "#meloni-asks-eu-to-settle-who-speaks-for-europe-in-ukraine-ta"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "Italian Prime Minister Giorgia Meloni wrote to EU Council President António Costa demanding a binding decision on who sits at the table for the EU in Ukraine peace talks, and with what mandate. She wants it discussed at next week's informal European Council in Dublin, with a formal decision at the Dec. 17-18 summit in Brussels. Costa replied that he would schedule time for the discussion. Rome had criticised an uncoordinated call to Putin in late October by Finland's President Alexander Stubb and Norway's Prime Minister Jonas Gahr Støre."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "1 report · 1 outlet"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 1 left"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "Der Spiegel"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.spiegel.de/ausland/ukraine-giorgia-meloni-fordert-europaeische-einigkeit-nach-putin-telefon-a-6d837331-77d6-4c18-a2a3-4ae83a113827#ref=rss"
+   }
+  },
+  {
+   "text": "Ukraine: Giorgia Meloni fordert europäische Einigkeit nach Putin-Telefonat"
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "brief",
+    "id": "openai-drops-ndas-for-data-center-projects-after-midterm-vot"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {}
+  },
+  {
+   "text": "OpenAI drops NDAs for data center projects after midterm vote against expansion"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "aria-label": "Copy link: OpenAI drops NDAs for data center projects after m",
+    "class": "anchor",
+    "href": "#openai-drops-ndas-for-data-center-projects-after-midterm-vot"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "summary"
+   }
+  },
+  {
+   "text": "OpenAI announced new commitments to communities where it is working on data center projects, including stepping back from nondisclosure agreements, according to The Verge. The move follows this week's midterms, where The Verge says voters resoundingly voiced opposition to data center expansion."
+  },
+  {
+   "tag": "details",
+   "attrs": {
+    "class": "srcbox"
+   }
+  },
+  {
+   "tag": "summary",
+   "attrs": {
+    "class": "spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "spread-label"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "n"
+   }
+  },
+  {
+   "text": "1 report · 1 outlet"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "· 1 left"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-groups"
+   }
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "src-grp l"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "src-gh"
+   }
+  },
+  {
+   "text": "Lean left"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "src-list"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "nm"
+   }
+  },
+  {
+   "text": "The Verge"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "arts"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://www.theverge.com/ai-artificial-intelligence/1028454/openai-data-center-nda"
+   }
+  },
+  {
+   "text": "OpenAI is stepping back from NDAs for data center projects"
+  },
+  {
+   "tag": "footer",
+   "attrs": {}
+  },
+  {
+   "tag": "nav",
+   "attrs": {
+    "aria-label": "Digest footer"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example"
+   }
+  },
+  {
+   "text": "Past digests"
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example/sources"
+   }
+  },
+  {
+   "text": "Sources"
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://author.example/privacy"
+   }
+  },
+  {
+   "text": "Privacy"
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example/#subscribe"
+   }
+  },
+  {
+   "text": "Subscribe"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "not-covered"
+   }
+  },
+  {
+   "text": "Not covered today: We left out ongoing coverage of the European airline bomb hoaxes, France's strikes, Joshua Wong's sentence and South Africa's local election results, plus the Hegseth impeachment push, Russian strikes on Ukrainian energy sites and several regional stories, because they lacked big new developments or were crowded out."
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "footer-feedback"
+   }
+  },
+  {
+   "text": "Got feedback or a suggestion?"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "mailto:hello@digest.example?subject=Digest%20feedback%20-%202026-09-28"
+   }
+  },
+  {
+   "text": "Send a note →"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "footer-meta"
+   }
+  },
+  {
+   "text": "Made by"
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://author.example/"
+   }
+  },
+  {
+   "text": "Sean"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "footer-meta generated-at"
+   }
+  },
+  {
+   "text": "Generated at 10:42 UTC"
+  },
+  {
+   "tag": "nav",
+   "attrs": {
+    "aria-label": "Stories in this issue",
+    "class": "rail"
+   }
+  },
+  {
+   "tag": "ol",
+   "attrs": {}
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "mk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#tech-rout-spreads-to-asia-and-europe-after-s-p-500-falls-4-4"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Tech rout spreads to Asia and Europe after S&P 500 falls 4.4% on fears of US AI curbs"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "mk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#iran-says-it-sent-us-a-nuclear-proposal-via-qatar-but-ties-t"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Iran says it sent US a nuclear proposal via Qatar, but ties talks to seven demands as tankers are hit in Hormuz"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "mk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#eisenkot-wins-67-knesset-endorsements-over-netanyahu-herzog"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Eisenkot wins 67 Knesset endorsements over Netanyahu; Herzog to name coalition-builder Sunday"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "mk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#trump-predicts-big-russia-deal-covering-all-of-europe-after"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Trump predicts 'big' Russia deal covering 'all of Europe' after meeting Putin envoy Dmitriev"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "mk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#democrats-plan-trump-probes-and-eye-2028-as-trump-keeps-cont"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Democrats plan Trump probes and eye 2028 as Trump keeps control of foreign policy"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "gap"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#bank-of-england-raises-rates-for-first-time-since-2023-and-s"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Bank of England raises rates for first time since 2023 and says more may come"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#paraguay-s-pe-a-resigns-over-ueno-bank-collapse-lawmakers-im"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Paraguay's Peña resigns over Ueno bank collapse; lawmakers impeach him and reportedly refuse the resignation"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#malaysian-court-orders-najib-moved-to-house-arrest-but-attor"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Malaysian court orders Najib moved to house arrest, but attorney general suspends transfer"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#defeated-brazilian-candidate-fl-vio-bolsonaro-says-he-will-k"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Defeated Brazilian candidate Flávio Bolsonaro says he will keep his escape secret; Milei adviser reportedly helped"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#putin-receives-iran-s-security-chief-rezaei-who-delivers-a-m"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Putin receives Iran's security chief Rezaei, who delivers a message from Supreme Leader Khamenei"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#xi-heads-into-shenzhen-apec-summit-with-us-truce-likely-to-b"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Xi heads into Shenzhen Apec summit with US truce likely to be extended and a purged party elite"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#putin-orders-seizure-of-japan-tobacco-s-russian-business-tok"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Putin orders seizure of Japan Tobacco's Russian business; Tokyo demands reversal"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#us-extends-suspension-of-export-restrictions-on-chinese-firm"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "US extends suspension of export restrictions on Chinese firms"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#pope-leo-leaves-for-12-day-south-america-tour-weeks-after-lu"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Pope Leo leaves for 12-day South America tour weeks after lung cancer surgery"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#meloni-asks-eu-to-settle-who-speaks-for-europe-in-ukraine-ta"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "Meloni asks EU to settle who speaks for Europe in Ukraine talks after Stubb and Støre call Putin"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "sk"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "#openai-drops-ndas-for-data-center-projects-after-midterm-vot"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rail-tip"
+   }
+  },
+  {
+   "text": "OpenAI drops NDAs for data center projects after midterm vote against expansion"
+  },
+  {
+   "tag": "script",
+   "attrs": {}
+  },
+  {
+   "text": "(function(){var r=document.querySelector('.rail');if(!r)return;var links=[].slice.call(r.querySelectorAll('a[href^=\"#\"]'));var targets=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});var cur=null,pinned=-1,ticking=false;function mark(i){var a=links[i];if(a===cur)return;if(cur)cur.removeAttribute('aria-current');if(a)a.setAttribute('aria-current','location');cur=a||null;}function update(){ticking=false;if(pinned>=0){var t=targets[pinned]&&targets[pinned].getBoundingClientRect();if(t&&t.top<=innerHeight*0.6&&t.bottom>=0){mark(pinned);return;}pinned=-1;}var line=innerHeight*0.25,best=0;for(var i=0;i<targets.length;i++){if(targets[i]&&targets[i].getBoundingClientRect().top<=line)best=i;}mark(best);}addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});links.forEach(function(a,i){a.addEventListener('click',function(){pinned=i;mark(i);});});update();})();"
+  },
+  {
+   "tag": "script",
+   "attrs": {}
+  },
+  {
+   "text": "(function(){ var btn=document.getElementById('themeBtn');if(!btn)return; var root=document.documentElement,ORDER=['system','light','dark'], ICON={system:'◐',light:'☀',dark:'☾'},WORD={system:'System',light:'Light',dark:'Dark'}; function cur(){try{var t=localStorage.getItem('theme');return(t==='light'||t==='dark')?t:'system';}catch(e){return'system';}} function paint(s){var gc=btn.querySelector('.tg-cur'),gn=btn.querySelector('.tg-next'),w=btn.querySelector('.tword'); var nx=ORDER[(ORDER.indexOf(s)+1)%3]; if(gc)gc.textContent=ICON[s];if(gn)gn.textContent=ICON[nx];if(w)w.textContent=WORD[s]; btn.setAttribute('aria-label','Theme: '+WORD[s]+'. Activate to switch to '+WORD[nx]+'.'); btn.setAttribute('title','Switch to '+WORD[nx]);} function apply(s){if(s==='system'){root.removeAttribute('data-theme');try{localStorage.removeItem('theme');}catch(e){}} else{root.setAttribute('data-theme',s);try{localStorage.setItem('theme',s);}catch(e){}}paint(s);} btn.addEventListener('click',function(){apply(ORDER[(ORDER.indexOf(cur())+1)%3]);}); try{var mq=window.matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener&&mq.addEventListener('change',function(){if(cur()==='system')paint('system');});}catch(e){} paint(cur()); })();"
+  }
+ ],
+ "html": [
+  {
+   "tag": "html",
+   "attrs": {
+    "lang": "en"
+   }
+  }
+ ]
+}

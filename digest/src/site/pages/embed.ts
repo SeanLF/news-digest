@@ -1,9 +1,10 @@
+import { decodeHTML } from "entities";
+import { createElement as h, type ReactNode } from "react";
 import { fontFace } from "../assets.ts";
 import { baseUrl } from "../config.ts";
 import type { IssueRowData } from "../data.ts";
 import type { Lead, Leaning, StoredIssue } from "../embed.ts";
-import { brandHtml, escapeHtml } from "../text.ts";
-import { type PageCtx, style } from "./chrome.ts";
+import { Brand, type PageCtx, documentMarkup, inlineStyle, raw } from "./chrome.ts";
 
 const EMBED_CSS = `html{font-size:clamp(14px,2.35vw,32px)}
 html,body{height:100%;overflow:hidden}
@@ -28,46 +29,103 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);fon
 
 const LEANING_WORD: Record<Leaning, string> = { l: "left", c: "center", r: "right", u: "unrated" };
 
-function head(ctx: PageCtx, title: string, canonical: string, styles: string[]): string {
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>${title}</title>
-<link rel="canonical" href="${canonical}">
-${[fontFace(ctx.assets.fontUrl), ...styles, EMBED_CSS].map(style).join("\n")}
-</head>`;
+function EmbedDocument({
+  ctx,
+  title,
+  canonical,
+  styles,
+  children,
+}: {
+  ctx: PageCtx;
+  title: string;
+  canonical: string;
+  styles: string[];
+  children?: ReactNode;
+}): ReactNode {
+  return h(
+    "html",
+    { lang: "en" },
+    h(
+      "head",
+      null,
+      h("meta", { charSet: "utf-8" }),
+      h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
+      h("meta", { name: "robots", content: "noindex" }),
+      h("title", null, title),
+      h("link", { rel: "canonical", href: canonical }),
+      ...[fontFace(ctx.assets.fontUrl), ...styles, EMBED_CSS].map(inlineStyle),
+    ),
+    h("body", null, h("div", { className: "e" }, children)),
+  );
 }
 
-function story(lead: Lead, issueUrl: string, base: string, leaning: (outlet: string) => Leaning): string {
-  const parts = [`<h3 class="head"><a href="${issueUrl}#${lead.slug}" target="_top">${lead.headline}</a></h3>`];
+function EmbedStory({
+  lead,
+  issueUrl,
+  base,
+  leaning,
+}: {
+  lead: Lead;
+  issueUrl: string;
+  base: string;
+  leaning: (outlet: string) => Leaning;
+}): ReactNode {
   const t = lead.thread;
-  if (t && t.day >= 2) {
-    const label = `<span class="loc">Ongoing</span> · day ${t.day}`;
-    parts.push(
-      t.id === null
-        ? `<p class="eyebrow">${label}</p>`
-        : `<p class="eyebrow"><a href="${base}/thread/${t.id}" target="_top">${label} ↗</a></p>`,
-    );
-  }
-  if (lead.why) parts.push(`<div class="why"><span class="lbl">Why it matters</span><p>${lead.why}</p></div>`);
+  const label = [h("span", { key: "l", className: "loc" }, "Ongoing"), ` · day ${t?.day}`];
   const varies = lead.varies.slice(0, 3);
-  if (varies.length) {
-    const rows = varies.map((v) => {
-      const l = leaning(v.outlet);
-      return `<p><span class="dot ${l}" aria-hidden="true"></span><b>${v.outlet}<span class="vh"> (${LEANING_WORD[l]})</span>:</b> ${v.angle}</p>`;
-    });
-    parts.push(`<div class="varies"><span class="lbl">How reporting varies</span>${rows.join("")}</div>`);
-  }
-  if (lead.segments.length) {
-    const segs = lead.segments.map((s) => `<span class="seg ${s.leaning}" style="flex:${s.n}"></span>`).join("");
-    parts.push(
-      `<p class="e-spread"><span class="biasbar" aria-hidden="true">${segs}</span><span>${[lead.counts, lead.split].filter(Boolean).join(" · ")}</span></p>`,
-    );
-  }
-  return `<article class="first">${parts.join("\n")}</article>`;
+  return h(
+    "article",
+    { className: "first" },
+    h(
+      "h3",
+      { className: "head" },
+      h("a", { href: `${issueUrl}#${lead.slug}`, target: "_top" }, decodeHTML(lead.headline)),
+    ),
+    t && t.day >= 2
+      ? h(
+          "p",
+          { className: "eyebrow" },
+          t.id === null ? label : h("a", { href: `${base}/thread/${t.id}`, target: "_top" }, ...label, " ↗"),
+        )
+      : null,
+    lead.why
+      ? h(
+          "div",
+          { className: "why" },
+          h("span", { className: "lbl" }, "Why it matters"),
+          h("p", null, decodeHTML(lead.why)),
+        )
+      : null,
+    varies.length
+      ? h(
+          "div",
+          { className: "varies" },
+          h("span", { className: "lbl" }, "How reporting varies"),
+          ...varies.map((v) => {
+            const l = leaning(v.outlet);
+            return h(
+              "p",
+              null,
+              h("span", { className: `dot ${l}`, "aria-hidden": "true" }),
+              h("b", null, decodeHTML(v.outlet), h("span", { className: "vh" }, ` (${LEANING_WORD[l]})`), ":"),
+              ` ${decodeHTML(v.angle)}`,
+            );
+          }),
+        )
+      : null,
+    lead.segments.length
+      ? h(
+          "p",
+          { className: "e-spread" },
+          h(
+            "span",
+            { className: "biasbar", "aria-hidden": "true" },
+            ...lead.segments.map((s) => h("span", { className: `seg ${s.leaning}`, style: { flex: s.n } })),
+          ),
+          h("span", null, decodeHTML([lead.counts, lead.split].filter(Boolean).join(" · "))),
+        )
+      : null,
+  );
 }
 
 export function embedLeadPage(
@@ -78,27 +136,44 @@ export function embedLeadPage(
 ): string {
   const base = baseUrl(ctx.cfg);
   const issueUrl = `${base}/issues/${row.date}`;
-  const brand = issue.brand ?? escapeHtml(ctx.cfg.digestName);
   const stories = row.must + row.should;
-  return `${head(ctx, `${issue.lead.headline} — ${escapeHtml(ctx.cfg.digestName)}`, issueUrl, issue.styles)}
-<body>
-<div class="e">
-<header class="e-mast"><p class="brand">${brand}</p><p class="e-issue">Issue ${row.issueNo} · ${stories} ${stories === 1 ? "story" : "stories"}</p></header>
-<div class="section"><span class="num" aria-hidden="true">01</span><h2 class="name">Must Know</h2><span class="rule" aria-hidden="true"></span></div>
-${story(issue.lead, issueUrl, base, leaning)}
-</div>
-</body>
-</html>`;
+  return documentMarkup(
+    h(
+      EmbedDocument,
+      {
+        ctx,
+        title: `${decodeHTML(issue.lead.headline)} — ${ctx.cfg.digestName}`,
+        canonical: issueUrl,
+        styles: issue.styles,
+      },
+      h(
+        "header",
+        { className: "e-mast" },
+        issue.brand === undefined
+          ? h("p", { className: "brand" }, h(Brand, { name: ctx.cfg.digestName }))
+          : h("p", { className: "brand", ...raw(issue.brand) }),
+        h("p", { className: "e-issue" }, `Issue ${row.issueNo} · ${stories} ${stories === 1 ? "story" : "stories"}`),
+      ),
+      h(
+        "div",
+        { className: "section" },
+        h("span", { className: "num", "aria-hidden": "true" }, "01"),
+        h("h2", { className: "name" }, "Must Know"),
+        h("span", { className: "rule", "aria-hidden": "true" }),
+      ),
+      h(EmbedStory, { lead: issue.lead, issueUrl, base, leaning }),
+    ),
+  );
 }
 
 export function embedEmptyPage(ctx: PageCtx, tokensCss: string): string {
   const base = baseUrl(ctx.cfg);
-  return `${head(ctx, escapeHtml(ctx.cfg.digestName), `${base}/`, [tokensCss])}
-<body>
-<div class="e">
-<header class="e-mast"><p class="brand">${brandHtml(ctx.cfg.digestName)}</p></header>
-<p>No issue yet. <a href="${base}/" target="_top">The archive</a></p>
-</div>
-</body>
-</html>`;
+  return documentMarkup(
+    h(
+      EmbedDocument,
+      { ctx, title: ctx.cfg.digestName, canonical: `${base}/`, styles: [tokensCss] },
+      h("header", { className: "e-mast" }, h("p", { className: "brand" }, h(Brand, { name: ctx.cfg.digestName }))),
+      h("p", null, "No issue yet. ", h("a", { href: `${base}/`, target: "_top" }, "The archive")),
+    ),
+  );
 }

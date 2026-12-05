@@ -1,7 +1,8 @@
+import { createElement as h, Fragment, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import type { Assets } from "../assets.ts";
 import { fontFace } from "../assets.ts";
 import { type SiteConfig, baseUrl, ogImageUrl, privacyUrl, subscriptionsEnabled } from "../config.ts";
-import { brandHtml } from "../text.ts";
 import { chromeCss, toggleJs } from "./blobs.ts";
 
 export interface PageCtx {
@@ -9,75 +10,185 @@ export interface PageCtx {
   assets: Assets;
 }
 
-export const script = (body: string): string => `<script>${body}</script>`;
-export const style = (body: string): string => `<style>${body}</style>`;
-
-export const SKIP_HTML = '<a class="skip" href="#main">Skip to content</a>';
-const FAVICON =
-  '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23b1352a%22/%3E%3C/svg%3E">';
 export const NO_FLASH_JS =
   "(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();";
-export const TOGGLE_BTN =
-  '<button class="toggle" id="themeBtn" type="button" aria-label="Theme"><span class="tglyphs" aria-hidden="true"><span class="tglyph tg-cur">◐</span><span class="tglyph tg-next">☀</span></span><span class="tword">System</span></button>';
-export const toggleScript = script(toggleJs);
 
-const navRow = (items: [string, string][]): string =>
-  items
-    .map(
-      ([href, label], i) =>
-        `<a href="${href}">${label}</a>${i + 1 === items.length ? "" : '<span class="sep" aria-hidden="true">&middot;</span>'}`,
-    )
-    .join("");
+const FAVICON_HREF =
+  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 rx=%222%22 fill=%22%23b1352a%22/%3E%3C/svg%3E";
 
-export const translatePill = (href: string): string =>
-  `<a class="pill" href="${href}"><span class="g" aria-hidden="true">文A</span> Translate</a>`;
+export const raw = (html: string) => ({ dangerouslySetInnerHTML: { __html: html } });
+export const dataAttrs = (attrs: Record<string, string | number>): Record<string, string | number> => attrs;
+export const markup = (node: ReactNode): string => renderToStaticMarkup(node);
+export const documentMarkup = (node: ReactNode): string => `<!DOCTYPE html>${markup(node)}`;
+export const inlineScript = (body: string): ReactNode => h("script", raw(body));
+export const inlineStyle = (body: string): ReactNode => h("style", raw(body));
 
-export const topbar = (nav: [string, string][], right: string): string =>
-  `<div class="topbar"><nav class="topnav" aria-label="Site navigation">${navRow(nav)}</nav><nav class="topright" aria-label="Reader tools">${right}</nav></div>`;
+export type NavItem = [href: string, label: string];
 
-export const footer = (links: [string, string][], tagline: string): string =>
-  `<footer class="site-foot"><div class="row">${navRow(links)}</div><p style="margin:0;">${tagline}</p></footer>`;
-
-export const wholeParts = (line: string): string =>
-  line
-    .split(" &middot; ")
-    .map((part) => `<span class="kw">${part}</span>`)
-    .join(" &middot; ");
-
-export const subMasthead = (brand: string, title: string, kicker: string, stat: string): string =>
-  `<header class="masthead"><a class="brandmark" href="/">${brand}</a><h1 class="h1">${title}</h1><div class="sub"><span class="kicker">${wholeParts(kicker)}</span><span class="stat">${wholeParts(stat)}</span></div></header>`;
-
-export const ogImageTags = (imageUrl: string): string => `<meta property="og:image" content="${imageUrl}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">`;
-
-export const brand = (ctx: PageCtx): string => brandHtml(ctx.cfg.digestName);
-
-export function pageHead(ctx: PageCtx, title: string, description: string, pageCss: string, extraHead = ""): string {
-  const canonical = baseUrl(ctx.cfg);
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-${FAVICON}
-${script(NO_FLASH_JS)}
-<link rel="alternate" type="application/atom+xml" title="${title}" href="${canonical}/feed.xml">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${description}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${canonical}">
-<meta property="og:site_name" content="${title}">
-<meta name="description" content="${description}">
-${ogImageTags(ogImageUrl(ctx.cfg))}
-${style(`${fontFace(ctx.assets.fontUrl)}${ctx.assets.tokensCss}${chromeCss}${pageCss}`)}${extraHead}
-</head>`;
+export function Brand({ name }: { name: string }): ReactNode {
+  const t = name.trim();
+  const i = t.search(/\s\S*$/);
+  return i < 0 ? h("em", null, t) : h(Fragment, null, `${t.slice(0, i)} `, h("em", null, t.slice(i + 1)));
 }
 
-function footerLinks(cfg: SiteConfig): [string, string][] {
-  const links: [string, string][] = [
+function NavRow({ items }: { items: NavItem[] }): ReactNode {
+  return h(
+    Fragment,
+    null,
+    ...items.flatMap(([href, label], i) => [
+      h("a", { href }, label),
+      i + 1 === items.length ? null : h("span", { className: "sep", "aria-hidden": "true" }, "·"),
+    ]),
+  );
+}
+
+export function TranslatePill({ href }: { href: string }): ReactNode {
+  return h("a", { className: "pill", href }, h("span", { className: "g", "aria-hidden": "true" }, "文A"), " Translate");
+}
+
+export function ToggleButton(): ReactNode {
+  return h(
+    "button",
+    { className: "toggle", id: "themeBtn", type: "button", "aria-label": "Theme" },
+    h(
+      "span",
+      { className: "tglyphs", "aria-hidden": "true" },
+      h("span", { className: "tglyph tg-cur" }, "◐"),
+      h("span", { className: "tglyph tg-next" }, "☀"),
+    ),
+    h("span", { className: "tword" }, "System"),
+  );
+}
+
+export function Topbar({ nav, children }: { nav: NavItem[]; children?: ReactNode }): ReactNode {
+  return h(
+    "div",
+    { className: "topbar" },
+    h("nav", { className: "topnav", "aria-label": "Site navigation" }, h(NavRow, { items: nav })),
+    h("nav", { className: "topright", "aria-label": "Reader tools" }, children),
+  );
+}
+
+export function SiteFooter({ links, tagline }: { links: NavItem[]; tagline: string }): ReactNode {
+  return h(
+    "footer",
+    { className: "site-foot" },
+    h("div", { className: "row" }, h(NavRow, { items: links })),
+    h("p", { style: { margin: 0 } }, tagline),
+  );
+}
+
+export function HiddenPointer({ url }: { url: string }): ReactNode {
+  return h(
+    "div",
+    {
+      "aria-hidden": "true",
+      style: {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        padding: 0,
+        margin: "-1px",
+        overflow: "hidden",
+        clipPath: "inset(50%)",
+        whiteSpace: "nowrap",
+      },
+    },
+    `A Markdown version of this page is available at ${url}.`,
+  );
+}
+
+export function Parts({ parts }: { parts: ReactNode[][] }): ReactNode {
+  return h(Fragment, null, ...parts.flatMap((part, i) => [i ? " · " : null, h("span", { className: "kw" }, ...part)]));
+}
+
+export function SubMasthead(p: { name: string; title: string; kicker: ReactNode[][]; stat: ReactNode[][] }): ReactNode {
+  return h(
+    "header",
+    { className: "masthead" },
+    h("a", { className: "brandmark", href: "/" }, h(Brand, { name: p.name })),
+    h("h1", { className: "h1" }, p.title),
+    h(
+      "div",
+      { className: "sub" },
+      h("span", { className: "kicker" }, h(Parts, { parts: p.kicker })),
+      h("span", { className: "stat" }, h(Parts, { parts: p.stat })),
+    ),
+  );
+}
+
+export function OgImage({ url }: { url: string }): ReactNode {
+  return h(
+    Fragment,
+    null,
+    h("meta", { property: "og:image", content: url }),
+    h("meta", { property: "og:image:width", content: "1200" }),
+    h("meta", { property: "og:image:height", content: "630" }),
+    h("meta", { name: "twitter:card", content: "summary_large_image" }),
+  );
+}
+
+export interface Chrome {
+  topbar: ReactNode;
+  footer: ReactNode;
+}
+
+export interface DocumentProps {
+  ctx: PageCtx;
+  title: string;
+  description: string;
+  pageCss: string;
+  extraHead?: ReactNode;
+  scripts?: string[];
+  chrome: Chrome;
+  children?: ReactNode;
+}
+
+export function Document({
+  ctx,
+  title,
+  description,
+  pageCss,
+  extraHead,
+  scripts = [],
+  chrome,
+  children,
+}: DocumentProps): ReactNode {
+  const canonical = baseUrl(ctx.cfg);
+  return h(
+    "html",
+    { lang: "en" },
+    h(
+      "head",
+      null,
+      h("meta", { charSet: "utf-8" }),
+      h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
+      h("title", null, title),
+      h("link", { rel: "icon", href: FAVICON_HREF }),
+      inlineScript(NO_FLASH_JS),
+      h("link", { rel: "alternate", type: "application/atom+xml", title, href: `${canonical}/feed.xml` }),
+      h("meta", { property: "og:title", content: title }),
+      h("meta", { property: "og:description", content: description }),
+      h("meta", { property: "og:type", content: "website" }),
+      h("meta", { property: "og:url", content: canonical }),
+      h("meta", { property: "og:site_name", content: title }),
+      h("meta", { name: "description", content: description }),
+      h(OgImage, { url: ogImageUrl(ctx.cfg) }),
+      inlineStyle(`${fontFace(ctx.assets.fontUrl)}${ctx.assets.tokensCss}${chromeCss}${pageCss}`),
+      extraHead,
+    ),
+    h(
+      "body",
+      null,
+      h("a", { className: "skip", href: "#main" }, "Skip to content"),
+      h("div", { className: "wrap" }, h("div", { className: "col" }, chrome.topbar, children, chrome.footer)),
+      ...[...scripts, toggleJs].map(inlineScript),
+    ),
+  );
+}
+
+function footerLinks(cfg: SiteConfig): NavItem[] {
+  const links: NavItem[] = [
     ["/", "Archive"],
     ["/sources", "Sources"],
     ["/threads", "Threads"],
@@ -91,13 +202,10 @@ function footerLinks(cfg: SiteConfig): [string, string][] {
   return links;
 }
 
-export function subChrome(
-  cfg: SiteConfig,
-  current: string,
-  translatePath: string,
-  tagline: string,
-): { topbar: string; footer: string } {
-  const nav: [string, string][] = [["/", "&larr; Archive"]];
+const sublink = (href: string): ReactNode => h("a", { className: "sublink", href }, "Subscribe");
+
+export function subChrome(cfg: SiteConfig, current: string, translatePath: string, tagline: string): Chrome {
+  const nav: NavItem[] = [["/", "← Archive"]];
   for (const [href, label, key] of [
     ["/sources", "Sources", "sources"],
     ["/threads", "Threads", "threads"],
@@ -105,42 +213,35 @@ export function subChrome(
   ] as const) {
     if (key !== current) nav.push([href, label]);
   }
-  const right = `${subscriptionsEnabled(cfg) ? '<a class="sublink" href="/#subscribe">Subscribe</a>' : ""}${translatePill(`/translate?to=${translatePath}`)}${TOGGLE_BTN}`;
-  return { topbar: topbar(nav, right), footer: footer(footerLinks(cfg), tagline) };
+  return {
+    topbar: h(
+      Topbar,
+      { nav },
+      subscriptionsEnabled(cfg) ? sublink("/#subscribe") : null,
+      h(TranslatePill, { href: `/translate?to=${translatePath}` }),
+      h(ToggleButton),
+    ),
+    footer: h(SiteFooter, { links: footerLinks(cfg), tagline }),
+  };
 }
 
-export function indexChrome(cfg: SiteConfig): { topbar: string; footer: string } {
-  const nav: [string, string][] = [
+export const TAGLINE_ALL =
+  "An automated daily briefing. Curated and fact-checked by Claude; no human edits any issue. © Sean Floyd";
+
+export function indexChrome(cfg: SiteConfig): Chrome {
+  const nav: NavItem[] = [
     ["/sources", "Sources"],
     ["/threads", "Threads"],
     ["/stats", "Stats"],
   ];
-  const right = `${subscriptionsEnabled(cfg) ? '<a class="sublink" href="#subscribe">Subscribe</a>' : ""}${translatePill("/translate?to=/")}${TOGGLE_BTN}`;
   return {
-    topbar: topbar(nav, right),
-    footer: footer(
-      footerLinks(cfg),
-      "An automated daily briefing. Curated and fact-checked by Claude; no human edits any issue. &copy; Sean Floyd",
+    topbar: h(
+      Topbar,
+      { nav },
+      subscriptionsEnabled(cfg) ? sublink("#subscribe") : null,
+      h(TranslatePill, { href: "/translate?to=/" }),
+      h(ToggleButton),
     ),
+    footer: h(SiteFooter, { links: footerLinks(cfg), tagline: TAGLINE_ALL }),
   };
-}
-
-export function pageBody(
-  ctx: PageCtx,
-  chrome: { topbar: string; footer: string },
-  inner: string,
-  scripts: string[] = [],
-  bodyAttrs = "",
-): string {
-  return `
-<body${bodyAttrs}>
-${SKIP_HTML}
-<div class="wrap"><div class="col">
-    ${chrome.topbar}
-    ${inner}
-    ${chrome.footer}
-</div></div>
-${[...scripts, toggleScript].join("\n")}
-</body>
-</html>`;
 }

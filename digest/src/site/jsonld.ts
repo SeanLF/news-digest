@@ -3,8 +3,9 @@ import { baseUrl, type SiteConfig } from "./config.ts";
 
 const AI_GENERATED = "https://schema.org/TrainedAlgorithmicMediaDigitalSource";
 
-export const jsonLdScript = (data: object): string =>
-  `<script type="application/ld+json">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script>`;
+export const jsonLdBody = (data: object): string => JSON.stringify(data).replaceAll("<", "\\u003c");
+
+export const jsonLdScript = (data: object): string => `<script type="application/ld+json">${jsonLdBody(data)}</script>`;
 
 function publisher(cfg: SiteConfig): NewsMediaOrganization {
   const root = baseUrl(cfg);

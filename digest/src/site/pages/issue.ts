@@ -1,8 +1,9 @@
+import { createElement as h } from "react";
 import { fontFace } from "../assets.ts";
 import { ogImageUrl } from "../config.ts";
 import { log } from "../../log.ts";
 import { issueJsonLd, jsonLdScript } from "../jsonld.ts";
-import { hiddenPointer, markdownLinkTag } from "../markdown.ts";
+import { markdownLinkTag } from "../markdown.ts";
 import { escapeHtml } from "../text.ts";
 import {
   digestNavCss,
@@ -13,7 +14,16 @@ import {
   skipLinkCss,
   toggleJs,
 } from "./blobs.ts";
-import { NO_FLASH_JS, type PageCtx, TOGGLE_BTN, ogImageTags, topbar, translatePill } from "./chrome.ts";
+import {
+  HiddenPointer,
+  NO_FLASH_JS,
+  OgImage,
+  type PageCtx,
+  ToggleButton,
+  Topbar,
+  TranslatePill,
+  markup,
+} from "./chrome.ts";
 
 export const NEEDLES = {
   head: "</head>",
@@ -28,14 +38,20 @@ const FAVICON =
 const SKIP_LINK = '<a href="#main" class="skip-link">Skip to content</a>';
 
 const navHtml = (date: string, toggle: boolean): string =>
-  topbar(
-    [
-      ["/", "&larr; Archive"],
-      ["/sources", "Sources"],
-      ["/threads", "Threads"],
-      ["/stats", "Stats"],
-    ],
-    `${translatePill(`/issues/${date}/translate`)}${toggle ? TOGGLE_BTN : ""}`,
+  markup(
+    h(
+      Topbar,
+      {
+        nav: [
+          ["/", "← Archive"],
+          ["/sources", "Sources"],
+          ["/threads", "Threads"],
+          ["/stats", "Stats"],
+        ],
+      },
+      h(TranslatePill, { href: `/issues/${date}/translate` }),
+      toggle ? h(ToggleButton) : null,
+    ),
   );
 
 export const LEGACY_NAV_CSS = `.site-chrome{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--muted:color-mix(in srgb,currentColor 65%,transparent);--hair:color-mix(in srgb,currentColor 25%,transparent);--accent:#b1352a;--accent-ink:currentColor;--bg:transparent;margin:0 0 24px;}
@@ -101,7 +117,7 @@ export function renderIssue(
   <meta property="og:url" content="${canonical}">
   <meta property="og:site_name" content="${escapeHtml(cfg.digestName)}">
   <meta name="description" content="${description}">
-  ${ogImageTags(ogImageUrl(cfg))}`;
+  ${markup(h(OgImage, { url: ogImageUrl(cfg) }))}`;
   const headInject = `<meta name="color-scheme" content="light dark">
   ${FAVICON}
   ${og}
@@ -128,7 +144,7 @@ export function renderIssue(
   const bodyOpen = BODY_OPEN.exec(html);
   const at = bodyOpen ? bodyOpen.index + bodyOpen[0].length : documentStart(html);
   const nav = legacy ? legacyNav(date, !/\bid=["']?main\b/.test(html)) : "";
-  html = `${html.slice(0, at)}${SKIP_LINK}${hiddenPointer(mdAbs)}${nav}${html.slice(at)}`;
+  html = `${html.slice(0, at)}${SKIP_LINK}${markup(h(HiddenPointer, { url: mdAbs }))}${nav}${html.slice(at)}`;
   if (!legacy) html = inject(html, NEEDLES.paper, `${NEEDLES.paper}${navHtml(date, true)}`, missed);
   const feedback = feedbackHtml(date, cfg.contactEmail);
   if (feedback) {

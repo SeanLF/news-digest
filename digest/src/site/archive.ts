@@ -1,6 +1,9 @@
+import { createElement as h, Fragment, type ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import type { IssueRowData, SiteData } from "./data.ts";
 import { type Bucket, type CatalogueEntry, knownBucket } from "./sources.ts";
-import { escapeHtml, formatDayMonth, formatMonthYear } from "./text.ts";
+import { dataAttrs } from "./pages/chrome.ts";
+import { formatDayMonth, formatMonthYear } from "./text.ts";
 
 export const DEFAULT_LIMIT = 30;
 export const MAX_LIMIT = 100;
@@ -54,35 +57,71 @@ export async function fetchArchive(
 
 const round = (x: number): number => Math.sign(x) * Math.round(Math.abs(x));
 
-export function rowHtml(row: IssueRow, isToday: boolean): string {
+function IssueItem({ row, isToday }: { row: IssueRow; isToday: boolean }): ReactNode {
   const total = row.biasL + row.biasC + row.biasR;
-  let bias = "";
+  let bias: ReactNode = null;
   if (total > 0) {
     const lp = round((row.biasL / total) * 100);
     const cp = round((row.biasC / total) * 100);
     const rp = 100 - lp - cp;
-    bias = `<span class="bias" role="img" aria-label="${row.sourceCount} sources: ${row.biasL} left, ${row.biasC} center, ${row.biasR} right"><i class="l" style="width:${lp}%"></i><i class="c" style="width:${cp}%"></i><i class="r" style="width:${rp}%"></i></span>`;
+    bias = h(
+      "span",
+      {
+        className: "bias",
+        role: "img",
+        "aria-label": `${row.sourceCount} sources: ${row.biasL} left, ${row.biasC} center, ${row.biasR} right`,
+      },
+      h("i", { className: "l", style: { width: `${lp}%` } }),
+      h("i", { className: "c", style: { width: `${cp}%` } }),
+      h("i", { className: "r", style: { width: `${rp}%` } }),
+    );
   }
-  return (
-    `<li class="issue${isToday ? " today" : ""}" data-year="${row.date.slice(0, 4)}" data-date="${row.date}"><a href="/issues/${row.date}">` +
-    `<span class="idx"><span class="no">${row.issueNo}</span><span class="date">${formatDayMonth(row.date)}</span></span>` +
-    `<span class="main"><span class="sumline">${escapeHtml(row.preheader)}</span></span>` +
-    `<span class="rt">${bias}<span class="count">${row.sourceCount} sources</span></span></a></li>`
+  return h(
+    "li",
+    {
+      className: `issue${isToday ? " today" : ""}`,
+      ...dataAttrs({ "data-year": row.date.slice(0, 4), "data-date": row.date }),
+    },
+    h(
+      "a",
+      { href: `/issues/${row.date}` },
+      h(
+        "span",
+        { className: "idx" },
+        h("span", { className: "no" }, row.issueNo),
+        h("span", { className: "date" }, formatDayMonth(row.date)),
+      ),
+      h("span", { className: "main" }, h("span", { className: "sumline" }, row.preheader)),
+      h("span", { className: "rt" }, bias, h("span", { className: "count" }, `${row.sourceCount} sources`)),
+    ),
   );
 }
 
-export function rowsHtml(rows: IssueRow[], today: string | null): string {
-  return rows
-    .map(
-      (r) =>
-        `${r.isMonthStart ? `<li class="month">${escapeHtml(formatMonthYear(r.date.slice(0, 7)))}</li>` : ""}${rowHtml(r, today === r.date)}`,
-    )
-    .join("");
+export function IssueRows({ rows, today }: { rows: IssueRow[]; today: string | null }): ReactNode {
+  return h(
+    Fragment,
+    null,
+    ...rows.flatMap((r) => [
+      r.isMonthStart ? h("li", { className: "month" }, formatMonthYear(r.date.slice(0, 7))) : null,
+      h(IssueItem, { row: r, isToday: today === r.date }),
+    ]),
+  );
 }
 
 export function fragmentHtml(page: ArchivePage): string {
-  const sentinel = page.nextBefore
-    ? `<li class="more-sentinel" data-next-before="${page.nextBefore}" hidden aria-hidden="true"></li>`
-    : "";
-  return rowsHtml(page.issues, null) + sentinel;
+  return renderToStaticMarkup(
+    h(
+      Fragment,
+      null,
+      h(IssueRows, { rows: page.issues, today: null }),
+      page.nextBefore
+        ? h("li", {
+            className: "more-sentinel",
+            ...dataAttrs({ "data-next-before": page.nextBefore }),
+            hidden: true,
+            "aria-hidden": "true",
+          })
+        : null,
+    ),
+  );
 }

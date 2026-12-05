@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
 import { describe, expect, it } from "vitest";
 import { atomFeed } from "./feed.ts";
 import { negotiate } from "./markdown.ts";
@@ -7,7 +8,8 @@ import { computeMetrics, pct3, jsd3, statsFrom, statsJson, statsValue } from "./
 import { loadCatalogue, sourceRows, websiteFromRss } from "./sources.ts";
 import { makeToken, verifyToken } from "./subscribe.ts";
 import { isValidDate } from "../contracts/date.ts";
-import { brandHtml, escapeHtml, formatDate, formatDayMonthYear } from "./text.ts";
+import { Brand, markup } from "./pages/chrome.ts";
+import { escapeHtml, formatDate, formatDayMonthYear } from "./text.ts";
 import { citedIds, factsFrom, threadDetail } from "./threads.ts";
 import { pickTargetLang, proxyHost, validQueryLang, validTranslatePath } from "./translate.ts";
 import { SOURCES_FILE, fakeData } from "./testing.ts";
@@ -24,7 +26,7 @@ describe("text", () => {
       ["2026-00-15", "2026-01-32", "01-24-2026", "../etc/passwd", "2026-01-24; DROP TABLE", ""].some(isValidDate),
     ).toBe(false);
     expect(escapeHtml(`<a href="x">it's & </a>`)).toBe("&lt;a href=&quot;x&quot;&gt;it&#x27;s &amp; &lt;/a&gt;");
-    expect(brandHtml("News Digest")).toBe("News <em>Digest</em>");
+    expect(markup(createElement(Brand, { name: "News Digest" }))).toBe("News <em>Digest</em>");
   });
 });
 

@@ -1,106 +1,251 @@
+import { createElement as h, Fragment, type ReactNode } from "react";
 import type { ThreadDetail, ThreadEntry, ThreadIndexPage, ThreadSummary } from "../threads.ts";
-import { escapeHtml, formatDayMonthYear } from "../text.ts";
+import { formatDayMonthYear } from "../text.ts";
 import { threadCss, threadsCss, threadsJs } from "./blobs.ts";
-import { type PageCtx, brand, pageBody, pageHead, script, subChrome, subMasthead } from "./chrome.ts";
-import { TAGLINE_ALL } from "./sub.ts";
+import {
+  Brand,
+  Document,
+  type PageCtx,
+  SubMasthead,
+  TAGLINE_ALL,
+  dataAttrs,
+  documentMarkup,
+  markup,
+  subChrome,
+} from "./chrome.ts";
 
 const statusParts = (status: string): [string, string] =>
   status === "active" ? ["on", "Ongoing"] : ["dorm", "Dormant"];
 const tsDate = (ts: string): string => formatDayMonthYear(ts.slice(0, 10));
 
-function threadRow(t: ThreadSummary): string {
+function ThreadRow({ t }: { t: ThreadSummary }): ReactNode {
   const [cls, label] = statusParts(t.status);
-  const last = t.summary ? `<span class="last">${escapeHtml(t.summary)}</span>` : "";
-  return `<li><a href="/thread/${t.id}"><span class="mk ${cls}" aria-hidden="true"></span><span class="tl"><span class="lbl">${escapeHtml(t.label)}</span>${last}</span><span class="meta"><span class="st ${cls}">${label}</span><span class="upd">${tsDate(t.updatedAt)} &middot; ${t.updateCount} update${t.updateCount === 1 ? "" : "s"}</span></span></a></li>`;
+  return h(
+    "li",
+    null,
+    h(
+      "a",
+      { href: `/thread/${t.id}` },
+      h("span", { className: `mk ${cls}`, "aria-hidden": "true" }),
+      h(
+        "span",
+        { className: "tl" },
+        h("span", { className: "lbl" }, t.label),
+        t.summary ? h("span", { className: "last" }, t.summary) : null,
+      ),
+      h(
+        "span",
+        { className: "meta" },
+        h("span", { className: `st ${cls}` }, label),
+        h(
+          "span",
+          { className: "upd" },
+          `${tsDate(t.updatedAt)} · ${t.updateCount} update${t.updateCount === 1 ? "" : "s"}`,
+        ),
+      ),
+    ),
+  );
 }
 
-function section(rows: ThreadSummary[], label: string, total: number, id: string): string {
-  if (!rows.length) return "";
-  return `<section><div class="sec-h"><h2>${label}</h2><span class="ct">${total} ${total === 1 ? "thread" : "threads"}</span></div><ul class="threads" id="${id}" data-total="${total}">${rows.map(threadRow).join("")}</ul></section>`;
+function ThreadSection({
+  rows,
+  label,
+  total,
+  id,
+}: {
+  rows: ThreadSummary[];
+  label: string;
+  total: number;
+  id: string;
+}): ReactNode {
+  if (!rows.length) return null;
+  return h(
+    "section",
+    null,
+    h(
+      "div",
+      { className: "sec-h" },
+      h("h2", null, label),
+      h("span", { className: "ct" }, `${total} ${total === 1 ? "thread" : "threads"}`),
+    ),
+    h(
+      "ul",
+      { className: "threads", id, ...dataAttrs({ "data-total": total }) },
+      ...rows.map((t) => h(ThreadRow, { t })),
+    ),
+  );
 }
 
-const sentinel = (next: ThreadIndexPage["nextBefore"]): string =>
-  next
-    ? `<li class="more-sentinel" hidden data-next-before="${escapeHtml(next.updatedAt)}" data-next-id="${next.id}"></li>`
-    : "";
+function Sentinel({ next }: { next: ThreadIndexPage["nextBefore"] }): ReactNode {
+  return next
+    ? h("li", {
+        className: "more-sentinel",
+        hidden: true,
+        ...dataAttrs({ "data-next-before": next.updatedAt, "data-next-id": next.id }),
+      })
+    : null;
+}
 
 export const threadsFragment = (page: ThreadIndexPage): string =>
-  page.older.map(threadRow).join("") + sentinel(page.nextBefore);
+  markup(h(Fragment, null, ...page.older.map((t) => h(ThreadRow, { t })), h(Sentinel, { next: page.nextBefore })));
 
 export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean): string {
-  const chrome = subChrome(
-    ctx.cfg,
-    "threads",
-    "/threads",
-    "A thread groups a running story's daily updates. Ongoing threads carry today's digest forward.",
-  );
   const empty = !page.ongoing.length && !page.older.length;
   const more = page.nextBefore
-    ? `<div class="loadmore" id="loadmore"><a class="btn secondary" id="loadMore" rel="next" href="/threads?before=${escapeHtml(encodeURIComponent(page.nextBefore.updatedAt))}&amp;before_id=${page.nextBefore.id}">Load older threads</a><p class="loadmore-status" role="status" aria-live="polite"></p></div>`
-    : "";
+    ? h(
+        "div",
+        { className: "loadmore", id: "loadmore" },
+        h(
+          "a",
+          {
+            className: "btn secondary",
+            id: "loadMore",
+            rel: "next",
+            href: `/threads?before=${encodeURIComponent(page.nextBefore.updatedAt)}&before_id=${page.nextBefore.id}`,
+          },
+          "Load older threads",
+        ),
+        h("p", { className: "loadmore-status", role: "status", "aria-live": "polite" }),
+      )
+    : null;
   const back = deep
-    ? '<p style="text-align:center;margin-top:16px"><a href="/threads">&uarr; Back to the newest threads</a></p>'
-    : "";
+    ? h(
+        "p",
+        { style: { textAlign: "center", marginTop: "16px" } },
+        h("a", { href: "/threads" }, "↑ Back to the newest threads"),
+      )
+    : null;
   const body = empty
-    ? '<p class="empty">No threads yet — evolving stories appear here once the digest starts tracking them across days.</p>'
-    : section(page.ongoing, "Ongoing", page.ongoing.length, "ongoing-threads") +
-      section(page.older, "Earlier", page.olderTotal, "older-threads") +
-      more +
-      back;
-  const inner = `${subMasthead(brand(ctx), "Threads", "Ongoing stories, tracked across days", `<b>${page.ongoing.length}</b> ongoing &middot; <b>${page.olderTotal}</b> earlier`)}
-    <main id="main">
-    ${body}
-    </main>`;
-  return (
-    pageHead(ctx, escapeHtml(ctx.cfg.digestName), "Ongoing stories the digest is tracking across days.", threadsCss) +
-    pageBody(ctx, chrome, inner, [script(threadsJs)])
+    ? h(
+        "p",
+        { className: "empty" },
+        "No threads yet — evolving stories appear here once the digest starts tracking them across days.",
+      )
+    : h(
+        Fragment,
+        null,
+        h(ThreadSection, { rows: page.ongoing, label: "Ongoing", total: page.ongoing.length, id: "ongoing-threads" }),
+        h(ThreadSection, { rows: page.older, label: "Earlier", total: page.olderTotal, id: "older-threads" }),
+        more,
+        back,
+      );
+  return documentMarkup(
+    h(
+      Document,
+      {
+        ctx,
+        title: ctx.cfg.digestName,
+        description: "Ongoing stories the digest is tracking across days.",
+        pageCss: threadsCss,
+        scripts: [threadsJs],
+        chrome: subChrome(
+          ctx.cfg,
+          "threads",
+          "/threads",
+          "A thread groups a running story's daily updates. Ongoing threads carry today's digest forward.",
+        ),
+      },
+      h(SubMasthead, {
+        name: ctx.cfg.digestName,
+        title: "Threads",
+        kicker: [["Ongoing stories, tracked across days"]],
+        stat: [
+          [h("b", null, page.ongoing.length), " ongoing"],
+          [h("b", null, page.olderTotal), " earlier"],
+        ],
+      }),
+      h("main", { id: "main" }, body),
+    ),
   );
 }
 
-function timelineEntry(e: ThreadEntry): string {
-  const issue = e.issueDate
-    ? `<a class="issue" href="/issues/${e.issueDate}">&rarr; in the ${formatDayMonthYear(e.issueDate)} issue</a>`
-    : "";
-  const when = `<div class="when"><span class="date">${formatDayMonthYear(e.day)}</span>${issue}</div>`;
-  if (!e.facts.length) {
-    const head = e.headline
-      ? escapeHtml(e.headline)
-      : "No new developments — the thread carried forward without a fresh installment.";
-    return `<li class="update quiet">${when}<h3 class="uhead">${head}</h3></li>`;
-  }
-  return `<li class="update">${when}<h3 class="uhead">${escapeHtml(e.headline)}</h3><ul class="facts">${e.facts.map((f) => `<li>${escapeHtml(f)}</li>`).join("")}</ul></li>`;
+function TimelineEntry({ e }: { e: ThreadEntry }): ReactNode {
+  const when = h(
+    "div",
+    { className: "when" },
+    h("span", { className: "date" }, formatDayMonthYear(e.day)),
+    e.issueDate
+      ? h(
+          "a",
+          { className: "issue", href: `/issues/${e.issueDate}` },
+          `→ in the ${formatDayMonthYear(e.issueDate)} issue`,
+        )
+      : null,
+  );
+  if (!e.facts.length)
+    return h(
+      "li",
+      { className: "update quiet" },
+      when,
+      h(
+        "h3",
+        { className: "uhead" },
+        e.headline || "No new developments — the thread carried forward without a fresh installment.",
+      ),
+    );
+  return h(
+    "li",
+    { className: "update" },
+    when,
+    h("h3", { className: "uhead" }, e.headline),
+    h("ul", { className: "facts" }, ...e.facts.map((f) => h("li", null, f))),
+  );
 }
 
 export function threadPage(ctx: PageCtx, id: number, d: ThreadDetail): string {
-  const chrome = subChrome(ctx.cfg, "", `/thread/${id}`, TAGLINE_ALL);
   const [dot, statusLabel] = statusParts(d.status);
   const story =
     d.entries[0]?.facts.join(" ") || "This thread is being tracked; the first installment will appear here.";
   const since = d.entries.length ? formatDayMonthYear(d.entries.at(-1)!.day) : "";
   const n = d.entries.length;
+  const count = `${n} update${n === 1 ? "" : "s"}`;
   const meta = since
-    ? `${n} update${n === 1 ? "" : "s"}<span class="divider" aria-hidden="true">·</span>since ${since}`
-    : `${n} update${n === 1 ? "" : "s"}`;
+    ? [count, h("span", { className: "divider", "aria-hidden": "true" }, "·"), `since ${since}`]
+    : [count];
   const ledger = d.openQuestions.length
-    ? `<section class="ledger" aria-labelledby="watch"><h2 id="watch" class="ledger-label">Still watching</h2><ul class="qlist">${d.openQuestions.map((q) => `<li>${escapeHtml(q)}</li>`).join("")}</ul></section>`
-    : "";
-  const inner = `<header class="mast">
-      <p class="brandline">${brand(ctx)}</p>
-      <div class="statusrow">
-        <span class="dot ${dot}" aria-hidden="true"></span>
-        <span class="status${dot === "on" ? "" : " off"}">${statusLabel}</span>
-        <span class="span">${meta}</span>
-      </div>
-      <h1>${escapeHtml(d.label)}</h1>
-      <p class="sofar"><span class="lead">The story so far</span>${escapeHtml(story)}</p>
-    </header>
-    <main id="main">
-      ${ledger}
-      <section aria-labelledby="tl">
-        <h2 id="tl" class="tl-label">How it developed</h2>
-        <ol class="timeline">${d.entries.map(timelineEntry).join("")}</ol>
-      </section>
-      <p class="backlink"><a href="/threads">&larr; All threads</a></p>
-    </main>`;
-  return pageHead(ctx, escapeHtml(d.label), escapeHtml(story), threadCss) + pageBody(ctx, chrome, inner);
+    ? h(
+        "section",
+        { className: "ledger", "aria-labelledby": "watch" },
+        h("h2", { id: "watch", className: "ledger-label" }, "Still watching"),
+        h("ul", { className: "qlist" }, ...d.openQuestions.map((q) => h("li", null, q))),
+      )
+    : null;
+  return documentMarkup(
+    h(
+      Document,
+      {
+        ctx,
+        title: d.label,
+        description: story,
+        pageCss: threadCss,
+        chrome: subChrome(ctx.cfg, "", `/thread/${id}`, TAGLINE_ALL),
+      },
+      h(
+        "header",
+        { className: "mast" },
+        h("p", { className: "brandline" }, h(Brand, { name: ctx.cfg.digestName })),
+        h(
+          "div",
+          { className: "statusrow" },
+          h("span", { className: `dot ${dot}`, "aria-hidden": "true" }),
+          h("span", { className: `status${dot === "on" ? "" : " off"}` }, statusLabel),
+          h("span", { className: "span" }, ...meta),
+        ),
+        h("h1", null, d.label),
+        h("p", { className: "sofar" }, h("span", { className: "lead" }, "The story so far"), story),
+      ),
+      h(
+        "main",
+        { id: "main" },
+        ledger,
+        h(
+          "section",
+          { "aria-labelledby": "tl" },
+          h("h2", { id: "tl", className: "tl-label" }, "How it developed"),
+          h("ol", { className: "timeline" }, ...d.entries.map((e) => h(TimelineEntry, { e }))),
+        ),
+        h("p", { className: "backlink" }, h("a", { href: "/threads" }, "← All threads")),
+      ),
+    ),
+  );
 }

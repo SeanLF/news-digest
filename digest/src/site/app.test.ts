@@ -568,7 +568,7 @@ describe("small text", () => {
           await (await get(testApp(withIssue()), path)).text(),
         )?.[1] ?? "";
       expect(
-        kicker.split(" &middot; ").every((part) => /^<span class="kw">[^<]*<\/span>$/.test(part)),
+        kicker.split(" · ").every((part) => /^<span class="kw">[^<]*<\/span>$/.test(part)),
         kicker,
       ).toBe(true);
     }
@@ -577,9 +577,9 @@ describe("small text", () => {
     for (const path of ["/", "/sources", "/stats"]) {
       const html = await (await get(testApp(withIssue()), path)).text();
       const stat = /<span class="stat">([\s\S]*?)<\/span><\/div>/.exec(html)?.[1] ?? "";
-      expect(stat.split(" &middot; ").length, path).toBeGreaterThan(1);
+      expect(stat.split(" · ").length, path).toBeGreaterThan(1);
       expect(
-        stat.split(" &middot; ").every((part) => part.startsWith('<span class="kw">')),
+        stat.split(" · ").every((part) => part.startsWith('<span class="kw">')),
         stat,
       ).toBe(true);
       expect(html).not.toMatch(/\.stat\{[^}]*white-space:nowrap/);

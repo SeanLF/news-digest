@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
+import { normalizeDocument } from "./normalized-dom.ts";
 import { loadAssets, renderWeb, type RenderInput, type Selections } from "./render.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
@@ -12,29 +12,6 @@ const env = {
   authorName: "Sean",
   authorUrl: "https://author.example/",
 };
-
-type Node = { tag: string; attrs: Record<string, string> } | { text: string };
-
-function normalize(root: Element): Node[] {
-  const out: Node[] = [];
-  const walk = (n: ChildNode) => {
-    if (n.nodeType === 3) {
-      const raw = n.nodeValue ?? "";
-      const text = raw.replaceAll(/\s+/g, " ").trim();
-      if (text) out.push({ text });
-      else if (raw && !raw.includes("\n")) out.push({ text: " " });
-      return;
-    }
-    if (n.nodeType !== 1) return;
-    const el = n as Element;
-    const attrs: Record<string, string> = {};
-    for (const a of [...el.attributes].toSorted((x, y) => x.name.localeCompare(y.name))) attrs[a.name] = a.value;
-    out.push({ tag: el.localName, attrs });
-    for (const c of el.childNodes) walk(c);
-  };
-  walk(root);
-  return out;
-}
 
 const input = (name: string): RenderInput => ({
   selections: JSON.parse(
@@ -51,13 +28,7 @@ const expectedPath = (name: string) => new URL(`./fixtures/web-normalized/${name
 describe("the web issue's elements, attributes, text and head match the recorded oracle", () => {
   for (const name of ["edge", "kitchensink", "run349"]) {
     it(`${name}: same head and body`, () => {
-      const { document } = new JSDOM(renderWeb(input(name))).window;
-      const actual = {
-        doctype: document.doctype?.name ?? null,
-        head: normalize(document.head),
-        body: normalize(document.body),
-        html: normalize(document.documentElement).slice(0, 1),
-      };
+      const actual = normalizeDocument(renderWeb(input(name)));
       if (process.env["WEB_PARITY_WRITE"]) writeFileSync(expectedPath(name), `${JSON.stringify(actual, null, 1)}\n`);
       expect(actual).toEqual(JSON.parse(readFileSync(expectedPath(name), "utf8")));
     });

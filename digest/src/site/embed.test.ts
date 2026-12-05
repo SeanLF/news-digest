@@ -180,8 +180,8 @@ describe("GET /embed/lead", () => {
     expect(html).toContain("Reuters<span");
     expect(html).not.toContain("A fourth angle");
     expect(html).toContain("4 reports · 4 outlets · 2 left · 1 center · 1 right");
-    expect(html).toContain('<link rel="canonical" href="https://digest.example/issues/2026-10-25">');
-    expect(html).toContain('<meta name="robots" content="noindex">');
+    expect(html).toContain('<link rel="canonical" href="https://digest.example/issues/2026-10-25"/>');
+    expect(html).toContain('<meta name="robots" content="noindex"/>');
     expect(html).toContain("/assets/fonts/source-serif-4.");
   });
 

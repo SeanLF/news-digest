@@ -1,0 +1,148 @@
+{
+ "status": 200,
+ "fragment": [
+  {
+   "tag": "body",
+   "attrs": {}
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/thread/3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "mk dorm"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tl"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "An older story"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "last"
+   }
+  },
+  {
+   "text": "Something old."
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "meta"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "st dorm"
+   }
+  },
+  {
+   "text": "Dormant"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "upd"
+   }
+  },
+  {
+   "text": "13 Sep 2026 · 3 updates"
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/thread/4"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "mk dorm"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tl"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Another older story"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "last"
+   }
+  },
+  {
+   "text": "Old again."
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "meta"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "st dorm"
+   }
+  },
+  {
+   "text": "Dormant"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "upd"
+   }
+  },
+  {
+   "text": "14 Sep 2026 · 4 updates"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "more-sentinel",
+    "data-next-before": "2026-09-14T10:00:00Z",
+    "data-next-id": "4",
+    "hidden": ""
+   }
+  }
+ ]
+}

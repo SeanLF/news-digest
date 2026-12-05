@@ -1,0 +1,299 @@
+{
+ "status": 200,
+ "doctype": "html",
+ "head": [
+  {
+   "tag": "head",
+   "attrs": {}
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "charset": "utf-8"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "width=device-width, initial-scale=1",
+    "name": "viewport"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "noindex",
+    "name": "robots"
+   }
+  },
+  {
+   "tag": "title",
+   "attrs": {}
+  },
+  {
+   "text": "Tech rout spreads to Asia and Europe after S&P 500 falls 4.4% on fears of US AI curbs — News Digest"
+  },
+  {
+   "tag": "link",
+   "attrs": {
+    "href": "https://digest.example/issues/2026-09-28",
+    "rel": "canonical"
+   }
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": "@font-face{font-family:\"Source Serif 4\";font-style:normal;font-weight:380 640;font-display:swap;src:url(\"/assets/fonts/source-serif-4.ea1c5b2a.woff2\") format(\"woff2\");}"
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": ":root{--bg:#fafaf8;--ink:#191917;--ink2:#3b3a36;--muted:#6f6d65;--accent:#b1352a;--accent-ink:#8f2a20;--bias-l:#5f7391;--bias-c:#928f86;--bias-r:#b0604e;--serif:\"Source Serif 4\", Georgia, \"Times New Roman\", serif;--sans:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif;--mono:ui-monospace, \"SF Mono\", Menlo, Monaco, monospace;--ease:cubic-bezier(.2,.8,.2,1);--dur-1:.15s;--dur-2:.2s;--dur-3:.3s;--stagger:80ms;--paper:var(--bg);--panel:#fff;--panel-2:#f4f3ee;--line:#1919171f;--line-strong:#19191738;--wash:#19191709;--accent-wash:#b1352a0f;--ok:#2f9b5e;--ok-ink:#1f7a47;--warn:#a8760c;--warn-ink:#8a5f00;--r-input:6px;--r-card:8px;--hair:#dddcd4}@media (prefers-color-scheme:dark){:root{--bg:#16150f;--ink:#eceae1;--ink2:#cbc9bd;--muted:#9d9a8e;--accent:#e2675b;--accent-ink:#ec7d72;--bias-l:#8194b3;--bias-c:#a5a196;--bias-r:#cf7a68;--panel:#1f1e16;--panel-2:#1a1912;--line:#eceae121;--line-strong:#eceae13d;--wash:#eceae10d;--accent-wash:#e2675b17;--ok:#46c184;--ok-ink:#46c184;--warn:#d9b34d;--warn-ink:#d9b34d;--hair:#2d2b22}}:root[data-theme=dark]{--bg:#16150f;--ink:#eceae1;--ink2:#cbc9bd;--muted:#9d9a8e;--accent:#e2675b;--accent-ink:#ec7d72;--bias-l:#8194b3;--bias-c:#a5a196;--bias-r:#cf7a68;--panel:#1f1e16;--panel-2:#1a1912;--line:#eceae121;--line-strong:#eceae13d;--wash:#eceae10d;--accent-wash:#e2675b17;--ok:#46c184;--ok-ink:#46c184;--warn:#d9b34d;--warn-ink:#d9b34d;--hair:#2d2b22}:root[data-theme=light]{--bg:#fafaf8;--ink:#191917;--ink2:#3b3a36;--muted:#6f6d65;--accent:#b1352a;--accent-ink:#8f2a20;--bias-l:#5f7391;--bias-c:#928f86;--bias-r:#b0604e;--panel:#fff;--panel-2:#f4f3ee;--line:#1919171f;--line-strong:#19191738;--wash:#19191709;--accent-wash:#b1352a0f;--ok:#2f9b5e;--ok-ink:#1f7a47;--warn:#a8760c;--warn-ink:#8a5f00;--hair:#dddcd4}*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;margin:0;font-size:18px;line-height:1.6}.paper{max-width:660px;margin:0 auto;padding:48px 28px 96px}a{color:var(--accent-ink);text-underline-offset:2px;text-decoration:underline;text-decoration-thickness:.6px}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.masthead{border-collapse:collapse;border-bottom:2px solid var(--ink);width:100%;margin:0}.mh-brand{text-align:left;vertical-align:bottom;padding:0 12px 10px 0}.mh-issue{text-align:right;vertical-align:bottom;white-space:nowrap;font-family:var(--mono);letter-spacing:.06em;color:var(--muted);text-transform:uppercase;padding:0 0 10px;font-size:12px;line-height:1.55}.brand{font-family:var(--serif);letter-spacing:-.01em;margin:0;font-size:27px;font-weight:600;line-height:1}.brand b{color:var(--accent-ink);font-weight:600}.mh-dateline{font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 0 40px;font-size:12px}.mh-dateline .tick{color:var(--accent);font-size:12px}.mh-dateline .sep{color:var(--hair);padding:0 6px}.notice{font-family:var(--sans);color:var(--ink2);border-top:1px solid var(--ink);border-bottom:1px solid var(--hair);margin:0 0 40px;padding:12px 0;font-size:13px;line-height:1.6}.notice .tag{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap;margin-right:8px;font-size:12px;font-weight:600}.section{align-items:center;gap:12px;margin:0 0 24px;display:flex}.section .num{font-family:var(--mono);color:var(--accent-ink);letter-spacing:.08em;font-size:12px;font-weight:600}.section .name{font-family:var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0;font-size:12px;font-weight:700}.section .rule{background:var(--ink);flex:1;height:1px}article{border-top:1px solid var(--hair);margin-top:32px;padding-top:24px}article.first{border-top:0;margin-top:0;padding-top:0}.eyebrow{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-size:12px}.eyebrow .loc{color:var(--accent-ink);font-weight:600}.eyebrow a{color:inherit;margin:-4px 0;padding:4px 0;text-decoration:none;display:inline-block}.eyebrow a:hover{text-decoration:underline}.head{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance;margin:0 0 12px;font-size:25px;font-weight:600;line-height:1.24}.lede{color:var(--ink);text-wrap:pretty;hanging-punctuation:first last;margin:0 0 4px}p{color:var(--ink2);text-wrap:pretty;hanging-punctuation:first last;margin:12px 0}.why{border-left:2px solid var(--accent);margin:16px 0;padding-left:16px}.why .lbl{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:4px;font-size:12px;font-weight:600;display:block}.why p{color:var(--ink2);margin:0}.varies{margin:16px 0}.varies .lbl{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:8px;font-size:12px;font-weight:600;display:block}.varies p{color:var(--ink2);margin:8px 0}.varies b{color:var(--ink);font-weight:600}.brief{border-top:1px solid var(--hair);margin-top:16px;padding-top:16px}.section+.brief{border-top:0;margin-top:0;padding-top:0}.brief h3{font-family:var(--serif);letter-spacing:-.01em;text-wrap:balance;margin:0 0 4px;font-size:20px;font-weight:600;line-height:1.3}.brief p.summary{color:var(--ink2);margin:0}.brief .eyebrow{margin-bottom:4px}footer{border-top:1px solid var(--hair);font-family:var(--sans);color:var(--muted);margin-top:56px;padding-top:16px;font-size:12px;line-height:1.7}footer a{color:var(--accent-ink)}footer nav{margin-bottom:8px}footer nav a{padding:4px 0;display:inline-block}.footer-meta{color:var(--muted);margin:0;font-size:13px}.not-covered{color:var(--muted);margin:0 0 8px;font-size:13px}.generated-at{color:var(--muted);margin:8px 0 0;font-size:13px}.head,.brief h3{position:relative}.anchor:before{content:\"#\"}.anchor{box-sizing:border-box;opacity:0;width:1.5em;font-family:var(--mono);color:var(--muted);transition:opacity var(--dur-1) var(--ease),color var(--dur-1) var(--ease);padding-right:.5em;font-weight:400;text-decoration:none;position:absolute;top:.12em;left:-1.5em}.head:hover .anchor,.brief h3:hover .anchor{opacity:1;color:var(--accent-ink)}.anchor:focus-visible{opacity:1;color:var(--accent-ink)}@media (max-width:759px){.anchor{display:none}}.section-gap{margin-top:48px}@media (prefers-reduced-motion:reduce){.anchor{transition:none}}.spread{flex-wrap:wrap;align-items:center;gap:8px;line-height:1;display:flex}.biasbar{border-radius:3px;flex:none;gap:2px;width:150px;height:4px;display:flex;overflow:hidden}.biasbar .seg{min-width:2px;height:100%}.biasbar .l{background:var(--bias-l)}.biasbar .c{background:var(--bias-c)}.biasbar .r{background:var(--bias-r)}.biasbar .u{background:repeating-linear-gradient(135deg,var(--bias-c) 0 2px,transparent 2px 4px)}.vh{clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}.spread-label{font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-size:12px}.spread-label .n{color:var(--ink2)}.srcbox{margin:16px 0 0}@supports selector(::details-content){.srcbox{interpolate-size:allow-keywords}.srcbox::details-content{block-size:0;transition:block-size var(--dur-3) var(--ease),content-visibility var(--dur-3) var(--ease) allow-discrete;overflow:clip}.srcbox[open]::details-content{block-size:auto}}@media (prefers-reduced-motion:reduce){.srcbox::details-content{transition:none}}.srcbox>summary.spread{cursor:pointer;padding:8px 0;list-style:none}.srcbox>summary.spread::-webkit-details-marker{display:none}.srcbox>summary.spread:after{content:\"▸ see sources\";font-family:var(--sans);color:var(--accent-ink);white-space:nowrap;font-size:13px}.srcbox[open]>summary.spread:after{content:\"▾ hide sources\";color:var(--muted);font-weight:400}.src-groups{font-family:var(--sans);margin-top:-4px}.src-grp{margin-top:20px;padding-left:16px;position:relative}.src-grp:before{content:\"\";background:var(--bias-c);transform-origin:top;border-radius:2px;width:3px;position:absolute;top:4px;bottom:8px;left:0}.src-grp.l:before{background:var(--bias-l)}.src-grp.r:before{background:var(--bias-r)}.src-grp.u:before{background:repeating-linear-gradient(135deg,var(--bias-c) 0 2px,transparent 2px 4px)}.srcbox[open] .src-grp:before{animation:rail-grow var(--dur-3) var(--ease) both}.srcbox[open] .src-grp:nth-child(2):before{animation-delay:var(--stagger)}.srcbox[open] .src-grp:nth-child(n+3):before{animation-delay:calc(var(--stagger) * 2)}@keyframes rail-grow{0%{transform:scaleY(0)}to{transform:scaleY(1)}}@media (prefers-reduced-motion:reduce){.srcbox[open] .src-grp:before{animation:none}}.src-gh{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-size:12px}.src-list{margin:0;padding:0;list-style:none}.src-list>li{flex-direction:column;padding:8px 0;display:flex}.src-list .nm{order:0}.src-list .arts{order:1}.src-list .bk{order:2}.src-list .nm{color:var(--ink);font-size:14px;font-weight:600;line-height:1.4;display:block}.src-list .via{color:var(--muted);font-weight:400}.src-list .bk{color:var(--muted);margin:4px 0 0;font-size:14px;line-height:1.5;display:block}.src-list .bk-k{font-weight:600}.src-list .carrier{padding:0 0 8px 16px}.src-list .carrier .nm{color:var(--ink2);font-weight:600}.src-list .rp{color:var(--muted);font-weight:400}.src-list .arts{margin:4px 0 0;padding:0;font-size:14px;line-height:1.5;list-style:none}.src-list .arts a{color:var(--accent-ink);display:inline-block}.src-list .arts a:after,.src-list a.out:after{content:\" ↗\" / \"\"}.src-list a.out{color:var(--accent-ink);font-weight:400}@media (max-width:400px){.paper{padding:36px 20px 72px}.brand{white-space:nowrap;font-size:23px}.mh-dateline .sep:last-of-type{height:0;padding:0;display:block;overflow:hidden}.head{font-size:22px}body{font-size:17px}}@media (min-width:760px){.paper{max-width:800px;padding:56px 40px 96px}article,.brief{max-width:680px}body{font-size:20px}.brand{font-size:30px}.head{font-size:29px}.lede{font-size:20px}.brief h3{font-size:22px}}"
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": "html{font-size:clamp(14px,2.35vw,32px)} html,body{height:100%;overflow:hidden} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1rem;line-height:1.5} .e{padding:1.25rem 1.5rem} .e article{max-width:none} .e-mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .75rem;border-bottom:1px solid var(--ink);padding-bottom:.625rem;margin-bottom:1rem} .e-mast .brand{font-size:1.375rem;margin:0} .e-issue{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap} .e .section{gap:.75rem;margin-bottom:.875rem} .e .section .num,.e .section .name,.e .eyebrow,.e .lbl{font-size:.75rem} .e .head{font-size:1.375rem;margin-bottom:.5rem} .e .head a{color:inherit;text-decoration:none} .e .head a:hover{text-decoration:underline} .e .why,.e .varies{margin:.75rem 0} .e .why{padding-left:1rem} .e .varies p{margin:.375rem 0} .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.375rem;vertical-align:.06em;background:var(--bias-c)} .dot.l{background:var(--bias-l)}.dot.r{background:var(--bias-r)}.dot.u{background:transparent;box-shadow:inset 0 0 0 1.5px var(--bias-c)} .e-spread{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .625rem;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin:.75rem 0 0} .e-spread .biasbar{width:7.5rem;height:.25rem}"
+  }
+ ],
+ "body": [
+  {
+   "tag": "body",
+   "attrs": {}
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "e"
+   }
+  },
+  {
+   "tag": "header",
+   "attrs": {
+    "class": "e-mast"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "brand"
+   }
+  },
+  {
+   "text": "Sean's Daily"
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Digest"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "e-issue"
+   }
+  },
+  {
+   "text": "Issue 300 · 14 stories"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "section"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "num"
+   }
+  },
+  {
+   "text": "01"
+  },
+  {
+   "tag": "h2",
+   "attrs": {
+    "class": "name"
+   }
+  },
+  {
+   "text": "Must Know"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "rule"
+   }
+  },
+  {
+   "tag": "article",
+   "attrs": {
+    "class": "first"
+   }
+  },
+  {
+   "tag": "h3",
+   "attrs": {
+    "class": "head"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example/issues/2026-09-28#tech-rout-spreads-to-asia-and-europe-after-s-p-500-falls-4-4",
+    "target": "_top"
+   }
+  },
+  {
+   "text": "Tech rout spreads to Asia and Europe after S&P 500 falls 4.4% on fears of US AI curbs"
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "eyebrow"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example/thread/1255",
+    "target": "_top"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "loc"
+   }
+  },
+  {
+   "text": "Ongoing"
+  },
+  {
+   "text": "· day 5 ↗"
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "why"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Why it matters"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "The sell-off ties the AI trade to US politics: markets are pricing a Democratic Congress that could slow data centre building, the spending that had been propping up tech valuations."
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "varies"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "How reporting varies"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "dot c"
+   }
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "Financial Times"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "vh"
+   }
+  },
+  {
+   "text": "(center)"
+  },
+  {
+   "text": ":"
+  },
+  {
+   "text": "Reports that Donald Trump blamed voters for the tech rout, while futures suggested markets would stabilise at the US open."
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "e-spread"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "biasbar"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg l",
+    "style": "flex:2"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "seg c",
+    "style": "flex:3"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {}
+  },
+  {
+   "text": "5 reports · 5 outlets · 2 left · 3 center"
+  }
+ ],
+ "html": [
+  {
+   "tag": "html",
+   "attrs": {
+    "lang": "en"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2714 @@
+{
+ "status": 200,
+ "fragment": [
+  {
+   "tag": "body",
+   "attrs": {}
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "month"
+   }
+  },
+  {
+   "text": "September 2026"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-28",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-28"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "300"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "28 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 0"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-27",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-27"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "299"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "27 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 1"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "2 sources: 1 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "2 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-26",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-26"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "298"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "26 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 2"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-25",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-25"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "297"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "25 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "A <tricky> & \"quoted\" preheader"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-24",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-24"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "296"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "24 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 4"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-23",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-23"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "295"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "23 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 5"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "5 sources: 2 left, 3 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:40%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:60%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "5 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-22",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-22"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "294"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "22 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 6"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "1 sources: 1 left, 0 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:100%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "1 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-21",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-21"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "293"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "21 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 7"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "2 sources: 1 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "2 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-20",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-20"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "292"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "20 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 8"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-19",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-19"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "291"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "19 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 9"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-18",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-18"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "290"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "18 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 10"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "4 sources: 2 left, 2 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "4 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-17",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-17"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "289"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "17 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 11"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "5 sources: 2 left, 3 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:40%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:60%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "5 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-16",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-16"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "288"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "16 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 12"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-15",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-15"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "287"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "15 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 13"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "2 sources: 1 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "2 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-14",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-14"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "286"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "14 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 14"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-13",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-13"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "285"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "13 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 15"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-12",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-12"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "284"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "12 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 16"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-11",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-11"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "283"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "11 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 17"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "5 sources: 2 left, 3 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:40%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:60%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "5 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-10",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-10"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "282"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "10 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 18"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "1 sources: 1 left, 0 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:100%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "1 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-09",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-09"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "281"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "9 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 19"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "2 sources: 1 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "2 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-08",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-08"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "280"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "8 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 20"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-07",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-07"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "279"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "7 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 21"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-06",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-06"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "278"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "6 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 22"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "4 sources: 2 left, 2 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "4 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-05",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-05"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "277"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "5 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 23"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "5 sources: 2 left, 3 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:40%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:60%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "5 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-04",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-04"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "276"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "4 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 24"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-03",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-03"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "275"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "3 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 25"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "2 sources: 1 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:50%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "2 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-02",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-02"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "274"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "2 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 26"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-09-01",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-09-01"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "273"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "1 Sep"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 27"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "3 sources: 2 left, 1 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:67%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:33%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "3 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "month"
+   }
+  },
+  {
+   "text": "August 2026"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-08-28",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-08-28"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "272"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "28 Aug"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 28"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "0 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "class": "issue",
+    "data-date": "2026-08-27",
+    "data-year": "2026"
+   }
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/issues/2026-08-27"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "idx"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "no"
+   }
+  },
+  {
+   "text": "271"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "date"
+   }
+  },
+  {
+   "text": "27 Aug"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "main"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "sumline"
+   }
+  },
+  {
+   "text": "Preheader number 29"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "rt"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-label": "5 sources: 2 left, 3 center, 0 right",
+    "class": "bias",
+    "role": "img"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "l",
+    "style": "width:40%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "c",
+    "style": "width:60%"
+   }
+  },
+  {
+   "tag": "i",
+   "attrs": {
+    "class": "r",
+    "style": "width:0%"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "count"
+   }
+  },
+  {
+   "text": "5 sources"
+  },
+  {
+   "tag": "li",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "more-sentinel",
+    "data-next-before": "2026-08-27",
+    "hidden": ""
+   }
+  }
+ ]
+}

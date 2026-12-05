@@ -1,0 +1,124 @@
+{
+ "status": 404,
+ "doctype": "html",
+ "head": [
+  {
+   "tag": "head",
+   "attrs": {}
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "charset": "utf-8"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "width=device-width, initial-scale=1",
+    "name": "viewport"
+   }
+  },
+  {
+   "tag": "meta",
+   "attrs": {
+    "content": "noindex",
+    "name": "robots"
+   }
+  },
+  {
+   "tag": "title",
+   "attrs": {}
+  },
+  {
+   "text": "News Digest"
+  },
+  {
+   "tag": "link",
+   "attrs": {
+    "href": "https://digest.example/",
+    "rel": "canonical"
+   }
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": "@font-face{font-family:\"Source Serif 4\";font-style:normal;font-weight:380 640;font-display:swap;src:url(\"/assets/fonts/source-serif-4.ea1c5b2a.woff2\") format(\"woff2\");}"
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": ":root { --bg: #fafaf8; --ink: #191917; --ink2: #3b3a36; --muted: #6f6d65; --accent: #b1352a; --accent-ink:#8f2a20; --bias-l: #5f7391; --bias-c: #928f86; --bias-r: #b0604e; --serif:\"Source Serif 4\", Georgia, \"Times New Roman\", serif; --sans:-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif; --mono:ui-monospace, \"SF Mono\", Menlo, Monaco, monospace; --ease:cubic-bezier(.2,.8,.2,1); --dur-1:150ms; --dur-2:200ms; --dur-3:300ms; --stagger:80ms; } :root { --paper: var(--bg); --panel: #ffffff; --panel-2: #f4f3ee; --line: rgba(25,25,23,.12); --line-strong:rgba(25,25,23,.22); --wash: rgba(25,25,23,.035); --accent-wash:rgba(177,53,42,.06); --ok: #2f9b5e; --ok-ink: #1f7a47; --warn: #a8760c; --warn-ink:#8a5f00; --r-input: 6px; --r-card: 8px; } :root { --hair:#dddcd4; } @media (prefers-color-scheme: dark) { :root { --bg:#16150f; --ink:#eceae1; --ink2:#cbc9bd; --muted:#9d9a8e; --accent:#e2675b; --accent-ink:#ec7d72; --bias-l:#8194b3; --bias-c:#a5a196; --bias-r:#cf7a68; --panel:#1f1e16; --panel-2:#1a1912; --line:rgba(236,234,225,.13); --line-strong:rgba(236,234,225,.24); --wash:rgba(236,234,225,.05); --accent-wash:rgba(226,103,91,.09); --ok:#46c184; --ok-ink:#46c184; --warn:#d9b34d; --warn-ink:#d9b34d; --hair:#2d2b22; } } :root[data-theme=\"dark\"] { --bg:#16150f; --ink:#eceae1; --ink2:#cbc9bd; --muted:#9d9a8e; --accent:#e2675b; --accent-ink:#ec7d72; --bias-l:#8194b3; --bias-c:#a5a196; --bias-r:#cf7a68; --panel:#1f1e16; --panel-2:#1a1912; --line:rgba(236,234,225,.13); --line-strong:rgba(236,234,225,.24); --wash:rgba(236,234,225,.05); --accent-wash:rgba(226,103,91,.09); --ok:#46c184; --ok-ink:#46c184; --warn:#d9b34d; --warn-ink:#d9b34d; --hair:#2d2b22; } :root[data-theme=\"light\"] { --bg:#fafaf8; --ink:#191917; --ink2:#3b3a36; --muted:#6f6d65; --accent:#b1352a; --accent-ink:#8f2a20; --bias-l:#5f7391; --bias-c:#928f86; --bias-r:#b0604e; --panel:#ffffff; --panel-2:#f4f3ee; --line:rgba(25,25,23,.12); --line-strong:rgba(25,25,23,.22); --wash:rgba(25,25,23,.035); --accent-wash:rgba(177,53,42,.06); --ok:#2f9b5e; --ok-ink:#1f7a47; --warn:#a8760c; --warn-ink:#8a5f00; --hair:#dddcd4; }"
+  },
+  {
+   "tag": "style",
+   "attrs": {}
+  },
+  {
+   "text": "html{font-size:clamp(14px,2.35vw,32px)} html,body{height:100%;overflow:hidden} body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1rem;line-height:1.5} .e{padding:1.25rem 1.5rem} .e article{max-width:none} .e-mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.25rem .75rem;border-bottom:1px solid var(--ink);padding-bottom:.625rem;margin-bottom:1rem} .e-mast .brand{font-size:1.375rem;margin:0} .e-issue{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;white-space:nowrap} .e .section{gap:.75rem;margin-bottom:.875rem} .e .section .num,.e .section .name,.e .eyebrow,.e .lbl{font-size:.75rem} .e .head{font-size:1.375rem;margin-bottom:.5rem} .e .head a{color:inherit;text-decoration:none} .e .head a:hover{text-decoration:underline} .e .why,.e .varies{margin:.75rem 0} .e .why{padding-left:1rem} .e .varies p{margin:.375rem 0} .dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.375rem;vertical-align:.06em;background:var(--bias-c)} .dot.l{background:var(--bias-l)}.dot.r{background:var(--bias-r)}.dot.u{background:transparent;box-shadow:inset 0 0 0 1.5px var(--bias-c)} .e-spread{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .625rem;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin:.75rem 0 0} .e-spread .biasbar{width:7.5rem;height:.25rem}"
+  }
+ ],
+ "body": [
+  {
+   "tag": "body",
+   "attrs": {}
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "e"
+   }
+  },
+  {
+   "tag": "header",
+   "attrs": {
+    "class": "e-mast"
+   }
+  },
+  {
+   "tag": "p",
+   "attrs": {
+    "class": "brand"
+   }
+  },
+  {
+   "text": "News"
+  },
+  {
+   "tag": "em",
+   "attrs": {}
+  },
+  {
+   "text": "Digest"
+  },
+  {
+   "tag": "p",
+   "attrs": {}
+  },
+  {
+   "text": "No issue yet."
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "https://digest.example/",
+    "target": "_top"
+   }
+  },
+  {
+   "text": "The archive"
+  }
+ ],
+ "html": [
+  {
+   "tag": "html",
+   "attrs": {
+    "lang": "en"
+   }
+  }
+ ]
+}

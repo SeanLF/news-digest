@@ -5,15 +5,8 @@ import { type Assets, FAVICON_SVG } from "./assets.ts";
 import { type SiteConfig, baseUrl, subscriptionsEnabled } from "./config.ts";
 import type { SiteData } from "./data.ts";
 import { FEED_ENTRY_LIMIT, atomFeed } from "./feed.ts";
-import {
-  htmlLinkHeader,
-  indexMarkdown,
-  issueMarkdown,
-  markdownLinkHeader,
-  negotiate,
-  hiddenPointer,
-} from "./markdown.ts";
-import { NOTICES, type IndexScope, indexPage } from "./pages/index.ts";
+import { htmlLinkHeader, indexMarkdown, issueMarkdown, markdownLinkHeader, negotiate } from "./markdown.ts";
+import { type IndexScope, indexPage } from "./pages/index.ts";
 import { issuePage } from "./pages/issue.ts";
 import type { PageCtx } from "./pages/chrome.ts";
 import { feedbackPage, notFoundPage, searchPage, sourcesPage, statsPage } from "./pages/sub.ts";
@@ -170,7 +163,7 @@ export function siteApp(deps: SiteDeps): Hono {
       const notice = ["subscribed", "pending", "subscribe_invalid", "subscribe_ratelimited", "subscribe_error"].find(
         (k) => c.req.query(k) !== undefined,
       );
-      const html = indexPage(ctx, meta, scope, page, notice ? NOTICES[notice]! : "", hiddenPointer(`${base}/index.md`));
+      const html = indexPage(ctx, meta, scope, page, notice ?? "", `${base}/index.md`);
       return c.html(html, 200, { vary: "accept", link: markdownLinkHeader("/index.md") });
     } catch (e) {
       return unavailable(c, "Service unavailable", e);
