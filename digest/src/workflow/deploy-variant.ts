@@ -12,7 +12,7 @@ function variant(name: string, anchor: string, replacement: string, what: string
     .replace(anchor, replacement)
     .replaceAll('from "./', `from "${here}/`)
     .replaceAll('from "../', `from "${dirname(here)}/`);
-  const dir = join(here, "..", "..", "dist", name);
+  const dir = join(here, "..", "..", ".cache", "workflow-variants", name);
   mkdirSync(dir, { recursive: true });
   const path = join(dir, "digest.workflow.ts");
   writeFileSync(path, changed);

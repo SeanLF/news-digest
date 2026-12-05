@@ -19,3 +19,4 @@ digest/gate/*.run.yaml
 digest/fulltext/
 # Eval inputs: mounted by the eval targets, never baked into an image.
 evals/fixtures/
+digest/.cache/

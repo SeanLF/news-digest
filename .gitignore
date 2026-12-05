@@ -38,4 +38,4 @@ digest/sbom.cdx.json
 
 # make judges writes each run's fixture-specific configs here
 digest/gate/judges.*.yaml
-
+digest/.cache/
