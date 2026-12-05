@@ -109,3 +109,21 @@ describe("recap activity", () => {
     await expect(recap(301)).rejects.toMatchObject({ nonRetryable: true, type: "MissingInput" });
   });
 });
+
+describe("recap reuse", () => {
+  it("records the input key, and a changed titles file runs the model again and quarantines the old recap", async () => {
+    const { store, calls, recap } = await setup();
+    await recap(300);
+    expect(await store.inputKeyOf(300, RECAP_OUTPUT)).toMatch(/^[0-9a-f]{64}$/);
+    await store.replace(300, RECAP_INPUT, "title,date\nTalks resume,2026-09-17\nYen jumps,2026-09-18\n");
+    await recap(300);
+    expect(calls.n).toBe(2);
+    expect(await store.statuses(300, RECAP_OUTPUT)).toEqual(["quarantined", "current"]);
+  });
+  it("a recap stored before input keys existed is reused when it is not empty", async () => {
+    const { store, calls, recap } = await setup();
+    const old = await store.put(300, RECAP_OUTPUT, "an older recap");
+    expect(await recap(300)).toEqual(old);
+    expect(calls.n).toBe(0);
+  });
+});

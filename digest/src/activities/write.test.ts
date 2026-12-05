@@ -263,3 +263,32 @@ describe("writeStory activity", () => {
     expect(await store.find(300, draftName(0))).toBeUndefined();
   });
 });
+
+describe("writeStory reuse", () => {
+  it("records the input key, and a changed article in the evidence runs the writer again and quarantines the old draft", async () => {
+    const { store, sel, seen, acts } = await setup({ must_know: [story] });
+    await acts.writeStory(300, plan, sel);
+    expect(await store.inputKeyOf(300, draftName(0))).toMatch(/^[0-9a-f]{64}$/);
+    await acts.writeStory(300, plan, sel);
+    expect(seen.n).toBe(1);
+    const changed =
+      'article_id,source_id,title,published,summary\nA1,hn,T1,2026-09-18,"Changed"\nA2,bbc,T2,2026-09-18,S2\nA3,bbc,T3,2026-09-18,S3\n';
+    await store.replace(300, "articles_1.csv", changed);
+    await store.replace(300, "article_index.json", articleIndexFor(changed));
+    await acts.writeStory(300, plan, sel);
+    expect(seen.n).toBe(2);
+    expect(await store.statuses(300, draftName(0))).toEqual(["quarantined", "current"]);
+  });
+  it("a different operator note runs the writer again", async () => {
+    const { sel, seen, acts } = await setup({ must_know: [story] });
+    await acts.writeStory(300, plan, sel);
+    await acts.writeStory(300, plan, sel, "lead with the vote");
+    expect(seen.n).toBe(2);
+  });
+  it("a draft stored before input keys existed is reused when it is for the same plan", async () => {
+    const { store, sel, seen, acts } = await setup({ must_know: [story] });
+    const old = await store.put(300, draftName(0), JSON.stringify({ plan, story }));
+    expect(await acts.writeStory(300, plan, sel)).toEqual(old);
+    expect(seen.n).toBe(0);
+  });
+});

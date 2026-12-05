@@ -89,3 +89,73 @@ describe("preheader activity", () => {
     expect(await store.statuses(300, "preheader.json")).toContain("quarantined");
   });
 });
+
+async function arrange(headline = "Russia votes") {
+  const store = new ArtifactStore(await freshDb([300]));
+  const d0 = await store.put(
+    300,
+    "draft_s00.json",
+    JSON.stringify({
+      plan: { index: 0, tier: "must_know", storyIds: ["A1"], contextIds: ["A1"] },
+      story: { headline, summary: "s", sources: [] },
+    }),
+  );
+  const seen = { n: 0 };
+  const q = (({ options }: { prompt: string; options?: Options }) => {
+    seen.n++;
+    return (function* () {
+      yield initMessage(options);
+      yield {
+        type: "result",
+        subtype: "success",
+        result: "Russia votes today",
+        total_cost_usd: 0.01,
+        usage: {},
+        duration_ms: 5,
+        is_error: false,
+        num_turns: 1,
+        session_id: "s",
+      } as unknown as SDKMessage;
+    })();
+  }) as unknown as SdkQuery;
+  const act = preheaderActivity({
+    store,
+    agentsDir: new URL("../../agents/", import.meta.url).pathname,
+    query: q,
+  });
+  return { store, seen, act, d0 };
+}
+
+describe("preheader reuse", () => {
+  it("the same headlines reuse the stored line without calling the model", async () => {
+    const { store, seen, act, d0 } = await arrange();
+    const p = await act(300, [d0]);
+    expect(await store.inputKeyOf(300, "preheader.json")).toMatch(/^[0-9a-f]{64}$/);
+    expect(await act(300, [d0])).toEqual(p);
+    expect(seen.n).toBe(1);
+  });
+  it("a changed headline runs the model again and quarantines the old line", async () => {
+    const { store, seen, act, d0 } = await arrange();
+    await act(300, [d0]);
+    const changed = await store.replace(
+      300,
+      "draft_s00.json",
+      JSON.stringify({
+        plan: { index: 0, tier: "must_know", storyIds: ["A1"], contextIds: ["A1"] },
+        story: { headline: "Russia votes again", summary: "s", sources: [] },
+      }),
+    );
+    await act(300, [changed]);
+    expect(seen.n).toBe(2);
+    expect(await store.statuses(300, "preheader.json")).toEqual(["quarantined", "current"]);
+  });
+  it("a line stored before input keys existed is reused when it matches the headlines", async () => {
+    const first = await arrange();
+    const p = await first.act(300, [first.d0]);
+    const text = await first.store.get(p);
+    const second = await arrange();
+    const old = await second.store.put(300, "preheader.json", text);
+    expect(await second.act(300, [second.d0])).toEqual(old);
+    expect(second.seen.n).toBe(0);
+  });
+});

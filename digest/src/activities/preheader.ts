@@ -4,9 +4,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assertNoUrls } from "../contracts/ids.ts";
 import { PREHEADER_MAX_CHARS } from "../contracts/selections.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import type { StoryPlan } from "./index.ts";
 import type { DraftStory } from "../contracts/draft.ts";
 
@@ -69,21 +71,29 @@ export function preheaderActivity(deps: PreheaderDeps) {
     items.sort((a, b) => a.plan.index - b.plan.index);
     for (const { plan, story } of items) heads[plan.tier].push({ headline: story.headline });
     const input = JSON.stringify(heads);
-    const existing = await store.find(runId, PREHEADER_OUTPUT);
-    if (existing && !force) {
-      const prior = JSON.parse(await store.get(existing)) as { input?: string; line?: string };
-      if (prior.input === input && prior.line?.trim()) return existing;
-      await store.quarantine(runId, PREHEADER_OUTPUT);
-    }
     const message = JSON.stringify(heads, null, 2);
     assertNoUrls(message);
     const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "preheader.md"), "utf8"));
+    const today = await store.runDate(runId);
+    const key = stageInputKey(spec, today, new Map(), message);
+    const reused = await reusable(
+      store,
+      runId,
+      PREHEADER_OUTPUT,
+      key,
+      (text) => {
+        const prior = JSON.parse(text) as { input?: string; line?: string };
+        return prior.input === input && !!prior.line?.trim();
+      },
+      force,
+    );
+    if (reused) return reused;
     deps.heartbeat?.();
     const r = await runStage(
       spec,
       { userMessage: message, inputDir: tmpdir() },
       {
-        today: await store.runDate(runId),
+        today,
         runId,
         record: { onUsage: deps.onUsage, stage: "preheader", runId },
         accept: (out) => {
@@ -96,6 +106,6 @@ export function preheaderActivity(deps: PreheaderDeps) {
     );
     const line = cleanPreheader(r.text);
     const doc = JSON.stringify({ input, line });
-    return force ? await store.replace(runId, PREHEADER_OUTPUT, doc) : await store.put(runId, PREHEADER_OUTPUT, doc);
+    return await storeOutput(store, runId, PREHEADER_OUTPUT, doc, key, force);
   };
 }

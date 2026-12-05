@@ -1117,3 +1117,34 @@ describe("a failed run nobody resumed", () => {
     expect(logged).toContainEqual(expect.objectContaining({ runId: 298, reason: "later run(s) 299 build on it" }));
   });
 });
+
+describe("threadSynthesis reuse", () => {
+  const audit = {
+    verdicts: [
+      { id: 1, supported: true },
+      { id: 2, supported: true },
+    ],
+  };
+  const SYNTH = "thread_synthesis_t1.json";
+  it("records the input key of a synthesis it ran", async () => {
+    const s = await linked({ synthesis: [installment], audit: [audit] });
+    await s.acts.threadSynthesis(RUN, s.plan);
+    expect(await s.store.inputKeyOf(RUN, SYNTH)).toMatch(/^[0-9a-f]{64}$/);
+  });
+  it("a stored synthesis for the same inputs is reused without calling the model", async () => {
+    const first = await linked({ synthesis: [installment], audit: [audit] });
+    await first.acts.threadSynthesis(RUN, first.plan);
+    const key = (await first.store.inputKeyOf(RUN, SYNTH))!;
+    const s = await linked({ audit: [audit] });
+    await s.store.put(RUN, SYNTH, JSON.stringify(installment), key);
+    await s.acts.threadSynthesis(RUN, s.plan);
+    expect(s.calls.map((c) => c.stage)).toEqual(["link", "audit"]);
+  });
+  it("a synthesis stored for other inputs runs the model again and is quarantined", async () => {
+    const s = await linked({ synthesis: [installment], audit: [audit] });
+    await s.store.put(RUN, SYNTH, JSON.stringify({ whats_new: [] }), "0".repeat(64));
+    await s.acts.threadSynthesis(RUN, s.plan);
+    expect(s.calls.map((c) => c.stage)).toEqual(["link", "synthesis", "audit"]);
+    expect(await s.store.statuses(RUN, SYNTH)).toEqual(["quarantined", "current"]);
+  });
+});

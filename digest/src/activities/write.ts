@@ -12,10 +12,12 @@ import { log } from "../log.ts";
 import { inputMessage } from "../render/model/message.ts";
 import { articleRows } from "../render/model/articles.ts";
 import { type BudgetLine, WRITE_SHARED, writeFiles } from "../render/model/write.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 import { loadCorpus } from "../store/corpus.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import { recordOperatorNote } from "./operator-note.ts";
 
 export const WRITE_BRANCH_BUDGET_USD = 1.0;
@@ -119,12 +121,6 @@ export function writeActivities(deps: WriteDeps) {
       force = false,
     ): Promise<Pointer> => {
       const name = draftName(plan.index);
-      const existing = await store.find(runId, name);
-      if (existing && !force) {
-        const prior = JSON.parse(await store.get(existing)) as { plan?: StoryPlan };
-        if (JSON.stringify(prior.plan) === JSON.stringify(plan)) return existing;
-        await store.quarantine(runId, name);
-      }
       const sel = SelectedSchema.parse(JSON.parse(await store.get(selected)));
       const corpus = await loadCorpus(store, runId);
       const ft = await store.find(runId, "article_fulltext.json");
@@ -143,10 +139,21 @@ export function writeActivities(deps: WriteDeps) {
         shared,
         ...(budget ? { budget: JSON.parse(await store.get(budget)) as BudgetLine[] } : {}),
       });
+      const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "write.md"), "utf8"));
+      const today = await store.runDate(runId);
+      const key = stageInputKey(spec, today, new Map(files), inputMessage("<input>", note));
+      const reused = await reusable(
+        store,
+        runId,
+        name,
+        key,
+        (text) => JSON.stringify((JSON.parse(text) as { plan?: StoryPlan }).plan) === JSON.stringify(plan),
+        force,
+      );
+      if (reused) return reused;
       const dir = mkdtempSync(join(tmpdir(), `write-${runId}-s${plan.index}-`));
       try {
         for (const [file, text] of files) writeFileSync(join(dir, file), text);
-        const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "write.md"), "utf8"));
         await recordOperatorNote(store, runId, "write", note);
         const message = inputMessage(dir, note);
         const written = (structured: unknown) => {
@@ -161,7 +168,7 @@ export function writeActivities(deps: WriteDeps) {
           spec,
           { userMessage: message, inputDir: dir },
           {
-            today: await store.runDate(runId),
+            today,
             runId,
             record: { onUsage: deps.onUsage, stage: "write", runId, detail: { story: plan.index } },
             accept: (out) => void written(out.structured),
@@ -183,7 +190,7 @@ export function writeActivities(deps: WriteDeps) {
             set_aside,
           });
         const text = JSON.stringify({ plan, story }, null, 2);
-        return force ? await store.replace(runId, name, text) : await store.put(runId, name, text);
+        return await storeOutput(store, runId, name, text, key, force);
       } finally {
         rmSync(dir, { recursive: true, force: true });
       }

@@ -7,9 +7,11 @@ import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
 import { log } from "../log.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import type { UsageRow } from "../store/usage.ts";
 import { MODEL_FANOUT_LIMIT } from "../workflow/bounded.ts";
 import { loadArticles } from "./cluster.ts";
@@ -117,11 +119,6 @@ export function attributeActivity(deps: AttributeDeps) {
         jobs.push({ key: storyKey(story.sources, story.headline), headline: story.headline, ids: [...ids], claims });
     }
     const input = JSON.stringify(jobs);
-    const existing = await store.find(runId, ATTRIBUTION_OUTPUT);
-    if (existing && !force) {
-      if ((JSON.parse(await store.get(existing)) as AttributionDoc).input === input) return existing;
-      await store.quarantine(runId, ATTRIBUTION_OUTPUT);
-    }
     const ftPtr = await store.find(runId, "article_fulltext.json");
     const fulltext = ftPtr ? (JSON.parse(await store.get(ftPtr)) as Record<string, { text?: string }>) : {};
     const rows = new Map((await loadArticles(store, runId)).map((a) => [a.article_id, a]));
@@ -133,9 +130,21 @@ export function attributeActivity(deps: AttributeDeps) {
     const when = (id: string) => Date.parse(rows.get(id)?.published ?? "");
     const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "attribute.md"), "utf8"));
     const today = await store.runDate(runId);
+    const messageOf = (job: Job): string =>
+      `Story headline: ${job.headline}\n\nClaims:\n${job.claims.map((c, i) => `C${i + 1}: ${c.text}`).join("\n")}\n\nArticles:\n\n${job.ids.map((a) => `### ${a}\n${textOf(a)}`).join("\n\n")}`;
+    const key = stageInputKey(spec, today, new Map(jobs.map((j) => [j.key, messageOf(j)])), "");
+    const reused = await reusable(
+      store,
+      runId,
+      ATTRIBUTION_OUTPUT,
+      key,
+      (text) => (JSON.parse(text) as AttributionDoc).input === input,
+      force,
+    );
+    if (reused) return reused;
 
     const ask = async (job: Job): Promise<z.infer<typeof Reply>> => {
-      const message = `Story headline: ${job.headline}\n\nClaims:\n${job.claims.map((c, i) => `C${i + 1}: ${c.text}`).join("\n")}\n\nArticles:\n\n${job.ids.map((a) => `### ${a}\n${textOf(a)}`).join("\n\n")}`;
+      const message = messageOf(job);
       assertNoUrls(message);
       deps.heartbeat?.();
       const r = await runStage(
@@ -229,8 +238,6 @@ export function attributeActivity(deps: AttributeDeps) {
       }),
     );
     const text = JSON.stringify({ input, stories } satisfies AttributionDoc, null, 2);
-    return force
-      ? await store.replace(runId, ATTRIBUTION_OUTPUT, text)
-      : await store.put(runId, ATTRIBUTION_OUTPUT, text);
+    return await storeOutput(store, runId, ATTRIBUTION_OUTPUT, text, key, force);
   };
 }

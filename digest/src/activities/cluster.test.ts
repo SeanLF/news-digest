@@ -175,3 +175,31 @@ describe("cluster activities", () => {
     });
   });
 });
+
+describe("extractBatch reuse", () => {
+  const items = { items: [sweden("A1"), sweden("A2"), sweden("A4"), sweden("A5")] };
+  const batch = { index: 0, ids: ["A1", "A2", "A3", "A4", "A5"] };
+  it("the same articles reuse the stored tags without calling the model", async () => {
+    const { store, seen, acts } = await setup(items);
+    const p = await acts.extractBatch(300, batch);
+    expect(await store.inputKeyOf(300, "cluster_tags_b0.json")).toMatch(/^[0-9a-f]{64}$/);
+    expect(await acts.extractBatch(300, batch)).toEqual(p);
+    expect(seen.prompts).toHaveLength(1);
+  });
+  it("a changed article runs the model again and quarantines the old tags", async () => {
+    const { store, seen, acts } = await setup(items);
+    await acts.extractBatch(300, batch);
+    const changed = CSV.replace("Opposition ahead in count", "Opposition behind in count");
+    await store.replace(300, "articles_1.csv", changed);
+    await store.replace(300, "article_index.json", articleIndexFor(changed));
+    await acts.extractBatch(300, batch);
+    expect(seen.prompts).toHaveLength(2);
+    expect(await store.statuses(300, "cluster_tags_b0.json")).toEqual(["quarantined", "current"]);
+  });
+  it("tags stored before input keys existed are reused when they hold a usable item for the batch", async () => {
+    const { store, seen, acts } = await setup(items);
+    const old = await store.put(300, "cluster_tags_b0.json", JSON.stringify({ items: [sweden("A1")] }));
+    expect(await acts.extractBatch(300, batch)).toEqual(old);
+    expect(seen.prompts).toHaveLength(0);
+  });
+});

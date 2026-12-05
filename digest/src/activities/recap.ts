@@ -4,14 +4,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { assertNoUrls } from "../contracts/ids.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 
 export const RECAP_INPUT = "recent_rss_titles.csv";
 export const RECAP_OUTPUT = "recap.txt";
 export const NO_RECENT_DIGEST =
   "No digest was sent in the 7 days before this run, so there is no recent coverage to recap.";
+
+const NO_RECENT_KEY = "no-recent-digest";
 
 export function validRecap(text: string): boolean {
   return text.trim().length > 0;
@@ -29,27 +33,27 @@ export interface RecapDeps {
 export function recapActivity(deps: RecapDeps): (runId: number, force?: boolean) => Promise<Pointer> {
   return async (runId, force = false) => {
     const { store } = deps;
-    const existing = await store.find(runId, RECAP_OUTPUT);
-    if (existing && !force) {
-      if (validRecap(await store.get(existing))) return existing;
-      await store.quarantine(runId, RECAP_OUTPUT);
-    }
     const input = await store.find(runId, RECAP_INPUT);
-    if (!input && (await store.find(runId, "article_index.json")))
-      return force
-        ? await store.replace(runId, RECAP_OUTPUT, NO_RECENT_DIGEST)
-        : await store.put(runId, RECAP_OUTPUT, NO_RECENT_DIGEST);
+    if (!input && (await store.find(runId, "article_index.json"))) {
+      const reusedEmpty = await reusable(store, runId, RECAP_OUTPUT, NO_RECENT_KEY, validRecap, force);
+      return reusedEmpty ?? (await storeOutput(store, runId, RECAP_OUTPUT, NO_RECENT_DIGEST, NO_RECENT_KEY, force));
+    }
     if (!input)
       throw ApplicationFailure.nonRetryable(`run ${runId} has no ${RECAP_INPUT}; prepare has not run`, "MissingInput");
     const titles = await store.get(input);
     assertNoUrls(titles);
     const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "recap.md"), "utf8"));
+    const today = await store.runDate(runId);
+    const message = `Recent RSS titles (title,date):\n\n${titles}`;
+    const key = stageInputKey(spec, today, new Map(), message);
+    const reused = await reusable(store, runId, RECAP_OUTPUT, key, validRecap, force);
+    if (reused) return reused;
     deps.heartbeat?.();
     const r = await runStage(
       spec,
-      { userMessage: `Recent RSS titles (title,date):\n\n${titles}`, inputDir: tmpdir() },
+      { userMessage: message, inputDir: tmpdir() },
       {
-        today: await store.runDate(runId),
+        today,
         runId,
         record: { onUsage: deps.onUsage, stage: "recap", runId },
         accept: (out) => {
@@ -62,6 +66,6 @@ export function recapActivity(deps: RecapDeps): (runId: number, force?: boolean)
     );
     deps.heartbeat?.();
     const text = r.text.trim();
-    return force ? await store.replace(runId, RECAP_OUTPUT, text) : await store.put(runId, RECAP_OUTPUT, text);
+    return await storeOutput(store, runId, RECAP_OUTPUT, text, key, force);
   };
 }

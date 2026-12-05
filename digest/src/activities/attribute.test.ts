@@ -205,3 +205,52 @@ describe("attribute activity", () => {
     expect((await doc(store, p)).stories).toEqual({});
   });
 });
+
+describe("attribute reuse", () => {
+  const states = { A2: [{ claim: "C1", verdict: "states" as const, quote: "before 800,000 people" }] };
+  it("the same claims and articles reuse the stored attribution without calling the model", async () => {
+    const { store, drafts, report, repair } = await setup(CLAIMS);
+    const { q, prompts } = replying(states);
+    const run = attributeActivity({ store, agentsDir: AGENTS, query: q });
+    const p = await run(300, drafts, report, repair);
+    expect(await store.inputKeyOf(300, "attribution.json")).toMatch(/^[0-9a-f]{64}$/);
+    expect(await run(300, drafts, report, repair)).toEqual(p);
+    const calls = prompts.length;
+    expect(calls).toBeGreaterThan(0);
+    await run(300, drafts, report, repair);
+    expect(prompts).toHaveLength(calls);
+  });
+  it("a changed article text runs the model again and quarantines the old attribution", async () => {
+    const { store, drafts, report, repair } = await setup(CLAIMS);
+    const { q, prompts } = replying(states);
+    const run = attributeActivity({ store, agentsDir: AGENTS, query: q });
+    await run(300, drafts, report, repair);
+    const before = prompts.length;
+    await store.replace(300, "article_fulltext.json", JSON.stringify({ A2: { text: "A different body." } }));
+    await run(300, drafts, report, repair);
+    expect(prompts.length).toBeGreaterThan(before);
+    expect(await store.statuses(300, "attribution.json")).toEqual(["quarantined", "current"]);
+  });
+  it("an attribution stored before input keys existed is reused when its claims are the same", async () => {
+    const first = await setup(CLAIMS);
+    await attributeActivity({ store: first.store, agentsDir: AGENTS, query: replying(states).q })(
+      300,
+      first.drafts,
+      first.report,
+      first.repair,
+    );
+    const text = await first.store.content(300, "attribution.json");
+    const second = await setup(CLAIMS);
+    const old = await second.store.put(300, "attribution.json", text);
+    const { q, prompts } = replying(states);
+    expect(
+      await attributeActivity({ store: second.store, agentsDir: AGENTS, query: q })(
+        300,
+        second.drafts,
+        second.report,
+        second.repair,
+      ),
+    ).toEqual(old);
+    expect(prompts).toHaveLength(0);
+  });
+});

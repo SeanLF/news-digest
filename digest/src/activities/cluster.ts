@@ -17,10 +17,12 @@ import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 import { TRUNCATED } from "../contracts/article.ts";
 import { fitSummary } from "../prepare/text.ts";
 import { modelSummary } from "../render/model/articles.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 import { loadCorpus } from "../store/corpus.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import type { ExtractBatch } from "./index.ts";
 
 export const EXTRACT_BATCH = 40;
@@ -110,15 +112,14 @@ export function clusterActivities(deps: ClusterDeps) {
 
     extractBatch: async (runId: number, batch: ExtractBatch, force = false): Promise<Pointer> => {
       const name = batchName(batch.index);
-      const existing = await store.find(runId, name);
-      if (existing && !force) {
-        if (validTagFile(await store.get(existing), batch.ids)) return existing;
-        await store.quarantine(runId, name);
-      }
       const arts = new Map((await loadArticles(store, runId)).map((a) => [a.article_id, a]));
       const prompt = buildExtractPrompt(batch.ids, arts);
       assertNoUrls(prompt);
       const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "cluster-extract.md"), "utf8"));
+      const today = await store.runDate(runId);
+      const key = stageInputKey(spec, today, new Map(), prompt);
+      const reused = await reusable(store, runId, name, key, (text) => validTagFile(text, batch.ids), force);
+      if (reused) return reused;
       deps.heartbeat?.();
       const extracted = (structured: unknown) => {
         const parsed = ExtractItemsSchema.safeParse(structured);
@@ -137,7 +138,7 @@ export function clusterActivities(deps: ClusterDeps) {
         spec,
         { userMessage: prompt, inputDir: tmpdir() },
         {
-          today: await store.runDate(runId),
+          today,
           runId,
           outputSchema: extractItemsJsonSchema(),
           record: { onUsage: deps.onUsage, stage: "cluster-extract", runId, detail: { batch: batch.index } },
@@ -150,7 +151,7 @@ export function clusterActivities(deps: ClusterDeps) {
       deps.heartbeat?.();
       const items = extracted(r.structured);
       const text = JSON.stringify({ items } satisfies TagFile);
-      return force ? await store.replace(runId, name, text) : await store.put(runId, name, text);
+      return await storeOutput(store, runId, name, text, key, force);
     },
 
     joinClusters: async (runId: number, tagBatches: (Pointer | null)[], force = false): Promise<Pointer> => {

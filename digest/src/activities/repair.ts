@@ -15,9 +15,11 @@ import {
   type Resolution,
   type ResolutionDoc,
 } from "../contracts/repair.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { Pointer } from "../store/artifacts.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import { repairFiles } from "../render/model/repair.ts";
 import { inputMessage } from "../render/model/message.ts";
 import { citedCorpus } from "./cited.ts";
@@ -42,26 +44,34 @@ export function repairActivity(deps: RepairDeps) {
     const draft = await draftFrom(store, drafts);
     const reportText = await store.get(report);
     const input = `${JSON.stringify(draft)}\n${reportText}`;
-    const existing = await store.find(runId, REPAIR_OUTPUT);
-    if (existing && !force) {
-      const prior = JSON.parse(await store.get(existing)) as ResolutionDoc;
-      if (prior.input === input && prior.fault === undefined) return existing;
-      await store.quarantine(runId, REPAIR_OUTPUT);
-    }
-    const write = (doc: ResolutionDoc) =>
-      force
-        ? store.replace(runId, REPAIR_OUTPUT, JSON.stringify(doc, null, 2))
-        : store.put(runId, REPAIR_OUTPUT, JSON.stringify(doc, null, 2));
     const requests = buildRepairRequests(draft, CoherenceReportSchema.parse(JSON.parse(reportText)));
+    const cited = requests.length
+      ? await citedCorpus(store, runId, new Set(requests.flatMap((r) => r.article_ids)))
+      : [];
+    const files = repairFiles(requests, cited);
+    const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "repair.md"), "utf8"));
+    const key = stageInputKey(spec, await store.runDate(runId), new Map(files), inputMessage("<input>"));
+    const reused = await reusable(
+      store,
+      runId,
+      REPAIR_OUTPUT,
+      key,
+      (text) => {
+        const prior = JSON.parse(text) as ResolutionDoc;
+        return prior.input === input && prior.fault === undefined;
+      },
+      force,
+    );
+    if (reused) return reused;
+    const write = (doc: ResolutionDoc) =>
+      storeOutput(store, runId, REPAIR_OUTPUT, JSON.stringify(doc, null, 2), key, force);
     if (!requests.length) return write({ input, results: [] });
     let applied: Resolution[] = [];
     try {
       const dir = mkdtempSync(join(tmpdir(), `repair-${runId}-`));
       let repaired: z.infer<typeof RepairedSchema>;
       try {
-        const cited = await citedCorpus(store, runId, new Set(requests.flatMap((r) => r.article_ids)));
-        for (const [n, text] of repairFiles(requests, cited)) writeFileSync(join(dir, n), text);
-        const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "repair.md"), "utf8"));
+        for (const [n, text] of files) writeFileSync(join(dir, n), text);
         deps.heartbeat?.();
         const r = await runStage(
           spec,

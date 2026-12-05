@@ -5,10 +5,12 @@ import { Context } from "@temporalio/activity";
 import { ApplicationFailure } from "@temporalio/common";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 import { log } from "../log.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import { artifactIn, putIn, quarantineIn, setIn, type ArtifactStore, type Pointer } from "../store/artifacts.ts";
 import { openDb, type Db, type Sql } from "../store/db.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import type { UsageRow } from "../store/usage.ts";
 import {
   assignThreads,
@@ -391,23 +393,30 @@ export function threadsActivities(deps: ThreadsDeps) {
       const openNow = await ts.openQuestions(tid);
 
       let installment: Installment;
-      const kept = await store.find(runId, synthName(tid));
+      const ids = config.latebind
+        ? expandNeighbourhood(plan.articleIds, arts, config.latebind.threshold, config.latebind.maxExtra)
+        : plan.articleIds;
+      const prompt = synthesisPrompt(await ts.recentDeltas(tid), openNow, ids, arts);
+      const synthKey = stageInputKey(
+        spec("thread-synthesis"),
+        await store.runDate(runId),
+        new Map(),
+        scrubUrls(prompt),
+      );
+      const kept = await reusable(
+        store,
+        runId,
+        synthName(tid),
+        synthKey,
+        (text) => typeof JSON.parse(text) === "object",
+        false,
+      );
       if (kept) installment = JSON.parse(await store.get(kept)) as Installment;
       else {
-        const ids = config.latebind
-          ? expandNeighbourhood(plan.articleIds, arts, config.latebind.threshold, config.latebind.maxExtra)
-          : plan.articleIds;
         installment = parseInstallment(
-          await run(
-            "thread-synthesis",
-            runId,
-            "thread_synthesis",
-            synthesisPrompt(await ts.recentDeltas(tid), openNow, ids, arts),
-            SONNET_TIMEOUT_MS,
-            { thread: tid },
-          ),
+          await run("thread-synthesis", runId, "thread_synthesis", prompt, SONNET_TIMEOUT_MS, { thread: tid }),
         );
-        await store.put(runId, synthName(tid), JSON.stringify(installment));
+        await storeOutput(store, runId, synthName(tid), JSON.stringify(installment), synthKey, false);
       }
 
       const facts = whatsNewOf(installment);

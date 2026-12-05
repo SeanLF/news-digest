@@ -271,3 +271,34 @@ describe("repair activity", () => {
     expect(await first.store.statuses(300, REPAIR_OUTPUT)).toContain("quarantined");
   });
 });
+
+describe("repair reuse", () => {
+  const patch = { results: [{ article_ids: ["A5"], summary: "Deal signed." }] };
+  it("the same draft and report reuse the stored resolution without calling the model", async () => {
+    const m = model({ patch });
+    const { store, run } = await activitySetup(m);
+    const p = await run();
+    expect(await store.inputKeyOf(300, REPAIR_OUTPUT)).toMatch(/^[0-9a-f]{64}$/);
+    expect(await run()).toEqual(p);
+    expect(m.calls).toEqual(["repair", "recheck"]);
+  });
+  it("a changed cited article runs the repair again and quarantines the old resolution", async () => {
+    const m = model({ patch });
+    const { store, run } = await activitySetup(m);
+    await run();
+    await store.replace(300, "article_fulltext.json", JSON.stringify({ A5: "Deal text, amended", A6: "Other text" }));
+    await run();
+    expect(m.calls).toEqual(["repair", "recheck", "repair", "recheck"]);
+    expect(await store.statuses(300, REPAIR_OUTPUT)).toEqual(["quarantined", "current"]);
+  });
+  it("a resolution stored before input keys existed is reused when it is for the same input and has no fault", async () => {
+    const first = await activitySetup(model({ patch }));
+    await first.run();
+    const text = await first.store.content(300, REPAIR_OUTPUT);
+    const m = model({ patch });
+    const second = await activitySetup(m);
+    await second.store.put(300, REPAIR_OUTPUT, text);
+    await second.run();
+    expect(m.calls).toEqual([]);
+  });
+});
