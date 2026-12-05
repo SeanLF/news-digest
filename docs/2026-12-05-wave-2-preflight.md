@@ -75,7 +75,7 @@ deploy, both sit on main unshipped, and `bin/deploy-digest` must not run between
 | schema-dts takes IPTC's URI for digitalSourceType | typecheck | no: a closed schema.org enumeration; `TrainedAlgorithmicMediaDigitalSource` is its member | b8c928f5 |
 | A resume key can be stable across resumes | `today` in every stage | `store.runDate(runId)`, the run's date, not the clock | step 8b (4b842064) |
 | Old runs can be resumed after 8b | NULL key path | an output stored before the column existed is judged by validity alone, as before | same |
-| Step 9 can stop writing the legacy files now | readers of `articles_N.csv` | the model inputs read the corpus (a5a226ee); grounding, judge fixtures and the stage replay read stored CSVs of old runs; contract waits for a deploy | decision 2026-12-05 |
+| Step 9 can stop writing the legacy files now | readers of `articles_N.csv` | the model inputs read the corpus (a5a226ee); grounding, judge fixtures and the stage replay read stored CSVs of old runs; contract waited for a deploy; superseded: contracted in c4e37df0 | decision 2026-12-05 |
 | MJML 5 is a way off the alpha | 14 issues rendered with both | 1.5 times the bytes: past the clip in production | step 10 spike |
 | React components run without a build | `node a.tsx` on node:26 | Node 26 strips types but does not transform JSX: components use `createElement` in `.ts` | step 10 spike |
 | `@orpc/mcp` is usable | npm | only oRPC 2.0 betas; the official MCP SDK 1.32.2 has a web-standard transport and was already installed as the Agent SDK's peer | step 12 on the SDK (9c0769e1) |

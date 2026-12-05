@@ -392,6 +392,19 @@ activities, so the workflow's command sequence does not change.
 | 11 | only with a feature that needs it | TanStack Start, shadcn, and oRPC's typed client over step 12's router; the issue page readable with JavaScript off; page weight measured against today | N11 N13 |
 | 12 | spike, then a decision | A read-only remote MCP server on the site: issue, thread and search tools as an oRPC router served through `@orpc/mcp`; a json-render catalog of the step 10 components served as an MCP App; specs carry story ids only; tried from Sean's own Claude and ChatGPT | F11 N14 |
 
+Status, 2026-12-05 (`docs/decisions.md` has the reasons; a later entry wins):
+
+| Step | State |
+|---|---|
+| 0-2, 4, 5, 7, 8b | done |
+| 3 | done; 3b running |
+| 6 | done as narrowed (NFC, `truncated` a field); unescaped corpus text running |
+| 8 | done; no conditional feed requests; `correction` and the policy pages wait for Sean's text |
+| 9 | done (c4e37df0): prepare writes only `corpus.json` |
+| 10 | email done (React Email); web issue page running, site pages next |
+| 11 | waits for a feature that needs client state |
+| 12 | dropped until oRPC 2 is stable (restore from 40a4fc56) |
+
 Step 10 needs step 6 first: a component takes contract values, not escaped HTML. Steps 8, 10 and 11 are
 independent of the corpus work and can go in any order after it.
 
