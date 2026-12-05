@@ -5,7 +5,8 @@ import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
 import { checkSelected, SelectedSchema, selectedJsonSchema } from "../contracts/selected.ts";
-import { isArticleCsv, SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles, selectMessage } from "../render/model/select.ts";
+import { isArticleCsv, SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles } from "../render/model/select.ts";
+import { inputMessage } from "../render/model/message.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
@@ -57,7 +58,7 @@ export function selectActivity(deps: SelectDeps) {
       for (const [name, text] of files) writeFileSync(join(dir, name), text);
       const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "select.md"), "utf8"));
       await recordOperatorNote(store, runId, "select", note);
-      const message = selectMessage(dir, note);
+      const message = inputMessage(dir, note);
       deps.heartbeat?.();
       const selected = (structured: unknown) => {
         const parsed = SelectedSchema.safeParse(structured);

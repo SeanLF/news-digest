@@ -1,6 +1,7 @@
 import type { AlertRequest } from "../ops/alerts.ts";
 import type { Pointer } from "../store/artifacts.ts";
-export type { AlertRequest };
+import type { StoryPlan } from "../contracts/plan.ts";
+export type { AlertRequest, StoryPlan };
 
 export interface DigestInput {
   runDate: string;
@@ -12,13 +13,6 @@ export interface DigestInput {
 export interface ExtractBatch {
   index: number;
   ids: string[];
-}
-export interface StoryPlan {
-  index: number;
-  tier: "must_know" | "should_know";
-  storyIds: string[];
-  contextIds: string[];
-  clusterIndex?: number;
 }
 export type FulltextTask = [articleId: string, url: string];
 export interface FulltextFetch {

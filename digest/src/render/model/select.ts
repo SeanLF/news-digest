@@ -11,6 +11,3 @@ export function selectFiles(stored: ReadonlyMap<string, string>): [string, strin
     return [name, scrubbed];
   });
 }
-
-export const selectMessage = (dir: string, note?: string): string =>
-  `The input directory is ${dir}. Begin.${note ? `\n\nOperator note for this attempt: ${note}` : ""}`;
