@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { htmlEscape } from "escape-goat";
 import { describe, expect, it } from "vitest";
-import { roundHalfEven, slugify } from "./common.js";
+import { roundHalfEven, slugify } from "./common.ts";
 import {
   applyDecodedLinks,
   attachThreads,
@@ -12,7 +12,7 @@ import {
   resolveArticleIds,
   type RenderInput,
   type Selections,
-} from "./render.js";
+} from "./render.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
 const assets = loadAssets({ templates: `${REPO}digest/templates`, design: `${REPO}design` });

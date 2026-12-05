@@ -4,11 +4,11 @@ import { Client, Connection, type WorkflowHandle } from "@temporalio/client";
 import { ApplicationFailure, type Duration } from "@temporalio/common";
 import { historyToJSON } from "@temporalio/common/proto-utils";
 import { NativeConnection, Worker } from "@temporalio/worker";
-import type { Activities, DigestInput, FulltextTask } from "../activities/index.js";
-import { stubActivities } from "../activities/stub.js";
-import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT } from "../workflow/digest.workflow.js";
-import { PYTHON_TASK_QUEUE } from "../workflow/policy.js";
-import { approveSignal, retrySignal } from "../workflow/signals.js";
+import type { Activities, DigestInput, FulltextTask } from "../activities/index.ts";
+import { stubActivities } from "../activities/stub.ts";
+import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT } from "../workflow/digest.workflow.ts";
+import { PYTHON_TASK_QUEUE } from "../workflow/policy.ts";
+import { approveSignal, retrySignal } from "../workflow/signals.ts";
 
 type Scenario = {
   name: string;

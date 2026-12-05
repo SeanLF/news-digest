@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { ArtifactStore, type Pointer } from "../store/artifacts.js";
-import { freshDb } from "../store/test-db.js";
-import { assemble, clusterFor } from "./assemble.js";
+import { log } from "../log.ts";
+import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
+import { freshDb } from "../store/test-db.ts";
+import { assemble, clusterFor } from "./assemble.ts";
 
 const story = (h: string, ids: string[], extra: Record<string, unknown> = {}) => ({
   headline: h,

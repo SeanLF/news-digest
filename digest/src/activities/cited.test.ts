@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { inlineCorpus } from "../cli/run-stage.js";
-import { citedFiles, draftIds } from "./cited.js";
+import { inlineCorpus } from "../cli/run-stage.ts";
+import { citedFiles, draftIds } from "./cited.ts";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

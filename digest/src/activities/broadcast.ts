@@ -4,12 +4,12 @@ import { ApplicationFailure } from "@temporalio/common";
 import { htmlEscape } from "escape-goat";
 import pRetry from "p-retry";
 import type { ErrorResponse, Resend } from "resend";
-import { log } from "../log.js";
-import type { Selections } from "../render/render.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { ACCEPTED_BROADCAST_STATES, sendRow, claimText, clearClaimCommand } from "../ops/broadcast-state.js";
-import { CUTOVER_HOLD, isCutoverHold } from "../ops/cutover-hold.js";
+import { log } from "../log.ts";
+import type { Selections } from "../render/render.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { ACCEPTED_BROADCAST_STATES, sendRow, claimText, clearClaimCommand } from "../ops/broadcast-state.ts";
+import { CUTOVER_HOLD, isCutoverHold } from "../ops/cutover-hold.ts";
 
 export interface Mail {
   broadcasts: Pick<Resend["broadcasts"], "create" | "send" | "get">;

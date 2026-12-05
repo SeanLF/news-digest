@@ -1,4 +1,4 @@
-import { canonicalUrl } from "../prepare/text.js";
+import { canonicalUrl } from "../prepare/text.ts";
 
 export interface Restored {
   updates: { id: number; summary: string }[];

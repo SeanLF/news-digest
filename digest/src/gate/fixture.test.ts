@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { fixtureFromRun, plantedCopy } from "./fixture.js";
-import type { Plant } from "./plant.js";
+import { fixtureFromRun, plantedCopy } from "./fixture.ts";
+import type { Plant } from "./plant.ts";
 
 const story = (h: string, s: string, w: string, id: string) => ({
   headline: h,

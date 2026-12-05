@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, onTestFinished } from "vitest";
-import { migrate } from "../store/schema.js";
+import { migrate } from "../store/schema.ts";
 
 const ADMIN = process.env["DIGEST_TEST_DATABASE_URL"];
 const OPS_DIR = new URL("../../db/ops/", import.meta.url).pathname;

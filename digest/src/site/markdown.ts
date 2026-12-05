@@ -1,5 +1,5 @@
-import type { IndexMeta } from "./data.js";
-import type { IssueRow } from "./archive.js";
+import type { IndexMeta } from "./data.ts";
+import type { IssueRow } from "./archive.ts";
 
 export type Negotiated = "html" | "markdown" | "not-acceptable";
 

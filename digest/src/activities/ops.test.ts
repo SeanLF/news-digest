@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import type { Email } from "../mail/resend.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { freshDb, migratedDb } from "../store/test-db.js";
-import { opsActivities } from "./ops.js";
+import { log } from "../log.ts";
+import type { Email } from "../mail/resend.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { freshDb, migratedDb } from "../store/test-db.ts";
+import { opsActivities } from "./ops.ts";
 
 const db = (): Promise<string> => freshDb([305]);
 const UNREACHABLE = "postgres://nobody@127.0.0.1:1/none";

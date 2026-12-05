@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Claim, CoherenceReport } from "./coherence.js";
+import type { Claim, CoherenceReport } from "./coherence.ts";
 
 export const FIELDS = ["headline", "summary", "why_it_matters"] as const;
 export type Field = (typeof FIELDS)[number];

@@ -1,6 +1,6 @@
 import { serve } from "@hono/node-server";
-import { log } from "../log.js";
-import { resendFake } from "./fake.js";
+import { log } from "../log.ts";
+import { resendFake } from "./fake.ts";
 
 const port = Number(process.env["PORT"] ?? 8025);
 const stateFile = process.env["RESEND_FAKE_STATE"] || undefined;

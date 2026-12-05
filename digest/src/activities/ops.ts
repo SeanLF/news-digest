@@ -1,18 +1,18 @@
 import { Context } from "@temporalio/activity";
-import { log } from "../log.js";
-import { emailSender, resendClient, type SendEmail } from "../mail/resend.js";
-import { sendAlert, type AlertRequest } from "../ops/alerts.js";
-import { broadcastState } from "../ops/broadcast-state.js";
-import { feedHealthAlert } from "../ops/feed-health.js";
-import { groundRun } from "../ops/grounding-run.js";
-import { type Healthcheck, healthcheck } from "../ops/healthcheck.js";
-import { cutoverHold } from "../ops/cutover-hold.js";
-import { preSendFailures, readPreSend } from "../ops/pre-send.js";
-import { coherenceKindCounts, getRunHealth, threadsEnabled, violations } from "../ops/run-health.js";
-import { runDateIn } from "../store/artifacts.js";
-import { openDb, type RowOf, type Sql } from "../store/db.js";
-import type { Track } from "../telemetry.js";
-import { threadsConfigFrom } from "./threads.js";
+import { log } from "../log.ts";
+import { emailSender, resendClient, type SendEmail } from "../mail/resend.ts";
+import { sendAlert, type AlertRequest } from "../ops/alerts.ts";
+import { broadcastState } from "../ops/broadcast-state.ts";
+import { feedHealthAlert } from "../ops/feed-health.ts";
+import { groundRun } from "../ops/grounding-run.ts";
+import { type Healthcheck, healthcheck } from "../ops/healthcheck.ts";
+import { cutoverHold } from "../ops/cutover-hold.ts";
+import { preSendFailures, readPreSend } from "../ops/pre-send.ts";
+import { coherenceKindCounts, getRunHealth, threadsEnabled, violations } from "../ops/run-health.ts";
+import { runDateIn } from "../store/artifacts.ts";
+import { openDb, type RowOf, type Sql } from "../store/db.ts";
+import type { Track } from "../telemetry.ts";
+import { threadsConfigFrom } from "./threads.ts";
 
 export interface OpsDeps {
   dbUrl: string;

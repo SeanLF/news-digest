@@ -1,8 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import mailchecker from "mailchecker";
 import type { Resend } from "resend";
-import { log } from "../log.js";
-import type { SiteConfig } from "./config.js";
+import { log } from "../log.ts";
+import type { SiteConfig } from "./config.ts";
 
 export const CONFIRM_TTL_S = 48 * 60 * 60;
 

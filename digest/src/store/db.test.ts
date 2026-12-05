@@ -1,7 +1,7 @@
 import net from "node:net";
 import { describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { dbUrl, openDb, utcText } from "./db.js";
+import { log } from "../log.ts";
+import { dbUrl, openDb, utcText } from "./db.ts";
 
 const msg = (type: string, body: Buffer) => {
   const b = Buffer.alloc(5 + body.length);

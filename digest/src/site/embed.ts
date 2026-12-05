@@ -1,7 +1,7 @@
 import { decodeHTML } from "entities";
-import { AGENCY_RATINGS } from "../render/common.js";
-import type { IssueRowData, SiteData } from "./data.js";
-import { type Bucket, type CatalogueEntry, knownBucket } from "./sources.js";
+import { AGENCY_RATINGS } from "../render/common.ts";
+import type { IssueRowData, SiteData } from "./data.ts";
+import { type Bucket, type CatalogueEntry, knownBucket } from "./sources.ts";
 
 export type Leaning = Bucket | "u";
 

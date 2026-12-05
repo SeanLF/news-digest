@@ -1,8 +1,8 @@
-import { fontFace } from "../assets.js";
-import { ogImageUrl } from "../config.js";
-import { log } from "../../log.js";
-import { hiddenPointer, markdownLinkTag } from "../markdown.js";
-import { escapeHtml } from "../text.js";
+import { fontFace } from "../assets.ts";
+import { ogImageUrl } from "../config.ts";
+import { log } from "../../log.ts";
+import { hiddenPointer, markdownLinkTag } from "../markdown.ts";
+import { escapeHtml } from "../text.ts";
 import {
   digestNavCss,
   proxyTranslateHideScript,
@@ -11,8 +11,8 @@ import {
   reducedMotionCss,
   skipLinkCss,
   toggleJs,
-} from "./blobs.js";
-import { NO_FLASH_JS, type PageCtx, TOGGLE_BTN, ogImageTags, topbar, translatePill } from "./chrome.js";
+} from "./blobs.ts";
+import { NO_FLASH_JS, type PageCtx, TOGGLE_BTN, ogImageTags, topbar, translatePill } from "./chrome.ts";
 
 export const NEEDLES = {
   head: "</head>",

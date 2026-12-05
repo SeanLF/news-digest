@@ -1,15 +1,15 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { atomFeed } from "./feed.js";
-import { negotiate } from "./markdown.js";
-import { computeMetrics, pct3, jsd3, statsFrom, statsJson, statsValue } from "./stats.js";
-import { loadCatalogue, sourceRows, websiteFromRss } from "./sources.js";
-import { makeToken, verifyToken } from "./subscribe.js";
-import { brandHtml, escapeHtml, formatDate, formatDayMonthYear, isValidDate } from "./text.js";
-import { citedIds, factsFrom, threadDetail } from "./threads.js";
-import { pickTargetLang, proxyHost, validQueryLang, validTranslatePath } from "./translate.js";
-import { SOURCES_FILE, fakeData } from "./testing.js";
+import { atomFeed } from "./feed.ts";
+import { negotiate } from "./markdown.ts";
+import { computeMetrics, pct3, jsd3, statsFrom, statsJson, statsValue } from "./stats.ts";
+import { loadCatalogue, sourceRows, websiteFromRss } from "./sources.ts";
+import { makeToken, verifyToken } from "./subscribe.ts";
+import { brandHtml, escapeHtml, formatDate, formatDayMonthYear, isValidDate } from "./text.ts";
+import { citedIds, factsFrom, threadDetail } from "./threads.ts";
+import { pickTargetLang, proxyHost, validQueryLang, validTranslatePath } from "./translate.ts";
+import { SOURCES_FILE, fakeData } from "./testing.ts";
 
 describe("text", () => {
   it("formats and validates dates", () => {

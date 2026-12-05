@@ -1,4 +1,4 @@
-import { stripArticleIds } from "../contracts/leaks.js";
+import { stripArticleIds } from "../contracts/leaks.ts";
 
 export interface Fact {
   fact?: unknown;

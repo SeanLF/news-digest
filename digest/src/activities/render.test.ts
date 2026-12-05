@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { loadAssets } from "../render/render.js";
-import { ArtifactStore, type Pointer } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import { EMAIL_OUTPUT, MARKDOWN_OUTPUT, RENDER_CONTEXT, renderActivity, WEB_OUTPUT } from "./render.js";
+import { loadAssets } from "../render/render.ts";
+import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import { EMAIL_OUTPUT, MARKDOWN_OUTPUT, RENDER_CONTEXT, renderActivity, WEB_OUTPUT } from "./render.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
 const assets = loadAssets({ templates: `${REPO}digest/templates`, design: `${REPO}design` });

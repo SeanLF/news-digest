@@ -1,10 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { siteStore } from "../site/store.js";
-import { testApp, testConfig } from "../site/testing.js";
-import { openDb } from "../store/db.js";
-import { migratedDb } from "../store/test-db.js";
-import { backfillMarkdown } from "./backfill-markdown.js";
+import { siteStore } from "../site/store.ts";
+import { testApp, testConfig } from "../site/testing.ts";
+import { openDb } from "../store/db.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { backfillMarkdown } from "./backfill-markdown.ts";
 
 const fixture = (name: string) =>
   readFileSync(new URL(`./fixtures/backfill-markdown/${name}`, import.meta.url), "utf8");

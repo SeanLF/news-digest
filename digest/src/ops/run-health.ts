@@ -1,5 +1,5 @@
-import type { Sql } from "../store/db.js";
-import { COHERENCE_FIELDS, FAILURE_KINDS } from "../contracts/coherence.js";
+import type { Sql } from "../store/db.ts";
+import { COHERENCE_FIELDS, FAILURE_KINDS } from "../contracts/coherence.ts";
 
 export interface RunHealth {
   run_id: number;

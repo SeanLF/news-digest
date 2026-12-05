@@ -13,8 +13,8 @@ import {
   providerFilter,
   settleControls,
   type ControlLine,
-} from "./control-cache.js";
-import type { Plant } from "./plant.js";
+} from "./control-cache.ts";
+import type { Plant } from "./plant.ts";
 
 const config = `
 prompts: [file://../dist/gate/judge-prompt.js]
@@ -228,7 +228,11 @@ describe("judgeFiles", () => {
   it("names every local module the judge prompt imports", () => {
     const source = readFileSync(new URL("./judge-prompt.ts", import.meta.url), "utf8");
     const local = [...source.matchAll(/from "(\.\.?\/[^"]+)"/g)].map(
-      (m) => `../dist/${m[1]!.replace(/^\.\.\//, "").replace(/^\.\//, "gate/")}`,
+      (m) =>
+        `../dist/${m[1]!
+          .replace(/^\.\.\//, "")
+          .replace(/^\.\//, "gate/")
+          .replace(/\.ts$/, ".js")}`,
     );
     expect(JUDGE_CODE).toEqual(expect.arrayContaining(local));
   });

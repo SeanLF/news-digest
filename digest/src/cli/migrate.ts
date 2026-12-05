@@ -1,6 +1,6 @@
-import { log } from "../log.js";
-import { dbUrl } from "../store/db.js";
-import { migrate } from "../store/schema.js";
+import { log } from "../log.ts";
+import { dbUrl } from "../store/db.ts";
+import { migrate } from "../store/schema.ts";
 
 migrate(dbUrl());
 log.info("migrate: the product schema is current");

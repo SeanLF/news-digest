@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { operationsEnvWarning } from "./env.js";
+import { operationsEnvWarning } from "./env.ts";
 
 const FULL = {
   HEALTH_ALERT_EMAIL: "ops@x",

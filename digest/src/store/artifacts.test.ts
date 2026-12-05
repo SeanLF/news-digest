@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { artifactKind } from "./artifact-kinds.js";
-import { ArtifactStore, ConflictError, IntegrityError } from "./artifacts.js";
-import { openDb } from "./db.js";
-import { freshDb } from "./test-db.js";
-import { recordUsage, runCost } from "./usage.js";
+import { artifactKind } from "./artifact-kinds.ts";
+import { ArtifactStore, ConflictError, IntegrityError } from "./artifacts.ts";
+import { openDb } from "./db.ts";
+import { freshDb } from "./test-db.ts";
+import { recordUsage, runCost } from "./usage.ts";
 
 describe("ArtifactStore on the product schema", () => {
   it("put returns a pointer whose hash is the content's sha256, and get round-trips", async () => {

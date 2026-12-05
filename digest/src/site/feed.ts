@@ -1,4 +1,4 @@
-import { escapeHtml, formatDate } from "./text.js";
+import { escapeHtml, formatDate } from "./text.ts";
 
 export const FEED_ENTRY_LIMIT = 30;
 

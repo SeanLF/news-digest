@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
+import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 
 const RUBRIC = readFileSync(new URL("../../gate/rubric.md", import.meta.url), "utf8");
 

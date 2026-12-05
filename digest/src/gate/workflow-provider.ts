@@ -1,8 +1,8 @@
-import { approveSignal } from "../workflow/signals.js";
-import { connect, startDigest } from "../client.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { runCost } from "../store/usage.js";
+import { approveSignal } from "../workflow/signals.ts";
+import { connect, startDigest } from "../client.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { runCost } from "../store/usage.ts";
 
 interface Vars {
   run: number | string;

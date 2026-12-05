@@ -1,7 +1,7 @@
 import { z } from "zod";
-import { log } from "../log.js";
-import { wireFromFullText } from "../prepare/wire.js";
-import { AGENCY_LABELS, titleCase, type Selections, type Source, type Story, type ThreadContext } from "./common.js";
+import { log } from "../log.ts";
+import { wireFromFullText } from "../prepare/wire.ts";
+import { AGENCY_LABELS, titleCase, type Selections, type Source, type Story, type ThreadContext } from "./common.ts";
 
 const IndexEntry = z.object({
   name: z.string(),

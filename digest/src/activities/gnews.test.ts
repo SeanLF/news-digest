@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { freshDb } from "../store/test-db.js";
-import { GNEWS_HEALTH, gnewsActivities, isGnewsUrl, survivingLinks } from "./gnews.js";
-import { DECODED_LINKS } from "./index.js";
+import { log } from "../log.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { freshDb } from "../store/test-db.ts";
+import { GNEWS_HEALTH, gnewsActivities, isGnewsUrl, survivingLinks } from "./gnews.ts";
+import { DECODED_LINKS } from "./index.ts";
 
 const GN = (token: string) => `https://news.google.com/rss/articles/${token}?oc=5`;
 const entry = (name: string, url: string, title: string) => ({

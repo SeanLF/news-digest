@@ -3,13 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Context } from "@temporalio/activity";
 import { ApplicationFailure } from "@temporalio/common";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
-import { log } from "../log.js";
-import { parseAgentSpec } from "../runner/prompt.js";
-import { runStage, type SdkQuery } from "../runner/run-stage.js";
-import { artifactIn, putIn, quarantineIn, setIn, type ArtifactStore, type Pointer } from "../store/artifacts.js";
-import { openDb, type Db, type Sql } from "../store/db.js";
-import type { UsageRow } from "../store/usage.js";
+import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
+import { log } from "../log.ts";
+import { parseAgentSpec } from "../runner/prompt.ts";
+import { runStage, type SdkQuery } from "../runner/run-stage.ts";
+import { artifactIn, putIn, quarantineIn, setIn, type ArtifactStore, type Pointer } from "../store/artifacts.ts";
+import { openDb, type Db, type Sql } from "../store/db.ts";
+import type { UsageRow } from "../store/usage.ts";
 import {
   assignThreads,
   linkPrompt,
@@ -19,8 +19,8 @@ import {
   type Assignment,
   type LinkHealth,
   type LinkTrace,
-} from "../threads/link.js";
-import { ThreadStore, type ActiveThread, type RenderContext } from "../threads/store.js";
+} from "../threads/link.ts";
+import { ThreadStore, type ActiveThread, type RenderContext } from "../threads/store.ts";
 import {
   applyInstallment,
   auditPrompt,
@@ -33,17 +33,17 @@ import {
   whatsNewOf,
   type Art,
   type Installment,
-} from "../threads/synthesis.js";
-import { loadArticles } from "./cluster.js";
+} from "../threads/synthesis.ts";
+import { loadArticles } from "./cluster.ts";
 import {
   THREAD_CONTEXT,
   type ThreadOutcome,
   type ThreadPlan,
   type ThreadsLinked,
   type ThreadsReport,
-} from "./index.js";
-import { ACCEPTED_BROADCAST_STATES, sendRow } from "../ops/broadcast-state.js";
-import { RUN_TIMEOUT_HOURS } from "../workflow/policy.js";
+} from "./index.ts";
+import { ACCEPTED_BROADCAST_STATES, sendRow } from "../ops/broadcast-state.ts";
+import { RUN_TIMEOUT_HOURS } from "../workflow/policy.ts";
 
 export const THREAD_ASSIGNMENTS = "thread_assignments.json";
 export const THREAD_LINKS = "thread_links.json";

@@ -3,7 +3,7 @@ import { Defuddle } from "defuddle/node";
 import { Readability as Smoothie } from "dom-smoothie-js";
 import { parseHTML } from "linkedom";
 import { z } from "zod";
-import { scrubUrls } from "../contracts/ids.js";
+import { scrubUrls } from "../contracts/ids.ts";
 
 export type Arm = "defuddle" | "readability" | "dom-smoothie";
 

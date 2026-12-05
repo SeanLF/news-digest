@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { MailDestinationError } from "../resend/destination.js";
-import { emailSender, resendClient, ResendSendError, type ResendEmails } from "./resend.js";
+import { MailDestinationError } from "../resend/destination.ts";
+import { emailSender, resendClient, ResendSendError, type ResendEmails } from "./resend.ts";
 
 type Call = [payload: unknown, options: unknown];
 const fake = (reply: Awaited<ReturnType<ResendEmails["send"]>>, calls: Call[]): ResendEmails => ({

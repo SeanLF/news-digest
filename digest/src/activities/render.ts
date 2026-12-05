@@ -1,4 +1,4 @@
-import { log } from "../log.js";
+import { log } from "../log.ts";
 import {
   applyDecodedLinks,
   attachThreads,
@@ -11,11 +11,11 @@ import {
   type RenderEnv,
   type Selections,
   type ThreadContext,
-} from "../render/render.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { FULLTEXT_OUTPUT } from "./fulltext.js";
-import { DECODED_LINKS, THREAD_CONTEXT } from "./index.js";
+} from "../render/render.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { FULLTEXT_OUTPUT } from "./fulltext.ts";
+import { DECODED_LINKS, THREAD_CONTEXT } from "./index.ts";
 
 export const WEB_OUTPUT = "digest.html";
 export const EMAIL_OUTPUT = "email.html";

@@ -1,5 +1,5 @@
 import type { Client } from "@temporalio/client";
-import { ACTIVITY_QUEUE } from "./deployment.js";
+import { ACTIVITY_QUEUE } from "./deployment.ts";
 
 export async function missingPollers(client: Client, queues: string[]): Promise<string[]> {
   const missing: string[] = [];

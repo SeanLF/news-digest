@@ -1,6 +1,6 @@
 import { createDecoder, type DecodeResult } from "gnews-decoder";
-import { log } from "../log.js";
-import type { GnewsDecode, LinkDecoder } from "./index.js";
+import { log } from "../log.ts";
+import type { GnewsDecode, LinkDecoder } from "./index.ts";
 
 export interface LinkDecoderDeps {
   decode: (url: string, opts: { signal?: AbortSignal; timeoutMs: number }) => Promise<DecodeResult>;

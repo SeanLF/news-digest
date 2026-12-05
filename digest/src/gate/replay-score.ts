@@ -1,4 +1,4 @@
-import type { Mode } from "./stage-replay.js";
+import type { Mode } from "./stage-replay.ts";
 
 type Scores = Record<string, number>;
 interface Clusters {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cosine, tfidf, tokenize } from "./tfidf.js";
+import { cosine, tfidf, tokenize } from "./tfidf.ts";
 
 describe("tfidf, sklearn defaults", () => {
   it("tokenizes like `\\b\\w\\w+\\b`, lowercased", () => {

@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ArtifactStore } from "../store/artifacts.js";
-import { migratedDb } from "../store/test-db.js";
-import { captureStageInputs } from "./stage-inputs.js";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { captureStageInputs } from "./stage-inputs.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const FIXTURE = new URL("./fixtures/run-378/", import.meta.url).pathname;

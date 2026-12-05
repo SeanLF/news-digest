@@ -1,9 +1,9 @@
 import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.js";
-import { checkDraft, DRAFT_OUTPUT, type CheckerShape } from "../activities/coherence.js";
-import type { Draft } from "../contracts/draft.js";
-import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.js";
+import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.ts";
+import { checkDraft, DRAFT_OUTPUT, type CheckerShape } from "../activities/coherence.ts";
+import type { Draft } from "../contracts/draft.ts";
+import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.ts";
 
 interface Config {
   fixtureDir: string;

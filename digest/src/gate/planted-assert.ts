@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
-import { CoherenceReportSchema } from "../contracts/coherence.js";
-import { scorePlanted, type PlantedKey } from "./planted-score.js";
+import { CoherenceReportSchema } from "../contracts/coherence.ts";
+import { scorePlanted, type PlantedKey } from "./planted-score.ts";
 
 export default function plantedAssert(
   output: string,

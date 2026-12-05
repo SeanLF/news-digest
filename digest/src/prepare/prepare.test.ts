@@ -1,9 +1,9 @@
-import { parseArticles } from "../fetch/feeds.js";
-import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.js";
+import { parseArticles } from "../fetch/feeds.ts";
+import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.ts";
 import { describe, expect, it } from "vitest";
-import { TfidfMatcher, tokenize } from "./dedup.js";
-import { capAcrossSources, prepareArticles, toCsv, ARTICLE_HEADER, MAX_SUMMARY_LENGTH } from "./prepare.js";
-import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate, TRUNCATED } from "./text.js";
+import { TfidfMatcher, tokenize } from "./dedup.ts";
+import { capAcrossSources, prepareArticles, toCsv, ARTICLE_HEADER, MAX_SUMMARY_LENGTH } from "./prepare.ts";
+import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate, TRUNCATED } from "./text.ts";
 
 describe("prepare text helpers", () => {
   it("strips tags, decodes entities, collapses whitespace; escapes as Python's html.escape", () => {

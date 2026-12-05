@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { extract, truncateAtSentence, type Arm } from "./extract.js";
+import { extract, truncateAtSentence, type Arm } from "./extract.ts";
 
 const body = Array.from(
   { length: 12 },

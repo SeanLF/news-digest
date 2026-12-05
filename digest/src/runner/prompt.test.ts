@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { parseAgentSpec, renderBody } from "./prompt.js";
+import { parseAgentSpec, renderBody } from "./prompt.ts";
 
 const MD = `---
 name: coherence

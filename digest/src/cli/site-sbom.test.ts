@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { siteSbom } from "./site-sbom.js";
+import { siteSbom } from "./site-sbom.ts";
 
 const LOCK = {
   name: "digest",

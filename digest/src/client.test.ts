@@ -1,9 +1,9 @@
 import { ScheduleAlreadyRunning, ScheduleOverlapPolicy, type Client } from "@temporalio/client";
 import { WorkflowIdConflictPolicy, WorkflowIdReusePolicy } from "@temporalio/common";
 import { describe, expect, it } from "vitest";
-import { ensureSchedule, parseStartArgs, runAt, SCHEDULE_ID, scheduleOptions, startOptions } from "./client.js";
-import { temporalNamespace } from "./worker.js";
-import { WORKFLOW_RUN_TIMEOUT } from "./workflow/digest.workflow.js";
+import { ensureSchedule, parseStartArgs, runAt, SCHEDULE_ID, scheduleOptions, startOptions } from "./client.ts";
+import { temporalNamespace } from "./worker.ts";
+import { WORKFLOW_RUN_TIMEOUT } from "./workflow/digest.workflow.ts";
 
 describe("startOptions", () => {
   it("a normal day rejects duplicates while running and after completion", () => {

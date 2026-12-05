@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import * as blobs from "./pages/blobs.js";
+import * as blobs from "./pages/blobs.ts";
 
 const SCALE = new Set([12, 13, 14, 16, 17, 18, 20, 22, 23, 25, 27, 29, 30, 34]);
 const RELATIVE = /^(inherit|1em|100%)$/;

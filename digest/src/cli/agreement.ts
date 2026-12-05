@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ControlEntry } from "../gate/control-cache.js";
-import { judgeReport } from "../gate/judge-report.js";
+import type { ControlEntry } from "../gate/control-cache.ts";
+import { judgeReport } from "../gate/judge-report.ts";
 
 const [fixture, clean, control, reps, out] = process.argv.slice(2);
 if (!fixture || !clean || !control || !reps)

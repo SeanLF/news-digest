@@ -1,4 +1,4 @@
-import { log } from "../log.js";
+import { log } from "../log.ts";
 
 export const PING_ENV = "HEALTHCHECK_PING_URL";
 const TIMEOUT_MS = 10_000;

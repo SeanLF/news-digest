@@ -1,6 +1,6 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fixtureFromRun, plantedCopy, type Files } from "../gate/fixture.js";
+import { fixtureFromRun, plantedCopy, type Files } from "../gate/fixture.ts";
 
 export const PLANTS = 3;
 export const PLANT_SEED = 1;

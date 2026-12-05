@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { controlResult } from "./control.js";
-import { judgeReport, repsByJudge } from "./judge-report.js";
-import type { Plant } from "./plant.js";
-import type { Criterion } from "./verdict.js";
+import { controlResult } from "./control.ts";
+import { judgeReport, repsByJudge } from "./judge-report.ts";
+import type { Plant } from "./plant.ts";
+import type { Criterion } from "./verdict.ts";
 
 const cell = (story: number, criterion: Criterion, pass: boolean, reason = "r") => ({ story, criterion, pass, reason });
 const out = (cells: ReturnType<typeof cell>[]) => ({ response: { output: `here:\n${JSON.stringify(cells)}` } });

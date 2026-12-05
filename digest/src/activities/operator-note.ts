@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import type { ArtifactStore } from "../store/artifacts.js";
+import type { ArtifactStore } from "../store/artifacts.ts";
 
 export async function recordOperatorNote(
   store: ArtifactStore,

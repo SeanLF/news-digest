@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { extract, truncateAtSentence, type Arm } from "../fulltext/extract.js";
+import { extract, truncateAtSentence, type Arm } from "../fulltext/extract.ts";
 
 export default class ExtractProvider {
   private readonly arm: Arm | "trafilatura";

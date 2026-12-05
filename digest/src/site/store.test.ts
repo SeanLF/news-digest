@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { type Db, openDb } from "../store/db.js";
-import { migratedDb } from "../store/test-db.js";
-import { siteStore } from "./store.js";
+import { type Db, openDb } from "../store/db.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { siteStore } from "./store.ts";
 
 let db: Db;
 const store = () => siteStore(db);

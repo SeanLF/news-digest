@@ -1,4 +1,4 @@
-import { STOPWORDS } from "./stopwords.js";
+import { STOPWORDS } from "./stopwords.ts";
 
 export function tokenize(text: string): string[] {
   return text

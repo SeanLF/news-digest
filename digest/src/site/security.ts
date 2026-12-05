@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { MiddlewareHandler } from "hono";
 import { secureHeaders } from "hono/secure-headers";
-import { NO_FLASH_JS } from "./pages/chrome.js";
-import { indexJs, proxyTranslateHideScript, railJs, threadsJs, toggleJs } from "./pages/blobs.js";
+import { NO_FLASH_JS } from "./pages/chrome.ts";
+import { indexJs, proxyTranslateHideScript, railJs, threadsJs, toggleJs } from "./pages/blobs.ts";
 
 const SITE_SCRIPTS: ReadonlySet<string> = new Set([
   NO_FLASH_JS,

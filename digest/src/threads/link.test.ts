@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { asIndex, parseLinks, selectedLabels, validateLinks } from "./link.js";
+import { asIndex, parseLinks, selectedLabels, validateLinks } from "./link.ts";
 
 const clusters = (...groups: [string, string[]][]) => ({
   clusters: groups.map(([story, article_ids]) => ({ story, article_ids })),

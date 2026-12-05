@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import type { Selections } from "../contracts/selections.js";
-import { leakedIds } from "../contracts/leaks.js";
-import { openDb } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import { preSendFailures, readPreSend, type PreSendInput } from "./pre-send.js";
+import type { Selections } from "../contracts/selections.ts";
+import { leakedIds } from "../contracts/leaks.ts";
+import { openDb } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import { preSendFailures, readPreSend, type PreSendInput } from "./pre-send.ts";
 
 const story = (headline: string, ids: string[], over: Record<string, unknown> = {}) => ({
   headline,

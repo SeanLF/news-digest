@@ -1,9 +1,9 @@
-import { fontFace } from "../assets.js";
-import { baseUrl } from "../config.js";
-import type { IssueRowData } from "../data.js";
-import type { Lead, Leaning, StoredIssue } from "../embed.js";
-import { brandHtml, escapeHtml } from "../text.js";
-import { type PageCtx, style } from "./chrome.js";
+import { fontFace } from "../assets.ts";
+import { baseUrl } from "../config.ts";
+import type { IssueRowData } from "../data.ts";
+import type { Lead, Leaning, StoredIssue } from "../embed.ts";
+import { brandHtml, escapeHtml } from "../text.ts";
+import { type PageCtx, style } from "./chrome.ts";
 
 const EMBED_CSS = `html{font-size:clamp(14px,2.35vw,32px)}
 html,body{height:100%;overflow:hidden}

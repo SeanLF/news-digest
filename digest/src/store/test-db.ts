@@ -1,6 +1,6 @@
-import { openDb, registerDb } from "./db.js";
-import { emptyPglite, pgliteDb } from "./pglite.js";
-import { RESET_IDENTITIES } from "./schema.js";
+import { openDb, registerDb } from "./db.ts";
+import { emptyPglite, pgliteDb } from "./pglite.ts";
+import { RESET_IDENTITIES } from "./schema.ts";
 
 let generation = 0;
 export async function migratedDb(runs: { id: number; runAt: string }[] = []): Promise<string> {

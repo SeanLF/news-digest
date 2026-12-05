@@ -20,10 +20,10 @@ import type {
   FulltextFetcher,
   GnewsDecode,
   LinkDecoder,
-} from "../activities/index.js";
-import type { ParkedStage } from "../ops/alerts.js";
-import { isCutoverHold } from "../ops/cutover-hold.js";
-import { mapBounded, MODEL_FANOUT_LIMIT } from "./bounded.js";
+} from "../activities/index.ts";
+import type { ParkedStage } from "../ops/alerts.ts";
+import { isCutoverHold } from "../ops/cutover-hold.ts";
+import { mapBounded, MODEL_FANOUT_LIMIT } from "./bounded.ts";
 import {
   MODEL_MAX_ATTEMPTS,
   NETWORK_MAX_ATTEMPTS,
@@ -32,9 +32,9 @@ import {
   PYTHON_TASK_QUEUE,
   RUN_TIMEOUT_HOURS,
   WEEKLY_RECAP_MAX_ATTEMPTS,
-} from "./policy.js";
-import { approveSignal, operatorNoteSignal, retrySignal } from "./signals.js";
-import { threadsPhase } from "./threads.js";
+} from "./policy.ts";
+import { approveSignal, operatorNoteSignal, retrySignal } from "./signals.ts";
+import { threadsPhase } from "./threads.ts";
 
 export const WORKFLOW_RUN_TIMEOUT = `${RUN_TIMEOUT_HOURS} hours` as const;
 export const RUN_DEADLINE_MS = 230 * 60 * 1000;

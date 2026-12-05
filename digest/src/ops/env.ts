@@ -1,5 +1,5 @@
-import { resendBaseUrl } from "../resend/destination.js";
-import { holdAlwaysInvalid } from "./cutover-hold.js";
+import { resendBaseUrl } from "../resend/destination.ts";
+import { holdAlwaysInvalid } from "./cutover-hold.ts";
 
 export function operationsEnvWarning(env: Record<string, string | undefined>): string | null {
   const unset = (names: string[]) => names.filter((n) => !env[n]);

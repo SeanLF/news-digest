@@ -1,6 +1,6 @@
 import { ApplicationFailure } from "@temporalio/common";
-import type { Pointer } from "../store/artifacts.js";
-import { DECODED_LINKS, STORY_COUNT_STUB, THREAD_CONTEXT, type Activities, type DigestInput } from "./index.js";
+import type { Pointer } from "../store/artifacts.ts";
+import { DECODED_LINKS, STORY_COUNT_STUB, THREAD_CONTEXT, type Activities, type DigestInput } from "./index.ts";
 
 const ptr = (runId: number, name: string): Pointer => ({ runId, name, sha256: "0".repeat(64) });
 

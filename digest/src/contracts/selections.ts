@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { Claim } from "./coherence.js";
+import { Claim } from "./coherence.ts";
 export const PREHEADER_MAX_CHARS = 157;
 export const NOT_COVERED_BLURB_MAX_LEN = 500;
 const Source = z.object({ article_id: z.string().regex(/^A\d+$/) }).strict();

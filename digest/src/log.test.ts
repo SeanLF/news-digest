@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createLogger } from "./log.js";
+import { createLogger } from "./log.ts";
 
 describe("createLogger", () => {
   it("writes JSON, one line per call, the level as a word", () => {

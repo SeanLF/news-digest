@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Corpus, ground, namesIn, numbersIn, plantsFlagged, type Article } from "./grounding.js";
+import { Corpus, ground, namesIn, numbersIn, plantsFlagged, type Article } from "./grounding.ts";
 
 const supported = (source: string, specificText: string, digest: string) => {
   const s = [...numbersIn(digest), ...namesIn(digest)].find((x) => x.text === specificText);

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { webArchiveHtml } from "./web-archive.js";
+import { webArchiveHtml } from "./web-archive.ts";
 
 const page = (body: string) =>
   `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>T</title>\n</head>\n<body>\n${body}\n</body>\n</html>`;

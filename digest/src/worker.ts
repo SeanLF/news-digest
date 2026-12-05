@@ -1,11 +1,11 @@
 import { writeFileSync } from "node:fs";
 import { NativeConnection, Runtime, Worker } from "@temporalio/worker";
-import { workerActivities } from "./activities/real.js";
-import { deploymentOptions } from "./deployment.js";
-import { log } from "./log.js";
-import { operationsEnvWarning } from "./ops/env.js";
-import { temporalLogger } from "./temporal-logger.js";
-import { dbUrl } from "./store/db.js";
+import { workerActivities } from "./activities/real.ts";
+import { deploymentOptions } from "./deployment.ts";
+import { log } from "./log.ts";
+import { operationsEnvWarning } from "./ops/env.ts";
+import { temporalLogger } from "./temporal-logger.ts";
+import { dbUrl } from "./store/db.ts";
 export const TASK_QUEUE = "digest";
 export const temporalNamespace = (env: Record<string, string | undefined> = process.env): string =>
   env["TEMPORAL_NAMESPACE"] ?? "default";

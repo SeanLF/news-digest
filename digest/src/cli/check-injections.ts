@@ -1,10 +1,10 @@
-import { loadAssets } from "../site/assets.js";
-import { siteConfig } from "../site/config.js";
-import type { SiteData } from "../site/data.js";
-import type { PageCtx } from "../site/pages/chrome.js";
-import { renderIssue } from "../site/pages/issue.js";
-import { siteStore } from "../site/store.js";
-import { dbUrl, openDb } from "../store/db.js";
+import { loadAssets } from "../site/assets.ts";
+import { siteConfig } from "../site/config.ts";
+import type { SiteData } from "../site/data.ts";
+import type { PageCtx } from "../site/pages/chrome.ts";
+import { renderIssue } from "../site/pages/issue.ts";
+import { siteStore } from "../site/store.ts";
+import { dbUrl, openDb } from "../store/db.ts";
 
 export interface Miss {
   date: string;

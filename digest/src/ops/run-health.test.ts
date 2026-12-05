@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { openDb, type Db } from "../store/db.js";
-import { migratedDb } from "../store/test-db.js";
-import { coherenceKindCounts, getRunHealth, REQUIRED_KEYS, violations, type RunHealth } from "./run-health.js";
+import { openDb, type Db } from "../store/db.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { coherenceKindCounts, getRunHealth, REQUIRED_KEYS, violations, type RunHealth } from "./run-health.ts";
 
 const healthy = (over: Partial<RunHealth> = {}): RunHealth => ({
   run_id: 245,

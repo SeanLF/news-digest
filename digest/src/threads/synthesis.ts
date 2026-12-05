@@ -1,7 +1,7 @@
-import { firstJsonObject, jsonObjects } from "./json.js";
-import { log } from "../log.js";
-import type { ThreadStore } from "./store.js";
-import { cited, cleanQuestions } from "./text.js";
+import { firstJsonObject, jsonObjects } from "./json.ts";
+import { log } from "../log.ts";
+import type { ThreadStore } from "./store.ts";
+import { cited, cleanQuestions } from "./text.ts";
 
 export interface Art {
   title: string;

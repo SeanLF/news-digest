@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ConfigError, siteConfig } from "./config.js";
+import { ConfigError, siteConfig } from "./config.ts";
 
 const SUBS = {
   RESEND_API_KEY: "re_x",

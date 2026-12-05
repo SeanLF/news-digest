@@ -4,12 +4,12 @@ import type { Duration } from "@temporalio/common";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
 import { Worker } from "@temporalio/worker";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import type { Activities } from "../activities/index.js";
-import { stubActivities } from "../activities/stub.js";
-import { changedWorkflowPath } from "./deploy-variant.js";
-import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT, workflowIdFor } from "./digest.workflow.js";
-import { PYTHON_TASK_QUEUE } from "./policy.js";
-import { approveSignal, retrySignal } from "./signals.js";
+import type { Activities } from "../activities/index.ts";
+import { stubActivities } from "../activities/stub.ts";
+import { changedWorkflowPath } from "./deploy-variant.ts";
+import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT, workflowIdFor } from "./digest.workflow.ts";
+import { PYTHON_TASK_QUEUE } from "./policy.ts";
+import { approveSignal, retrySignal } from "./signals.ts";
 
 const devServer = process.env["DEPLOY_SAFETY_ADDRESS"];
 const LONG = devServer ? 20 * 60_000 : 180_000;

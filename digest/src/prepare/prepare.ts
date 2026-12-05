@@ -1,6 +1,6 @@
 import { stringify } from "csv-stringify/sync";
-import { TfidfMatcher } from "./dedup.js";
-import { scrubUrls } from "../contracts/ids.js";
+import { TfidfMatcher } from "./dedup.ts";
+import { scrubUrls } from "../contracts/ids.ts";
 import {
   canonicalUrl,
   dropReadMore,
@@ -10,8 +10,8 @@ import {
   isSafeUrl,
   stripHtml,
   truncate,
-} from "./text.js";
-import { wireAgency, wireFromDateline } from "./wire.js";
+} from "./text.ts";
+import { wireAgency, wireFromDateline } from "./wire.ts";
 
 export const MAX_TITLE_LENGTH = 500;
 export const MAX_SUMMARY_LENGTH = 1500;

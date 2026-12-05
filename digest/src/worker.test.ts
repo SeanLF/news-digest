@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ALIVE_FILE, runWorker, touchWhileRunning } from "./worker.js";
+import { ALIVE_FILE, runWorker, touchWhileRunning } from "./worker.ts";
 
 afterEach(() => vi.unstubAllEnvs());
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { stubActivities } from "./stub.js";
+import { stubActivities } from "./stub.ts";
 
 describe("stub activities", () => {
   it("startRun honours resumeRun and defaults to 1", async () => {

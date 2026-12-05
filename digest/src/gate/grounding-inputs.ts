@@ -1,7 +1,7 @@
 import { parse } from "csv-parse/sync";
-import { SelectionsSchema } from "../contracts/selections.js";
-import { ground, type Article, type GroundingReport } from "./grounding.js";
-import { shownStories } from "./shown.js";
+import { SelectionsSchema } from "../contracts/selections.ts";
+import { ground, type Article, type GroundingReport } from "./grounding.ts";
+import { shownStories } from "./shown.ts";
 
 interface Row {
   article_id: string;

@@ -1,4 +1,4 @@
-import type { Sql } from "../store/db.js";
+import type { Sql } from "../store/db.ts";
 
 export const ACCEPTED_BROADCAST_STATES: ReadonlySet<string> = new Set(["queued", "sending", "sent"]);
 export const CLAIMED = "claimed ";

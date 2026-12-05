@@ -2,9 +2,9 @@ import type { AddressInfo } from "node:net";
 import { serve, type ServerType } from "@hono/node-server";
 import { Resend } from "resend";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { resendFake, type ResendFake } from "../devmail/fake.js";
-import { siteConfig } from "./config.js";
-import { addContact, sendConfirmation } from "./subscribe.js";
+import { resendFake, type ResendFake } from "../devmail/fake.ts";
+import { siteConfig } from "./config.ts";
+import { addContact, sendConfirmation } from "./subscribe.ts";
 
 let fake: ResendFake;
 let server: ServerType;

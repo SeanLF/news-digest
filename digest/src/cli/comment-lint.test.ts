@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseSync } from "oxc-parser";
 import { expect, onTestFinished, test } from "vitest";
-import { MESSAGE } from "./comment-lint.js";
+import { MESSAGE } from "./comment-lint.ts";
 
 const script = new URL("./comment-lint.ts", import.meta.url).pathname;
 const ROOTS = ["src", "templates", "design"];

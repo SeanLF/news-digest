@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { runStage } from "../runner/run-stage.js";
+import { runStage } from "../runner/run-stage.ts";
 const outside = mkdtempSync(join(tmpdir(), "outside-"));
 const secret = join(outside, "secret.txt");
 writeFileSync(secret, "MARKER-7f3a");

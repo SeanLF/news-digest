@@ -1,5 +1,5 @@
-import type { AlertRequest } from "../ops/alerts.js";
-import type { Pointer } from "../store/artifacts.js";
+import type { AlertRequest } from "../ops/alerts.ts";
+import type { Pointer } from "../store/artifacts.ts";
 export type { AlertRequest };
 
 export interface DigestInput {

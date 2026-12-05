@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MailDestinationError, RESEND_API_URL, resendBaseUrl } from "./destination.js";
+import { MailDestinationError, RESEND_API_URL, resendBaseUrl } from "./destination.ts";
 
 describe("resendBaseUrl", () => {
   it("reaches real Resend only when the environment says it is production", () => {

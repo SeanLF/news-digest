@@ -2,8 +2,8 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import type { Client } from "@temporalio/client";
 import { describe, expect, it, vi } from "vitest";
-import { DEPLOYMENT_NAME, deploymentOptions, setCurrentVersion, waitingLine } from "./deployment.js";
-import { TASK_QUEUE } from "./worker.js";
+import { DEPLOYMENT_NAME, deploymentOptions, setCurrentVersion, waitingLine } from "./deployment.ts";
+import { TASK_QUEUE } from "./worker.ts";
 
 describe("deploymentOptions", () => {
   it("pins every workflow to the build that started it; the build id is the image's GIT_SHA", () => {

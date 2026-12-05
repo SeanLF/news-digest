@@ -1,4 +1,4 @@
-import { runStage } from "../runner/run-stage.js";
+import { runStage } from "../runner/run-stage.ts";
 const r = await runStage(
   {
     name: "smoke",

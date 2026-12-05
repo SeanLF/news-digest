@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scorePlanted } from "./planted-score.js";
+import { scorePlanted } from "./planted-score.ts";
 
 const s = (h: string, id: string) => ({ headline: h, sources: [{ article_id: id }] });
 const draft = { must_know: [s("A", "A1"), s("B", "A2")], should_know: [s("C", "A3")] };

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { joinTags, mergeSameStory } from "./join.js";
-import type { Tag } from "./tags.js";
+import { joinTags, mergeSameStory } from "./join.ts";
+import type { Tag } from "./tags.ts";
 
 const fixture = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), "utf8"));

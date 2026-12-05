@@ -2,7 +2,7 @@ import http from "node:http";
 import type { AddressInfo } from "node:net";
 import { gzipSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { fetchBounded, isPublicAddress } from "./safe-fetch.js";
+import { fetchBounded, isPublicAddress } from "./safe-fetch.ts";
 
 const isAllowed = (ip: string) => ip === "127.0.0.1";
 const NAMES: Record<string, string> = { "feed.test": "127.0.0.1", "internal.test": "::1", "private.test": "10.0.0.5" };

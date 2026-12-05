@@ -1,8 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { groundFiles, sourceNamesFrom } from "../gate/grounding-inputs.js";
-import { plantsFlagged } from "../gate/grounding.js";
-import type { Plant } from "../gate/plant.js";
+import { groundFiles, sourceNamesFrom } from "../gate/grounding-inputs.ts";
+import { plantsFlagged } from "../gate/grounding.ts";
+import type { Plant } from "../gate/plant.ts";
 
 export function groundFixture(dir: string, sourcesFile?: string) {
   const inputs = join(dir, "inputs");

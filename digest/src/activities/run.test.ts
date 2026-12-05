@@ -3,10 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MockActivityEnvironment } from "@temporalio/testing";
 import { describe, expect, it } from "vitest";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import { FEED_USER_AGENT, runActivities } from "./run.js";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import { FEED_USER_AGENT, runActivities } from "./run.ts";
 
 type Acts = ReturnType<typeof runActivities>;
 type Started = Awaited<ReturnType<Acts["startRun"]>>;

@@ -1,4 +1,4 @@
-import { isSafeUrl, type RenderInput, type Story, type StoryClaim } from "./common.js";
+import { isSafeUrl, type RenderInput, type Story, type StoryClaim } from "./common.ts";
 import {
   countsLabel,
   groupReports,
@@ -7,7 +7,7 @@ import {
   REPORT_BUCKET_WORD,
   reportRows,
   tally,
-} from "./reports.js";
+} from "./reports.ts";
 
 function text(s: string): string {
   let out = s.replaceAll(/[\\*_`[\]]/g, (c) => `\\${c}`).replaceAll(/<(?=[!?/A-Za-z])/g, "\\<");

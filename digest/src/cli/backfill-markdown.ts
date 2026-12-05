@@ -1,5 +1,5 @@
-import { dbUrl, openDb, type Sql } from "../store/db.js";
-import { issueMarkdownBody } from "../store/html-markdown.js";
+import { dbUrl, openDb, type Sql } from "../store/db.ts";
+import { issueMarkdownBody } from "../store/html-markdown.ts";
 
 export async function backfillMarkdown(db: Sql): Promise<{ filled: number; failed: string[] }> {
   const rows = await db.all<{ date: string; revision: number; html: string }>(

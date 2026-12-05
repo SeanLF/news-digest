@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { version } from "./index.js";
+import { version } from "./index.ts";
 
 describe("scaffold", () => {
   it("exports a version", () => {

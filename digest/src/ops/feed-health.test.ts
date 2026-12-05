@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { openDb, type Db } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import { feedHealthAlert, FROZEN_DAYS } from "./feed-health.js";
+import { openDb, type Db } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import { feedHealthAlert, FROZEN_DAYS } from "./feed-health.ts";
 
 async function seed(rows: [source: string, success: number, minutesAgo: number, runId: number][]): Promise<Db> {
   const db = openDb(await freshDb([299, 300, 301]));

@@ -1,5 +1,5 @@
-import type { RowOf, Sql } from "../store/db.js";
-import type { AlertRequest } from "./alerts.js";
+import type { RowOf, Sql } from "../store/db.ts";
+import type { AlertRequest } from "./alerts.ts";
 
 export const FROZEN_DAYS = 12;
 

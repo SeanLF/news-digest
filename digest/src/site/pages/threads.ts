@@ -1,8 +1,8 @@
-import type { ThreadDetail, ThreadEntry, ThreadIndexPage, ThreadSummary } from "../threads.js";
-import { escapeHtml, formatDayMonthYear } from "../text.js";
-import { threadCss, threadsCss, threadsJs } from "./blobs.js";
-import { type PageCtx, brand, pageBody, pageHead, script, subChrome, subMasthead } from "./chrome.js";
-import { TAGLINE_ALL } from "./sub.js";
+import type { ThreadDetail, ThreadEntry, ThreadIndexPage, ThreadSummary } from "../threads.ts";
+import { escapeHtml, formatDayMonthYear } from "../text.ts";
+import { threadCss, threadsCss, threadsJs } from "./blobs.ts";
+import { type PageCtx, brand, pageBody, pageHead, script, subChrome, subMasthead } from "./chrome.ts";
+import { TAGLINE_ALL } from "./sub.ts";
 
 const statusParts = (status: string): [string, string] =>
   status === "active" ? ["on", "Ongoing"] : ["dorm", "Dormant"];

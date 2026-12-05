@@ -1,13 +1,13 @@
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { coherenceActivity } from "../activities/coherence.js";
-import { repairActivity } from "../activities/repair.js";
-import { selectActivity } from "../activities/select.js";
-import { writeActivities } from "../activities/write.js";
-import { initMessage } from "../runner/fake-init.js";
-import type { SdkQuery } from "../runner/run-stage.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
+import { coherenceActivity } from "../activities/coherence.ts";
+import { repairActivity } from "../activities/repair.ts";
+import { selectActivity } from "../activities/select.ts";
+import { writeActivities } from "../activities/write.ts";
+import { initMessage } from "../runner/fake-init.ts";
+import type { SdkQuery } from "../runner/run-stage.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 
 export interface Captured {
   system: string;

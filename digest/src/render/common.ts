@@ -1,6 +1,6 @@
-import { log } from "../log.js";
+import { log } from "../log.ts";
 import { readFileSync } from "node:fs";
-import type { Sql } from "../store/db.js";
+import type { Sql } from "../store/db.ts";
 
 export interface Source {
   article_id?: string;

@@ -1,5 +1,5 @@
 import { decodeHTML } from "entities";
-import { log } from "../log.js";
+import { log } from "../log.ts";
 import {
   AGENCY_LABELS,
   AGENCY_RATINGS,
@@ -11,8 +11,8 @@ import {
   type Bucket,
   type Source,
   type StoryClaim,
-} from "./common.js";
-import { repostKey } from "./resolve.js";
+} from "./common.ts";
+import { repostKey } from "./resolve.ts";
 
 export type ReportBucket = Bucket | "u";
 export const REPORT_BUCKET_ORDER: ReportBucket[] = [...BUCKET_ORDER, "u"];

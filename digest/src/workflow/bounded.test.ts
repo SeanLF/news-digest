@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapBounded } from "./bounded.js";
+import { mapBounded } from "./bounded.ts";
 
 describe("mapBounded", () => {
   it("never exceeds the limit, keeps input order, and settles failures without stopping the rest", async () => {

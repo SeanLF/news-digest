@@ -1,4 +1,4 @@
-import type { RowOf, Sql } from "../store/db.js";
+import type { RowOf, Sql } from "../store/db.ts";
 import type {
   IndexMeta,
   IssueRowData,
@@ -8,7 +8,7 @@ import type {
   ThreadData,
   ThreadIndexData,
   ThreadSummaryData,
-} from "./data.js";
+} from "./data.ts";
 
 const LATEST = `latest AS (SELECT DISTINCT ON (issue_date) issue_date, revision, run_id, html, preheader FROM issues ORDER BY issue_date, revision DESC)`;
 const n = (v: unknown): number => Number(v ?? 0);

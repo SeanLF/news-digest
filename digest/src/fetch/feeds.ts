@@ -1,5 +1,5 @@
 import { parseFeed } from "feedsmith";
-import type { Fetched } from "../prepare/prepare.js";
+import type { Fetched } from "../prepare/prepare.ts";
 
 export interface CatalogueSource {
   id: string;

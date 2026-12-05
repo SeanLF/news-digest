@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { itemIds, normHeadline, resultMatches } from "./match.js";
+import { itemIds, normHeadline, resultMatches } from "./match.ts";
 
 describe("coherence matching", () => {
   it("normalises quotes, dashes, spacing, trailing punctuation and case", () => {

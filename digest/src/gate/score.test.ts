@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { recallOnPlants } from "./score.js";
+import { recallOnPlants } from "./score.ts";
 describe("score", () => {
   it("recall counts a plant caught when its story's field is flagged", () => {
     const plants = [

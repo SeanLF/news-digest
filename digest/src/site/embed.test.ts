@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { loadAssets, renderWeb, type Selections, type Story } from "../render/render.js";
-import type { IssueRowData } from "./data.js";
-import { leaningOf, readIssue } from "./embed.js";
-import { loadCatalogue } from "./sources.js";
-import { SOURCES_FILE, fakeData, testApp, testConfig } from "./testing.js";
+import { loadAssets, renderWeb, type Selections, type Story } from "../render/render.ts";
+import type { IssueRowData } from "./data.ts";
+import { leaningOf, readIssue } from "./embed.ts";
+import { loadCatalogue } from "./sources.ts";
+import { SOURCES_FILE, fakeData, testApp, testConfig } from "./testing.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
 const renderAssets = loadAssets({ templates: `${REPO}digest/templates`, design: `${REPO}design` });

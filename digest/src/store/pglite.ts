@@ -1,6 +1,6 @@
 import { PGlite } from "@electric-sql/pglite";
-import { PARSERS, type Db, type Sql } from "./db.js";
-import { upSections } from "./schema.js";
+import { PARSERS, type Db, type Sql } from "./db.ts";
+import { upSections } from "./schema.ts";
 
 let instance: Promise<PGlite> | undefined;
 async function start(): Promise<PGlite> {

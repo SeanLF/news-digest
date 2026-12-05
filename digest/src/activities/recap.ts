@@ -1,12 +1,12 @@
-import type { UsageRow } from "../store/usage.js";
+import type { UsageRow } from "../store/usage.ts";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
-import { assertNoUrls } from "../contracts/ids.js";
-import { parseAgentSpec } from "../runner/prompt.js";
-import { runStage, type SdkQuery } from "../runner/run-stage.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
+import { assertNoUrls } from "../contracts/ids.ts";
+import { parseAgentSpec } from "../runner/prompt.ts";
+import { runStage, type SdkQuery } from "../runner/run-stage.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
 
 export const RECAP_INPUT = "recent_rss_titles.csv";
 export const RECAP_OUTPUT = "recap.txt";

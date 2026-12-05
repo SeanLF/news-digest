@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { log } from "../log.js";
-import type { ActiveThread, ThreadStore } from "./store.js";
+import { log } from "../log.ts";
+import type { ActiveThread, ThreadStore } from "./store.ts";
 
 export interface StoryLabel {
   story: string;

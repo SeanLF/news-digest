@@ -1,5 +1,5 @@
 import { defaultTreeAdapter as t, parse, type DefaultTreeAdapterMap } from "parse5";
-import type { Selections } from "../contracts/selections.js";
+import type { Selections } from "../contracts/selections.ts";
 
 type Node = DefaultTreeAdapterMap["node"];
 type Element = DefaultTreeAdapterMap["element"];

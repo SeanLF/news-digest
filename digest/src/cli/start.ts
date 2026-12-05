@@ -1,4 +1,4 @@
-import { connect, parseStartArgs, startDigest } from "../client.js";
+import { connect, parseStartArgs, startDigest } from "../client.ts";
 let args: ReturnType<typeof parseStartArgs>;
 try {
   args = parseStartArgs(process.argv.slice(2));

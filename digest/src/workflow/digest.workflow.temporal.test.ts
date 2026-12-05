@@ -10,9 +10,9 @@ import type {
   FulltextTask,
   GnewsDecode,
   ThreadsReport,
-} from "../activities/index.js";
-import type { Pointer } from "../store/artifacts.js";
-import { stubActivities } from "../activities/stub.js";
+} from "../activities/index.ts";
+import type { Pointer } from "../store/artifacts.ts";
+import { stubActivities } from "../activities/stub.ts";
 import {
   DEADLINE_MARGIN_MS,
   DigestWorkflow,
@@ -22,9 +22,9 @@ import {
   TAIL_WORST_CASE_MS,
   WORKFLOW_RUN_TIMEOUT,
   workflowIdFor,
-} from "./digest.workflow.js";
-import { PYTHON_TASK_QUEUE } from "./policy.js";
-import { approveSignal, retrySignal } from "./signals.js";
+} from "./digest.workflow.ts";
+import { PYTHON_TASK_QUEUE } from "./policy.ts";
+import { approveSignal, retrySignal } from "./signals.ts";
 
 let env: TestWorkflowEnvironment;
 let workflowBundle: WorkflowBundle;

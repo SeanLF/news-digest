@@ -1,12 +1,12 @@
 import { serve } from "@hono/node-server";
 import { Resend } from "resend";
-import { log } from "../log.js";
-import { dbUrl, openDb } from "../store/db.js";
-import { siteApp } from "./app.js";
-import { loadAssets } from "./assets.js";
-import { ConfigError, siteConfig, subscriptionsEnabled } from "./config.js";
-import { loadCatalogue } from "./sources.js";
-import { siteStore } from "./store.js";
+import { log } from "../log.ts";
+import { dbUrl, openDb } from "../store/db.ts";
+import { siteApp } from "./app.ts";
+import { loadAssets } from "./assets.ts";
+import { ConfigError, siteConfig, subscriptionsEnabled } from "./config.ts";
+import { loadCatalogue } from "./sources.ts";
+import { siteStore } from "./store.ts";
 
 let cfg;
 try {

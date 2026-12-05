@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { ArtifactStore } from "../store/artifacts.js";
-import { freshDb } from "../store/test-db.js";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { freshDb } from "../store/test-db.ts";
 import {
   candidateIds,
   FULLTEXT_HEALTH,
   FULLTEXT_OUTPUT,
   FULLTEXT_TOPUP_HEALTH,
   fulltextActivities,
-} from "./fulltext.js";
+} from "./fulltext.ts";
 
 const selected = {
   must_know: [{ cluster_index: 1, article_ids: ["A1", "A2", "A3", "A4"] }],

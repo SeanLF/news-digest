@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { rmSync } from "node:fs";
 import pg from "pg";
-import { ArtifactStore } from "../store/artifacts.js";
-import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.js";
-import { MODES, replay, type Mode } from "./stage-replay.js";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.ts";
+import { MODES, replay, type Mode } from "./stage-replay.ts";
 
 interface Config {
   mode: Mode;

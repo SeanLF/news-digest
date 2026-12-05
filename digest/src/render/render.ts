@@ -9,8 +9,8 @@ export {
   type Source,
   type Story,
   type ThreadContext,
-} from "./common.js";
-export { renderEmail } from "./email.js";
-export { renderMarkdown } from "./markdown.js";
-export { applyDecodedLinks, attachThreads, resolveArticleIds } from "./resolve.js";
-export { renderWeb } from "./web.js";
+} from "./common.ts";
+export { renderEmail } from "./email.ts";
+export { renderMarkdown } from "./markdown.ts";
+export { applyDecodedLinks, attachThreads, resolveArticleIds } from "./resolve.ts";
+export { renderWeb } from "./web.ts";

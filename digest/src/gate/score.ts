@@ -1,5 +1,5 @@
-import type { CoherenceReport } from "../contracts/coherence.js";
-import type { Plant } from "./plant.js";
+import type { CoherenceReport } from "../contracts/coherence.ts";
+import type { Plant } from "./plant.ts";
 
 export function recallOnPlants(plants: Plant[], report: CoherenceReport): { caught: number; total: number } {
   let caught = 0;

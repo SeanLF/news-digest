@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { ArtifactStore } from "../store/artifacts.js";
-import { freshDb } from "../store/test-db.js";
-import { recordOperatorNote } from "./operator-note.js";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { freshDb } from "../store/test-db.ts";
+import { recordOperatorNote } from "./operator-note.ts";
 
 describe("recordOperatorNote", () => {
   it("persists each distinct note for a stage once, however often it arrives", async () => {

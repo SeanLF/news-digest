@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { restoredSummaries } from "./refetch.js";
+import { restoredSummaries } from "./refetch.ts";
 
 describe("restoring a stored run's cut summaries from a later fetch of the same feeds", () => {
   const stored = [

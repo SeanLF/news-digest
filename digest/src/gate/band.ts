@@ -1,4 +1,4 @@
-import type { JudgeVerdict } from "./verdict.js";
+import type { JudgeVerdict } from "./verdict.ts";
 
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 

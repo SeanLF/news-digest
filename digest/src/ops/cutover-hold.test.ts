@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cutoverHold, isCutoverHold } from "./cutover-hold.js";
+import { cutoverHold, isCutoverHold } from "./cutover-hold.ts";
 
 describe("cutoverHold", () => {
   it("holds every run dated on or before HOLD_ALWAYS_THROUGH, and says no check failed", () => {

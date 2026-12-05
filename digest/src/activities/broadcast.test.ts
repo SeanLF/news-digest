@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { migratedDb } from "../store/test-db.js";
-import { broadcastActivities, type BroadcastDeps, type Mail } from "./broadcast.js";
+import { log } from "../log.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { broadcastActivities, type BroadcastDeps, type Mail } from "./broadcast.ts";
 
 type Call = [string, unknown];
 const ok = <T>(data: T) => Promise.resolve({ data, error: null, headers: null });

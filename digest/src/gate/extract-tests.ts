@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { normalise, truncateAtSentence } from "../fulltext/extract.js";
+import { normalise, truncateAtSentence } from "../fulltext/extract.ts";
 
 interface Page {
   key: string;

@@ -1,5 +1,5 @@
 import { ScheduleNotFoundError, type Client } from "@temporalio/client";
-import { SCHEDULE_ID } from "./client.js";
+import { SCHEDULE_ID } from "./client.ts";
 
 const LEAD_MINUTES = 25;
 

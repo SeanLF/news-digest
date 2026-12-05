@@ -1,8 +1,8 @@
-import type { Assets } from "../assets.js";
-import { fontFace } from "../assets.js";
-import { type SiteConfig, baseUrl, ogImageUrl, privacyUrl, subscriptionsEnabled } from "../config.js";
-import { brandHtml } from "../text.js";
-import { chromeCss, toggleJs } from "./blobs.js";
+import type { Assets } from "../assets.ts";
+import { fontFace } from "../assets.ts";
+import { type SiteConfig, baseUrl, ogImageUrl, privacyUrl, subscriptionsEnabled } from "../config.ts";
+import { brandHtml } from "../text.ts";
+import { chromeCss, toggleJs } from "./blobs.ts";
 
 export interface PageCtx {
   cfg: SiteConfig;

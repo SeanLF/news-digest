@@ -1,10 +1,10 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { makeToken } from "./subscribe.js";
-import { fakeData, testApp, testConfig } from "./testing.js";
-import type { SiteData } from "./data.js";
+import { log } from "../log.ts";
+import { makeToken } from "./subscribe.ts";
+import { fakeData, testApp, testConfig } from "./testing.ts";
+import type { SiteData } from "./data.ts";
 
 const get = (app: ReturnType<typeof testApp>, path: string, headers: Record<string, string> = {}, method = "GET") =>
   app.request(path, { method, headers });

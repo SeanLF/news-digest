@@ -10,8 +10,8 @@ import {
   type RenderInput,
   type Story,
   type ThreadContext,
-} from "./common.js";
-import { countsLabel, groupReports } from "./reports.js";
+} from "./common.ts";
+import { countsLabel, groupReports } from "./reports.ts";
 
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "Arial, Helvetica, sans-serif";

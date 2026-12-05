@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { artifactKind } from "./artifact-kinds.js";
-import { openDb, type Db, type RowOf, type Sql } from "./db.js";
+import { artifactKind } from "./artifact-kinds.ts";
+import { openDb, type Db, type RowOf, type Sql } from "./db.ts";
 
 export interface Pointer {
   runId: number;

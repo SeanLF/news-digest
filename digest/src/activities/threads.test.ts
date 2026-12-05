@@ -1,19 +1,19 @@
-import { initMessage } from "../runner/fake-init.js";
+import { initMessage } from "../runner/fake-init.ts";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MockActivityEnvironment } from "@temporalio/testing";
-import { runActivities } from "./run.js";
+import { runActivities } from "./run.ts";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import type { SdkQuery } from "../runner/run-stage.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb, type Db } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import type { UsageRow } from "../store/usage.js";
-import { THREAD_CONTEXT } from "./index.js";
-import { WORKFLOW_RUN_TIMEOUT } from "../workflow/digest.workflow.js";
+import { log } from "../log.ts";
+import type { SdkQuery } from "../runner/run-stage.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb, type Db } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import type { UsageRow } from "../store/usage.ts";
+import { THREAD_CONTEXT } from "./index.ts";
+import { WORKFLOW_RUN_TIMEOUT } from "../workflow/digest.workflow.ts";
 import {
   plansFrom,
   RESUME_HORIZON_HOURS,
@@ -25,7 +25,7 @@ import {
   threadsActivities,
   threadsConfigFrom,
   type ThreadsConfig,
-} from "./threads.js";
+} from "./threads.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const RUN = 300;

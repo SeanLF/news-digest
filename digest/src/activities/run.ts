@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 import { Context } from "@temporalio/activity";
 import { ApplicationFailure } from "@temporalio/common";
-import { NETWORK_MAX_ATTEMPTS } from "../workflow/policy.js";
+import { NETWORK_MAX_ATTEMPTS } from "../workflow/policy.ts";
 import { parse } from "csv-parse/sync";
-import { activeSources, newerThan, parseArticles, type CatalogueSource } from "../fetch/feeds.js";
-import { fetchBounded, type BoundedResponse } from "../fetch/safe-fetch.js";
-import { log } from "../log.js";
-import { toCsv, type Fetched } from "../prepare/prepare.js";
-import type { ArtifactStore } from "../store/artifacts.js";
-import { openDb, type RowOf, type Sql } from "../store/db.js";
-import type { Track } from "../telemetry.js";
-import type { DigestInput, DigestOutput } from "./index.js";
-import { EMAIL_OUTPUT } from "./render.js";
+import { activeSources, newerThan, parseArticles, type CatalogueSource } from "../fetch/feeds.ts";
+import { fetchBounded, type BoundedResponse } from "../fetch/safe-fetch.ts";
+import { log } from "../log.ts";
+import { toCsv, type Fetched } from "../prepare/prepare.ts";
+import type { ArtifactStore } from "../store/artifacts.ts";
+import { openDb, type RowOf, type Sql } from "../store/db.ts";
+import type { Track } from "../telemetry.ts";
+import type { DigestInput, DigestOutput } from "./index.ts";
+import { EMAIL_OUTPUT } from "./render.ts";
 
 export const SOURCES_HEADER = ["id", "name", "bias", "factuality", "perspective"] as const;
 export const FETCH_TIMEOUT_MS = 15_000;

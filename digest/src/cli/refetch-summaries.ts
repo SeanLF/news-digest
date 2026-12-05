@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
-import { FEED_USER_AGENT, getFeed } from "../activities/run.js";
-import { activeSources, parseArticles } from "../fetch/feeds.js";
-import { restoredSummaries } from "../gate/refetch.js";
-import { dbUrl, openDb } from "../store/db.js";
-import { mapBounded } from "../workflow/bounded.js";
+import { FEED_USER_AGENT, getFeed } from "../activities/run.ts";
+import { activeSources, parseArticles } from "../fetch/feeds.ts";
+import { restoredSummaries } from "../gate/refetch.ts";
+import { dbUrl, openDb } from "../store/db.ts";
+import { mapBounded } from "../workflow/bounded.ts";
 
 const runId = Number(process.argv[2]);
 if (!Number.isInteger(runId))

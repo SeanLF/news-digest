@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { breaches, scoreAttribute, scoreCluster, scoreCoherence, scoreSelect } from "./replay-score.js";
+import { breaches, scoreAttribute, scoreCluster, scoreCoherence, scoreSelect } from "./replay-score.ts";
 
 const claim = (s: string[], d: string[]) => ({
   field: "summary",

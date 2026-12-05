@@ -2,9 +2,9 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { parse } from "yaml";
-import { controlResult } from "./control.js";
-import type { Plant } from "./plant.js";
-import type { JudgeVerdict } from "./verdict.js";
+import { controlResult } from "./control.ts";
+import type { Plant } from "./plant.ts";
+import type { JudgeVerdict } from "./verdict.ts";
 
 export const JUDGE_PACKAGES: Readonly<Record<string, readonly string[]>> = {
   "anthropic:claude-agent-sdk": ["promptfoo", "@anthropic-ai/claude-agent-sdk"],

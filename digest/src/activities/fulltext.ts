@@ -1,6 +1,6 @@
-import { scrubUrls } from "../contracts/ids.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import type { FulltextFetch, FulltextPlan, FulltextTask } from "./index.js";
+import { scrubUrls } from "../contracts/ids.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import type { FulltextFetch, FulltextPlan, FulltextTask } from "./index.ts";
 
 export const FULLTEXT_OUTPUT = "article_fulltext.json";
 export const FULLTEXT_HEALTH = "fulltext_health.json";

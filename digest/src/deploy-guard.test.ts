@@ -1,6 +1,6 @@
 import { ScheduleNotFoundError, type Client } from "@temporalio/client";
 import { describe, expect, it } from "vitest";
-import { guard, runningDigests } from "./deploy-guard.js";
+import { guard, runningDigests } from "./deploy-guard.ts";
 
 type Schedule = { paused?: boolean; next?: string } | "missing" | "down";
 

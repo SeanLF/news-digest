@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shownStories } from "./shown.js";
+import { shownStories } from "./shown.ts";
 
 const story = (headline: string, ids: string[]) => ({
   headline,

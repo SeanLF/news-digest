@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plantDefects } from "./plant.js";
+import { plantDefects } from "./plant.ts";
 
 const draft = {
   must_know: [

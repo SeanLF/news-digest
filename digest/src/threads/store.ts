@@ -1,5 +1,5 @@
-import type { RowOf, Sql } from "../store/db.js";
-import { deltaFromFacts, whatsNew } from "./text.js";
+import type { RowOf, Sql } from "../store/db.ts";
+import { deltaFromFacts, whatsNew } from "./text.ts";
 
 export const RECENT_LABELS_K = 4;
 

@@ -1,7 +1,7 @@
 import type { Selectable } from "kysely";
 import pg from "pg";
-import { log } from "../log.js";
-import type { DB } from "./schema.gen.js";
+import { log } from "../log.ts";
+import type { DB } from "./schema.gen.ts";
 
 export function dbUrl(env: Record<string, string | undefined> = process.env): string {
   const url = env["DIGEST_DATABASE_URL"]?.trim();

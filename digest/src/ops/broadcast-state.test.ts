@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { openDb, type Db } from "../store/db.js";
-import { migratedDb } from "../store/test-db.js";
-import { broadcastState, clearClaim, clearClaimCommand } from "./broadcast-state.js";
+import { openDb, type Db } from "../store/db.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { broadcastState, clearClaim, clearClaimCommand } from "./broadcast-state.ts";
 
 async function day(status: string | null, id: string | null = null): Promise<Db> {
   const d = openDb(await migratedDb([{ id: 300, runAt: "2026-09-08 10:25:40" }]));

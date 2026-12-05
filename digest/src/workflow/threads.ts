@@ -1,9 +1,9 @@
 import type { Duration } from "@temporalio/common";
 import { CancellationScope, isCancellation, proxyActivities } from "@temporalio/workflow";
-import { THREAD_CONTEXT, type Activities, type ThreadsReport } from "../activities/index.js";
-import type { Pointer } from "../store/artifacts.js";
-import { mapBounded, MODEL_FANOUT_LIMIT } from "./bounded.js";
-import { MODEL_MAX_ATTEMPTS } from "./policy.js";
+import { THREAD_CONTEXT, type Activities, type ThreadsReport } from "../activities/index.ts";
+import type { Pointer } from "../store/artifacts.ts";
+import { mapBounded, MODEL_FANOUT_LIMIT } from "./bounded.ts";
+import { MODEL_MAX_ATTEMPTS } from "./policy.ts";
 
 export const THREADS_PHASE_TIMEOUT = "30 minutes";
 

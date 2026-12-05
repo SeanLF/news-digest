@@ -1,12 +1,12 @@
-import { initMessage } from "../runner/fake-init.js";
+import { initMessage } from "../runner/fake-init.ts";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import type { SdkQuery } from "../runner/run-stage.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import { WEEKLY_RECAP, weeklyRecapActivity } from "./weekly-recap.js";
+import { log } from "../log.ts";
+import type { SdkQuery } from "../runner/run-stage.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import { WEEKLY_RECAP, weeklyRecapActivity } from "./weekly-recap.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 type Calls = { n: number; prompt?: string; options?: Options };

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { selfAgreement } from "./band.js";
-import type { Criterion } from "./verdict.js";
+import { selfAgreement } from "./band.ts";
+import type { Criterion } from "./verdict.ts";
 const v = (story: number, criterion: Criterion, pass: boolean) => ({ story, criterion, pass, reason: "" });
 describe("selfAgreement", () => {
   it("is 1 when every run agrees and 0.5 when half the cells flip", () => {

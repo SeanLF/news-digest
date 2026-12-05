@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { healthcheck } from "./healthcheck.js";
+import { log } from "../log.ts";
+import { healthcheck } from "./healthcheck.ts";
 
 type Seen = { url: string; method: string; body: string | undefined; ua: string | null; signal: boolean };
 function fakeFetch(outcome: "ok" | "throw" | "500" | "rate-limited" = "ok") {

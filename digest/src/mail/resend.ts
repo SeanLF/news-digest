@@ -1,5 +1,5 @@
 import { Resend, type Response as ResendReply } from "resend";
-import { resendBaseUrl } from "../resend/destination.js";
+import { resendBaseUrl } from "../resend/destination.ts";
 
 export const RESEND_TIMEOUT_MS = 30_000;
 

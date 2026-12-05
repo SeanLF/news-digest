@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
-import { siteApp, type SiteDeps } from "./app.js";
-import { loadAssets } from "./assets.js";
-import { type SiteConfig, siteConfig } from "./config.js";
-import type { SiteData } from "./data.js";
-import { loadCatalogue } from "./sources.js";
+import { siteApp, type SiteDeps } from "./app.ts";
+import { loadAssets } from "./assets.ts";
+import { type SiteConfig, siteConfig } from "./config.ts";
+import type { SiteData } from "./data.ts";
+import { loadCatalogue } from "./sources.ts";
 
 const firstOf = (...paths: string[]): string => paths.find((p) => existsSync(p)) ?? paths[0]!;
 export const DESIGN_DIR = firstOf("/app/design", new URL("../../../design", import.meta.url).pathname);

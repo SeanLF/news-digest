@@ -1,6 +1,6 @@
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { log } from "../log.js";
+import { log } from "../log.ts";
 import {
   previousHeadlines,
   recentDigestHeadlines,
@@ -9,7 +9,7 @@ import {
   runAt,
   yesterdayHeadlines,
   yesterdayTxt,
-} from "../prepare/context.js";
+} from "../prepare/context.ts";
 import {
   ARTICLE_HEADER,
   capAcrossSources,
@@ -18,10 +18,10 @@ import {
   toCsv,
   type Fetched,
   type Source,
-} from "../prepare/prepare.js";
-import { ConflictError, type ArtifactStore, type Pointer } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import type { FetchSummary } from "./index.js";
+} from "../prepare/prepare.ts";
+import { ConflictError, type ArtifactStore, type Pointer } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import type { FetchSummary } from "./index.ts";
 
 export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
   return async (

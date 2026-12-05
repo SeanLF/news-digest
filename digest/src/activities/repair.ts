@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { Context } from "@temporalio/activity";
 import { CancelledFailure } from "@temporalio/common";
 import { z } from "zod";
-import { CoherenceReportSchema, type CoherenceReport } from "../contracts/coherence.js";
-import type { Draft } from "../contracts/draft.js";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
-import { leaksInternalId } from "../contracts/leaks.js";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.js";
+import { CoherenceReportSchema, type CoherenceReport } from "../contracts/coherence.ts";
+import type { Draft } from "../contracts/draft.ts";
+import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
+import { leaksInternalId } from "../contracts/leaks.ts";
+import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
 import {
   FIELDS,
   RepairedSchema,
@@ -16,12 +16,12 @@ import {
   type RepairRequest,
   type Resolution,
   type ResolutionDoc,
-} from "../contracts/repair.js";
-import { parseAgentSpec } from "../runner/prompt.js";
-import { runStage, type SdkQuery } from "../runner/run-stage.js";
-import type { Pointer } from "../store/artifacts.js";
-import { citedCorpus } from "./cited.js";
-import { draftFrom, runChecker, type CoherenceDeps } from "./coherence.js";
+} from "../contracts/repair.ts";
+import { parseAgentSpec } from "../runner/prompt.ts";
+import { runStage, type SdkQuery } from "../runner/run-stage.ts";
+import type { Pointer } from "../store/artifacts.ts";
+import { citedCorpus } from "./cited.ts";
+import { draftFrom, runChecker, type CoherenceDeps } from "./coherence.ts";
 
 export const REPAIR_OUTPUT = "repair_resolution.json";
 export function buildRepairRequests(draft: Draft, report: CoherenceReport): RepairRequest[] {

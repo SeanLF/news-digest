@@ -1,20 +1,20 @@
 import { ApplicationFailure } from "@temporalio/common";
-import { CoherenceReportSchema, type Claim } from "../contracts/coherence.js";
-import { leaksInternalId, stripArticleIds } from "../contracts/leaks.js";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.js";
+import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
+import { leaksInternalId, stripArticleIds } from "../contracts/leaks.ts";
+import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
 import {
   NOT_COVERED_BLURB_MAX_LEN,
   PREHEADER_MAX_CHARS,
   SelectionsSchema,
   type Selections,
-} from "../contracts/selections.js";
-import { log } from "../log.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import { claimKey, storyKey, type AttributionDoc } from "./attribute.js";
-import { draftFrom } from "./coherence.js";
-import { preheaderLine, truncateOnWordBoundary } from "./preheader.js";
-import type { ResolutionDoc } from "../contracts/repair.js";
-import { SelectedSchema } from "../contracts/selected.js";
+} from "../contracts/selections.ts";
+import { log } from "../log.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { claimKey, storyKey, type AttributionDoc } from "./attribute.ts";
+import { draftFrom } from "./coherence.ts";
+import { preheaderLine, truncateOnWordBoundary } from "./preheader.ts";
+import type { ResolutionDoc } from "../contracts/repair.ts";
+import { SelectedSchema } from "../contracts/selected.ts";
 
 export const SELECTIONS_OUTPUT = "selections.json";
 

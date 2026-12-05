@@ -1,9 +1,9 @@
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { describe, expect, it } from "vitest";
-import { initMessage } from "./fake-init.js";
-import type { StageSpec } from "./prompt.js";
-import type { UsageRow } from "../store/usage.js";
-import { runStage, type SdkQuery, type StageResult } from "./run-stage.js";
+import { initMessage } from "./fake-init.ts";
+import type { StageSpec } from "./prompt.ts";
+import type { UsageRow } from "../store/usage.ts";
+import { runStage, type SdkQuery, type StageResult } from "./run-stage.ts";
 
 const spec: StageSpec = {
   name: "coherence",

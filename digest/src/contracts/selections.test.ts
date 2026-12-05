@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PREHEADER_MAX_CHARS, SelectionsSchema } from "./selections.js";
+import { PREHEADER_MAX_CHARS, SelectionsSchema } from "./selections.ts";
 
 const story = { headline: "H", summary: "S", why_it_matters: "W", sources: [{ article_id: "A1" }] };
 

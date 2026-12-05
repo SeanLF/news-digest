@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assertNoUrls, parseArticleId, scrubUrls } from "./ids.js";
+import { assertNoUrls, parseArticleId, scrubUrls } from "./ids.ts";
 
 describe("article ids", () => {
   it("accepts A1 and A42", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import judgePrompt, { stripUrls } from "./judge-prompt.js";
+import judgePrompt, { stripUrls } from "./judge-prompt.ts";
 
 describe("judge prompt", () => {
   it("strips every href and bare URL from the digest", () => {

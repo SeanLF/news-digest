@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { serve, type ServerType } from "@hono/node-server";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { resendClient } from "../mail/resend.js";
-import { resendFake, type ResendFake } from "./fake.js";
+import { resendClient } from "../mail/resend.ts";
+import { resendFake, type ResendFake } from "./fake.ts";
 
 const listen = async (f: ResendFake): Promise<{ server: ServerType; base: string }> => {
   const server = serve({ fetch: f.app.fetch, port: 0, hostname: "127.0.0.1" });

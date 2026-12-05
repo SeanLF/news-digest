@@ -12,10 +12,10 @@ import {
   providerFilter,
   settleControls,
   type ControlPlan,
-} from "../gate/control-cache.js";
-import { repsByJudge } from "../gate/judge-report.js";
-import type { Plant } from "../gate/plant.js";
-import type { JudgeVerdict } from "../gate/verdict.js";
+} from "../gate/control-cache.ts";
+import { repsByJudge } from "../gate/judge-report.ts";
+import type { Plant } from "../gate/plant.ts";
+import type { JudgeVerdict } from "../gate/verdict.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,

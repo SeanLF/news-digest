@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import CheckerProvider from "./checker-provider.js";
+import CheckerProvider from "./checker-provider.ts";
 
 describe("checker provider", () => {
   it("names its overrides, so two arms of one experiment are told apart in the results", () => {

@@ -1,6 +1,6 @@
-import { connect } from "../client.js";
-import { deploymentOptions, setCurrentVersion, strandedRuns, waitingLine, waitingRuns } from "../deployment.js";
-import { TASK_QUEUE } from "../worker.js";
+import { connect } from "../client.ts";
+import { deploymentOptions, setCurrentVersion, strandedRuns, waitingLine, waitingRuns } from "../deployment.ts";
+import { TASK_QUEUE } from "../worker.ts";
 
 const { version } = deploymentOptions();
 const client = await connect();

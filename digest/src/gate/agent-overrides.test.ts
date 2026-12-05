@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { agentsWith, setFrontmatter } from "./agent-overrides.js";
+import { agentsWith, setFrontmatter } from "./agent-overrides.ts";
 
 const AGENT = "---\nname: select\nmodel: claude-sonnet-5-5\nthinking: adaptive\n---\nBody: keep\nmodel: in body\n";
 

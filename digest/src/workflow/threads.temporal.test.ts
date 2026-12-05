@@ -2,9 +2,9 @@ import { Context } from "@temporalio/activity";
 import { TestWorkflowEnvironment } from "@temporalio/testing";
 import { Worker } from "@temporalio/worker";
 import { afterAll, beforeAll, expect, it } from "vitest";
-import type { Activities, ThreadsReport } from "../activities/index.js";
-import { stubActivities } from "../activities/stub.js";
-import { ThreadsPhaseProbe } from "./threads.test-workflow.js";
+import type { Activities, ThreadsReport } from "../activities/index.ts";
+import { stubActivities } from "../activities/stub.ts";
+import { ThreadsPhaseProbe } from "./threads.test-workflow.ts";
 
 let env: TestWorkflowEnvironment;
 beforeAll(async () => {

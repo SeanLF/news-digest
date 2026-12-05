@@ -8,7 +8,7 @@ import {
   readAudit,
   synthesisPrompt,
   type Art,
-} from "./synthesis.js";
+} from "./synthesis.ts";
 
 const arts = (o: Record<string, Art>) => new Map(Object.entries(o));
 

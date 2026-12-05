@@ -1,7 +1,7 @@
-import { leakedIds } from "../contracts/leaks.js";
-import { SelectionsSchema, type Selections } from "../contracts/selections.js";
-import type { RowOf, Sql } from "../store/db.js";
-import { getRunHealth, violations } from "./run-health.js";
+import { leakedIds } from "../contracts/leaks.ts";
+import { SelectionsSchema, type Selections } from "../contracts/selections.ts";
+import type { RowOf, Sql } from "../store/db.ts";
+import { getRunHealth, violations } from "./run-health.ts";
 
 export const PRE_SEND_RULES: readonly string[] = [
   "BLANKED_WHY_IT_MATTERS",

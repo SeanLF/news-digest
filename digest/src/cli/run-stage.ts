@@ -1,12 +1,12 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { coherenceReportJsonSchema } from "../contracts/coherence.js";
-import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.js";
-import { DRAFT_OUTPUT } from "../activities/coherence.js";
-import type { Draft } from "../contracts/draft.js";
-import { assertNoUrls } from "../contracts/ids.js";
-import { parseAgentSpec } from "../runner/prompt.js";
-import { runStage } from "../runner/run-stage.js";
+import { coherenceReportJsonSchema } from "../contracts/coherence.ts";
+import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.ts";
+import { DRAFT_OUTPUT } from "../activities/coherence.ts";
+import type { Draft } from "../contracts/draft.ts";
+import { assertNoUrls } from "../contracts/ids.ts";
+import { parseAgentSpec } from "../runner/prompt.ts";
+import { runStage } from "../runner/run-stage.ts";
 
 export interface Invocation {
   agentPath: string;

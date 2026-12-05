@@ -1,7 +1,7 @@
 import { appendFileSync, readFileSync } from "node:fs";
 import { parseArgs } from "node:util";
-import type { ControlEntry } from "../gate/control-cache.js";
-import { ledgerLine } from "../gate/ledger.js";
+import type { ControlEntry } from "../gate/control-cache.ts";
+import { ledgerLine } from "../gate/ledger.ts";
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,

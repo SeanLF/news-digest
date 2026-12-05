@@ -1,7 +1,7 @@
 import { readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { describe, expect, it } from "vitest";
-import { agentsWith } from "./agent-overrides.js";
+import { agentsWith } from "./agent-overrides.ts";
 
 describe("replay provider", () => {
   it("an override naming an unknown stage leaves no copied directory behind", () => {

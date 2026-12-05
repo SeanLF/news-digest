@@ -1,4 +1,4 @@
-import type { Selections } from "../contracts/selections.js";
+import type { Selections } from "../contracts/selections.ts";
 
 export interface Plant {
   storyIndex: number;

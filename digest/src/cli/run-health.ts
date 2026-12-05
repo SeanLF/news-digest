@@ -1,6 +1,6 @@
-import { threadsConfigFrom } from "../activities/threads.js";
-import { dbUrl, openDb, type RowOf } from "../store/db.js";
-import { coherenceKindCounts, getRunHealth, threadsEnabled, violations } from "../ops/run-health.js";
+import { threadsConfigFrom } from "../activities/threads.ts";
+import { dbUrl, openDb, type RowOf } from "../store/db.ts";
+import { coherenceKindCounts, getRunHealth, threadsEnabled, violations } from "../ops/run-health.ts";
 
 const [first, last] = process.argv
   .slice(2)

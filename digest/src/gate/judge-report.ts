@@ -1,6 +1,6 @@
-import { selfAgreement } from "./band.js";
-import type { ControlResult } from "./control-cache.js";
-import { parseVerdicts, type JudgeVerdict } from "./verdict.js";
+import { selfAgreement } from "./band.ts";
+import type { ControlResult } from "./control-cache.ts";
+import { parseVerdicts, type JudgeVerdict } from "./verdict.ts";
 
 type Rep = JudgeVerdict[] | null;
 interface PromptfooRow {

@@ -1,6 +1,6 @@
-import { log } from "../log.js";
-import { cleanFact, cleanQuestions, whatsNew } from "../threads/text.js";
-import type { SiteData, ThreadIndexData, ThreadSummaryData } from "./data.js";
+import { log } from "../log.ts";
+import { cleanFact, cleanQuestions, whatsNew } from "../threads/text.ts";
+import type { SiteData, ThreadIndexData, ThreadSummaryData } from "./data.ts";
 
 export const OLDER_PAGE = 30;
 const MAX_OLDER_PAGE = 100;

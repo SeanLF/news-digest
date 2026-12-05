@@ -1,11 +1,11 @@
 import { ApplicationFailure } from "@temporalio/common";
-import { resolveArticleIds, type Selections } from "../render/render.js";
-import { webArchiveHtml } from "../render/web-archive.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import { openDb, type RowOf } from "../store/db.js";
-import { MARKDOWN_OUTPUT } from "./render.js";
-import type { Track } from "../telemetry.js";
-import { endAttempt, tellEnding } from "./run.js";
+import { resolveArticleIds, type Selections } from "../render/render.ts";
+import { webArchiveHtml } from "../render/web-archive.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { openDb, type RowOf } from "../store/db.ts";
+import { MARKDOWN_OUTPUT } from "./render.ts";
+import type { Track } from "../telemetry.ts";
+import { endAttempt, tellEnding } from "./run.ts";
 
 export interface ShownRow {
   headline: string;

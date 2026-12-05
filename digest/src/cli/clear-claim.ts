@@ -1,5 +1,5 @@
-import { clearClaim } from "../ops/broadcast-state.js";
-import { dbUrl, openDb } from "../store/db.js";
+import { clearClaim } from "../ops/broadcast-state.ts";
+import { dbUrl, openDb } from "../store/db.ts";
 
 const date = process.argv[2];
 if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error("usage: clear-claim <YYYY-MM-DD>");

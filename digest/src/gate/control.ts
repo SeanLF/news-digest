@@ -1,5 +1,5 @@
-import type { Plant } from "./plant.js";
-import type { JudgeVerdict } from "./verdict.js";
+import type { Plant } from "./plant.ts";
+import type { JudgeVerdict } from "./verdict.ts";
 
 export const CONTROL_MIN_RECALL = 0.8;
 

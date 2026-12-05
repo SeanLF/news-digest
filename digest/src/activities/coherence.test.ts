@@ -1,12 +1,12 @@
-import { initMessage } from "../runner/fake-init.js";
-import type { UsageRow } from "../store/usage.js";
+import { initMessage } from "../runner/fake-init.ts";
+import type { UsageRow } from "../store/usage.ts";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { SdkQuery } from "../runner/run-stage.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { freshDb } from "../store/test-db.js";
+import type { SdkQuery } from "../runner/run-stage.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { freshDb } from "../store/test-db.ts";
 import {
   buildInlineGrepBody,
   buildReadLoopBody,
@@ -14,7 +14,7 @@ import {
   COHERENCE_OUTPUT,
   DRAFT_OUTPUT,
   unbackedFails,
-} from "./coherence.js";
+} from "./coherence.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const PROD = new URL("../../agents/coherence.md", import.meta.url).pathname;

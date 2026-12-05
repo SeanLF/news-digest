@@ -1,5 +1,5 @@
-import type { StatsData } from "./data.js";
-import { type Bucket, type CatalogueEntry, bucket, parkedIds } from "./sources.js";
+import type { StatsData } from "./data.ts";
+import { type Bucket, type CatalogueEntry, bucket, parkedIds } from "./sources.ts";
 
 export const clampDays = (days: number | undefined): number => Math.min(Math.max(days ?? 30, 1), 3650);
 

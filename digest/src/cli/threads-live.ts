@@ -1,8 +1,8 @@
-import { THREAD_ASSIGNMENTS, THREAD_LINKS, threadsActivities, threadsConfigFrom } from "../activities/threads.js";
-import { DEFAULT_AGENTS_DIR } from "../activities/real.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { dbUrl, openDb } from "../store/db.js";
-import { recordUsage, runCost } from "../store/usage.js";
+import { THREAD_ASSIGNMENTS, THREAD_LINKS, threadsActivities, threadsConfigFrom } from "../activities/threads.ts";
+import { DEFAULT_AGENTS_DIR } from "../activities/real.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { dbUrl, openDb } from "../store/db.ts";
+import { recordUsage, runCost } from "../store/usage.ts";
 
 const run = Number(process.argv[2]);
 if (!Number.isInteger(run)) throw new Error("usage: threads-live RUN");

@@ -1,7 +1,7 @@
 import { htmlEscape } from "escape-goat";
-import { log } from "../log.js";
-import type { SendEmail } from "../mail/resend.js";
-import { ACCEPTED_BROADCAST_STATES, CLAIMED, clearClaimCommand } from "./broadcast-state.js";
+import { log } from "../log.ts";
+import type { SendEmail } from "../mail/resend.ts";
+import { ACCEPTED_BROADCAST_STATES, CLAIMED, clearClaimCommand } from "./broadcast-state.ts";
 
 export type AlertRequest =
   | { kind: "run-health"; runId: number; violations: string[] }

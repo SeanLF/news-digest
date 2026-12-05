@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { query, type Options, type SDKMessage, type ThinkingConfig } from "@anthropic-ai/claude-agent-sdk";
 import { instrument } from "@posthog/ai/claude-agent-sdk";
-import type { CallOutcome, UsageRow } from "../store/usage.js";
-import { posthog as posthogClient } from "../telemetry.js";
-import { renderBody, type StageSpec } from "./prompt.js";
+import type { CallOutcome, UsageRow } from "../store/usage.ts";
+import { posthog as posthogClient } from "../telemetry.ts";
+import { renderBody, type StageSpec } from "./prompt.ts";
 
 export interface StageInput {
   userMessage: string;

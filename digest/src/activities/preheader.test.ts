@@ -1,10 +1,10 @@
-import { initMessage } from "../runner/fake-init.js";
+import { initMessage } from "../runner/fake-init.ts";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { describe, expect, it } from "vitest";
-import type { SdkQuery } from "../runner/run-stage.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { freshDb } from "../store/test-db.js";
-import { cleanPreheader, preheaderActivity, preheaderLine, truncateOnWordBoundary } from "./preheader.js";
+import type { SdkQuery } from "../runner/run-stage.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { freshDb } from "../store/test-db.ts";
+import { cleanPreheader, preheaderActivity, preheaderLine, truncateOnWordBoundary } from "./preheader.ts";
 
 describe("cleanPreheader", () => {
   it("strips a known label, a list marker and wrapping quotes, keeps the first usable line", async () => {

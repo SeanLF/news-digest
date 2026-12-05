@@ -1,6 +1,6 @@
 import type { Client } from "@temporalio/client";
 import { describe, expect, it } from "vitest";
-import { missingPollers } from "./pollers.js";
+import { missingPollers } from "./pollers.ts";
 
 const client = (pollers: Record<string, unknown[]>, seen: unknown[] = []) =>
   ({

@@ -1,5 +1,5 @@
-import { breaches, score, type Rule } from "./replay-score.js";
-import type { Mode } from "./stage-replay.js";
+import { breaches, score, type Rule } from "./replay-score.ts";
+import type { Mode } from "./stage-replay.ts";
 
 interface Out {
   mode: Mode;

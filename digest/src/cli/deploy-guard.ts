@@ -1,5 +1,5 @@
-import { connect } from "../client.js";
-import { guard } from "../deploy-guard.js";
+import { connect } from "../client.ts";
+import { guard } from "../deploy-guard.ts";
 
 const force = process.argv.includes("--force");
 const problems = await guard(await connect());

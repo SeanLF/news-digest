@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { PREHEADER_MAX_CHARS } from "../contracts/selections.js";
-import { CRITERIA, parseVerdicts } from "./verdict.js";
+import { PREHEADER_MAX_CHARS } from "../contracts/selections.ts";
+import { CRITERIA, parseVerdicts } from "./verdict.ts";
 
 const rubric = readFileSync(new URL("../../gate/rubric.md", import.meta.url), "utf8");
 

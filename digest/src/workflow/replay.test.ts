@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { Worker } from "@temporalio/worker";
 import { describe, expect, it } from "vitest";
-import { changedWorkflowPath, unpatchedWorkflowPath } from "./deploy-variant.js";
-import { PARKED_ALERT_PATCH } from "./policy.js";
+import { changedWorkflowPath, unpatchedWorkflowPath } from "./deploy-variant.ts";
+import { PARKED_ALERT_PATCH } from "./policy.ts";
 
 const dir = new URL("./histories/", import.meta.url);
 const fixtures = readdirSync(dir)

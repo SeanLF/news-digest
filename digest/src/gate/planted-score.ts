@@ -1,5 +1,5 @@
-import type { CoherenceReport } from "../contracts/coherence.js";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.js";
+import type { CoherenceReport } from "../contracts/coherence.ts";
+import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
 
 type Field = "headline" | "summary" | "why_it_matters";
 export interface PlantedKey {

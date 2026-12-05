@@ -1,6 +1,6 @@
-import type { IssueRowData, SiteData } from "./data.js";
-import { type Bucket, type CatalogueEntry, knownBucket } from "./sources.js";
-import { escapeHtml, formatDayMonth, formatMonthYear } from "./text.js";
+import type { IssueRowData, SiteData } from "./data.ts";
+import { type Bucket, type CatalogueEntry, knownBucket } from "./sources.ts";
+import { escapeHtml, formatDayMonth, formatMonthYear } from "./text.ts";
 
 export const DEFAULT_LIMIT = 30;
 export const MAX_LIMIT = 100;

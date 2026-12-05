@@ -1,7 +1,7 @@
 import type { DecodeResult } from "gnews-decoder";
 import { describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import { linkDecoder, type LinkDecoderDeps } from "./gnews-decode.js";
+import { log } from "../log.ts";
+import { linkDecoder, type LinkDecoderDeps } from "./gnews-decode.ts";
 
 const GN = (token: string) => `https://news.google.com/rss/articles/${token}?oc=5`;
 const tokenOf = (url: string) => url.split("/articles/")[1]!.split("?")[0]!;

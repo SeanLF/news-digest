@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createLogger } from "./log.js";
-import { temporalLogger } from "./temporal-logger.js";
+import { createLogger } from "./log.ts";
+import { temporalLogger } from "./temporal-logger.ts";
 
 const capture = () => {
   const out: string[] = [];

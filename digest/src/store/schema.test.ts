@@ -1,6 +1,6 @@
 import type { PGliteInterface as PGlite } from "@electric-sql/pglite";
 import { beforeAll, describe, expect, it } from "vitest";
-import { emptyPglite } from "./pglite.js";
+import { emptyPglite } from "./pglite.ts";
 
 type State = { status: "running" | "failed" } | { status: "completed"; outcome: string };
 const OUTCOMES = ["sent", "disabled", "rejected", "held-out", "skipped", "unrecorded"] as const;

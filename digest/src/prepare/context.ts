@@ -1,4 +1,4 @@
-import type { RowOf, Sql } from "../store/db.js";
+import type { RowOf, Sql } from "../store/db.ts";
 
 export async function runAt(db: Sql, runId: number): Promise<string> {
   const r = await db.one<Pick<RowOf<"runs">, "started_at">>("SELECT started_at FROM runs WHERE id=$1", [runId]);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { catches, CONTROL_MIN_RECALL, controlResult } from "./control.js";
-import type { Plant } from "./plant.js";
-import type { JudgeVerdict } from "./verdict.js";
+import { catches, CONTROL_MIN_RECALL, controlResult } from "./control.ts";
+import type { Plant } from "./plant.ts";
+import type { JudgeVerdict } from "./verdict.ts";
 
 const plant: Plant = {
   storyIndex: 1,

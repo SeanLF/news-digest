@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { Source } from "./common.js";
-import { WIRE_AGENCIES } from "../prepare/wire.js";
-import { groupReports } from "./reports.js";
+import type { Source } from "./common.ts";
+import { WIRE_AGENCIES } from "../prepare/wire.ts";
+import { groupReports } from "./reports.ts";
 
 let n = 0;
 const src = (name: string, title: string, extra: Partial<Source> = {}): Source => ({

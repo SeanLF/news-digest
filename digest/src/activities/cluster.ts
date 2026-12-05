@@ -1,10 +1,10 @@
-import type { UsageRow } from "../store/usage.js";
+import type { UsageRow } from "../store/usage.ts";
 import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { joinTags, type Cluster } from "../cluster/join.js";
+import { joinTags, type Cluster } from "../cluster/join.ts";
 import {
   coerceTag,
   ExtractItemsSchema,
@@ -13,13 +13,13 @@ import {
   TAG_BAG_WEIGHTS,
   usable,
   type Tag,
-} from "../cluster/tags.js";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
-import { fitSummary } from "../prepare/text.js";
-import { parseAgentSpec } from "../runner/prompt.js";
-import { runStage, type SdkQuery } from "../runner/run-stage.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import type { ExtractBatch } from "./index.js";
+} from "../cluster/tags.ts";
+import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
+import { fitSummary } from "../prepare/text.ts";
+import { parseAgentSpec } from "../runner/prompt.ts";
+import { runStage, type SdkQuery } from "../runner/run-stage.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import type { ExtractBatch } from "./index.ts";
 
 export const EXTRACT_BATCH = 40;
 export const SUMMARY_CAP = 300;

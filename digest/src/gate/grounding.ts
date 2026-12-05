@@ -1,6 +1,6 @@
-import { mentions } from "./control.js";
-import type { Plant } from "./plant.js";
-import type { Field, StoryText } from "./shown.js";
+import { mentions } from "./control.ts";
+import type { Plant } from "./plant.ts";
+import type { Field, StoryText } from "./shown.ts";
 
 export const FIELDS: readonly Field[] = ["headline", "summary", "why_it_matters"];
 

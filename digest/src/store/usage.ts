@@ -1,6 +1,6 @@
-import type { StageSpec } from "../runner/prompt.js";
-import { sha256 } from "./artifacts.js";
-import type { Sql } from "./db.js";
+import type { StageSpec } from "../runner/prompt.ts";
+import { sha256 } from "./artifacts.ts";
+import type { Sql } from "./db.ts";
 
 export type CallOutcome = "ok" | "invalid" | "error" | "timeout";
 

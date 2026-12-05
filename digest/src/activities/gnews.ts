@@ -1,7 +1,7 @@
-import { log } from "../log.js";
-import { resolveArticleIds, type Selections } from "../render/render.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import { DECODED_LINKS, type GnewsDecode, type GnewsPlan } from "./index.js";
+import { log } from "../log.ts";
+import { resolveArticleIds, type Selections } from "../render/render.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { DECODED_LINKS, type GnewsDecode, type GnewsPlan } from "./index.ts";
 
 export const GNEWS_HEALTH = "gnews_health.json";
 const SETTLED = new Set(["completed", "no_candidates", "rate_limited", "deadline", "failed"]);

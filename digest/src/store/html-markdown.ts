@@ -1,5 +1,5 @@
 import TurndownService from "turndown";
-import { log } from "../log.js";
+import { log } from "../log.ts";
 
 function extractMain(html: string): string {
   const start = html.indexOf("<main");

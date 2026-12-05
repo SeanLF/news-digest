@@ -1,15 +1,15 @@
-import type { UsageRow } from "../store/usage.js";
+import type { UsageRow } from "../store/usage.ts";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
-import { SelectedSchema, selectedJsonSchema, type Selected } from "../contracts/selected.js";
-import { parseAgentSpec } from "../runner/prompt.js";
-import { runStage, type SdkQuery } from "../runner/run-stage.js";
-import type { ArtifactStore, Pointer } from "../store/artifacts.js";
-import { recordOperatorNote } from "./operator-note.js";
+import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
+import { SelectedSchema, selectedJsonSchema, type Selected } from "../contracts/selected.ts";
+import { parseAgentSpec } from "../runner/prompt.ts";
+import { runStage, type SdkQuery } from "../runner/run-stage.ts";
+import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { recordOperatorNote } from "./operator-note.ts";
 
 export const SELECT_OUTPUT = "selected.json";
 export const REQUIRED = ["clusters.json", "recap.txt", "sources.csv"];

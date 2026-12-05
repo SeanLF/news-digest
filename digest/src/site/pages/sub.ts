@@ -1,9 +1,9 @@
-import type { SearchHit } from "../data.js";
-import { type Metrics, type Stats } from "../stats.js";
-import { type SourceRow, bucket } from "../sources.js";
-import { escapeHtml, formatDayMonthYear } from "../text.js";
-import { feedbackCss, notFoundCss, searchCss, sourcesCss, statsCss } from "./blobs.js";
-import { type PageCtx, brand, pageBody, pageHead, subChrome, subMasthead } from "./chrome.js";
+import type { SearchHit } from "../data.ts";
+import { type Metrics, type Stats } from "../stats.ts";
+import { type SourceRow, bucket } from "../sources.ts";
+import { escapeHtml, formatDayMonthYear } from "../text.ts";
+import { feedbackCss, notFoundCss, searchCss, sourcesCss, statsCss } from "./blobs.ts";
+import { type PageCtx, brand, pageBody, pageHead, subChrome, subMasthead } from "./chrome.ts";
 
 const name = (ctx: PageCtx) => escapeHtml(ctx.cfg.digestName);
 const TAG_ALL =

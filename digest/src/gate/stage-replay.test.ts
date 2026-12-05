@@ -1,14 +1,14 @@
-import { initMessage } from "../runner/fake-init.js";
+import { initMessage } from "../runner/fake-init.ts";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { SdkQuery } from "../runner/run-stage.js";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { freshDb } from "../store/test-db.js";
-import { PROD_POLICY, replay } from "./stage-replay.js";
+import type { SdkQuery } from "../runner/run-stage.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { freshDb } from "../store/test-db.ts";
+import { PROD_POLICY, replay } from "./stage-replay.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const WORKFLOW = readFileSync(new URL("../workflow/digest.workflow.ts", import.meta.url), "utf8");

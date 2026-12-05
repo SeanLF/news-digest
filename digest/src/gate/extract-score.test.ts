@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import extractAssert, { boilerplateShare, tokenF1 } from "./extract-score.js";
+import extractAssert, { boilerplateShare, tokenF1 } from "./extract-score.ts";
 
 describe("extract scoring", () => {
   it("token F1 is 1 on identical text, 0 on disjoint text, and counts repeats as a multiset", () => {

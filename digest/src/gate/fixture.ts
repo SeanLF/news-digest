@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
+import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
 import { htmlEscape } from "escape-goat";
-import { SelectionsSchema, type Selections } from "../contracts/selections.js";
-import { mentions } from "./control.js";
-import { plantDefects } from "./plant.js";
+import { SelectionsSchema, type Selections } from "../contracts/selections.ts";
+import { mentions } from "./control.ts";
+import { plantDefects } from "./plant.ts";
 
 export type Files = Record<string, string>;
 

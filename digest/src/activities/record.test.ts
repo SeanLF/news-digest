@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { ArtifactStore } from "../store/artifacts.js";
-import { openDb } from "../store/db.js";
-import { migratedDb } from "../store/test-db.js";
-import { recordActivities, shownHeadlines } from "./record.js";
-import { runActivities } from "./run.js";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { recordActivities, shownHeadlines } from "./record.ts";
+import { runActivities } from "./run.ts";
 
 const SELECTIONS = {
   must_know: [

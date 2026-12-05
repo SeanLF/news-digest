@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CoherenceReportSchema, coherenceReportJsonSchema } from "./coherence.js";
+import { CoherenceReportSchema, coherenceReportJsonSchema } from "./coherence.ts";
 
 describe("coherence contract", () => {
   it("accepts a pass and a fail entry", () => {

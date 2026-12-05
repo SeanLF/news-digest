@@ -1,6 +1,6 @@
 import { agnes } from "ml-hclust";
-import { tagBag, TOKEN_RE, type Tag } from "./tags.js";
-import { cosine, tfidf } from "./tfidf.js";
+import { tagBag, TOKEN_RE, type Tag } from "./tags.ts";
+import { cosine, tfidf } from "./tfidf.ts";
 
 export interface Cluster {
   story: string;

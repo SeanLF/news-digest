@@ -3,10 +3,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { MockActivityEnvironment } from "@temporalio/testing";
 import { describe, expect, it, onTestFinished } from "vitest";
-import { runActivities } from "../activities/run.js";
-import { ArtifactStore } from "./artifacts.js";
-import { openDb } from "./db.js";
-import { MIGRATIONS_DIR, migrate } from "./schema.js";
+import { runActivities } from "../activities/run.ts";
+import { ArtifactStore } from "./artifacts.ts";
+import { openDb } from "./db.ts";
+import { MIGRATIONS_DIR, migrate } from "./schema.ts";
 
 const ADMIN = process.env["DIGEST_TEST_DATABASE_URL"];
 

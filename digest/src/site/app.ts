@@ -1,10 +1,10 @@
 import { type Context, Hono } from "hono";
-import { log } from "../log.js";
-import { type ArchivePage, biasMap, fetchArchive, fragmentHtml, DEFAULT_LIMIT } from "./archive.js";
-import { type Assets, FAVICON_SVG } from "./assets.js";
-import { type SiteConfig, baseUrl, subscriptionsEnabled } from "./config.js";
-import type { SiteData } from "./data.js";
-import { FEED_ENTRY_LIMIT, atomFeed } from "./feed.js";
+import { log } from "../log.ts";
+import { type ArchivePage, biasMap, fetchArchive, fragmentHtml, DEFAULT_LIMIT } from "./archive.ts";
+import { type Assets, FAVICON_SVG } from "./assets.ts";
+import { type SiteConfig, baseUrl, subscriptionsEnabled } from "./config.ts";
+import type { SiteData } from "./data.ts";
+import { FEED_ENTRY_LIMIT, atomFeed } from "./feed.ts";
 import {
   htmlLinkHeader,
   indexMarkdown,
@@ -12,18 +12,18 @@ import {
   markdownLinkHeader,
   negotiate,
   hiddenPointer,
-} from "./markdown.js";
-import { NOTICES, type IndexScope, indexPage } from "./pages/index.js";
-import { issuePage } from "./pages/issue.js";
-import type { PageCtx } from "./pages/chrome.js";
-import { feedbackPage, notFoundPage, searchPage, sourcesPage, statsPage } from "./pages/sub.js";
-import { threadPage, threadsFragment, threadsPage } from "./pages/threads.js";
-import { RateLimiter, clientKey } from "./ratelimit.js";
-import { securityHeaders } from "./security.js";
-import { latestLead, leaningOf } from "./embed.js";
-import { embedEmptyPage, embedLeadPage } from "./pages/embed.js";
-import { type CatalogueEntry, sourceRows } from "./sources.js";
-import { computeMetrics, statsFrom, statsJson, statsValue } from "./stats.js";
+} from "./markdown.ts";
+import { NOTICES, type IndexScope, indexPage } from "./pages/index.ts";
+import { issuePage } from "./pages/issue.ts";
+import type { PageCtx } from "./pages/chrome.ts";
+import { feedbackPage, notFoundPage, searchPage, sourcesPage, statsPage } from "./pages/sub.ts";
+import { threadPage, threadsFragment, threadsPage } from "./pages/threads.ts";
+import { RateLimiter, clientKey } from "./ratelimit.ts";
+import { securityHeaders } from "./security.ts";
+import { latestLead, leaningOf } from "./embed.ts";
+import { embedEmptyPage, embedLeadPage } from "./pages/embed.ts";
+import { type CatalogueEntry, sourceRows } from "./sources.ts";
+import { computeMetrics, statsFrom, statsJson, statsValue } from "./stats.ts";
 import {
   type Mail,
   CONFIRM_TTL_S,
@@ -32,10 +32,10 @@ import {
   makeToken,
   sendConfirmation,
   verifyToken,
-} from "./subscribe.js";
-import { OLDER_PAGE, threadDetail, threadIndex } from "./threads.js";
-import { SEARCH_LIMIT, isValidDate, sanitizeQuery } from "./text.js";
-import { proxyTarget, validQueryLang, validTranslatePath } from "./translate.js";
+} from "./subscribe.ts";
+import { OLDER_PAGE, threadDetail, threadIndex } from "./threads.ts";
+import { SEARCH_LIMIT, isValidDate, sanitizeQuery } from "./text.ts";
+import { proxyTarget, validQueryLang, validTranslatePath } from "./translate.ts";
 
 export interface SiteDeps {
   cfg: SiteConfig;

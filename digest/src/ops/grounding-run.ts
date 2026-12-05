@@ -1,7 +1,7 @@
-import type { GroundingReport } from "../gate/grounding.js";
-import { groundFiles } from "../gate/grounding-inputs.js";
-import { artifactIn } from "../store/artifacts.js";
-import type { Sql } from "../store/db.js";
+import type { GroundingReport } from "../gate/grounding.ts";
+import { groundFiles } from "../gate/grounding-inputs.ts";
+import { artifactIn } from "../store/artifacts.ts";
+import type { Sql } from "../store/db.ts";
 
 export async function groundRun(
   db: Sql,

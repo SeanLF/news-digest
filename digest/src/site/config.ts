@@ -1,4 +1,4 @@
-import { MailDestinationError, resendBaseUrl } from "../resend/destination.js";
+import { MailDestinationError, resendBaseUrl } from "../resend/destination.ts";
 
 export interface SiteConfig {
   digestName: string;

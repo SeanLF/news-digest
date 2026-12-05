@@ -10,7 +10,7 @@ import {
   type RenderInput,
   type Story,
   type StoryClaim,
-} from "./common.js";
+} from "./common.ts";
 import {
   countsLabel,
   groupReports,
@@ -19,7 +19,7 @@ import {
   REPORT_BUCKET_WORD,
   reportRows,
   tally,
-} from "./reports.js";
+} from "./reports.ts";
 
 function sourcesBlock(g: ReturnType<typeof groupReports>, claims: StoryClaim[] = []): string {
   if (!g.reports.length) return "";

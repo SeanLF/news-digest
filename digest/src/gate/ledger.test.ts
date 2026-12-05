@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ledgerLine } from "./ledger.js";
+import { ledgerLine } from "./ledger.ts";
 
 const results = (costs: number[], failures = 0, timestamp = "2026-11-11T01:57:51.297Z") => ({
   results: {

@@ -1,7 +1,7 @@
 import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
-import { ARTICLE_HEADER } from "../prepare/prepare.js";
-import type { ArtifactStore } from "../store/artifacts.js";
+import { ARTICLE_HEADER } from "../prepare/prepare.ts";
+import type { ArtifactStore } from "../store/artifacts.ts";
 
 const ARTICLES = /^articles_(\d+)\.csv$/;
 export const FULLTEXT = "article_fulltext.json";

@@ -1,9 +1,9 @@
-import { type ArchivePage, rowsHtml } from "../archive.js";
-import { subscriptionsEnabled } from "../config.js";
-import type { IndexMeta } from "../data.js";
-import { escapeHtml, formatDayMonthYear, thousands } from "../text.js";
-import { indexCss, indexJs } from "./blobs.js";
-import { type PageCtx, brand, indexChrome, wholeParts, pageBody, pageHead, script } from "./chrome.js";
+import { type ArchivePage, rowsHtml } from "../archive.ts";
+import { subscriptionsEnabled } from "../config.ts";
+import type { IndexMeta } from "../data.ts";
+import { escapeHtml, formatDayMonthYear, thousands } from "../text.ts";
+import { indexCss, indexJs } from "./blobs.ts";
+import { type PageCtx, brand, indexChrome, wholeParts, pageBody, pageHead, script } from "./chrome.ts";
 
 export const NOTICES: Record<string, string> = {
   subscribed:

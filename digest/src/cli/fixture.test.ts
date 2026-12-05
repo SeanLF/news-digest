@@ -2,7 +2,7 @@ import { lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFile
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { exportFixture } from "./fixture.js";
+import { exportFixture } from "./fixture.ts";
 
 const selections = {
   must_know: [{ headline: "H 12", summary: "S 3", why_it_matters: "W 2", sources: [{ article_id: "A1" }] }],

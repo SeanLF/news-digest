@@ -1,8 +1,8 @@
 import { htmlEscape } from "escape-goat";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { log } from "../log.js";
-import type { Email, SendEmail } from "../mail/resend.js";
-import { alertEmail, sendAlert, type AlertRequest } from "./alerts.js";
+import { log } from "../log.ts";
+import type { Email, SendEmail } from "../mail/resend.ts";
+import { alertEmail, sendAlert, type AlertRequest } from "./alerts.ts";
 
 const env = { HEALTH_ALERT_EMAIL: "ops@example.com", RESEND_API_KEY: "re_test", RESEND_FROM: "digest@example.com" };
 function recorder(fail?: Error) {

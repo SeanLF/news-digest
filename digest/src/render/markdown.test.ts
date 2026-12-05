@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { sameDocument, rendered } from "./same-document.js";
-import { issueMarkdownBody } from "../store/html-markdown.js";
-import { loadAssets, renderMarkdown, renderWeb, type RenderInput, type Selections } from "./render.js";
+import { sameDocument, rendered } from "./same-document.ts";
+import { issueMarkdownBody } from "../store/html-markdown.ts";
+import { loadAssets, renderMarkdown, renderWeb, type RenderInput, type Selections } from "./render.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
 const assets = loadAssets({ templates: `${REPO}digest/templates`, design: `${REPO}design` });

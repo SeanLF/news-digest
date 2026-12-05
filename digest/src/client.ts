@@ -7,9 +7,9 @@ import {
   type WorkflowStartOptions,
 } from "@temporalio/client";
 import { WorkflowIdConflictPolicy, WorkflowIdReusePolicy } from "@temporalio/common";
-import type { DigestInput } from "./activities/index.js";
-import { TASK_QUEUE, temporalNamespace } from "./worker.js";
-import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT, workflowIdFor } from "./workflow/digest.workflow.js";
+import type { DigestInput } from "./activities/index.ts";
+import { TASK_QUEUE, temporalNamespace } from "./worker.ts";
+import { DigestWorkflow, WORKFLOW_RUN_TIMEOUT, workflowIdFor } from "./workflow/digest.workflow.ts";
 
 export type StartOpts = { resumeRun?: number; force?: boolean; articleLimit?: number };
 export const SCHEDULE_ID = "digest-daily";
