@@ -22,7 +22,7 @@ spec), `docs/2026-09-23-temporal-cutover-runbook.md` (operating the Temporal sid
 **A run** (`digest/src/workflow/digest.workflow.ts`, daily at `DIGEST_RUN_AT`, seanfloyd-infra's `news_digest_run_at`): fetch → prepare
 (dedup, opaque article ids) → weekly recap → recap and cluster (extract, then a deterministic join) →
 select → full text (Python) → write, one call per story → preheader → coherence → repair → assemble →
-threads and Google News link decoding → render (web and MJML email) → pre-send checks (a failure holds
+threads and Google News link decoding → render (web, and the email on React Email) → pre-send checks (a failure holds
 the run 15 min for approve or reject) → broadcast → record.
 
 Claude never sees URLs: the model works on article ids (`A1`, `A2`, ...) and the workflow resolves

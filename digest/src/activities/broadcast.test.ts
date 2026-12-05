@@ -83,7 +83,7 @@ async function setup(row?: { id?: string; status?: string; recipients?: number }
       [row.id ?? null, row.status ?? "claimed", row.recipients ?? null],
     );
   const store = new ArtifactStore(url);
-  const email = await store.put(300, "email.html", "<mjml-rendered>issue</mjml-rendered>");
+  const email = await store.put(300, "email.html", "<rendered-email>issue</rendered-email>");
   const selections = await store.put(
     300,
     "selections.json",
@@ -125,7 +125,7 @@ async function earlierRun(earlier: { runAt: string; outcome: string }) {
     "INSERT INTO issues (issue_date, revision, run_id, html) SELECT '2026-09-08', COALESCE(max(revision), 0) + 1, 300, '' FROM issues WHERE issue_date = '2026-09-08'",
   );
   const store = new ArtifactStore(url);
-  const email = await store.put(300, "email.html", "<mjml-rendered>issue</mjml-rendered>");
+  const email = await store.put(300, "email.html", "<rendered-email>issue</rendered-email>");
   const fake = fakeMail({});
   const acts = broadcastActivities({ store, dbUrl: url, mail: () => fake.mail, env: ENV, retryDelayMs: 0 });
   return { db, fake, send: () => acts.broadcast(300, email) };
@@ -144,7 +144,7 @@ describe("broadcast: at most once per digest date (the 2026-06-16 rule)", () => 
       from: "Sean's Daily News Digest <digest@news.test>",
       segmentId: "aud-1",
       subject: "Sean's Daily News Digest – September 08, 2026",
-      html: "<mjml-rendered>issue</mjml-rendered>",
+      html: "<rendered-email>issue</rendered-email>",
       name: "Digest September 08, 2026",
       replyTo: "hello@news.test",
     });

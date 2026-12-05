@@ -1,5 +1,4 @@
 import { readFileSync } from "node:fs";
-import { createRequire } from "node:module";
 import { htmlEscape } from "escape-goat";
 import { describe, expect, it } from "vitest";
 import { roundHalfEven, slugify } from "./common.ts";
@@ -226,7 +225,7 @@ describe("small text", () => {
   it("sets nothing below 12px in the email", async () => {
     expect(textSizesUnder12(await renderEmail(input(edge())))).toEqual([]);
   });
-  it("keeps iOS and Windows from inflating the email's text, which mjml 6's skeleton no longer prevents", async () => {
+  it("keeps iOS and Windows from inflating the email's text, which no email skeleton prevents by itself", async () => {
     const head = /<head>[\s\S]*<\/head>/.exec(await renderEmail(input(edge())))?.[0] ?? "";
     expect(head).toMatch(/body\{[^}]*-webkit-text-size-adjust:100%/);
     expect(head).toMatch(/body\{[^}]*-ms-text-size-adjust:100%/);
@@ -246,8 +245,10 @@ describe("the email's size", () => {
     ) as Selections;
     expect(Buffer.byteLength(await renderEmail(input(run349)))).toBeLessThan(100_000);
   });
-  it("runs the mjml alpha that dropped Outlook, so a bump to a newer or stable 6.x fails here and the email is re-checked for size and against screenshots before the pin moves", () => {
-    expect(createRequire(import.meta.url)("mjml/package.json")).toMatchObject({ version: "6.0.0-alpha.1" });
+  it("runs the react-email the spike measured, so a bump fails here and the email is re-checked for size and against screenshots before the pin moves", () => {
+    expect(
+      JSON.parse(readFileSync(new URL("../../node_modules/react-email/package.json", import.meta.url), "utf8")),
+    ).toMatchObject({ version: "6.11.18" });
   });
 });
 
