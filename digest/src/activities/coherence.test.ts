@@ -188,6 +188,52 @@ describe("coherence activity", () => {
     expect(await store.statuses(300, DRAFT_OUTPUT)).not.toContain("quarantined");
     expect(await store.find(300, COHERENCE_OUTPUT)).toBeDefined();
   });
+  it("the same draft reuses the stored report without calling the model", async () => {
+    const report = {
+      results: [
+        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+      ],
+    };
+    const { seen, act, drafts } = await setup(report);
+    const p = await act(300, drafts, ft);
+    expect(await act(300, drafts, ft)).toEqual(p);
+    expect(seen.n).toBe(1);
+  });
+  it("a changed draft runs the checker again and quarantines the old report and draft", async () => {
+    const report = {
+      results: [
+        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+      ],
+    };
+    const { store, seen, act, drafts } = await setup(report);
+    await act(300, drafts, ft);
+    const changed = await store.replace(
+      300,
+      "draft_s01.json",
+      JSON.stringify({
+        plan: { index: 1, tier: "should_know", storyIds: ["A2"], contextIds: ["A2"] },
+        story: story("Yen jumps", ["A2"]),
+      }).replace("Yen jumps", "Yen slides"),
+    );
+    await act(300, [drafts[0]!, changed], ft);
+    expect(seen.n).toBe(2);
+    expect(await store.statuses(300, COHERENCE_OUTPUT)).toEqual(["quarantined", "current"]);
+    expect(await store.statuses(300, DRAFT_OUTPUT)).toEqual(["quarantined", "current"]);
+  });
+  it("a report stored before input keys existed is reused when it covers the draft", async () => {
+    const report = {
+      results: [
+        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+      ],
+    };
+    const { store, seen, act, drafts } = await setup(report);
+    const old = await store.put(300, COHERENCE_OUTPUT, JSON.stringify(report, null, 2));
+    expect(await act(300, drafts, ft)).toEqual(old);
+    expect(seen.n).toBe(0);
+  });
   it("a report that leaves a story unchecked is a failure and stores nothing", async () => {
     const { store, act, drafts } = await setup({
       results: [{ headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" }],

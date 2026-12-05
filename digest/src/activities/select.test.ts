@@ -107,6 +107,31 @@ describe("select activity", () => {
     const shouldMax = md.match(/`should_know` \(target [^)]*hard max (\d+)\)/)?.[1];
     expect({ must_know: Number(mustMax), should_know: Number(shouldMax) }).toEqual(SELECT_CAPS);
   });
+  it("a second call with the same inputs reuses the stored selection without calling the model", async () => {
+    const { store, seen, select } = await setup(good);
+    const p = await select(300, p0, p0);
+    expect(await store.inputKeyOf(300, SELECT_OUTPUT)).toMatch(/^[0-9a-f]{64}$/);
+    expect(await select(300, p0, p0)).toEqual(p);
+    expect(seen.n).toBe(1);
+  });
+  it("an article file that changed since the stored selection runs the model again and quarantines the old output", async () => {
+    const { store, seen, select } = await setup(good);
+    await select(300, p0, p0);
+    await store.replace(
+      300,
+      "articles_1.csv",
+      'article_id,source_id,title,published,summary\nA1,hn,Jemalloc,2026-09-18,Changed\n"A2",bbc,Vote,2026-09-18,"Count, early"\n',
+    );
+    await select(300, p0, p0);
+    expect(seen.n).toBe(2);
+    expect(await store.statuses(300, SELECT_OUTPUT)).toEqual(["quarantined", "current"]);
+  });
+  it("a selection stored before input keys existed is reused when it parses", async () => {
+    const { store, seen, select } = await setup(good);
+    const old = await store.put(300, SELECT_OUTPUT, JSON.stringify(good));
+    expect(await select(300, p0, p0)).toEqual(old);
+    expect(seen.n).toBe(0);
+  });
   it("force replaces; a missing required input is non-retryable", async () => {
     const { store, seen, select } = await setup(good);
     await store.put(300, SELECT_OUTPUT, '{"must_know":[],"should_know":[]}');

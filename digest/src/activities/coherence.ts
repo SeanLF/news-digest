@@ -17,9 +17,11 @@ import {
   DRAFT_FILE,
   type CheckerShape,
 } from "../render/model/coherence.ts";
+import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type OnUsage, type SdkQuery, type UsageRecord } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { reusable, storeOutput } from "../store/reuse.ts";
 import type { StoryPlan } from "./index.ts";
 import { citedCorpus, draftIds } from "./cited.ts";
 import { recordOperatorNote } from "./operator-note.ts";
@@ -58,17 +60,22 @@ export function coherenceActivity(deps: CoherenceDeps) {
     const { store } = deps;
     const draft = await draftFrom(store, drafts);
     const draftText = JSON.stringify(draft, null, 2);
+    const key = await coherenceInputKey(deps, runId, draftText, note);
+    const reused = await reusable(
+      store,
+      runId,
+      COHERENCE_OUTPUT,
+      key,
+      (text) => {
+        const parsed = CoherenceReportSchema.safeParse(JSON.parse(text));
+        return parsed.success && uncovered(parsed.data, draft).length === 0;
+      },
+      force,
+    );
+    if (reused) return reused;
     const existingDraft = await store.find(runId, DRAFT_OUTPUT);
     const sameDraft = existingDraft !== undefined && (await store.get(existingDraft)) === draftText;
-    const existing = await store.find(runId, COHERENCE_OUTPUT);
-    if (existing && sameDraft && !force) {
-      const parsed = CoherenceReportSchema.safeParse(JSON.parse(await store.get(existing)));
-      if (parsed.success && uncovered(parsed.data, draft).length === 0) return existing;
-    }
-    if (!force) {
-      if (existing) await store.quarantine(runId, COHERENCE_OUTPUT);
-      if (existingDraft && !sameDraft) await store.quarantine(runId, DRAFT_OUTPUT);
-    }
+    if (!force && existingDraft && !sameDraft) await store.quarantine(runId, DRAFT_OUTPUT);
     await recordOperatorNote(store, runId, "coherence", note);
     const checked = await runChecker(deps, runId, draftText, {
       stage: "coherence",
@@ -81,12 +88,47 @@ export function coherenceActivity(deps: CoherenceDeps) {
           );
       },
     });
-    const parsed = { data: checked.report };
     const write = (name: string, text: string) =>
       force ? store.replace(runId, name, text) : store.put(runId, name, text);
     if (force || !sameDraft) await write(DRAFT_OUTPUT, draftText);
-    return write(COHERENCE_OUTPUT, JSON.stringify(parsed.data, null, 2));
+    return storeOutput(store, runId, COHERENCE_OUTPUT, JSON.stringify(checked.report, null, 2), key, force);
   };
+}
+
+const INPUT_PLACEHOLDER = "<input>";
+
+function checkerInput(
+  agentsDir: string,
+  draftText: string,
+  corpus: [string, string][],
+  shape: CheckerShape,
+  dir: string,
+  note?: string,
+) {
+  const files = coherenceFiles(draftText, corpus);
+  const spec = parseAgentSpec(readFileSync(join(agentsDir, "coherence.md"), "utf8"));
+  const body = shape === "inline-grep" ? buildInlineGrepBody(spec.body, dir) : buildReadLoopBody(spec.body);
+  const message = coherenceMessage(shape, dir, files, note);
+  const sent = { ...spec, body, ...(shape === "read-loop" ? { tools: ["Read" as const] } : {}) };
+  return { spec, files, message, sent };
+}
+
+export async function coherenceInputKey(
+  deps: Pick<CoherenceDeps, "store" | "agentsDir">,
+  runId: number,
+  draftText: string,
+  note?: string,
+): Promise<string> {
+  const corpus = await citedCorpus(deps.store, runId, draftIds(JSON.parse(draftText) as Draft));
+  const { sent, files, message } = checkerInput(
+    deps.agentsDir,
+    draftText,
+    corpus,
+    "read-loop",
+    INPUT_PLACEHOLDER,
+    note,
+  );
+  return stageInputKey(sent, await deps.store.runDate(runId), new Map(files), message);
 }
 
 export async function runChecker(
@@ -115,13 +157,9 @@ export async function checkDraft(
 ) {
   const dir = mkdtempSync(join(tmpdir(), "coherence-"));
   try {
-    const files = coherenceFiles(draftText, corpus);
+    const { spec, files, message, sent } = checkerInput(deps.agentsDir, draftText, corpus, shape, dir, note);
     for (const [name, text] of files) writeFileSync(join(dir, name), text);
-    const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "coherence.md"), "utf8"));
-    const body = shape === "inline-grep" ? buildInlineGrepBody(spec.body, dir) : buildReadLoopBody(spec.body);
     deps.heartbeat?.();
-    const message = coherenceMessage(shape, dir, files, note);
-    const sent = { ...spec, body, ...(shape === "read-loop" ? { tools: ["Read" as const] } : {}) };
     const r = await runStage(
       sent,
       { userMessage: message, inputDir: dir },

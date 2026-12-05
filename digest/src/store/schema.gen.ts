@@ -39,6 +39,7 @@ export interface Artifacts {
   content: string;
   created_at: Generated<string>;
   id: Generated<number>;
+  input_key: string | null;
   kind: string | null;
   name: string;
   run_id: number;

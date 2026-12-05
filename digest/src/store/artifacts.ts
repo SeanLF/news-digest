@@ -21,12 +21,21 @@ export async function artifactIn(db: Sql, runId: number, name: string): Promise<
   )?.content;
 }
 
-export async function putIn(db: Sql, runId: number, name: string, content: string): Promise<void> {
+export async function inputKeyIn(db: Sql, runId: number, name: string): Promise<string | null | undefined> {
+  return (
+    await db.one<Pick<RowOf<"artifacts">, "input_key">>(
+      "SELECT input_key FROM artifacts WHERE run_id=$1 AND name=$2 AND status='current'",
+      [runId, name],
+    )
+  )?.input_key;
+}
+
+export async function putIn(db: Sql, runId: number, name: string, content: string, inputKey?: string): Promise<void> {
   const k = artifactKind(name);
   await db.run(
-    `INSERT INTO artifacts (run_id, attempt_id, name, content, sha256, stage, kind, branch)
-     VALUES ($1, (SELECT max(id) FROM run_attempts WHERE run_id = $1), $2, $3, $4, $5, $6, $7)`,
-    [runId, name, content, sha256(content), k.stage, k.kind, k.branch],
+    `INSERT INTO artifacts (run_id, attempt_id, name, content, sha256, stage, kind, branch, input_key)
+     VALUES ($1, (SELECT max(id) FROM run_attempts WHERE run_id = $1), $2, $3, $4, $5, $6, $7, $8)`,
+    [runId, name, content, sha256(content), k.stage, k.kind, k.branch, inputKey ?? null],
   );
 }
 
@@ -39,15 +48,23 @@ export async function quarantineIn(db: Sql, runId: number, name: string): Promis
   );
 }
 
-export async function setIn(db: Sql, runId: number, name: string, content: string): Promise<void> {
+export async function setIn(db: Sql, runId: number, name: string, content: string, inputKey?: string): Promise<void> {
   const old = await artifactIn(db, runId, name);
-  if (old === content) return;
+  if (old === content) {
+    if (inputKey !== undefined)
+      await db.run("UPDATE artifacts SET input_key=$3 WHERE run_id=$1 AND name=$2 AND status='current'", [
+        runId,
+        name,
+        inputKey,
+      ]);
+    return;
+  }
   if (old !== undefined)
     await db.run("UPDATE artifacts SET status='replaced' WHERE run_id=$1 AND name=$2 AND status='current'", [
       runId,
       name,
     ]);
-  await putIn(db, runId, name, content);
+  await putIn(db, runId, name, content, inputKey);
 }
 
 export async function runDateIn(db: Sql, runId: number): Promise<string> {
@@ -68,7 +85,10 @@ export class ArtifactStore {
     const c = await artifactIn(this.db, runId, name);
     return c === undefined ? undefined : { runId, name, sha256: sha256(c) };
   }
-  async put(runId: number, name: string, content: string): Promise<Pointer> {
+  async inputKeyOf(runId: number, name: string): Promise<string | null | undefined> {
+    return inputKeyIn(this.db, runId, name);
+  }
+  async put(runId: number, name: string, content: string, inputKey?: string): Promise<Pointer> {
     const existing = await artifactIn(this.db, runId, name);
     if (existing !== undefined) {
       if (existing === content) return { runId, name, sha256: sha256(content) };
@@ -76,7 +96,7 @@ export class ArtifactStore {
         `artifact ${name} for run ${runId} exists with different content; quarantine or replace explicitly`,
       );
     }
-    await putIn(this.db, runId, name, content);
+    await putIn(this.db, runId, name, content, inputKey);
     return { runId, name, sha256: sha256(content) };
   }
   async get(p: Pointer): Promise<string> {
@@ -90,8 +110,8 @@ export class ArtifactStore {
     if (!(await quarantineIn(this.db, runId, name)))
       throw new IntegrityError(`no artifact ${name} for run ${runId} to quarantine`);
   }
-  async replace(runId: number, name: string, content: string): Promise<Pointer> {
-    await this.db.tx((t) => setIn(t, runId, name, content), `artifact ${runId} ${name}`);
+  async replace(runId: number, name: string, content: string, inputKey?: string): Promise<Pointer> {
+    await this.db.tx((t) => setIn(t, runId, name, content, inputKey), `artifact ${runId} ${name}`);
     return { runId, name, sha256: sha256(content) };
   }
   async statuses(runId: number, name: string): Promise<string[]> {
