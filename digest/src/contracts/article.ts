@@ -1,0 +1,30 @@
+import { z } from "zod";
+import { parseArticleId } from "./ids.ts";
+
+const Entry = <R extends string>(role: R) => z.strictObject({ role: z.literal(role), value: z.string() });
+
+export const NinjsSchema = z.strictObject({
+  uri: z.string(),
+  altIds: z.array(Entry("digest-article-id")).length(1),
+  headlines: z.array(Entry("main")).length(1),
+  descriptions: z.array(Entry("summary")).optional(),
+  bodies: z
+    .array(z.strictObject({ role: z.literal("main"), contentType: z.literal("text/plain"), value: z.string() }))
+    .optional(),
+  firstCreated: z.string().optional(),
+});
+export type Ninjs = z.infer<typeof NinjsSchema>;
+
+export const ArticleSchema = z.strictObject({
+  id: z.string().transform((s, ctx) => {
+    try {
+      return parseArticleId(s);
+    } catch {
+      ctx.addIssue({ code: "custom", message: "not an article id" });
+      return z.NEVER;
+    }
+  }),
+  sourceId: z.string(),
+  ninjs: NinjsSchema,
+});
+export type Article = z.infer<typeof ArticleSchema>;

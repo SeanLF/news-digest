@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { ArtifactStore } from "./artifacts.ts";
+import { loadCorpus } from "./corpus.ts";
+import { migratedDb } from "./test-db.ts";
+
+const HEADER = "article_id,source_id,title,published,summary";
+const INDEX = {
+  A1: { url: "https://example.org/1" },
+  A2: { url: "https://example.org/2" },
+  A3: { url: "https://example.org/3" },
+};
+
+async function storeWith(files: Record<string, string>): Promise<ArtifactStore> {
+  const store = new ArtifactStore(await migratedDb([{ id: 1, runAt: "2026-12-05 10:25:00" }]));
+  for (const [name, content] of Object.entries(files)) await store.put(1, name, content);
+  return store;
+}
+
+describe("loadCorpus", () => {
+  it("reads articles_N.csv files in numeric N order, then row order", async () => {
+    const store = await storeWith({
+      "articles_10.csv": `${HEADER}\nA3,c,Three,,\n`,
+      "articles_2.csv": `${HEADER}\nA2,b,Two,,\nA1,a,One,,\n`,
+      "article_index.json": JSON.stringify(INDEX),
+    });
+    expect((await loadCorpus(store, 1)).map((a) => a.id)).toEqual(["A2", "A1", "A3"]);
+  });
+  it("adds descriptions, bodies and firstCreated only when the stored value is non-empty", async () => {
+    const store = await storeWith({
+      "articles_1.csv": `${HEADER}\nA1,a,"One, again",2026-12-05T10:00:00+00:00,A summary\nA2,b,Two,,\n`,
+      "article_index.json": JSON.stringify(INDEX),
+      "article_fulltext.json": JSON.stringify({ A1: { text: "Full  text\n" }, A2: { text: "" } }),
+    });
+    const [a1, a2] = await loadCorpus(store, 1);
+    expect(a1).toEqual({
+      id: "A1",
+      sourceId: "a",
+      ninjs: {
+        uri: "https://example.org/1",
+        altIds: [{ role: "digest-article-id", value: "A1" }],
+        headlines: [{ role: "main", value: "One, again" }],
+        descriptions: [{ role: "summary", value: "A summary" }],
+        bodies: [{ role: "main", contentType: "text/plain", value: "Full  text\n" }],
+        firstCreated: "2026-12-05T10:00:00+00:00",
+      },
+    });
+    expect(a2!.ninjs).toEqual({
+      uri: "https://example.org/2",
+      altIds: [{ role: "digest-article-id", value: "A2" }],
+      headlines: [{ role: "main", value: "Two" }],
+    });
+  });
+  it("loads without full text when article_fulltext.json is absent", async () => {
+    const store = await storeWith({
+      "articles_1.csv": `${HEADER}\nA1,a,One,,s\n`,
+      "article_index.json": JSON.stringify(INDEX),
+    });
+    expect((await loadCorpus(store, 1))[0]!.ninjs.bodies).toBeUndefined();
+  });
+  it("throws naming the article id when article_index.json has no entry for it", async () => {
+    const store = await storeWith({
+      "articles_1.csv": `${HEADER}\nA7,a,Seven,,\n`,
+      "article_index.json": JSON.stringify(INDEX),
+    });
+    await expect(loadCorpus(store, 1)).rejects.toThrow("A7");
+  });
+  it("throws when there is no articles_N.csv or no article_index.json", async () => {
+    await expect(loadCorpus(await storeWith({ "article_index.json": "{}" }), 1)).rejects.toThrow("articles_N.csv");
+    await expect(loadCorpus(await storeWith({ "articles_1.csv": `${HEADER}\n` }), 1)).rejects.toThrow(
+      "article_index.json",
+    );
+  });
+});

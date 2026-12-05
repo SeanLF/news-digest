@@ -23,7 +23,8 @@ from a checked line below.
    `CoherenceReport` and the repair request types into `digest/src/contracts/`, importers updated, no behaviour.
    Check: `stage-inputs.test.ts` unchanged, CI, the guardrail above.
 2. Step 2b (lead), decided:
-   - `contracts/article.ts`: `Article = { id, sourceId, truncated, ninjs }`, where `ninjs` is a Zod object of the
+   - `contracts/article.ts`: `Article = { id, sourceId, ninjs }` (no `truncated` yet: summaries and full text mark a
+     cut differently, ` [truncated]` and `\n[truncated]`, and step 6 makes it a field), where `ninjs` is a Zod object of the
      fields we hold, named as ninjs 3.3 names them: `uri` (the article URL), `headlines` (`role: "main"`),
      `descriptions` (`role: "summary"`), `bodies` (`role: "main"`, `contentType: "text/plain"`, the full text when
      fetched), `firstCreated`, `altIds` (`role: "digest-article-id"`, the `A12` id). `by`, `genres`, `infoSources`,
