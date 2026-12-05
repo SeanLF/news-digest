@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { checkSelected, SelectedSchema, selectedJsonSchema } from "../contracts/selected.ts";
-import { isArticleCsv, SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles } from "../render/model/select.ts";
+import { articleFiles } from "../render/model/articles.ts";
+import { SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles } from "../render/model/select.ts";
 import { inputMessage } from "../render/model/message.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { stageInputKey } from "../runner/input-key.ts";
@@ -39,10 +40,12 @@ export function selectActivity(deps: SelectDeps) {
     for (const r of SELECT_REQUIRED)
       if (!names.includes(r)) throw ApplicationFailure.nonRetryable(`run ${runId} has no ${r}`, "MissingInput");
     const stored = new Map<string, string>();
-    for (const name of [...SELECT_REQUIRED, ...SELECT_OPTIONAL, ...names.filter(isArticleCsv)]) {
+    for (const name of [...SELECT_REQUIRED, ...SELECT_OPTIONAL]) {
       const p = await store.find(runId, name);
       if (p) stored.set(name, await store.get(p));
     }
+    const corpus = await loadCorpus(store, runId);
+    for (const [name, csv] of articleFiles(corpus)) stored.set(name, csv);
     const files = selectFiles(stored);
     const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "select.md"), "utf8"));
     const today = await store.runDate(runId);
@@ -56,7 +59,7 @@ export function selectActivity(deps: SelectDeps) {
       force,
     );
     if (reused) return reused;
-    const known = new Set((await loadCorpus(store, runId)).map((a) => a.id));
+    const known = new Set(corpus.map((a) => a.id));
     const dir = mkdtempSync(join(tmpdir(), `select-${runId}-`));
     try {
       for (const [name, text] of files) writeFileSync(join(dir, name), text);

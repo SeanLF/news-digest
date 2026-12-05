@@ -58,3 +58,18 @@ Conditional requests (ETag, If-Modified-Since) would save 36 requests a day, and
 failed past fetch would lose that feed's articles for good; not worth it at one fetch per feed per day. The
 schema.org mapping names the site's existing pages (`/sources`, `/privacy`) and no ethics or corrections policy,
 which the site does not have and which is Sean's to write; `correction` waits for stored correction text.
+
+## 2026-12-05 — Step 9 waits for a deploy; unsubscribe headers are Resend's; MJML 5 is no way off the alpha
+
+- **Step 9 (stop writing the legacy files) is the contract half of expand, migrate, contract.** The migrate half is
+  done: every model input built from articles reads `corpus.json` through `loadCorpus` (SELECT was the last to read
+  stored `articles_N.csv`). The CSVs stay written until this code is deployed and no run prepared before it can be
+  resumed; the tooling over old runs (grounding, judge fixtures, stage replay) reads them. `article_index.json` is not
+  legacy: it carries the wire fields and URLs the corpus does not.
+- **Gap 4, unsubscribe headers.** Resend's documentation: when the email carries `{{{RESEND_UNSUBSCRIBE_URL}}}`, Resend
+  adds `List-Unsubscribe` and `List-Unsubscribe-Post` (RFC 8058). The `NO_UNSUBSCRIBE` pre-send check holds a run
+  whose email lacks the placeholder. Confirming from a received issue's raw headers needs Sean's inbox.
+- **Gap 9, MJML 6.0.0-alpha.1.** No stable MJML 6 exists (5.4.1 is the newest stable). Today's renderer on MJML 5.4.1
+  gives 1.5 times the bytes of the alpha on runs 341-353 and 378 (74-85 KB against 49-56 KB in the harness), which on
+  production's 66-76 KB emails means 100-115 KB, past Gmail's clip. The alpha stays until step 10's spike says
+  otherwise.

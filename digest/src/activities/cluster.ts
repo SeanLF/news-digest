@@ -104,10 +104,7 @@ export function clusterActivities(deps: ClusterDeps) {
     planBatches: async (runId: number): Promise<{ batches: ExtractBatch[] }> => {
       const articles = await loadArticles(store, runId);
       if (articles.length === 0)
-        throw ApplicationFailure.nonRetryable(
-          `run ${runId} has no articles_*.csv; prepare has not run`,
-          "MissingInput",
-        );
+        throw ApplicationFailure.nonRetryable(`run ${runId} has no articles; prepare has not run`, "MissingInput");
       return { batches: planBatches(articles) };
     },
 

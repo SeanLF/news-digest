@@ -2,7 +2,6 @@ import { assertNoUrls, scrubUrls } from "../../contracts/ids.ts";
 
 export const SELECT_REQUIRED = ["clusters.json", "recap.txt", "sources.csv"];
 export const SELECT_OPTIONAL = ["weekly_recap.txt", "yesterday_headlines.txt"];
-export const isArticleCsv = (name: string): boolean => /^articles_\d+\.csv$/.test(name);
 
 export function selectFiles(stored: ReadonlyMap<string, string>): [string, string][] {
   return [...stored].map(([name, text]) => {
