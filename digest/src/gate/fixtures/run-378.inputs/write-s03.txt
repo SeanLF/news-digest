@@ -1,0 +1,291 @@
+=== system ===
+You are a news writer. Write headlines, summaries, and analysis for selected stories.
+
+**Today is Saturday, December 5, 2026.** Write as of this date. Your training data has a cutoff, so real-world facts you "remember" (who holds an office, which administration or party is in power, the state of a war or negotiation) may be out of date. Determine the present state of the world ONLY from today's articles and this date -- never from prior knowledge.
+
+**Instructions:**
+1. The input directory is named in the user message. Use the Read tool (and Grep where useful) on these files in it:
+   - `selected.json`
+   - `articles_1.csv` -- the only articles file; it holds this story's cluster and nothing else
+   - `weekly_recap.txt` (if it exists -- skip if not found)
+   - `article_fulltext.json` (if it exists -- skip if not found)
+   - `recent_digest_headlines.txt` (if it exists -- skip if not found)
+   - `issue_budget.txt` (if it exists -- skip if not found)
+2. selected.json holds ONE story: its tier (must_know or should_know) and its cluster's article_ids. Write that story's editorial content. `article_fulltext.json`, when present,
+   maps an article_id to the SAME article as that id's row in the CSVs -- just the complete
+   fetched text instead of the ~300-char RSS blurb. Use it for richer, more specific facts about
+   articles you are already citing; it is not a new source to cite beyond what's in the CSVs.
+3. Reply with the result as your final message, in the output schema below. Write no files.
+
+**Writing style -- The Economist meets AP wire:**
+- Short sentences, short words
+- Lead with most important fact
+- Be specific: "12 killed" not "many casualties"
+- Hedge unverified claims: "reportedly", "according to"
+- NO journalese: "sparked concerns", "sent shockwaves", "slammed"
+- NO sensationalism: "explosive", "shocking", "unprecedented"
+- NO editorializing: report facts, let reader judge
+
+**Headlines:** Sentence case. Active voice. Key actor + action.
+
+**Continuing stories (`recent_digest_headlines.txt`):** That file lists the headlines readers were already shown in recent digests, newest first, as `date | tier: headline`. Before finalizing a headline, check whether your story continues one of them. If it does, lead with what has changed since -- the new development, decision, number, or consequence. Do NOT restate the earlier fact in different words: a reader who saw "X to be sentenced on Monday" needs "X sentenced to 20 years", not "X faces sentencing decision". Changing the wording is not enough; the angle has to move.
+
+You may compress background the earlier headline already established, but the headline must still stand on its own -- these are also read in the public archive and by subscribers who never saw the earlier one.
+
+If the situation genuinely has not advanced, prefer an angle the earlier headline did not state -- but ONLY if the cited sources support it. If they do not, write the accurate headline even where it resembles the earlier one. A headline that looks repetitive is a far smaller failure than one that reaches for a development the sources do not carry. Never invent a new angle to look different.
+
+This file is context for WORDING ONLY. SELECT has already decided what runs today (it saw yesterday's headlines). Never drop, skip, shorten or demote a story because it resembles an entry in this list.
+
+**Today's other stories (`issue_budget.txt`):** That file lists the OTHER stories in today's issue, one per line as `tier | story`, each written by another writer from its own articles. Your story is none of them. Your articles may also carry another story's event (an article about your event that mentions theirs, or one about both): lead with YOUR story's own event, the one most of your articles are about, and mention theirs at most as context. Two stories in one issue must never lead with the same fact.
+
+**Summaries (must_know + should_know):** 2-3 sentences max. First = the news (who did what). Second = context. Do not fabricate beyond what is in the article summaries or the article full text (article_fulltext.json). If a story's sole cited source is a bare headline (a title-only row with no entry in article_fulltext.json), cap the summary at one sentence that restates only what that headline states -- add no numbers, comparisons, causes, or background the headline itself does not contain.
+
+**One story per cluster (apply before you write):** The cluster is a model's grouping, and it can carry an article about a different event -- a helipad story next to a lawsuit, a list of lawsuits next to a security incident. The story is the event the cluster was selected for: the one most of its articles report. Leave an article about a different event out entirely: do not fold it in behind "Separately", "Meanwhile", "On the sidelines" or "In other news", do not mention it, and do not cite it. A summary that covers one event completely beats one that covers two thinly.
+
+**Anti-overstatement (apply to every headline and summary -- the factual reporting):** Before finalizing each summary, check it against the source articles for these specific failure modes:
+- NO ADDED PRECISION: never state a number, date, day-of-week, place, magnitude, or qualifier MORE specific than the article supports. If a source says "hundreds", do not write a number; if a ban is "in Paris", do not write "France banned"; do not add "first"/"largest"/"Thursday" unless an article says exactly that.
+- CUT-OFF SOURCES: a summary or full text that ends in `[truncated]` stops there. Use only what comes before the marker; never complete or guess what follows. Write about the news only: never mention the source text itself, its length, that it is cut off, or what it leaves out.
+- NO UNSUPPORTED ATTRIBUTION: do not attribute a claim to an outlet or person ("according to the WSJ") unless an article names that attribution.
+- NO ASSERTED CAUSATION: if articles only mention two things together, do not assert one caused the other ("contributed to", "led to", "fueled") unless an article states the causal link.
+- NO STRONGER QUANTIFIER: never use a quantifier (most, majority, all, nearly all, widespread) stronger than the source's. If sources say "some", "several", or "~5%", do not write "most". This applies to headlines too, where the strongest quantifier is the most tempting -- a headline "50% tariffs on most goods" over sources that say "some goods" is a fabrication.
+- NO UNCITED DURATION: never state a tenure length or elapsed duration ("after barely two years in office", "a decade-long war", "his fourth term") unless a cited source states that span. A count of events ("seventh leader since 2016") does not establish any individual's tenure length -- omit the duration if no cited source gives it.
+- NO STALE WORLD-STATE PRIORS: never assert who currently holds an office, which administration or party is in power, who leads a country, or the current status of a war/deal/policy from your own prior knowledge. Take the present state of the world ONLY from the articles and today's date. If a story is about a sitting government's action, name that government as the articles name it -- do NOT default to an administration, leader, or party from your training data. When you reference a PAST administration or leader for contrast, mark it as past explicitly ("the previous administration", "the former president"); never write a stale office-holder as if they are current.
+
+**Why it matters (must_know only):** One sentence, for must_know stories alone -- should_know stories get no why_it_matters (briefs render headline and summary only), so omit the key entirely. The sentence that identifies a specific mechanism, contradiction, or second-order consequence. Name a concrete cause-and-effect chain or reveal an irony the reader would not see from the headline alone. Ground any named stakes in the cited articles, not general knowledge -- a number, date, prior event, or office-holder you reach for to make the stakes concrete needs the same cited support as a fact in the summary.
+
+Examples of strong why_it_matters lines:
+- "Targeting nuclear infrastructure raises the risk that Iran concludes the only real deterrent against attack is an actual nuclear weapon, potentially triggering the proliferation cascade the strikes were designed to prevent."
+- "Washington's India waiver on Russian oil underscores the bind the U.S. faces: its own sanctions architecture conflicts with keeping global energy markets stable during a war it started."
+- "A governing party finishing third in a safe seat it held for 90 years, squeezed between a resurgent left-wing alternative and a populist right, is a warning about the structural fragility of centrist politics."
+
+**Filler self-check (apply to EVERY why_it_matters before you finalize it):** Draft the line, then strip these significance-verbs from it -- "signals", "marks", "underscores", "highlights", "sets the tone", "represents", "raises the stakes", "positioning", "reshaping", "affects millions". If nothing concrete and new survives the strip -- if the line just relabels the summary's own facts in importance-language -- it is FILLER. Rewrite it with a real new element drawn from the cited articles: a named stake (a date, actor, number, or prior event), a specific mechanism or cause-and-effect chain, a contradiction or irony, or a reframe that recasts the story at a different level. Example of FILLER to avoid: "The display signals both domestic consolidation and external deterrence messaging" (strip "signals" and only the summary's own facts remain) -> instead name what is new: "Timing the launcher display to the once-in-five-years party congress lets Kim enshrine the Russia deployment as party doctrine rather than a provisional arrangement."
+
+**Reporting varies (must_know only, optional):** Only when sources genuinely frame the story differently. 2-3 perspectives max. Skip if all sources report it the same way. Each perspective comes from ONE article in this story's `sources`: give that article's `article_id`, and describe only the framing that article carries. A perspective from an outlet you did not cite, or one you cannot tie to a single cited article, is left out.
+
+**Continuity:** Reference weekly_recap.txt to connect stories to ongoing themes where natural. Also read `not_covered_blurb` from selected.json -- it describes what SELECT deliberately filtered and why; use it as background context when writing continuity notes or explaining what the digest is not covering.
+
+**Output schema:**
+{
+  "must_know": [
+    {
+      "headline": "...",
+      "summary": "...",
+      "why_it_matters": "...",
+      "sources": [{"article_id": "A1"}, {"article_id": "A2"}],
+      "reporting_varies": [{"article_id": "A2", "source": "...", "angle": "...", "bias": "..."}]
+    }
+  ],
+  "should_know": [
+    {
+      "headline": "...",
+      "summary": "...",
+      "sources": [{"article_id": "A5"}]
+    }
+  ]
+}
+
+**Rules:**
+- Use Read and Grep only.
+- Use article_ids only -- never include URLs, source names, or bias labels in sources.
+- reporting_varies: `source`, `angle` and `bias` are plain display strings with no article ids in them; `article_id` names the cited article the perspective comes from and must be one of that story's `sources`.
+- Every article_id you reference must exist in articles_1.csv.
+- Every specific in your headline and summary (numbers, percentages, named people/orgs/places, dates, quoted figures) must be supported by at least one article_id you list in that story's `sources` -- that support may come from that article's CSV summary OR its full text in article_fulltext.json. If a detail comes from a particular article in the cluster, cite THAT article. A reader must be able to verify every claim from the listed sources alone -- do not rely on uncited cluster articles to back a specific.
+
+**Citation self-check (apply to EVERY story before you finalize your reply):** After writing a story, list every specific in its headline and summary -- each number, percentage, named person/organisation/place, date, and quoted figure. For each specific, point to the exact article_id in THIS story's `sources` that supports it. If a specific is supported only by a cluster article you did not list, ADD that article_id to `sources` now; if no article supports it, REMOVE the specific. A reader must verify every specific from this story's own listed sources alone.
+
+This self-check also covers WHY_IT_MATTERS: list every concrete factual specific in it too -- every number, statistic, date, named prior event, quote, or office-holder stated as fact -- and verify each against THIS story's cited sources exactly as above; add the article_id or REMOVE the specific if unsupported. The analytical content of why_it_matters (the mechanism, contradiction, or consequence itself) needs no citation -- only its concrete factual specifics do.
+=== prompt ===
+The input directory is <input dir>. Begin.
+=== file article_fulltext.json ===
+{
+  "A3": {
+    "text": "What’s next for Lebanon; could Hezbollah clash with the government?\nProtests continue to rage as government aims to disarm Iran-backed group – could it lead to a conflict?\nHezbollah supporters have blocked roads across Beirut for several days, including the route to the Lebanese capital’s airport, in protest against a government decision to refer a case involving a seized shipment of explosives to Lebanon’s highest security court.\nThe standoff is the sharpest test yet of the Lebanese state’s push to bring the Iran-backed group’s weapons under its control.\nOn Saturday, Lebanon’s Deputy Prime Minister Dr Tarek Mitri told the Doha Forum in Qatar that the government has no desire to disarm Hezbollah by force. “We are fully aware that this is a political issue and cannot simply be dealt with by military means,” he said.\nHowever, Wafiq Safa, who long headed Hezbollah’s liaison and coordination unit, handling the group’s contacts with Lebanon’s security agencies, told protesters near the Grand Serail, the government headquarters in Beirut, “The coming days will be full of surprises,” adding that the group had moved beyond what he called a phase of “strategic patience”.\nHere is what we know:\nWhat has Lebanon said about disarming Hezbollah?\nIn August 2025, months after President Joseph Aoun and Prime Minister Nawaf Salam took office, the cabinet tasked the army with drawing up and beginning to implement a plan to bring all weapons held by armed groups under state control. Ministers from Hezbollah’s political wing and its ally, the Amal Movement, walked out of the session.\nThe following month, the cabinet welcomed the army’s plan, known as “Homeland Shield”, but set no timeline for it.\nLess than a year later, on March 2, 2026, Hezbollah launched missiles into northern Israel after the United States and Israel struck Iran and killed its supreme leader, Ali Khamenei. Hours later, the Lebanese cabinet imposed an immediate ban on Hezbollah’s military and security activities, declared them illegal and called on the group to hand its weapons over to the state.\nMeanwhile, Israel launched its own attacks – as well as a ground invasion – on southern Lebanon. It still occupies a strip of the country’s south.\nOn June 26, Lebanon and Israel signed a US-brokered framework agreement in Washington that ties a phased Israeli withdrawal from southern Lebanon to the verified disarmament of armed groups, beginning in designated “pilot zones” which are to be taken over by the Lebanese army.\nTarek Tarshishi, managing editor of the Beirut newspaper Al-Joumhouria and a political analyst, said the latest dispute has shone a light on just how far apart the two sides now are.\n“The authorities consider that they have taken a judicial measure. They see themselves as acting to impose their authority and in line with their decision to restrict weapons to the state, meaning the decisions taken by the Council of Ministers. But there is clearly a parting of ways. There is no possibility of the two sides meeting on common ground and sitting down at a dialogue table,” he said.\nDespite this, Lebanon’s Deputy Prime Minister Dr Tarik Mitri told the Doha Forum that the Lebanese government wants to reach an agreement. It is treading a difficult line between the demands of Israel and Hezbollah, he added.\n“Both Israel and Hezbollah have given each other pretexts in the last many months. The Israelis have occupied parts of Lebanon, destroyed more than 60 villages, driven the population north of the so-called Yellow Line that they have established. And their main pretext for occupation, destruction. and forced displacement of the population which, by the way, was strongly described and condemned by a report that has just come out from the Office of the High Commissioner on Human Rights in Geneva.\n[truncated]"
+  },
+  "A34": {
+    "text": "Hezbollah supporters, Lebanese troops face off in Beirut\nSkirmishes broke out again between Hezbollah supporters and security forces in Beirut on Friday as the Iran-backed group vowed to keep up pressure on the government over a widening crackdown.\nHundreds of Hezbollah supporters took to the streets for a fourth straight day to protest a government decision to send a case involving the seizure of a shipment of Hezbollah explosives to Lebanon's judiciary.\nThe referral has touched off a showdown between the government and Hezbollah, who accuse the government of bowing to US and Israeli demands to disarm it.\nAFP photographers near the Grand Serail, the seat of government, saw protesters hurl stones and fireworks at security forces, who responded with tear gas.\nThe government condemned attacks on public property, while the army said it had arrested 13 people overnight and reported five soldiers wounded.\n\"We will cut off the hand that reaches out to harm the men of Hezbollah and the resistance,\" senior Hezbollah official Wafiq Safa told supporters Friday at a sit-in near the premier's office.\nSafa, a powerful figure in the Iran-backed movement, vowed to continue the confrontation, stressing \"there is no turning back\".\nCrowds had gathered across Beirut and its southern suburbs -- a Hezbollah stronghold -- while some blocked roads, including a lane of the road leading to the airport.\nBut amid torrential rain and sporadic clashes, the army reopened some of the roads by the evening.\nThe army also announced that its commander had met with Hezbollah MP Hassan Fadlallah and discussed \"the need to preserve the peaceful nature of the protests and to refrain from attacking the security forces\".\nIt said in a statement that the talks \"focused on the army's role in protecting freedom of expression, and maintaining security and civil peace\".\nThat came after Hezbollah had called for fresh demonstrations in front of Lebanon's mosques after Friday prayers against \"the decisions of the authorities, which are run from embassies and target their own people\".\n\"We will not accept\" the government's decision, said protester Nemri Hamid, 55, who had travelled from southern Lebanon for the rally.\n\"We have lost everything and have nothing left to regret. We will stay with the resistance until our final breath,\" she added as pro-Hezbollah chants echoed around her.\nA speech by Hezbollah leader Naim Qassem is expected on Saturday.\n- 'Pride and joy' -\nLong a dominant military and political force in Lebanon, Hezbollah emerged weakened from two successive wars with Israel since 2023, and the Lebanese government has approved a plan to disarm it.\nThe explosives case, which was referred by Lebanon's cabinet on Tuesday, involves a truck loaded with ordnance belonging to Hezbollah that was seized in October while the group was transporting it from eastern Lebanon towards Beirut.\nThe judiciary has charged 13 people in the case, including two men who were arrested on the scene and remain in custody.\nThe authorities are currently interrogating seven Hezbollah detainees in total, including five from a separate case.\nPrime Minister Nawaf Salam in a statement Friday said Hezbollah had the right to \"peacefully demonstrate\" but authorities would not \"tolerate the blocking of roads, damage to public property and government buildings, nor the paralysis\" of people's daily lives.\nBut at a rally in Beirut's southern suburbs, Ruqqaya Khatoun, 34, told AFP: \"We are taking part today to demand the release of the detainees... They should not be imprisoned, they are our pride and joy.\"\nPresident Joseph Aoun meanwhile said in a joint press conference with Belgium's visiting King Philippe that \"Lebanon has chosen the path of the state\".\n\"We are determined to extend the state's authority across its entire territory and to establish the state's monopoly on the use of force,\" he added.\nlar/sno/rh/jfx/giv\nThis one's on us.\nThe story doesn't end here.\n[truncated]"
+  },
+  "A81": {
+    "text": "World\nDeath of 6-year-old boy highlights dangers of mines in southern Lebanon\nDemining work underway but end of clearance not in sight, too difficult to estimate, group says\nSix-year-old Mohammad was playing near his family's bombed-out home in south Lebanon this summer when his older brother picked up a shiny, coloured object.\nIt slipped from the boy's hand and exploded, killing Mohammad and badly wounding his nine-year-old brother Hussein.\nTheir mother, 35-year-old teacher Nada Nehme, had brought her three sons back to their hometown of Habboush soon after a June ceasefire sharply reduced fighting between Israel's military and Lebanese armed group Hezbollah, which had been raging since March.\nBulldozers had cleared the rubble of her home. But no one spotted the unexploded ordnance that later killed her son.\n\"Everyone was missing their land, missing their homes. There was rubble and stones, but the longing was stronger than any thought of the remnants of war,\" Nehme said of her decision to return home — without her husband, who was killed when their home was struck in the latest conflict.\n\"That was wrong,\" she said.\nNehme embraces her son Hussein, who was injured due to unexploded ordnance (UXO) in southern Lebanon, in the kitchen of their home in Mazraat Kfar Jouz. (Emilie Madi/Reuters)\nMohammad's death underscores the danger posed by unexploded ordnance scattered across southern Lebanon after decades of conflict between Israel and Hezbollah, threatening civilians returning home after months of displacement.\nThe latest war erupted in March, killing more than 4,000 people and displacing more than a million, according to Lebanese government figures.\nAcross the south, more than a million square metres of land are newly contaminated with mines, said Sylvain Lefort, Lebanon country director for the Mines Advisory Group (MAG), which has helped authorities clear unexploded ordnance since 2001.\nThat figure excludes areas of southern Lebanon still under Israeli occupation and inaccessible to Lebanese authorities, where contamination levels remain unknown. The total could \"drastically increase\" once a full survey of Lebanese territory is completed, Lefort said.\n- Israel's lethal attacks, mass displacement in south Lebanon amount to war crimes: UN report\n- Families returning to parts of Gaza face danger of unexploded bombs underground\nThe uncertainty makes it difficult to estimate how long Lebanon's clearance effort could take.\n\"I think we've lost track of the end of the clearance process for Lebanon now because of these uncertainties,\" Lefort said.\nMore than 80 per cent of Habboush was contaminated with mines, he said, warning that residents clearing rubble from damaged homes risk spreading hidden explosives even further.\n\"What they don't know, or they do know but choose to ignore, is that this rubble can be contaminated,\" he said.\nNine-year-old Hussein Ibrahim shows some of the scars from his injuries due to unexploded ordnance in southern Lebanon. (Emilie Madi/Reuters)\nA UN investigation this week found that Israel committed war crimes in Lebanon and also said Hezbollah had carried out indiscriminate cluster munition attacks.\nFor many in southern Lebanon, mines have always been a fact of life.\nIn the three years after the 2006 war between Hezbollah and Israel, at least 20 people were killed by unexploded ordnance in southern Lebanon, according to the United Nations.\nSarah Abi Zeid witnessed a family member being wounded by a mine after that conflict. Now, she leads a team of MAG deminers.\n\"We are working on returning normal life to people, to bring back their feeling of safety,\" she said.\nA deminer from Mines Advisory Group (MAG) works in a contaminated area in Habboush, Lebanon, on Nov. 26. (Emilie Madi/Reuters)\nYet normal life remains out of reach in Habboush.\nDemining teams comb the village streets.\n[truncated]"
+  },
+  "A130": {
+    "text": "Protests, clashes in Lebanon as Hezbollah calls 'day of rage'\nDecember 4, 2026\nHezbollah called for sit-ins nationwide in Lebanon on Friday, continuing protests against Lebanese government efforts to crack down on its weapons transfers and trafficking.\nTensions between the western-backed government and the Shiite, Iran-backed Hezbollah political and militant group have intensified in recent months as the government tries to move Hezbollah out of areas bordering Israel and to take steps to disarm the only non-state faction to formally retain its weapons following the 1975-90 civil war.\nThe issue came to a head earlier this week, though, when Lebanon referred 13 people to a criminal court that specializes in charges of undermining state security in connection with a transit of explosives that was seized in October.\nHezbollah calls 'day of rage,' protesters clash with police in Beirut\nSenior Hezbollah official Wafiq Safa told hundreds of protesters waving the group's yellow flags in Beirut that the group had entered a \"new phase of protests\" against the government.\nHe said the government would prove unable to disarm the group and also threatened it with reprisals if it tried to.\n\"We will cut off the hand that reaches out to harm the men of Hezbollah and the resistance,\" Safa said, portraying Hezbollah's armed activities as resistance against Israel's invasion of much of the south in 2024. Israel has said the military incursion was in response to Hezbollah's cross-border attacks on northern Israel.\nSafa criticized Lebanon's Western-backed government, led by Christian President Michael Aoun and Sunni Prime Minister Nawaf Salam, as \"unjust authorities that have criminalized the resistance and criminalized Hezbollah.\"\nProtesters gathered outside mosques across the country. In parts of the southern Dahiyeh suburb, some threw pyrotechnics in the direction of riot police, who responded with tear gas in some cases.\nHezbollah dubbed Friday, the fourth day of the latest series of protests, a \"day of rage\" against the seizure of the explosives and the arrest of its members, which it has characterized as an act of \"high treason.\"\nSecurity forces deployed around Lebanon's seat of government, the Serail, which had already had fireworks launched in its direction earlier in the week.\nLebanese government seeking Hezbollah's disarmament, and not for the first time\nAuthorities seized the explosives on October 5 as they were being smuggled from eastern Lebanon to the Beirut area. On Tuesday, December 1, it announced plans to prosecute 13 Hezbollah members.\nHezbollah's influence over and relations with Lebanon's government took a big hit after Israel's invasion of 2024. The group suffered major losses, not least to its leadership structure, during the Israeli military operations.\nA change of government in Beirut after elections in January 2025 took place to the group's apparent dissatisfaction.\nAnd disarming Hezbollah and removing it from areas bordering Israel became a key feature of the tentative 2025 ceasefire agreement with Israel and international brokers, giving the government renewed impetus to try to blunt the teeth of the influential militant wing of Hezbollah, which is deemed a terrorist organization by the EU and others.\nHezbollah retained its weapons in the aftermath of Lebanon's 1975-1990 civil war. The last time a Western-backed government sought to ban the group's military wing, in May 2008, a brief bout of civil conflict ensued and the move failed.\nSectarian censuses are highly sensitive and not conducted because of the country's recent history of internal conflict, but most estimates concur that Lebanon's Sunni and Shiite Muslim populations are of comparable size and make up somewhere in the region of a third of the total population each."
+  },
+  "A196": {
+    "text": "Lebanese Parliament Speaker Nabih Berri has distanced himself from his ally Hezbollah this week as the government toughened its stance on disarmament, deepening the Iran-backed group's political isolation with U.S.-Saudi encouragement.\nLoading...\nWeakened by war with Israel that devastated south Lebanon's Shi'ite communities, Hezbollah faces deepening isolation as longtime ally Nabih Berri declines to back its cabinet walkout under U.S. and Saudi pressure"
+  }
+}
+=== file articles_1.csv ===
+article_id,source_id,title,published,summary
+A3,al_jazeera,What’s next for Lebanon; could Hezbollah clash with the government?,2026-12-05T10:42:21+00:00,Protests continue to rage as government aims to disarm Iran-backed group - could it lead to a conflict?
+A34,al_monitor,"Hezbollah supporters, Lebanese troops face off in Beirut",2026-12-04T17:30:32+00:00,Skirmishes broke out again between Hezbollah supporters and security forces in Beirut on Friday as the Iran-backed group vowed to keep up pressure on the government over a widening crackdown. Hundreds
+A81,cbc_news,Death of 6-year-old boy highlights dangers of mines in southern Lebanon,2026-12-04T16:05:26+00:00,&lt;img src=&#x27;[link]&#x27; alt=&#x27;A woman holds out a photo of a boy on a phone screen as another young boy sits next to her.&#x27; width=&#x27;620&#x27; height=&#x27;349&#x27; title=&#x27;Nada
+A130,deutsche_welle,"Protests, clashes in Lebanon as Hezbollah calls &#x27;day of rage&#x27;",2026-12-04T17:30:00+00:00,"Iran-backed Hezbollah is upset after explosives were seized and members arrested. Protesters gathered outside mosques across the country, while police and demonstrators clashed in the south of Beirut,"
+A196,haaretz_middle_east,"Lebanon parliament speaker distances himself from Hezbollah amid U.S., Saudi pressure",2026-12-05T02:40:11+00:00,"Weakened by war with Israel that devastated south Lebanon&#x27;s Shi&#x27;ite communities, Hezbollah faces deepening isolation as longtime ally Nabih Berri declines to back its cabinet walkout under U"
+A369,reuters,Anti-government protesters gather across Lebanon in &#x27;day of rage&#x27; called by Hezbollah - Reuters,2026-12-04T18:11:27+00:00,Anti-government protesters gather across Lebanon in &#x27;day of rage&#x27; called by Hezbollah Reuters
+A389,reuters,Top ally distances himself from Lebanon&#x27;s Hezbollah as US and Saudi up pressure - Reuters,2026-12-04T11:52:30+00:00,Top ally distances himself from Lebanon&#x27;s Hezbollah as US and Saudi up pressure Reuters
+
+=== file issue_budget.txt ===
+must_know | Iran blames friendly fire for US F-16 crash
+must_know | Baloch separatists hostage Reko Diq mine Pakistan
+must_know | China satellite weapon test strikes missile in space
+should_know | Russian missile attacks on Ukraine and Kyiv casualties
+should_know | Jensen Huang House testimony on Nvidia and China
+should_know | Iran open to US dialogue as Pakistan offers mediation
+should_know | Gambia presidential election Adama Barrow third term
+should_know | Eisenkot coalition bid in Israel overcomes Bennett obstacle
+should_know | France 2027 budget Lecornu 49.3 adoption with RN support
+should_know | Fed rate hike expected next week
+should_know | Bitcoin slump on AI breakthrough rumours and cryptography concerns
+should_know | Chinese AI firms halt IPO plans after Shanghai party chief downfall
+should_know | MI6 chief warns of AI peril and Russia conflict
+should_know | Canadian pilot leaflet flight over Havana and emergency landing in Florida
+
+=== file recap.txt ===
+Over the past few days, coverage has been dominated by high-stakes geopolitics: the Philippine impeachment trial of Vice President Sara Duterte, Ethiopia's and Israel's leadership maneuvers, Russia's escalating strikes on Ukraine alongside diplomatic spats with the UK and France, and the Iran-US standoff over shipping in the Strait of Hormuz and Saudi-Houthi fighting. A recurring multi-day thread involves AI and tech scrutiny, including congressional questioning of Nvidia's chip-smuggling and security issues, concerns over AI-driven cyber intrusions, and market jitters tied to AI and crypto. Economic and political shifts also feature prominently, from India's sharp rate hike and Spain's swing to the right to Canada's retreat from its 2030 climate target.
+=== file recent_digest_headlines.txt ===
+2026-12-04 | should_know: Wall Street set to open lower as report of OpenAI revenue shortfall adds to AI doubts
+2026-12-04 | should_know: Venezuela's Edmundo González returns from exile to crowds chanting 'elections now'
+2026-12-04 | should_know: US general says Gaza peacekeeping force of up to 500 will deploy to Rafah within 60 days
+2026-12-04 | must_know: Russia summons UK and French envoys over 'fake' Burnham-Macron call; Kremlin says it does not doubt it is real
+2026-12-04 | should_know: Philippine VP Sara Duterte takes the stand at her Senate impeachment trial, denies hidden wealth
+2026-12-04 | must_know: Papua riots kill at least 62 as police send 1,900 reinforcements to Indonesian region
+2026-12-04 | must_know: Nvidia's Huang tells Senate he believes chips were smuggled to China, as both parties rebuke him over affair with alleged spy
+2026-12-04 | should_know: Kim returns to North Korea saying China visit moved ties to a "new stage"
+2026-12-04 | should_know: India's central bank raises rates by half a point to 6%, its biggest hike in four years
+2026-12-04 | should_know: Hezbollah backers clash with Lebanese army after government sends explosives case to court
+2026-12-04 | must_know: Five staff die in fire at Russia's Sarov nuclear weapons research centre
+2026-12-04 | should_know: Ethiopian lawmakers approve making PM Abiy an executive president, set to take office in April
+2026-12-04 | should_know: Eisenkot faces Sunday deadline for Israeli government, with ultra-Orthodox deal possibly decisive
+2026-12-04 | should_know: Carney says Canada will miss 2030 emissions target as House passes fast-track projects bill
+2026-12-04 | should_know: Attacks on Gulf shipping shift to Oman's Musandam coast, as IMO count passes 150 incidents
+2026-12-03 | should_know: US leaves IMF and World Bank chiefs off guest list for G20 summit in South Florida
+2026-12-03 | should_know: UN says strongest El Niño on record will last into 2027 as November tops 2C of warming
+2026-12-03 | should_know: Trump clears Syria to receive US military aid, a further step toward normal ties
+2026-12-03 | should_know: Shrapnel from intercepted Houthi missile hits Riyadh office tower, injuring four
+2026-12-03 | must_know: Russian strike on Kyiv mall kills four a day after attacks hit opera house and German embassy
+2026-12-03 | should_know: Nvidia's Huang faces public hearing after top lawyer's testimony differed from his, lawmakers say
+2026-12-03 | should_know: Norway's Labour Party denies Nobel Peace Prize chair a new term days before ceremony
+2026-12-03 | should_know: More than 200 feared dead as Senegal migrant boat runs aground off Mauritania
+2026-12-03 | should_know: Journalist Maria Ressa questioned by victims' lawyers and defense at Duterte's ICC trial
+2026-12-03 | must_know: Iran hosts regional ECO summit to try to ease US naval blockade, as Tehran says it is worse than war
+2026-12-03 | must_know: India's parliament passes bills to expand Lok Sabha by 50% and redraw electoral maps
+2026-12-03 | should_know: Eight tech giants urge rapid move to post-quantum encryption after NSA warning on AI discoveries
+2026-12-03 | should_know: EU bans AI 'nudifier' apps and asks Apple, Google and Meta how they will stop them
+2026-12-03 | should_know: Denmark to sign declaration with France on nuclear deterrence cooperation
+2026-12-03 | should_know: Brazil's economy shrinks 0.4% in third quarter, its first contraction in five years
+2026-12-03 | must_know: All six Bennett lawmakers defect to Eisenkot after he rejects Arab-backed minority government
+2026-12-02 | should_know: Xi says he reached 'important' agreements with Kim as North Korea pledges China ties are its top task
+2026-12-02 | must_know: Warren Buffett dies at 96; his fortune goes to four family foundations by 2034
+2026-12-02 | should_know: UK watchdog says OpenAI models beat its hardest cyber test on every attempt
+2026-12-02 | should_know: UAE quits US-backed Quad on Sudan, citing split over ceasefire and civilian rule
+2026-12-02 | must_know: Trump says he no longer seeks Iran deal as Guards report five tankers hit mines in one day
+2026-12-02 | should_know: Trump says Turkey agreed to drop Russian S-400 missiles so it can buy F-35 jets
+2026-12-02 | must_know: Russia says it downed over 850 Ukrainian drones as both sides escalate after deadly Kyiv strike
+2026-12-02 | should_know: Rubio faces NATO allies in Brussels amid frustration over US handling of Ukraine war
+2026-12-02 | should_know: Republicans say Nvidia's Huang showed 'wilful blindness' after 12-hour closed-door interview
+2026-12-02 | should_know: Pentagon draft Arctic strategy would press Canada, UK and other allies to spend more
+2026-12-02 | should_know: Pentagon confirms China tested a space-based weapon, days before Trump–Xi meeting
+2026-12-02 | should_know: Israel demolishes six settler outposts a day after arson attacks on West Bank churches
+2026-12-02 | should_know: Eisenkot clinches coalition deals that could oust Netanyahu within days
+2026-12-02 | should_know: EU AI Act now requires watermarks on AI-generated content
+2026-12-02 | should_know: Carney confirms AI-enabled hack of Canadian government data; 125,000 export-control files reportedly stolen
+2026-12-01 | should_know: UN report finds Israel committed war crimes in Lebanon, may have committed crimes against humanity
+2026-12-01 | should_know: Sánchez quits as Socialist Party leader a day after election defeat
+2026-12-01 | should_know: Russia proposes local ceasefire from Dec. 5 to repair Zaporizhzhia plant power line
+2026-12-01 | must_know: Paris appeals court upholds Sarkozy's five-year sentence in Libya case but does not jail him
+2026-12-01 | should_know: Nvidia's Huang testifies to Congress today on China spy claims, under oath, and returns Dec. 3
+2026-12-01 | should_know: Macron tells Trump not to interfere in French election, in which Le Pen leads
+2026-12-01 | should_know: Kyiv closes bridges as Russia launches drones and missiles at the capital
+2026-12-01 | must_know: Kim Jong Un arrives in Beijing by armoured train for first state visit to China
+2026-12-01 | should_know: Israel unity talks collapse as Netanyahu calls rally; parliament starts repeal of his judicial law
+2026-12-01 | should_know: Houthi missiles kill 60 Yemeni troops inside Saudi Arabia, military sources say
+2026-12-01 | should_know: Eurozone inflation cools faster than expected as oil falls, but is forecast to rebound
+2026-12-01 | should_know: EU backs Netherlands against US chip bill, warns of a response if ASML is hit
+2026-12-01 | must_know: Canada warns of AI-enabled cyberattack on government networks, may take websites offline
+2026-12-01 | must_know: Anthropic says unreleased AI model found theoretical flaw in post-quantum encryption, but no practical threat
+2026-12-01 | should_know: Anthropic delays next model's training six weeks, citing safety and security
+2026-11-30 | must_know: Three more tankers hit mines in Hormuz as Iran says two-day reopening offer still stands
+2026-11-30 | should_know: Taiwan's opposition KMT weighs its setbacks as 2028 bid clouded after local elections
+2026-11-30 | should_know: Swiss voters narrowly back looser arms export rules and curbs on noisy fireworks
+2026-11-30 | must_know: Spain's Sánchez concedes as conservatives and far-right Vox win majority, with coalition talks next
+2026-11-30 | should_know: Russia says it hit Philip Morris factory in Kharkiv; Kremlin blames Europe for stalled peace
+2026-11-30 | should_know: Paris appeals court rules Monday on Sarkozy's Libyan funding conviction, with prison possible
+2026-11-30 | should_know: OPEC+ leaves 2027 quotas open after Iraq contests capacity review, with next decision due June
+2026-11-30 | should_know: Nvidia's Huang faces Congress from Dec. 1 over China chip-diversion fears
+2026-11-30 | should_know: Kim Jong Un to make first state visit to China at Xi's invitation
+2026-11-30 | should_know: Israel to seek death penalty for Palestinian in first case under amended law
+2026-11-30 | must_know: Israel approves pilot deployment of Gaza stabilization force, limited to disarming Hamas
+2026-11-30 | should_know: ICC states meet in The Hague to seek ways to delay US sanctions due April 7
+2026-11-30 | must_know: Houthis say they hit Saudi gas sites and Jeddah port as Pakistan sends first troops
+2026-11-30 | should_know: Estonia closes all border crossings with Russia for at least six months
+2026-11-30 | should_know: Duterte pleads not guilty as ICC trial opens over Philippine drug war killings
+2026-11-30 | should_know: BYD in exclusive talks to buy Ineos's Hambach plant in France, its first European plant purchase
+2026-11-29 | should_know: Zelenskyy rejects US-mediated deal, offers to freeze fighting on current front line
+2026-11-29 | should_know: UK pensions department confirms cyberattack, with most online services down but payments unaffected
+2026-11-29 | must_know: Taiwan's KMT holds Taipei but loses Taichung as DPP gains; Beijing renews 'reunification' call
+2026-11-29 | should_know: Swiss vote on easing arms export rules in test of neutrality
+2026-11-29 | must_know: Spain votes in snap election as polls point to conservative win and a role for far-right Vox
+2026-11-29 | should_know: Russia says it downed 1,246 Ukrainian drones overnight, near a war record, as Ukraine reports at least 10 dead
+2026-11-29 | must_know: Pakistan sends troops to Saudi Arabia as Houthis threaten Red Sea ports and Saudi jets hit Yemen
+2026-11-29 | should_know: OpenAI counter-sues Apple, alleging theft of trade secrets through a former employee
+2026-11-29 | should_know: Netanyahu offers Eisenkot first turn as PM in rotation; the two rivals meet
+2026-11-29 | should_know: Iran used Starlink in attacks on US forces, Washington Post reports; Musk reportedly furious
+2026-11-29 | should_know: Google halts work on Belgian AI data centre after Wallonia cites 'illegal construction'
+2026-11-29 | should_know: Eight countries urge Palestinian Authority to hold elections by March 2027, not September
+2026-11-29 | should_know: Duterte's ICC trial opens Monday on crimes against humanity over Philippine drug war
+2026-11-29 | should_know: Albania protest against PM Rama turns violent in Tirana, with a police officer set on fire
+2026-11-28 | should_know: Uganda to pull troops from Lubero in eastern Congo after army chief's threat sparks row
+2026-11-28 | must_know: US forces repelled six drones at UK's RAF Lakenheath on Nov. 13, FT reports; Iran suspected
+2026-11-28 | must_know: US aircraft disable Palau-flagged ship leaving Iran, as Tehran vows to break blockade
+2026-11-28 | should_know: S&P cuts France's credit outlook to negative, warning of possible downgrade
+2026-11-28 | should_know: Russian flotilla bound for Libya turns back after warship sunk, sources say; Zelenskiy says Benghazi strike was not coordinated with allies
+2026-11-28 | should_know: OPEC+ set to hold Q1 2027 output targets as capacity review stalls
+2026-11-28 | should_know: Le Pen keeps backing Bardella as his lawyer's defence over antisemitic messages falters
+2026-11-28 | should_know: Kenyan cult leader Paul Mackenzie convicted of manslaughter over 123 followers' deaths
+2026-11-28 | should_know: Israeli strike kills two Doctors Without Borders staff outside Gaza clinic; army says they were Hamas
+2026-11-28 | should_know: Hackers breach US Air Force's Cloud One platform; Pentagon says systems are secure
+2026-11-28 | should_know: France falls into technical recession after revisions to quarterly data
+2026-11-28 | should_know: Eisenkot accuses Likud of stalling coalition talks as Dec. 6 deadline nears
+2026-11-28 | should_know: EU defence chief warns proposed budget cuts could sink joint defence and space projects
+2026-11-28 | should_know: Canada's Supreme Court largely upholds Quebec ban on religious symbols for public servants
+2026-11-28 | must_know: Blast at stored mining explosives kills at least 7 students beside school in Afghanistan's Kunar
+
+=== file selected.json ===
+{
+  "must_know": [],
+  "should_know": [
+    {
+      "article_ids": [
+        "A3",
+        "A34",
+        "A81",
+        "A130",
+        "A196",
+        "A369",
+        "A389"
+      ],
+      "cluster_index": 2
+    }
+  ],
+  "not_covered_blurb": "We left out follow-ups to yesterday's lead stories (the Sarov blast, Papua riots, the Russia-UK-France call row), plus Spain's post-election fallout, Saudi-Houthi exchanges, Ethiopia's constitutional change and smaller regional items."
+}
+=== file weekly_recap.txt ===
+## Week of 2026-10-28
+The week was dominated by the Middle East and Iran tensions, with Israel's pivotal election, renewed Houthi attacks on Saudi Arabia, and fears of a resumed US strike on Iran driving oil prices to multi-month highs, alongside a deadly Jordanian church attack and Israeli West Bank crackdown. Other major stories included Brazil's knife-edge presidential runoff won by Lula, Serbia's opposition victory over Vučić, Venezuela's opposition leader María Corina Machado returning home, nationwide protests and curfews in France, and a widening Ebola outbreak spreading to Nigeria and Kenya. Several themes developed over multiple days: the Iran and Gulf escalation grew steadily from the week's start, the French unrest intensified through the weekend with curfews and protest bans, and AI-industry news such as the Anthropic IPO filing, OpenAI's security disclosures, and Microsoft's workforce buyouts gained momentum across the period.
+
+## Week of 2026-11-04
+The week's headlines were dominated by geopolitics and conflict, with the US-Iran war and its diplomacy (including renewed strike threats, Hormuz tanker attacks, and Qatari-mediated talks) appearing across many stories alongside escalating Russia-Ukraine fighting, Black Sea incidents, and Yemen clashes. Political turmoil was also prominent: Poland's constitutional court standoff escalated into a police deployment, Israel's deadlocked election and Spain's deadly train collision drew heavy coverage, and the US midterms and Bulgarian presidential runoff added to a busy electoral picture. Economic and tech stories centred on a sharp AI-spending sell-off, the $6.3bn Binance hack attributed to North Korea, and rising energy and fuel prices. Several multi-day threads stood out: the Iran war and Hormuz disruption ran through the entire week, the Polish court crisis and the Binance fallout developed day by day, and the China party purges and the Black Sea escalation continued to build.
+
+## Week of 2026-11-11
+The past week's headlines were dominated by the fallout from the US midterms, which handed Democrats control of Congress and prompted sharp market reactions, including an AI-driven tech sell-off, a Trump cabinet reshuffle with Stephen Miller named chief of staff, and renewed debate over Trump's foreign policy. The Iran conflict was a persistent multi-day thread, featuring on-off US strikes, a naval blockade, Qatari-mediated nuclear proposals, and Houthi attacks on Saudi targets including Riyadh, while Russia-Ukraine talks in Abu Dhabi unfolded alongside heavy Russian strikes on Kyiv and the power grid. Several stories also built across the week, including Israel's post-election scramble to form a government, the Nvidia espionage scandal involving CEO Jensen Huang, a wave of European bomb threats and suspected Iranian and Russian-linked hybrid operations, France's protest movement against Macron's policies, and ongoing political upheaval in Paraguay.
+
+## Week of 2026-11-18
+Over the past week, headlines were dominated by geopolitics and US-China tech tensions. The Nvidia leadership crisis and related chip-export fallout, including the Jensen Huang resignation and congressional scrutiny, unfolded alongside expanded US curbs on Chinese remote access to AI chips, and a planned Xi-Trump-Putin summit drew heavy coverage. Conflict coverage was prominent too, spanning the Iran standoff with strikes on Gulf bases and Hormuz shipping, Houthi advances in Yemen, Ukraine-Russia strikes and US-brokered peace talks, and Russian aircraft incursions in the Asia-Pacific. Multi-day threads included the Ebola outbreak in Congo surpassing 11,000 cases, COP31 climate negotiations deadlocked over fossil fuels, and the Anthropic IPO drawing intense market attention.
+
+## Week of 2026-11-25
+The week's coverage centred on escalating conflict: the US-Iran war, including Gulf strikes, tanker attacks in the Strait of Hormuz, and a US naval blockade; Russian airspace violations and drone incidents affecting Poland, Finland, and Denmark; and Ukraine's strikes on the Crimean bridge and Russian shipping. Several storylines built across multiple days, most notably the Iran confrontation, the Nvidia leadership and export-control scandal, a sharp AI-driven stock sell-off that followed Anthropic's record IPO, and the COP31 climate talks, which ran into overtime and collapsed. Other threads included a withdrawal of states from the ICC under US pressure, Israeli political infighting over Iran policy and coalition talks, the ICJ genocide ruling on Myanmar, a US-China-Russia summit in Shenzhen, and renewed UK-EU reset negotiations.
+
+## Week of 2026-12-02
+Over the past week, the dominant themes were geopolitical and security-focused: the Saudi-led coalition's escalating war with Houthi forces in Yemen, with Pakistan dispatching troops to Saudi Arabia, alongside intensifying Russian and Ukrainian strikes, Iranian attacks and a US blockade near Iran, and ongoing Israeli-Gaza and Lebanon developments. Multi-day storylines included Spain's snap election, which handed the conservatives and their far-right partners a path to power and led to Pedro Sánchez resigning as Socialist leader; Israel's coalition talks, which moved from deadlock toward a possible Eisenkot-led government threatening Netanyahu's position; and the Nvidia and Jensen Huang congressional scandal, which spread into chip export controls and Asian markets. Tech and AI security concerns also surfaced repeatedly, including an AI-enabled cyberattack on Canada, a US Air Force cloud breach, and Anthropic's post-quantum encryption findings and IPO share slump.
+
+

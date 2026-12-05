@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "index": 8,
+    "tier": "should_know",
+    "storyIds": [
+      "A91",
+      "A268",
+      "A541",
+      "A597",
+      "A610"
+    ],
+    "contextIds": [
+      "A91",
+      "A268",
+      "A541",
+      "A597",
+      "A610"
+    ],
+    "clusterIndex": 58
+  },
+  "story": {
+    "headline": "Eisenkot rebuffs Netanyahu's unity push and nears ultra-Orthodox deal ahead of Sunday deadline",
+    "summary": "Gadi Eisenkot, tasked by President Isaac Herzog with forming a government, is still in talks with the ultra-Orthodox United Torah Judaism party and has rejected a last-minute unity offer from Netanyahu. Israeli media report a deal under which Eisenkot would back a draft exemption for Torah scholars and UTJ would chair the Knesset finance committee, which would reverse his campaign pledge. He has vowed not to seek the two-week extension available to him, and said he hopes to have a government in place within a week.",
+    "sources": [
+      {
+        "article_id": "A541"
+      },
+      {
+        "article_id": "A597"
+      },
+      {
+        "article_id": "A268"
+      },
+      {
+        "article_id": "A610"
+      },
+      {
+        "article_id": "A91"
+      }
+    ]
+  }
+}

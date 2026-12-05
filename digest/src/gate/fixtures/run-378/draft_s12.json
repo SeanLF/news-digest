@@ -1,0 +1,22 @@
+{
+  "plan": {
+    "index": 12,
+    "tier": "should_know",
+    "storyIds": [
+      "A349"
+    ],
+    "contextIds": [
+      "A349"
+    ],
+    "clusterIndex": 186
+  },
+  "story": {
+    "headline": "Chinese AI firms halt IPO plans after Shanghai party chief's downfall, sources say",
+    "summary": "Chinese AI firms have halted their IPO plans following the downfall of Shanghai's party chief, Reuters reports, citing sources.",
+    "sources": [
+      {
+        "article_id": "A349"
+      }
+    ]
+  }
+}

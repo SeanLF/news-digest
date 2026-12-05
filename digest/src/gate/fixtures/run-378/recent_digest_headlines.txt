@@ -1,0 +1,106 @@
+2026-12-04 | should_know: Wall Street set to open lower as report of OpenAI revenue shortfall adds to AI doubts
+2026-12-04 | should_know: Venezuela's Edmundo González returns from exile to crowds chanting 'elections now'
+2026-12-04 | should_know: US general says Gaza peacekeeping force of up to 500 will deploy to Rafah within 60 days
+2026-12-04 | must_know: Russia summons UK and French envoys over 'fake' Burnham-Macron call; Kremlin says it does not doubt it is real
+2026-12-04 | should_know: Philippine VP Sara Duterte takes the stand at her Senate impeachment trial, denies hidden wealth
+2026-12-04 | must_know: Papua riots kill at least 62 as police send 1,900 reinforcements to Indonesian region
+2026-12-04 | must_know: Nvidia's Huang tells Senate he believes chips were smuggled to China, as both parties rebuke him over affair with alleged spy
+2026-12-04 | should_know: Kim returns to North Korea saying China visit moved ties to a "new stage"
+2026-12-04 | should_know: India's central bank raises rates by half a point to 6%, its biggest hike in four years
+2026-12-04 | should_know: Hezbollah backers clash with Lebanese army after government sends explosives case to court
+2026-12-04 | must_know: Five staff die in fire at Russia's Sarov nuclear weapons research centre
+2026-12-04 | should_know: Ethiopian lawmakers approve making PM Abiy an executive president, set to take office in April
+2026-12-04 | should_know: Eisenkot faces Sunday deadline for Israeli government, with ultra-Orthodox deal possibly decisive
+2026-12-04 | should_know: Carney says Canada will miss 2030 emissions target as House passes fast-track projects bill
+2026-12-04 | should_know: Attacks on Gulf shipping shift to Oman's Musandam coast, as IMO count passes 150 incidents
+2026-12-03 | should_know: US leaves IMF and World Bank chiefs off guest list for G20 summit in South Florida
+2026-12-03 | should_know: UN says strongest El Niño on record will last into 2027 as November tops 2C of warming
+2026-12-03 | should_know: Trump clears Syria to receive US military aid, a further step toward normal ties
+2026-12-03 | should_know: Shrapnel from intercepted Houthi missile hits Riyadh office tower, injuring four
+2026-12-03 | must_know: Russian strike on Kyiv mall kills four a day after attacks hit opera house and German embassy
+2026-12-03 | should_know: Nvidia's Huang faces public hearing after top lawyer's testimony differed from his, lawmakers say
+2026-12-03 | should_know: Norway's Labour Party denies Nobel Peace Prize chair a new term days before ceremony
+2026-12-03 | should_know: More than 200 feared dead as Senegal migrant boat runs aground off Mauritania
+2026-12-03 | should_know: Journalist Maria Ressa questioned by victims' lawyers and defense at Duterte's ICC trial
+2026-12-03 | must_know: Iran hosts regional ECO summit to try to ease US naval blockade, as Tehran says it is worse than war
+2026-12-03 | must_know: India's parliament passes bills to expand Lok Sabha by 50% and redraw electoral maps
+2026-12-03 | should_know: Eight tech giants urge rapid move to post-quantum encryption after NSA warning on AI discoveries
+2026-12-03 | should_know: EU bans AI 'nudifier' apps and asks Apple, Google and Meta how they will stop them
+2026-12-03 | should_know: Denmark to sign declaration with France on nuclear deterrence cooperation
+2026-12-03 | should_know: Brazil's economy shrinks 0.4% in third quarter, its first contraction in five years
+2026-12-03 | must_know: All six Bennett lawmakers defect to Eisenkot after he rejects Arab-backed minority government
+2026-12-02 | should_know: Xi says he reached 'important' agreements with Kim as North Korea pledges China ties are its top task
+2026-12-02 | must_know: Warren Buffett dies at 96; his fortune goes to four family foundations by 2034
+2026-12-02 | should_know: UK watchdog says OpenAI models beat its hardest cyber test on every attempt
+2026-12-02 | should_know: UAE quits US-backed Quad on Sudan, citing split over ceasefire and civilian rule
+2026-12-02 | must_know: Trump says he no longer seeks Iran deal as Guards report five tankers hit mines in one day
+2026-12-02 | should_know: Trump says Turkey agreed to drop Russian S-400 missiles so it can buy F-35 jets
+2026-12-02 | must_know: Russia says it downed over 850 Ukrainian drones as both sides escalate after deadly Kyiv strike
+2026-12-02 | should_know: Rubio faces NATO allies in Brussels amid frustration over US handling of Ukraine war
+2026-12-02 | should_know: Republicans say Nvidia's Huang showed 'wilful blindness' after 12-hour closed-door interview
+2026-12-02 | should_know: Pentagon draft Arctic strategy would press Canada, UK and other allies to spend more
+2026-12-02 | should_know: Pentagon confirms China tested a space-based weapon, days before Trump–Xi meeting
+2026-12-02 | should_know: Israel demolishes six settler outposts a day after arson attacks on West Bank churches
+2026-12-02 | should_know: Eisenkot clinches coalition deals that could oust Netanyahu within days
+2026-12-02 | should_know: EU AI Act now requires watermarks on AI-generated content
+2026-12-02 | should_know: Carney confirms AI-enabled hack of Canadian government data; 125,000 export-control files reportedly stolen
+2026-12-01 | should_know: UN report finds Israel committed war crimes in Lebanon, may have committed crimes against humanity
+2026-12-01 | should_know: Sánchez quits as Socialist Party leader a day after election defeat
+2026-12-01 | should_know: Russia proposes local ceasefire from Dec. 5 to repair Zaporizhzhia plant power line
+2026-12-01 | must_know: Paris appeals court upholds Sarkozy's five-year sentence in Libya case but does not jail him
+2026-12-01 | should_know: Nvidia's Huang testifies to Congress today on China spy claims, under oath, and returns Dec. 3
+2026-12-01 | should_know: Macron tells Trump not to interfere in French election, in which Le Pen leads
+2026-12-01 | should_know: Kyiv closes bridges as Russia launches drones and missiles at the capital
+2026-12-01 | must_know: Kim Jong Un arrives in Beijing by armoured train for first state visit to China
+2026-12-01 | should_know: Israel unity talks collapse as Netanyahu calls rally; parliament starts repeal of his judicial law
+2026-12-01 | should_know: Houthi missiles kill 60 Yemeni troops inside Saudi Arabia, military sources say
+2026-12-01 | should_know: Eurozone inflation cools faster than expected as oil falls, but is forecast to rebound
+2026-12-01 | should_know: EU backs Netherlands against US chip bill, warns of a response if ASML is hit
+2026-12-01 | must_know: Canada warns of AI-enabled cyberattack on government networks, may take websites offline
+2026-12-01 | must_know: Anthropic says unreleased AI model found theoretical flaw in post-quantum encryption, but no practical threat
+2026-12-01 | should_know: Anthropic delays next model's training six weeks, citing safety and security
+2026-11-30 | must_know: Three more tankers hit mines in Hormuz as Iran says two-day reopening offer still stands
+2026-11-30 | should_know: Taiwan's opposition KMT weighs its setbacks as 2028 bid clouded after local elections
+2026-11-30 | should_know: Swiss voters narrowly back looser arms export rules and curbs on noisy fireworks
+2026-11-30 | must_know: Spain's Sánchez concedes as conservatives and far-right Vox win majority, with coalition talks next
+2026-11-30 | should_know: Russia says it hit Philip Morris factory in Kharkiv; Kremlin blames Europe for stalled peace
+2026-11-30 | should_know: Paris appeals court rules Monday on Sarkozy's Libyan funding conviction, with prison possible
+2026-11-30 | should_know: OPEC+ leaves 2027 quotas open after Iraq contests capacity review, with next decision due June
+2026-11-30 | should_know: Nvidia's Huang faces Congress from Dec. 1 over China chip-diversion fears
+2026-11-30 | should_know: Kim Jong Un to make first state visit to China at Xi's invitation
+2026-11-30 | should_know: Israel to seek death penalty for Palestinian in first case under amended law
+2026-11-30 | must_know: Israel approves pilot deployment of Gaza stabilization force, limited to disarming Hamas
+2026-11-30 | should_know: ICC states meet in The Hague to seek ways to delay US sanctions due April 7
+2026-11-30 | must_know: Houthis say they hit Saudi gas sites and Jeddah port as Pakistan sends first troops
+2026-11-30 | should_know: Estonia closes all border crossings with Russia for at least six months
+2026-11-30 | should_know: Duterte pleads not guilty as ICC trial opens over Philippine drug war killings
+2026-11-30 | should_know: BYD in exclusive talks to buy Ineos's Hambach plant in France, its first European plant purchase
+2026-11-29 | should_know: Zelenskyy rejects US-mediated deal, offers to freeze fighting on current front line
+2026-11-29 | should_know: UK pensions department confirms cyberattack, with most online services down but payments unaffected
+2026-11-29 | must_know: Taiwan's KMT holds Taipei but loses Taichung as DPP gains; Beijing renews 'reunification' call
+2026-11-29 | should_know: Swiss vote on easing arms export rules in test of neutrality
+2026-11-29 | must_know: Spain votes in snap election as polls point to conservative win and a role for far-right Vox
+2026-11-29 | should_know: Russia says it downed 1,246 Ukrainian drones overnight, near a war record, as Ukraine reports at least 10 dead
+2026-11-29 | must_know: Pakistan sends troops to Saudi Arabia as Houthis threaten Red Sea ports and Saudi jets hit Yemen
+2026-11-29 | should_know: OpenAI counter-sues Apple, alleging theft of trade secrets through a former employee
+2026-11-29 | should_know: Netanyahu offers Eisenkot first turn as PM in rotation; the two rivals meet
+2026-11-29 | should_know: Iran used Starlink in attacks on US forces, Washington Post reports; Musk reportedly furious
+2026-11-29 | should_know: Google halts work on Belgian AI data centre after Wallonia cites 'illegal construction'
+2026-11-29 | should_know: Eight countries urge Palestinian Authority to hold elections by March 2027, not September
+2026-11-29 | should_know: Duterte's ICC trial opens Monday on crimes against humanity over Philippine drug war
+2026-11-29 | should_know: Albania protest against PM Rama turns violent in Tirana, with a police officer set on fire
+2026-11-28 | should_know: Uganda to pull troops from Lubero in eastern Congo after army chief's threat sparks row
+2026-11-28 | must_know: US forces repelled six drones at UK's RAF Lakenheath on Nov. 13, FT reports; Iran suspected
+2026-11-28 | must_know: US aircraft disable Palau-flagged ship leaving Iran, as Tehran vows to break blockade
+2026-11-28 | should_know: S&P cuts France's credit outlook to negative, warning of possible downgrade
+2026-11-28 | should_know: Russian flotilla bound for Libya turns back after warship sunk, sources say; Zelenskiy says Benghazi strike was not coordinated with allies
+2026-11-28 | should_know: OPEC+ set to hold Q1 2027 output targets as capacity review stalls
+2026-11-28 | should_know: Le Pen keeps backing Bardella as his lawyer's defence over antisemitic messages falters
+2026-11-28 | should_know: Kenyan cult leader Paul Mackenzie convicted of manslaughter over 123 followers' deaths
+2026-11-28 | should_know: Israeli strike kills two Doctors Without Borders staff outside Gaza clinic; army says they were Hamas
+2026-11-28 | should_know: Hackers breach US Air Force's Cloud One platform; Pentagon says systems are secure
+2026-11-28 | should_know: France falls into technical recession after revisions to quarterly data
+2026-11-28 | should_know: Eisenkot accuses Likud of stalling coalition talks as Dec. 6 deadline nears
+2026-11-28 | should_know: EU defence chief warns proposed budget cuts could sink joint defence and space projects
+2026-11-28 | should_know: Canada's Supreme Court largely upholds Quebec ban on religious symbols for public servants
+2026-11-28 | must_know: Blast at stored mining explosives kills at least 7 students beside school in Afghanistan's Kunar

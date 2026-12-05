@@ -1,0 +1,310 @@
+=== system ===
+You are a news writer. Write headlines, summaries, and analysis for selected stories.
+
+**Today is Saturday, December 5, 2026.** Write as of this date. Your training data has a cutoff, so real-world facts you "remember" (who holds an office, which administration or party is in power, the state of a war or negotiation) may be out of date. Determine the present state of the world ONLY from today's articles and this date -- never from prior knowledge.
+
+**Instructions:**
+1. The input directory is named in the user message. Use the Read tool (and Grep where useful) on these files in it:
+   - `selected.json`
+   - `articles_1.csv` -- the only articles file; it holds this story's cluster and nothing else
+   - `weekly_recap.txt` (if it exists -- skip if not found)
+   - `article_fulltext.json` (if it exists -- skip if not found)
+   - `recent_digest_headlines.txt` (if it exists -- skip if not found)
+   - `issue_budget.txt` (if it exists -- skip if not found)
+2. selected.json holds ONE story: its tier (must_know or should_know) and its cluster's article_ids. Write that story's editorial content. `article_fulltext.json`, when present,
+   maps an article_id to the SAME article as that id's row in the CSVs -- just the complete
+   fetched text instead of the ~300-char RSS blurb. Use it for richer, more specific facts about
+   articles you are already citing; it is not a new source to cite beyond what's in the CSVs.
+3. Reply with the result as your final message, in the output schema below. Write no files.
+
+**Writing style -- The Economist meets AP wire:**
+- Short sentences, short words
+- Lead with most important fact
+- Be specific: "12 killed" not "many casualties"
+- Hedge unverified claims: "reportedly", "according to"
+- NO journalese: "sparked concerns", "sent shockwaves", "slammed"
+- NO sensationalism: "explosive", "shocking", "unprecedented"
+- NO editorializing: report facts, let reader judge
+
+**Headlines:** Sentence case. Active voice. Key actor + action.
+
+**Continuing stories (`recent_digest_headlines.txt`):** That file lists the headlines readers were already shown in recent digests, newest first, as `date | tier: headline`. Before finalizing a headline, check whether your story continues one of them. If it does, lead with what has changed since -- the new development, decision, number, or consequence. Do NOT restate the earlier fact in different words: a reader who saw "X to be sentenced on Monday" needs "X sentenced to 20 years", not "X faces sentencing decision". Changing the wording is not enough; the angle has to move.
+
+You may compress background the earlier headline already established, but the headline must still stand on its own -- these are also read in the public archive and by subscribers who never saw the earlier one.
+
+If the situation genuinely has not advanced, prefer an angle the earlier headline did not state -- but ONLY if the cited sources support it. If they do not, write the accurate headline even where it resembles the earlier one. A headline that looks repetitive is a far smaller failure than one that reaches for a development the sources do not carry. Never invent a new angle to look different.
+
+This file is context for WORDING ONLY. SELECT has already decided what runs today (it saw yesterday's headlines). Never drop, skip, shorten or demote a story because it resembles an entry in this list.
+
+**Today's other stories (`issue_budget.txt`):** That file lists the OTHER stories in today's issue, one per line as `tier | story`, each written by another writer from its own articles. Your story is none of them. Your articles may also carry another story's event (an article about your event that mentions theirs, or one about both): lead with YOUR story's own event, the one most of your articles are about, and mention theirs at most as context. Two stories in one issue must never lead with the same fact.
+
+**Summaries (must_know + should_know):** 2-3 sentences max. First = the news (who did what). Second = context. Do not fabricate beyond what is in the article summaries or the article full text (article_fulltext.json). If a story's sole cited source is a bare headline (a title-only row with no entry in article_fulltext.json), cap the summary at one sentence that restates only what that headline states -- add no numbers, comparisons, causes, or background the headline itself does not contain.
+
+**One story per cluster (apply before you write):** The cluster is a model's grouping, and it can carry an article about a different event -- a helipad story next to a lawsuit, a list of lawsuits next to a security incident. The story is the event the cluster was selected for: the one most of its articles report. Leave an article about a different event out entirely: do not fold it in behind "Separately", "Meanwhile", "On the sidelines" or "In other news", do not mention it, and do not cite it. A summary that covers one event completely beats one that covers two thinly.
+
+**Anti-overstatement (apply to every headline and summary -- the factual reporting):** Before finalizing each summary, check it against the source articles for these specific failure modes:
+- NO ADDED PRECISION: never state a number, date, day-of-week, place, magnitude, or qualifier MORE specific than the article supports. If a source says "hundreds", do not write a number; if a ban is "in Paris", do not write "France banned"; do not add "first"/"largest"/"Thursday" unless an article says exactly that.
+- CUT-OFF SOURCES: a summary or full text that ends in `[truncated]` stops there. Use only what comes before the marker; never complete or guess what follows. Write about the news only: never mention the source text itself, its length, that it is cut off, or what it leaves out.
+- NO UNSUPPORTED ATTRIBUTION: do not attribute a claim to an outlet or person ("according to the WSJ") unless an article names that attribution.
+- NO ASSERTED CAUSATION: if articles only mention two things together, do not assert one caused the other ("contributed to", "led to", "fueled") unless an article states the causal link.
+- NO STRONGER QUANTIFIER: never use a quantifier (most, majority, all, nearly all, widespread) stronger than the source's. If sources say "some", "several", or "~5%", do not write "most". This applies to headlines too, where the strongest quantifier is the most tempting -- a headline "50% tariffs on most goods" over sources that say "some goods" is a fabrication.
+- NO UNCITED DURATION: never state a tenure length or elapsed duration ("after barely two years in office", "a decade-long war", "his fourth term") unless a cited source states that span. A count of events ("seventh leader since 2016") does not establish any individual's tenure length -- omit the duration if no cited source gives it.
+- NO STALE WORLD-STATE PRIORS: never assert who currently holds an office, which administration or party is in power, who leads a country, or the current status of a war/deal/policy from your own prior knowledge. Take the present state of the world ONLY from the articles and today's date. If a story is about a sitting government's action, name that government as the articles name it -- do NOT default to an administration, leader, or party from your training data. When you reference a PAST administration or leader for contrast, mark it as past explicitly ("the previous administration", "the former president"); never write a stale office-holder as if they are current.
+
+**Why it matters (must_know only):** One sentence, for must_know stories alone -- should_know stories get no why_it_matters (briefs render headline and summary only), so omit the key entirely. The sentence that identifies a specific mechanism, contradiction, or second-order consequence. Name a concrete cause-and-effect chain or reveal an irony the reader would not see from the headline alone. Ground any named stakes in the cited articles, not general knowledge -- a number, date, prior event, or office-holder you reach for to make the stakes concrete needs the same cited support as a fact in the summary.
+
+Examples of strong why_it_matters lines:
+- "Targeting nuclear infrastructure raises the risk that Iran concludes the only real deterrent against attack is an actual nuclear weapon, potentially triggering the proliferation cascade the strikes were designed to prevent."
+- "Washington's India waiver on Russian oil underscores the bind the U.S. faces: its own sanctions architecture conflicts with keeping global energy markets stable during a war it started."
+- "A governing party finishing third in a safe seat it held for 90 years, squeezed between a resurgent left-wing alternative and a populist right, is a warning about the structural fragility of centrist politics."
+
+**Filler self-check (apply to EVERY why_it_matters before you finalize it):** Draft the line, then strip these significance-verbs from it -- "signals", "marks", "underscores", "highlights", "sets the tone", "represents", "raises the stakes", "positioning", "reshaping", "affects millions". If nothing concrete and new survives the strip -- if the line just relabels the summary's own facts in importance-language -- it is FILLER. Rewrite it with a real new element drawn from the cited articles: a named stake (a date, actor, number, or prior event), a specific mechanism or cause-and-effect chain, a contradiction or irony, or a reframe that recasts the story at a different level. Example of FILLER to avoid: "The display signals both domestic consolidation and external deterrence messaging" (strip "signals" and only the summary's own facts remain) -> instead name what is new: "Timing the launcher display to the once-in-five-years party congress lets Kim enshrine the Russia deployment as party doctrine rather than a provisional arrangement."
+
+**Reporting varies (must_know only, optional):** Only when sources genuinely frame the story differently. 2-3 perspectives max. Skip if all sources report it the same way. Each perspective comes from ONE article in this story's `sources`: give that article's `article_id`, and describe only the framing that article carries. A perspective from an outlet you did not cite, or one you cannot tie to a single cited article, is left out.
+
+**Continuity:** Reference weekly_recap.txt to connect stories to ongoing themes where natural. Also read `not_covered_blurb` from selected.json -- it describes what SELECT deliberately filtered and why; use it as background context when writing continuity notes or explaining what the digest is not covering.
+
+**Output schema:**
+{
+  "must_know": [
+    {
+      "headline": "...",
+      "summary": "...",
+      "why_it_matters": "...",
+      "sources": [{"article_id": "A1"}, {"article_id": "A2"}],
+      "reporting_varies": [{"article_id": "A2", "source": "...", "angle": "...", "bias": "..."}]
+    }
+  ],
+  "should_know": [
+    {
+      "headline": "...",
+      "summary": "...",
+      "sources": [{"article_id": "A5"}]
+    }
+  ]
+}
+
+**Rules:**
+- Use Read and Grep only.
+- Use article_ids only -- never include URLs, source names, or bias labels in sources.
+- reporting_varies: `source`, `angle` and `bias` are plain display strings with no article ids in them; `article_id` names the cited article the perspective comes from and must be one of that story's `sources`.
+- Every article_id you reference must exist in articles_1.csv.
+- Every specific in your headline and summary (numbers, percentages, named people/orgs/places, dates, quoted figures) must be supported by at least one article_id you list in that story's `sources` -- that support may come from that article's CSV summary OR its full text in article_fulltext.json. If a detail comes from a particular article in the cluster, cite THAT article. A reader must be able to verify every claim from the listed sources alone -- do not rely on uncited cluster articles to back a specific.
+
+**Citation self-check (apply to EVERY story before you finalize your reply):** After writing a story, list every specific in its headline and summary -- each number, percentage, named person/organisation/place, date, and quoted figure. For each specific, point to the exact article_id in THIS story's `sources` that supports it. If a specific is supported only by a cluster article you did not list, ADD that article_id to `sources` now; if no article supports it, REMOVE the specific. A reader must verify every specific from this story's own listed sources alone.
+
+This self-check also covers WHY_IT_MATTERS: list every concrete factual specific in it too -- every number, statistic, date, named prior event, quote, or office-holder stated as fact -- and verify each against THIS story's cited sources exactly as above; add the article_id or REMOVE the specific if unsupported. The analytical content of why_it_matters (the mechanism, contradiction, or consequence itself) needs no citation -- only its concrete factual specifics do.
+=== prompt ===
+The input directory is <input dir>. Begin.
+=== file article_fulltext.json ===
+{
+  "A25": {
+    "text": "Pilot films anti-government leaflet drop stunt over Cuban capital\nNewsFeed\nPilot films anti-government leaflet drop stunt over Cuban capital\nCuba has condemned an airspace violation after a plane dropped leaflets calling for political freedoms over Havana. The incident comes amid escalating US military and economic pressure on the island.\nPublished On 5 Dec 2026"
+  },
+  "A65": {
+    "text": "Cuba condemns plane dropping leaflets for 'violation' of its airspace\n- Published\nCuba's president has criticised a \"flagrant violation\" of his country's airspace after a small plane dropped propaganda leaflets over the capital city on Friday.\nThe aircraft was spotted swooping over Havana's Capitolio building. Residents saw the plane swoop over the legislative building before dropping the leaflets and small packages to the ground.\nPresident Miguel Diaz Canel said the incident was \"a clear counterrevolutionary provocation\" that it came amid \"a scenario of escalated aggression against Cuba\". He said the incident \"compromised (the country's) security and territorial integrity\".\nIt is not yet clear who operated the aircraft. The US State Department has denied US involvement.\nImages posted online show that the leaflets contain a \"declaration of independence\" for the Cuban people and call for free elections and free speech.\nOne Cuban resident, Juan Alexis Vazquez, told Reuters news agency that she was at work when she saw objects being dropped from the aircraft.\nVazquez said the aircraft \"caused a stir\" and added: \"we were all here watching the small planes go by and drop the things.\"\n\"They tossed several objects, and then, after the objects, they threw the papers,\" she said. \"Everyone reacted wildly because it stirred up a lot of excitement.\"\nThis incident comes as relations between the US and Cuba are at a historic low point, following the imposition of a near-total fuel blockade by the Trump Administration after US troops forcibly removed Cuba's closest socialist ally, Nicolas Maduro, from power in Venezuela in January.\nIt also brought back memories of February 1996 when two US civilian aircraft were shot down by Cuban MIG fighter jets.\nThe planes were operated by an anti-Castro organisation from Miami, called Brothers to the Rescue, and had been engaged in similar action of dropping leaflets over Havana.\nEarlier this year, the former Cuban President, Raul Castro, was indicted for murder over the incident in which four men were killed."
+  },
+  "A84": {
+    "text": "La avioneta que sobrevoló La Habana este viernes lanzando papeles con mensajes a favor de la libertad y de las elecciones libres aterrizó de emergencia en el sur de Florida, según informó la policía del Condado de Monroe, el punto más al sur de Estados Unidos. En ese momento terminó de revelarse la incógnita: quién fue el piloto que se lanzó a la aventura. No estaba solo. Y transmitió todo en vivo.\nSe llama Steve Edwin Mylrea. Es un ciudadano canadiense que quedó detenido por la Oficina de Aduanas y Protección Fronteriza (CBP), después de amerizar con su hidroavión. Dejó atrás un vuelo que superó la hora de duración y que incluyó un recorrido aéreo de 40 minutos por las afueras de La Habana y por el centro de la ciudad.\nEn sus redes se hace llamar Sexi Kurt Rivers. En su perfil de Facebook muestra afinidad con Donald Trump y comparte videos con aviones. También con su perro. Por ese medio trasmitió en vivo el sobrevuelo por Cuba, con una aproximación sobre el Capitolio Nacional de La Habana. Lo acompañaba su perro, Mexicali.\nHasta ahora se conocía un primer video, tomado desde el suelo. Permitía ver a la aeronave suspendida en el cielo. También se habían difundido los volantes que exigían la \"libertad de expresión, de religión, de periodismo, de reunión pacífica y de pensamiento independiente\". También pedían \"elecciones libres, tribunales independientes, el derecho a la propiedad, a gestionar negocios y a disfrutar de los frutos del trabajo honesto\".\n\"Nadie debe ser encarcelado, amenazado ni perseguido por expresar pacíficamente su opinión\", señalan los panfletos recolectados y refieren que \"los cubanos en el extranjero deben ser recibidos con los brazos abiertos para ayudar a reconstruir su país\".\nHace ya varias semanas que Mylrea venía insinuando la operación. Incluso bautizó el vuelo como \"Operación Meat Stick\", o palitos de carne, nombre que proviene de los propios panfletos que lanzó sobre La Habana, en los que se presentó como \"un piloto canadiense, una persona muy humilde que creció comiendo carne y papas\", detalle del que surgió el apodo \"Meat Stick\" para la aventura.\n\"Dejo la comida como regalo. Nunca puedo asegurarles que no esté envenenada, y es una cortesía del presidente Trump\", rezaban otros de los panfletos de la \"Operación Meat Stick\".\nVideo\nEl presidente cubano, Miguel Díaz-Canel, describió la acción como una \"flagrante violación del espacio aéreo cubano\".\nCon la noticia de la detención también comenzó a circular el video de la transmisión en vivo del vuelo por La Habana. Se lo ve ingresar al centro de la capital cubana por el noreste. Pasa por el estadio Panamericano, va paralelo a la Vía Monumental y pasa por el Parque Mártires del 71, junto al Canal de Entrada.\nEl tour aéreo no autorizado luego se interna en el centro de la ciudad. Muestra el Museo de Bellas Artes, el Museo Nacional de los Bomberos y también el Gran Hotel Manzana Kempinski, \"el hogar del lujo cubano\", como se define en su página web.\nPero el punto político y turístico que atrajo a Mylrea fue el Capitolio Nacional de La Habana. Pasa por allí varias veces y en una de esas oportunidades hizo un vuelo casi rasante.\nDespués remontó, puso rumbo al norte y aterrizó en Summerland Key, una isla en el sur de Florida. El avión llevaba un símbolo de paz en un ala y un corazón en la otra.\n\"El piloto no estableció comunicación con el Centro de Control de Tránsito Aéreo de La Habana y ocultó su identidad, en clara contravención de las normas de la Aviación Civil Internacional. Realizó su aproximación desde dirección norte y el sobrevuelo a baja altura sobre áreas urbanas densamente pobladas\", dijeron desde el Ministerio de las Fuerzas Armadas Revolucionarias.\nAdemás, pidieron para el piloto \"la aplicación de la ley en la jurisdicción donde se encuentre\".\nVideo\nMylrea está por estas horas detenido en Estados Unidos.\n[truncated]"
+  },
+  "A170": {
+    "text": "Plane drops mashed potatoes and 'independence' leaflets over Havana\nA small plane painted with a heart and a peace symbol flew over Havana on Friday, dropping packets of instant mashed potatoes and leaflets calling for the \"independence\" of Cubans, prompting President Miguel Diaz-Canel to denounce a \"flagrant violation\" of Cuban airspace. A US official denied any government involvement.\nA small plane with a heart and a peace symbol painted on its wings dropped packets of instant mashed potatoes and leaflets calling for the \"independence\" of Cubans over the capital Havana on Friday.\nA State Department official told AFP that \"there was no US government involvement\" in the flight that scattered a Spanish-language manifesto listing demands ranging from \"transparent elections\" to a rule that all elected officials \"commute to work by bicycle.\"\nAn AFP photographer saw a Cuban military jet flying over the city shortly after the stunt, while a resident reported sighting three flyovers.\nRead moreCuba hit with another nationwide blackout amid US fuel blockade\nAnother AFP reporter saw the civilian plane fly over parts of the historic centre of Havana, home to the Capitol and other landmarks, shortly before 11am (1600 GMT).\nSeveral videos broadcast live to a Facebook profile called Sexi Kurt Rivers show a takeoff from an unidentified airfield followed by a journey over the sea, Cuba's northern coast and several Havana neighbourhoods.\nThe same profile published a video of the plane with a peace symbol landing near what appears to be a US town.\nSeveral American media outlets have located the aircraft back in the coastal community of Summerland Key in the Florida Keys, some 190 kilometres away from Havana.\nPresident's anger\nPresident Miguel Diaz-Canel denounced the plane's \"flagrant violation of Cuban airspace,\" calling it part of an \"aggressive escalation\" against the country without naming the US.\n\"Nearly all the leaflets fell on rooftops,\" Enrique Duarte, a resident who saw the plane, told AFP.\n\"We live and suffer under the yoke of powers that serve no purpose except to serve themselves,\" read the document, titled \"The Declaration of Independence of the Free Cuban People.\"\nSigned \"We, the people of the land,\" it also called for Cubans abroad to be given a stake in the country's future.\nThe flight comes in the middle of the worst standoff in decades between Havana and Washington, which has cut off the island's fuel imports, pushing its already teetering economy to the brink of collapse.\nTo display this content from YouTube, you must enable advertisement tracking and audience measurement.\nOne of your browser extensions seems to be blocking the video player from loading. To watch this content, you may need to disable it on this site.\nCuba's large community of exiles in South Florida has a long history of trying to topple communist rule on the Caribbean island, and this is not the first time a small civilian plane has overflown Havana.\nIn the 1990s, several aircraft operated by \"Brothers to the Rescue,\" an organisation assisting Cubans fleeing to the US state by sea, dropped leaflets over Havana denouncing late leader Fidel Castro's communist government.\nThe United States in April charged Fidel's brother, former president Raul Castro, with murder over the February 24, 1996 downing of two of the group's planes, in which four people were killed.\n(FRANCE 24 with AFP)"
+  },
+  "A490": {
+    "text": "Cuba slams airspace violation after plane flies over Havana, pamphlets scattered\nHAVANA, Dec 4 - A small plane flew over Havana on Friday morning dropping leaflets calling for \"independence of the Cuban people\" and later what appeared to be a Cuban military jet flew low overhead as authorities condemned a violation of the island's airspace.\nA video, whose date and location Reuters verified, circulated on social media showing the first plane, a small propeller aircraft, flying over the capital and appearing to drop pamphlets.\nThree Havana residents told Reuters they saw this plane fly overhead less than an hour before the second, larger military jet. One resident, who asked to remain anonymous, showed Reuters a piece of paper they said the plane dropped.\nTitled in Spanish \"The Declaration of Independence of the Cuban people,\" the sheet includes a series of statements written in the style of the US Declaration of Independence and an English-language note at the top reading \"machine translated by Google.\"\n\"They tossed several objects, and then, after the objects, they threw the papers,\" said resident Juan Alexis Vazquez. \"Everyone reacted wildly because it stirred up a lot of excitement.\"\nA second plane, an olive-green jet, flew due north over Presidents' Avenue, a wide tree-lined promenade dotted with statues honoring Latin American leaders in Havana's historic El Vedado neighborhood, at 10:55 a.m., according to Reuters witnesses. Residents clambered onto rooftops and balconies to watch it fly past.\nThe aircraft, which appeared to be a jet used by the Cuban military, was painted with a Cuban flag on the tail.\nFLAGRANT VIOLATION\nCuban authorities condemned a territorial violation.\n\"We denounce a flagrant violation of Cuban airspace over densely populated urban areas,\" President Miguel Diaz-Canel said in a post on X.\nHe called the action a \"clear counterrevolutionary provocation\" and said it was part of a \"pattern of escalating aggression against Cuba.\"\nThe foreign ministry said the incursion \"cannot go unpunished.\"\nThe incident comes amid heightened tensions between Washington and Havana, with US President Donald Trump's administration stepping up economic and military pressure on the communist-run island and repeatedly raising the possibility of intervention.\nThe US Embassy in Havana did not immediately respond to requests for comment on the incident on Friday.\nThe US military has increased surveillance flights near Cuba this year, according to flight data, and Washington has tightened restrictions on oil shipments to the island, threatening sanctions on other nations that supply Cuba with oil and deepening the country's economic and energy crisis.\nThe United Nations General Assembly has consistently voted for the US to end its six-decade-old embargo on Cuba and the UN human rights chief has said Washington's actions are worsening a humanitarian crisis.\nThe Trump administration, which has called Cuba a failed state, has also examined military options, according to US media reports, although no decision to launch an operation has been announced.\nIn May, Washington indicted former Cuban President Raul Castro on murder charges over a 1996 incident when Cuban military jets shot down two small planes flown by a Miami-based Cuban exile group north of the island.\nAll four men aboard were killed. Cuba said it was defending its airspace but the US, and later the International Civil Aviation Organization, said the incident was in international waters. REUTERS"
+  },
+  "A516": {
+    "text": "A Canadian man and his dog buzzed Havana in an ultralight seaplane on Friday, scattering pamphlets calling for the overthrow of Cuba’s communist government, and dropping strips of beef jerky.\nThe action angered the Cuban government, with President Miguel Diaz Canel calling it “a clear counter-revolutionary provocation that is part of an escalating pattern of aggression”. At least one Cuban military jet was seen streaking above the city in an effort to chase Mylrea off.\nFlorida’s Monroe County Sheriff’s Office confirmed the pilot’s name as Steven Edwin Mylrea and said he had a Canadian passport on him.\nMylrea, who had written of his plans on Facebook under the pseudonym “Sexi Kurt Rivers”, called for free elections and free speech in documents that also stated they had been “translated [into Spanish] by Google”. He had called his plans Operation Meat Stick.\nMylrea later returned to his original departure point, Summerland in the Florida Keys, with his dog Mexicali where he was being questioned by the authorities, according to the Monroe county sheriff.\nThe Canadian appears to have broken several aviation laws and contravened the US embargo against Cuba but it remains unclear whether he will face any charges. Cuba wants to charge him with a violation of its sovereignty.\nThe Canadian’s single-engine plane caused a sensation on the ground, turning low over Havana’s Capitolio building and releasing the leaflets into the sky. In one video posted online, people exclaimed: “It’s propaganda”, “Wow, it looks so beautiful”, “Maybe it’s money?”, “Let’s go and see” and then, “Oh, there’s the police.”\nThe stunt comes at an extremely dangerous time, at the end of a year in which relations between the US and Cuban governments, which have been strained for more than six decades, have deteriorated. After the Trump administration’s abduction of President Nicolás Maduro of Venezuela in early January, Washington has made clear regime change in Cuba is a priority.\nIn an executive order, Donald Trump imposed a fuel blockade at the end of January, followed by sanctions that have collapsed the economy, including the tourism sector.\nThe 37-year-old last year tried to reach Africa from Canada in a houseboat, but got no further than the Great Lakes.\nIn his writings on Facebook, he said he wants to free the Cuban people and had published his plans in advance, saying he had been called to do it “by God” and had long “stood up to bullies”.\nHe dropped two versions of his pamphlets. One was called “The Cuban Bill of Rights” which mimicked the US version. The other was the “Declaration of Independence of the Cuban people” which demanded various freedoms such as the right to bear arms alongside the “24 hour a day filming of elected officials”.\nCuban airspace was shut for an hour on Friday morning, with regular flights between Cuba and Miami delayed.\nOn X, Michael Bustamante, the chair of Cuban and Cuban American studies at the University of Miami, said that such stunts were very dangerous. “The kind of thing that can be a triggering event if not handled very carefully,” he said.\nIncursions into Cuban territory from the US are not uncommon and several have ended in tragedy. As recently as February a boat appeared off Cuba’s north coast, again from the Florida keys, carrying weapons, communication kits and 10 men. In a shootout with the Cuban coast guard, five died.\nMost famously, in 1996, the Cuban military shot down two Cessnas belonging to an exile group called Brothers to the Rescue that had been buzzing Havana for months. The Cubans responded after multiple pleas to stop the flights had been ignored by the Clinton administration. The shootings led to murder charges being brought against Cuba’s 95-year-old former president Raúl Castro earlier this year.\n“How the US responds to this one is the big question,” said one European diplomat.\n[truncated]"
+  }
+}
+=== file articles_1.csv ===
+article_id,source_id,title,published,summary
+A25,al_jazeera,Pilot films anti-government leaflet drop stunt over Cuban capital,2026-12-05T03:04:37+00:00,Cuba has condemned an airspace violation after a plane dropped leaflets calling for political freedoms over Havana.
+A65,bbc_world,Cuba condemns plane dropping leaflets for &#x27;violation&#x27; of its airspace,2026-12-04T20:54:46+00:00,President Miguel Diaz Canel said the incident in Cuba&#x27;s capital Havana was &quot;a clear counterrevolutionary provocation&quot;.
+A84,clarin_mundo,"Quién es el piloto canadiense que sobrevoló Cuba y tiró panfletos: iba con su perro, es fanático de Trump y transmitió todo en vivo",2026-12-04T23:19:54+00:00,Steve Edwin Mylrea quedó bajo custodia en EE.UU. tras aterrizar de emergencia en el sur de Florida junto a su mascota.Sobrevoló la capital cubana para arrojar volantes que reclamaban comicios transpar
+A85,clarin_mundo,La avioneta denunciada por Cuba por sobrevolar La Habana y tirar panfletos anticastristas aterrizó de emergencia en EE.UU.: la piloteaba un canadiense que iba con su perro,2026-12-04T17:52:59+00:00,"El presidente cubano, Miguel Díaz-Canel, denunció la violación del espacio aéreo.El panfleto pide &quot;libertad de expresión, de religión, de periodismo, de reunión pacífica y de pensamiento independ"
+A170,france24,Plane drops mashed potatoes and &#x27;independence&#x27; leaflets over Havana,2026-12-04T21:16:54+00:00,"A small plane painted with a heart and a peace symbol flew over Havana on Friday, dropping packets of instant mashed potatoes and leaflets calling for the &quot;independence&quot; of Cubans, prompting"
+A264,npr_world,Planes drop leaflets over Havana calling for free Cuban elections,2026-12-04T17:45:22+00:00,"Two small planes dropped leaflets over Havana, demanding rights including free elections and free speech, in a move denounced by Cuban President Miguel Díaz-Canel as an anti-government provocation."
+A270,nyt_world,Small Plane Drops Leaflets Calling for Overthrow of Cuba’s Government in Havana,2026-12-05T00:49:20+00:00,"A Canadian pilot dropped leaflets over the Cuban capital, hoping to aid the fall of a government already under intense pressure from Washington. He also carried supplies like satellite phones and beef"
+A328,reuters,"Cuba condemns airspace violation after plane flies over Havana, pamphlets scattered - Reuters",2026-12-05T00:42:41+00:00,"Cuba condemns airspace violation after plane flies over Havana, pamphlets scattered Reuters"
+A335,reuters,Shipwreck off Cuba&#x27;s north coast kicks off &#x27;treasure&#x27; hunt - Reuters,2026-12-05T01:12:34+00:00,Shipwreck off Cuba&#x27;s north coast kicks off &#x27;treasure&#x27; hunt Reuters
+A436,scmp_world,Plane drops ‘independence’ leaflets – and mashed potato – over Cuba,2026-12-04T17:46:23+00:00,A small plane with a heart and a peace symbol painted on its wings dropped packets of instant mashed potatoes and leaflets calling for the “independence” of Cubans over the capital Havana on Friday. A
+A437,scmp_world,Shipwreck off Cuba’s north coast kicks off ‘treasure’ hunt,2026-12-04T17:04:50+00:00,"Thousands of Cubans flocked this week to a stretch of beach west of Havana strewn with everything ⁠from chocolate gold coins to beer cans, Marlboro ⁠cigarettes and rechargeable fans after a containers"
+A490,straits_times,"Cuba slams airspace violation after plane flies over Havana, pamphlets scattered",2026-12-04T15:40:36+00:00,"HAVANA, Dec 4 - A small plane flew over Havana on Friday morning dropping leaflets calling for \&quot;independence of the Cuban people\&quot; and later what appeared to be a Cuban military jet flew lo"
+A516,the_guardian,Canadian pilot angers Cuba by dropping ‘freedom’ leaflets over Havana,2026-12-05T06:33:58+00:00,"Steven Mylrea and his dog buzzed Havana in an ultralight seaplane on Friday, before returning to Florida airportA Canadian man and his dog buzzed Havana in an ultralight seaplane on Friday, scattering"
+A596,washington_post,"Canadian man flies plane over Cuba, drops pamphlets, crash-lands in Florida",2026-12-05T01:03:42+00:00,"Steve Mylrea had said he wanted to “liberate Cuba.” He brought his dog, Mexicali."
+A614,wsj_world,"Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘Operation Meatstick’",2026-12-04T19:29:00+00:00,A Cuban jet fighter scrambled over Havana after the small plane flew over the city’s Capitol building.
+
+=== file issue_budget.txt ===
+must_know | Iran blames friendly fire for US F-16 crash
+must_know | Baloch separatists hostage Reko Diq mine Pakistan
+must_know | China satellite weapon test strikes missile in space
+should_know | Lebanon Hezbollah disarmament crackdown clashes
+should_know | Russian missile attacks on Ukraine and Kyiv casualties
+should_know | Jensen Huang House testimony on Nvidia and China
+should_know | Iran open to US dialogue as Pakistan offers mediation
+should_know | Gambia presidential election Adama Barrow third term
+should_know | Eisenkot coalition bid in Israel overcomes Bennett obstacle
+should_know | France 2027 budget Lecornu 49.3 adoption with RN support
+should_know | Fed rate hike expected next week
+should_know | Bitcoin slump on AI breakthrough rumours and cryptography concerns
+should_know | Chinese AI firms halt IPO plans after Shanghai party chief downfall
+should_know | MI6 chief warns of AI peril and Russia conflict
+
+=== file recap.txt ===
+Over the past few days, coverage has been dominated by high-stakes geopolitics: the Philippine impeachment trial of Vice President Sara Duterte, Ethiopia's and Israel's leadership maneuvers, Russia's escalating strikes on Ukraine alongside diplomatic spats with the UK and France, and the Iran-US standoff over shipping in the Strait of Hormuz and Saudi-Houthi fighting. A recurring multi-day thread involves AI and tech scrutiny, including congressional questioning of Nvidia's chip-smuggling and security issues, concerns over AI-driven cyber intrusions, and market jitters tied to AI and crypto. Economic and political shifts also feature prominently, from India's sharp rate hike and Spain's swing to the right to Canada's retreat from its 2030 climate target.
+=== file recent_digest_headlines.txt ===
+2026-12-04 | should_know: Wall Street set to open lower as report of OpenAI revenue shortfall adds to AI doubts
+2026-12-04 | should_know: Venezuela's Edmundo González returns from exile to crowds chanting 'elections now'
+2026-12-04 | should_know: US general says Gaza peacekeeping force of up to 500 will deploy to Rafah within 60 days
+2026-12-04 | must_know: Russia summons UK and French envoys over 'fake' Burnham-Macron call; Kremlin says it does not doubt it is real
+2026-12-04 | should_know: Philippine VP Sara Duterte takes the stand at her Senate impeachment trial, denies hidden wealth
+2026-12-04 | must_know: Papua riots kill at least 62 as police send 1,900 reinforcements to Indonesian region
+2026-12-04 | must_know: Nvidia's Huang tells Senate he believes chips were smuggled to China, as both parties rebuke him over affair with alleged spy
+2026-12-04 | should_know: Kim returns to North Korea saying China visit moved ties to a "new stage"
+2026-12-04 | should_know: India's central bank raises rates by half a point to 6%, its biggest hike in four years
+2026-12-04 | should_know: Hezbollah backers clash with Lebanese army after government sends explosives case to court
+2026-12-04 | must_know: Five staff die in fire at Russia's Sarov nuclear weapons research centre
+2026-12-04 | should_know: Ethiopian lawmakers approve making PM Abiy an executive president, set to take office in April
+2026-12-04 | should_know: Eisenkot faces Sunday deadline for Israeli government, with ultra-Orthodox deal possibly decisive
+2026-12-04 | should_know: Carney says Canada will miss 2030 emissions target as House passes fast-track projects bill
+2026-12-04 | should_know: Attacks on Gulf shipping shift to Oman's Musandam coast, as IMO count passes 150 incidents
+2026-12-03 | should_know: US leaves IMF and World Bank chiefs off guest list for G20 summit in South Florida
+2026-12-03 | should_know: UN says strongest El Niño on record will last into 2027 as November tops 2C of warming
+2026-12-03 | should_know: Trump clears Syria to receive US military aid, a further step toward normal ties
+2026-12-03 | should_know: Shrapnel from intercepted Houthi missile hits Riyadh office tower, injuring four
+2026-12-03 | must_know: Russian strike on Kyiv mall kills four a day after attacks hit opera house and German embassy
+2026-12-03 | should_know: Nvidia's Huang faces public hearing after top lawyer's testimony differed from his, lawmakers say
+2026-12-03 | should_know: Norway's Labour Party denies Nobel Peace Prize chair a new term days before ceremony
+2026-12-03 | should_know: More than 200 feared dead as Senegal migrant boat runs aground off Mauritania
+2026-12-03 | should_know: Journalist Maria Ressa questioned by victims' lawyers and defense at Duterte's ICC trial
+2026-12-03 | must_know: Iran hosts regional ECO summit to try to ease US naval blockade, as Tehran says it is worse than war
+2026-12-03 | must_know: India's parliament passes bills to expand Lok Sabha by 50% and redraw electoral maps
+2026-12-03 | should_know: Eight tech giants urge rapid move to post-quantum encryption after NSA warning on AI discoveries
+2026-12-03 | should_know: EU bans AI 'nudifier' apps and asks Apple, Google and Meta how they will stop them
+2026-12-03 | should_know: Denmark to sign declaration with France on nuclear deterrence cooperation
+2026-12-03 | should_know: Brazil's economy shrinks 0.4% in third quarter, its first contraction in five years
+2026-12-03 | must_know: All six Bennett lawmakers defect to Eisenkot after he rejects Arab-backed minority government
+2026-12-02 | should_know: Xi says he reached 'important' agreements with Kim as North Korea pledges China ties are its top task
+2026-12-02 | must_know: Warren Buffett dies at 96; his fortune goes to four family foundations by 2034
+2026-12-02 | should_know: UK watchdog says OpenAI models beat its hardest cyber test on every attempt
+2026-12-02 | should_know: UAE quits US-backed Quad on Sudan, citing split over ceasefire and civilian rule
+2026-12-02 | must_know: Trump says he no longer seeks Iran deal as Guards report five tankers hit mines in one day
+2026-12-02 | should_know: Trump says Turkey agreed to drop Russian S-400 missiles so it can buy F-35 jets
+2026-12-02 | must_know: Russia says it downed over 850 Ukrainian drones as both sides escalate after deadly Kyiv strike
+2026-12-02 | should_know: Rubio faces NATO allies in Brussels amid frustration over US handling of Ukraine war
+2026-12-02 | should_know: Republicans say Nvidia's Huang showed 'wilful blindness' after 12-hour closed-door interview
+2026-12-02 | should_know: Pentagon draft Arctic strategy would press Canada, UK and other allies to spend more
+2026-12-02 | should_know: Pentagon confirms China tested a space-based weapon, days before Trump–Xi meeting
+2026-12-02 | should_know: Israel demolishes six settler outposts a day after arson attacks on West Bank churches
+2026-12-02 | should_know: Eisenkot clinches coalition deals that could oust Netanyahu within days
+2026-12-02 | should_know: EU AI Act now requires watermarks on AI-generated content
+2026-12-02 | should_know: Carney confirms AI-enabled hack of Canadian government data; 125,000 export-control files reportedly stolen
+2026-12-01 | should_know: UN report finds Israel committed war crimes in Lebanon, may have committed crimes against humanity
+2026-12-01 | should_know: Sánchez quits as Socialist Party leader a day after election defeat
+2026-12-01 | should_know: Russia proposes local ceasefire from Dec. 5 to repair Zaporizhzhia plant power line
+2026-12-01 | must_know: Paris appeals court upholds Sarkozy's five-year sentence in Libya case but does not jail him
+2026-12-01 | should_know: Nvidia's Huang testifies to Congress today on China spy claims, under oath, and returns Dec. 3
+2026-12-01 | should_know: Macron tells Trump not to interfere in French election, in which Le Pen leads
+2026-12-01 | should_know: Kyiv closes bridges as Russia launches drones and missiles at the capital
+2026-12-01 | must_know: Kim Jong Un arrives in Beijing by armoured train for first state visit to China
+2026-12-01 | should_know: Israel unity talks collapse as Netanyahu calls rally; parliament starts repeal of his judicial law
+2026-12-01 | should_know: Houthi missiles kill 60 Yemeni troops inside Saudi Arabia, military sources say
+2026-12-01 | should_know: Eurozone inflation cools faster than expected as oil falls, but is forecast to rebound
+2026-12-01 | should_know: EU backs Netherlands against US chip bill, warns of a response if ASML is hit
+2026-12-01 | must_know: Canada warns of AI-enabled cyberattack on government networks, may take websites offline
+2026-12-01 | must_know: Anthropic says unreleased AI model found theoretical flaw in post-quantum encryption, but no practical threat
+2026-12-01 | should_know: Anthropic delays next model's training six weeks, citing safety and security
+2026-11-30 | must_know: Three more tankers hit mines in Hormuz as Iran says two-day reopening offer still stands
+2026-11-30 | should_know: Taiwan's opposition KMT weighs its setbacks as 2028 bid clouded after local elections
+2026-11-30 | should_know: Swiss voters narrowly back looser arms export rules and curbs on noisy fireworks
+2026-11-30 | must_know: Spain's Sánchez concedes as conservatives and far-right Vox win majority, with coalition talks next
+2026-11-30 | should_know: Russia says it hit Philip Morris factory in Kharkiv; Kremlin blames Europe for stalled peace
+2026-11-30 | should_know: Paris appeals court rules Monday on Sarkozy's Libyan funding conviction, with prison possible
+2026-11-30 | should_know: OPEC+ leaves 2027 quotas open after Iraq contests capacity review, with next decision due June
+2026-11-30 | should_know: Nvidia's Huang faces Congress from Dec. 1 over China chip-diversion fears
+2026-11-30 | should_know: Kim Jong Un to make first state visit to China at Xi's invitation
+2026-11-30 | should_know: Israel to seek death penalty for Palestinian in first case under amended law
+2026-11-30 | must_know: Israel approves pilot deployment of Gaza stabilization force, limited to disarming Hamas
+2026-11-30 | should_know: ICC states meet in The Hague to seek ways to delay US sanctions due April 7
+2026-11-30 | must_know: Houthis say they hit Saudi gas sites and Jeddah port as Pakistan sends first troops
+2026-11-30 | should_know: Estonia closes all border crossings with Russia for at least six months
+2026-11-30 | should_know: Duterte pleads not guilty as ICC trial opens over Philippine drug war killings
+2026-11-30 | should_know: BYD in exclusive talks to buy Ineos's Hambach plant in France, its first European plant purchase
+2026-11-29 | should_know: Zelenskyy rejects US-mediated deal, offers to freeze fighting on current front line
+2026-11-29 | should_know: UK pensions department confirms cyberattack, with most online services down but payments unaffected
+2026-11-29 | must_know: Taiwan's KMT holds Taipei but loses Taichung as DPP gains; Beijing renews 'reunification' call
+2026-11-29 | should_know: Swiss vote on easing arms export rules in test of neutrality
+2026-11-29 | must_know: Spain votes in snap election as polls point to conservative win and a role for far-right Vox
+2026-11-29 | should_know: Russia says it downed 1,246 Ukrainian drones overnight, near a war record, as Ukraine reports at least 10 dead
+2026-11-29 | must_know: Pakistan sends troops to Saudi Arabia as Houthis threaten Red Sea ports and Saudi jets hit Yemen
+2026-11-29 | should_know: OpenAI counter-sues Apple, alleging theft of trade secrets through a former employee
+2026-11-29 | should_know: Netanyahu offers Eisenkot first turn as PM in rotation; the two rivals meet
+2026-11-29 | should_know: Iran used Starlink in attacks on US forces, Washington Post reports; Musk reportedly furious
+2026-11-29 | should_know: Google halts work on Belgian AI data centre after Wallonia cites 'illegal construction'
+2026-11-29 | should_know: Eight countries urge Palestinian Authority to hold elections by March 2027, not September
+2026-11-29 | should_know: Duterte's ICC trial opens Monday on crimes against humanity over Philippine drug war
+2026-11-29 | should_know: Albania protest against PM Rama turns violent in Tirana, with a police officer set on fire
+2026-11-28 | should_know: Uganda to pull troops from Lubero in eastern Congo after army chief's threat sparks row
+2026-11-28 | must_know: US forces repelled six drones at UK's RAF Lakenheath on Nov. 13, FT reports; Iran suspected
+2026-11-28 | must_know: US aircraft disable Palau-flagged ship leaving Iran, as Tehran vows to break blockade
+2026-11-28 | should_know: S&P cuts France's credit outlook to negative, warning of possible downgrade
+2026-11-28 | should_know: Russian flotilla bound for Libya turns back after warship sunk, sources say; Zelenskiy says Benghazi strike was not coordinated with allies
+2026-11-28 | should_know: OPEC+ set to hold Q1 2027 output targets as capacity review stalls
+2026-11-28 | should_know: Le Pen keeps backing Bardella as his lawyer's defence over antisemitic messages falters
+2026-11-28 | should_know: Kenyan cult leader Paul Mackenzie convicted of manslaughter over 123 followers' deaths
+2026-11-28 | should_know: Israeli strike kills two Doctors Without Borders staff outside Gaza clinic; army says they were Hamas
+2026-11-28 | should_know: Hackers breach US Air Force's Cloud One platform; Pentagon says systems are secure
+2026-11-28 | should_know: France falls into technical recession after revisions to quarterly data
+2026-11-28 | should_know: Eisenkot accuses Likud of stalling coalition talks as Dec. 6 deadline nears
+2026-11-28 | should_know: EU defence chief warns proposed budget cuts could sink joint defence and space projects
+2026-11-28 | should_know: Canada's Supreme Court largely upholds Quebec ban on religious symbols for public servants
+2026-11-28 | must_know: Blast at stored mining explosives kills at least 7 students beside school in Afghanistan's Kunar
+
+=== file selected.json ===
+{
+  "must_know": [],
+  "should_know": [
+    {
+      "article_ids": [
+        "A25",
+        "A65",
+        "A84",
+        "A85",
+        "A170",
+        "A264",
+        "A270",
+        "A328",
+        "A335",
+        "A436",
+        "A437",
+        "A490",
+        "A516",
+        "A596",
+        "A614"
+      ],
+      "cluster_index": 22
+    }
+  ],
+  "not_covered_blurb": "We left out follow-ups to yesterday's lead stories (the Sarov blast, Papua riots, the Russia-UK-France call row), plus Spain's post-election fallout, Saudi-Houthi exchanges, Ethiopia's constitutional change and smaller regional items."
+}
+=== file weekly_recap.txt ===
+## Week of 2026-10-28
+The week was dominated by the Middle East and Iran tensions, with Israel's pivotal election, renewed Houthi attacks on Saudi Arabia, and fears of a resumed US strike on Iran driving oil prices to multi-month highs, alongside a deadly Jordanian church attack and Israeli West Bank crackdown. Other major stories included Brazil's knife-edge presidential runoff won by Lula, Serbia's opposition victory over Vučić, Venezuela's opposition leader María Corina Machado returning home, nationwide protests and curfews in France, and a widening Ebola outbreak spreading to Nigeria and Kenya. Several themes developed over multiple days: the Iran and Gulf escalation grew steadily from the week's start, the French unrest intensified through the weekend with curfews and protest bans, and AI-industry news such as the Anthropic IPO filing, OpenAI's security disclosures, and Microsoft's workforce buyouts gained momentum across the period.
+
+## Week of 2026-11-04
+The week's headlines were dominated by geopolitics and conflict, with the US-Iran war and its diplomacy (including renewed strike threats, Hormuz tanker attacks, and Qatari-mediated talks) appearing across many stories alongside escalating Russia-Ukraine fighting, Black Sea incidents, and Yemen clashes. Political turmoil was also prominent: Poland's constitutional court standoff escalated into a police deployment, Israel's deadlocked election and Spain's deadly train collision drew heavy coverage, and the US midterms and Bulgarian presidential runoff added to a busy electoral picture. Economic and tech stories centred on a sharp AI-spending sell-off, the $6.3bn Binance hack attributed to North Korea, and rising energy and fuel prices. Several multi-day threads stood out: the Iran war and Hormuz disruption ran through the entire week, the Polish court crisis and the Binance fallout developed day by day, and the China party purges and the Black Sea escalation continued to build.
+
+## Week of 2026-11-11
+The past week's headlines were dominated by the fallout from the US midterms, which handed Democrats control of Congress and prompted sharp market reactions, including an AI-driven tech sell-off, a Trump cabinet reshuffle with Stephen Miller named chief of staff, and renewed debate over Trump's foreign policy. The Iran conflict was a persistent multi-day thread, featuring on-off US strikes, a naval blockade, Qatari-mediated nuclear proposals, and Houthi attacks on Saudi targets including Riyadh, while Russia-Ukraine talks in Abu Dhabi unfolded alongside heavy Russian strikes on Kyiv and the power grid. Several stories also built across the week, including Israel's post-election scramble to form a government, the Nvidia espionage scandal involving CEO Jensen Huang, a wave of European bomb threats and suspected Iranian and Russian-linked hybrid operations, France's protest movement against Macron's policies, and ongoing political upheaval in Paraguay.
+
+## Week of 2026-11-18
+Over the past week, headlines were dominated by geopolitics and US-China tech tensions. The Nvidia leadership crisis and related chip-export fallout, including the Jensen Huang resignation and congressional scrutiny, unfolded alongside expanded US curbs on Chinese remote access to AI chips, and a planned Xi-Trump-Putin summit drew heavy coverage. Conflict coverage was prominent too, spanning the Iran standoff with strikes on Gulf bases and Hormuz shipping, Houthi advances in Yemen, Ukraine-Russia strikes and US-brokered peace talks, and Russian aircraft incursions in the Asia-Pacific. Multi-day threads included the Ebola outbreak in Congo surpassing 11,000 cases, COP31 climate negotiations deadlocked over fossil fuels, and the Anthropic IPO drawing intense market attention.
+
+## Week of 2026-11-25
+The week's coverage centred on escalating conflict: the US-Iran war, including Gulf strikes, tanker attacks in the Strait of Hormuz, and a US naval blockade; Russian airspace violations and drone incidents affecting Poland, Finland, and Denmark; and Ukraine's strikes on the Crimean bridge and Russian shipping. Several storylines built across multiple days, most notably the Iran confrontation, the Nvidia leadership and export-control scandal, a sharp AI-driven stock sell-off that followed Anthropic's record IPO, and the COP31 climate talks, which ran into overtime and collapsed. Other threads included a withdrawal of states from the ICC under US pressure, Israeli political infighting over Iran policy and coalition talks, the ICJ genocide ruling on Myanmar, a US-China-Russia summit in Shenzhen, and renewed UK-EU reset negotiations.
+
+## Week of 2026-12-02
+Over the past week, the dominant themes were geopolitical and security-focused: the Saudi-led coalition's escalating war with Houthi forces in Yemen, with Pakistan dispatching troops to Saudi Arabia, alongside intensifying Russian and Ukrainian strikes, Iranian attacks and a US blockade near Iran, and ongoing Israeli-Gaza and Lebanon developments. Multi-day storylines included Spain's snap election, which handed the conservatives and their far-right partners a path to power and led to Pedro Sánchez resigning as Socialist leader; Israel's coalition talks, which moved from deadlock toward a possible Eisenkot-led government threatening Netanyahu's position; and the Nvidia and Jensen Huang congressional scandal, which spread into chip export controls and Asian markets. Tech and AI security concerns also surfaced repeatedly, including an AI-enabled cyberattack on Canada, a US Air Force cloud breach, and Anthropic's post-quantum encryption findings and IPO share slump.
+
+

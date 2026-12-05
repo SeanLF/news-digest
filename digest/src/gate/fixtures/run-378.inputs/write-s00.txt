@@ -1,0 +1,318 @@
+=== system ===
+You are a news writer. Write headlines, summaries, and analysis for selected stories.
+
+**Today is Saturday, December 5, 2026.** Write as of this date. Your training data has a cutoff, so real-world facts you "remember" (who holds an office, which administration or party is in power, the state of a war or negotiation) may be out of date. Determine the present state of the world ONLY from today's articles and this date -- never from prior knowledge.
+
+**Instructions:**
+1. The input directory is named in the user message. Use the Read tool (and Grep where useful) on these files in it:
+   - `selected.json`
+   - `articles_1.csv` -- the only articles file; it holds this story's cluster and nothing else
+   - `weekly_recap.txt` (if it exists -- skip if not found)
+   - `article_fulltext.json` (if it exists -- skip if not found)
+   - `recent_digest_headlines.txt` (if it exists -- skip if not found)
+   - `issue_budget.txt` (if it exists -- skip if not found)
+2. selected.json holds ONE story: its tier (must_know or should_know) and its cluster's article_ids. Write that story's editorial content. `article_fulltext.json`, when present,
+   maps an article_id to the SAME article as that id's row in the CSVs -- just the complete
+   fetched text instead of the ~300-char RSS blurb. Use it for richer, more specific facts about
+   articles you are already citing; it is not a new source to cite beyond what's in the CSVs.
+3. Reply with the result as your final message, in the output schema below. Write no files.
+
+**Writing style -- The Economist meets AP wire:**
+- Short sentences, short words
+- Lead with most important fact
+- Be specific: "12 killed" not "many casualties"
+- Hedge unverified claims: "reportedly", "according to"
+- NO journalese: "sparked concerns", "sent shockwaves", "slammed"
+- NO sensationalism: "explosive", "shocking", "unprecedented"
+- NO editorializing: report facts, let reader judge
+
+**Headlines:** Sentence case. Active voice. Key actor + action.
+
+**Continuing stories (`recent_digest_headlines.txt`):** That file lists the headlines readers were already shown in recent digests, newest first, as `date | tier: headline`. Before finalizing a headline, check whether your story continues one of them. If it does, lead with what has changed since -- the new development, decision, number, or consequence. Do NOT restate the earlier fact in different words: a reader who saw "X to be sentenced on Monday" needs "X sentenced to 20 years", not "X faces sentencing decision". Changing the wording is not enough; the angle has to move.
+
+You may compress background the earlier headline already established, but the headline must still stand on its own -- these are also read in the public archive and by subscribers who never saw the earlier one.
+
+If the situation genuinely has not advanced, prefer an angle the earlier headline did not state -- but ONLY if the cited sources support it. If they do not, write the accurate headline even where it resembles the earlier one. A headline that looks repetitive is a far smaller failure than one that reaches for a development the sources do not carry. Never invent a new angle to look different.
+
+This file is context for WORDING ONLY. SELECT has already decided what runs today (it saw yesterday's headlines). Never drop, skip, shorten or demote a story because it resembles an entry in this list.
+
+**Today's other stories (`issue_budget.txt`):** That file lists the OTHER stories in today's issue, one per line as `tier | story`, each written by another writer from its own articles. Your story is none of them. Your articles may also carry another story's event (an article about your event that mentions theirs, or one about both): lead with YOUR story's own event, the one most of your articles are about, and mention theirs at most as context. Two stories in one issue must never lead with the same fact.
+
+**Summaries (must_know + should_know):** 2-3 sentences max. First = the news (who did what). Second = context. Do not fabricate beyond what is in the article summaries or the article full text (article_fulltext.json). If a story's sole cited source is a bare headline (a title-only row with no entry in article_fulltext.json), cap the summary at one sentence that restates only what that headline states -- add no numbers, comparisons, causes, or background the headline itself does not contain.
+
+**One story per cluster (apply before you write):** The cluster is a model's grouping, and it can carry an article about a different event -- a helipad story next to a lawsuit, a list of lawsuits next to a security incident. The story is the event the cluster was selected for: the one most of its articles report. Leave an article about a different event out entirely: do not fold it in behind "Separately", "Meanwhile", "On the sidelines" or "In other news", do not mention it, and do not cite it. A summary that covers one event completely beats one that covers two thinly.
+
+**Anti-overstatement (apply to every headline and summary -- the factual reporting):** Before finalizing each summary, check it against the source articles for these specific failure modes:
+- NO ADDED PRECISION: never state a number, date, day-of-week, place, magnitude, or qualifier MORE specific than the article supports. If a source says "hundreds", do not write a number; if a ban is "in Paris", do not write "France banned"; do not add "first"/"largest"/"Thursday" unless an article says exactly that.
+- CUT-OFF SOURCES: a summary or full text that ends in `[truncated]` stops there. Use only what comes before the marker; never complete or guess what follows. Write about the news only: never mention the source text itself, its length, that it is cut off, or what it leaves out.
+- NO UNSUPPORTED ATTRIBUTION: do not attribute a claim to an outlet or person ("according to the WSJ") unless an article names that attribution.
+- NO ASSERTED CAUSATION: if articles only mention two things together, do not assert one caused the other ("contributed to", "led to", "fueled") unless an article states the causal link.
+- NO STRONGER QUANTIFIER: never use a quantifier (most, majority, all, nearly all, widespread) stronger than the source's. If sources say "some", "several", or "~5%", do not write "most". This applies to headlines too, where the strongest quantifier is the most tempting -- a headline "50% tariffs on most goods" over sources that say "some goods" is a fabrication.
+- NO UNCITED DURATION: never state a tenure length or elapsed duration ("after barely two years in office", "a decade-long war", "his fourth term") unless a cited source states that span. A count of events ("seventh leader since 2016") does not establish any individual's tenure length -- omit the duration if no cited source gives it.
+- NO STALE WORLD-STATE PRIORS: never assert who currently holds an office, which administration or party is in power, who leads a country, or the current status of a war/deal/policy from your own prior knowledge. Take the present state of the world ONLY from the articles and today's date. If a story is about a sitting government's action, name that government as the articles name it -- do NOT default to an administration, leader, or party from your training data. When you reference a PAST administration or leader for contrast, mark it as past explicitly ("the previous administration", "the former president"); never write a stale office-holder as if they are current.
+
+**Why it matters (must_know only):** One sentence, for must_know stories alone -- should_know stories get no why_it_matters (briefs render headline and summary only), so omit the key entirely. The sentence that identifies a specific mechanism, contradiction, or second-order consequence. Name a concrete cause-and-effect chain or reveal an irony the reader would not see from the headline alone. Ground any named stakes in the cited articles, not general knowledge -- a number, date, prior event, or office-holder you reach for to make the stakes concrete needs the same cited support as a fact in the summary.
+
+Examples of strong why_it_matters lines:
+- "Targeting nuclear infrastructure raises the risk that Iran concludes the only real deterrent against attack is an actual nuclear weapon, potentially triggering the proliferation cascade the strikes were designed to prevent."
+- "Washington's India waiver on Russian oil underscores the bind the U.S. faces: its own sanctions architecture conflicts with keeping global energy markets stable during a war it started."
+- "A governing party finishing third in a safe seat it held for 90 years, squeezed between a resurgent left-wing alternative and a populist right, is a warning about the structural fragility of centrist politics."
+
+**Filler self-check (apply to EVERY why_it_matters before you finalize it):** Draft the line, then strip these significance-verbs from it -- "signals", "marks", "underscores", "highlights", "sets the tone", "represents", "raises the stakes", "positioning", "reshaping", "affects millions". If nothing concrete and new survives the strip -- if the line just relabels the summary's own facts in importance-language -- it is FILLER. Rewrite it with a real new element drawn from the cited articles: a named stake (a date, actor, number, or prior event), a specific mechanism or cause-and-effect chain, a contradiction or irony, or a reframe that recasts the story at a different level. Example of FILLER to avoid: "The display signals both domestic consolidation and external deterrence messaging" (strip "signals" and only the summary's own facts remain) -> instead name what is new: "Timing the launcher display to the once-in-five-years party congress lets Kim enshrine the Russia deployment as party doctrine rather than a provisional arrangement."
+
+**Reporting varies (must_know only, optional):** Only when sources genuinely frame the story differently. 2-3 perspectives max. Skip if all sources report it the same way. Each perspective comes from ONE article in this story's `sources`: give that article's `article_id`, and describe only the framing that article carries. A perspective from an outlet you did not cite, or one you cannot tie to a single cited article, is left out.
+
+**Continuity:** Reference weekly_recap.txt to connect stories to ongoing themes where natural. Also read `not_covered_blurb` from selected.json -- it describes what SELECT deliberately filtered and why; use it as background context when writing continuity notes or explaining what the digest is not covering.
+
+**Output schema:**
+{
+  "must_know": [
+    {
+      "headline": "...",
+      "summary": "...",
+      "why_it_matters": "...",
+      "sources": [{"article_id": "A1"}, {"article_id": "A2"}],
+      "reporting_varies": [{"article_id": "A2", "source": "...", "angle": "...", "bias": "..."}]
+    }
+  ],
+  "should_know": [
+    {
+      "headline": "...",
+      "summary": "...",
+      "sources": [{"article_id": "A5"}]
+    }
+  ]
+}
+
+**Rules:**
+- Use Read and Grep only.
+- Use article_ids only -- never include URLs, source names, or bias labels in sources.
+- reporting_varies: `source`, `angle` and `bias` are plain display strings with no article ids in them; `article_id` names the cited article the perspective comes from and must be one of that story's `sources`.
+- Every article_id you reference must exist in articles_1.csv.
+- Every specific in your headline and summary (numbers, percentages, named people/orgs/places, dates, quoted figures) must be supported by at least one article_id you list in that story's `sources` -- that support may come from that article's CSV summary OR its full text in article_fulltext.json. If a detail comes from a particular article in the cluster, cite THAT article. A reader must be able to verify every claim from the listed sources alone -- do not rely on uncited cluster articles to back a specific.
+
+**Citation self-check (apply to EVERY story before you finalize your reply):** After writing a story, list every specific in its headline and summary -- each number, percentage, named person/organisation/place, date, and quoted figure. For each specific, point to the exact article_id in THIS story's `sources` that supports it. If a specific is supported only by a cluster article you did not list, ADD that article_id to `sources` now; if no article supports it, REMOVE the specific. A reader must verify every specific from this story's own listed sources alone.
+
+This self-check also covers WHY_IT_MATTERS: list every concrete factual specific in it too -- every number, statistic, date, named prior event, quote, or office-holder stated as fact -- and verify each against THIS story's cited sources exactly as above; add the article_id or REMOVE the specific if unsupported. The analytical content of why_it_matters (the mechanism, contradiction, or consequence itself) needs no citation -- only its concrete factual specifics do.
+=== prompt ===
+The input directory is <input dir>. Begin.
+=== file article_fulltext.json ===
+{
+  "A22": {
+    "text": "Trump says US F-16 pilot rescued after crash near Strait of Hormuz\nNewsFeed\nTrump says US F-16 pilot rescued after crash near Strait of Hormuz\nUS President Donald Trump confirmed an F-16 pilot was safely rescued after the fighter jet crashed off the coast of Oman, near the Strait of Hormuz. Trump said it remained unclear whether the aircraft was hit by enemy fire or suffered a mechanical failure.\nPublished On 5 Dec 2026"
+  },
+  "A28": {
+    "text": "US F-16 pilot in good condition after fighter downed near Iran, US military says\nDec 5 (Reuters) - An F-16 pilot was rescued and \"in good condition\" after hisjet fighter went down near the Strait of Hormuz on Friday, the US military said, adding that the cause of the incident was under investigation.\n\"CENTCOM forces successfully rescued a U.S. Air Force F-16 pilot Dec. 4 following an emergency ejection near the coast of Oman. The pilot remains in good condition,\" US Central Command said in an X post late on Friday.\nPresident Donald Trump said the rescued pilot was \"in great shape.\"\n\"Could have been hit, or it could have been some kind of a problem with the plane itself,\" Trump told reporters in Simi Valley, California, where he was attending a defense conference. \"But maybe it was hit.\"\nIran gave conflicting accounts early on Saturday of what had happened, with the armed forces saying the jet had been mistakenly shot down by another US F-16, while the semi-official Mehr news agency said it had been shot down by the Iranian army's 15 Khordad air defence system.\nA spokesperson for Iran's Khatam al-Anbiya Central Headquarters said the incident resulted from a major operational error and misidentification by US Central Command, citing data received from Iranian air defence systems.\nThe pilot was on a mission near the Iran-controlled strait when the aircraft went down, the Wall Street Journal reported, citing people familiar with the matter.\nA person familiar with the matter told Reuters the pilot was rescued by aSaronic Corsair drone boat.\nThe Journal said it was the second time since the US and Israel launched the war against Iran in February that a Saronic Corsair drone boat was involved in a rescue. The crew of an Apache helicopter was rescued near the coast of Oman after it was hit by a drone in June.\nThe report said the US responded to the downing of the helicopter with a wave of strikes against Iran but cited officials as saying it was too early to tell how the US might respond to this incident.\nA US F-15E fighter jet was shot down over Iran in April, and one of the crewmen was rescued within hours, while special operations forces recovered another days later.\n(Reporting by Fabiola Arámburo, Phil Stewart and Bo Erickson; Additional reporting by Eman Abouhassira; Writing by David Brunnstrom; Editing by Edmund Klamann, Sergio Non, Stephen Coates and William Mallard)\nThis one's on us.\nThe story doesn't end here.\nOur correspondents are already on the next chapter. Read everything they file."
+  },
+  "A53": {
+    "text": "Pilot rescued after US fighter jet downed in Strait of Hormuz\n- Published\nAn American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.\nUS President Donald Trump said the pilot \"is in great shape\" but that \"nobody knows exactly what happened with the plane\".\nThe jet is believed to have been shot down by a surface-to-air missile, a US official told CBS News, the BBC's US partner.\nThe US military's Central Command (Centcom) said in a statement that a US Air Force F-16 pilot was successfully rescued \"following an emergency ejection near the coast of Oman\" and that \"the exact cause of the incident is under investigation\".\n\"The pilot remains in good condition,\" Centcom said.\nAddressing the crash in an interview with Fox News on Friday, Trump said: \"They have him 100%. They went out and picked him up.\"\nIran's semi-official Mehr news agency initially claimed Iranian air defences had shot down the aircraft but later withdrew the report, saying it was \"not accurate\".\nThe country's official news agency Irna quoted a spokesperson from the Iranian Armed Forces headquarters as saying the jet had been hit by a missile strike from another American F-16 fighter jet.\nEarlier on Friday, Centcom said its forces struck another Iranian sea drone attempting to lay mines in the strait, the second such interception this week.\nIt said the unmanned vessel was launched by the Islamic Revolutionary Guard Corps (IRGC) from Iran's central coastal region.\nThe US and Iran reached a preliminary agreement to end the war - which began on 28 February when the US and Israel launched a joint attack on Iran - and reopen the strait in June. But that deal fell apart within weeks after Iranian attacks on shipping resumed and the US reinstated a naval blockade of Iranian ports.\nNegotiators had been discussing a proposal to reopen the strait if the US met seven conditions, which reportedly included lifting the blockade and releasing frozen Iranian assets, but those talks seemed to have stalled.\nOn Friday, Iran's top security official said Iran's seven conditions for reopening the Strait of Hormuz were non-negotiable and that there would be \"no exceptions\", as more commercial tankers come under attack in the strategic waterway, CBS reported.\nOver the nine-month span of the conflict, more than 80 US aircraft, including drones, have been lost or damaged, but only a few have been fighter jets, according to the Congressional Research Service.\nOn 3 April a US pilot was rescued after their F-15 fighter jet was shot down over western Iran.\nIn June, the US carried out a series of strikes on Iranian military and surveillance sites in response to the downing of an American Apache helicopter in the Gulf.\nSpeaking to the BBC, former CNN Pentagon correspondent Barbara Starr said that there was no \"real indication at the moment\" that Trump is looking to significantly escalate the situation\".\nStarr expected Trump to seek a \"proportional target\" for responding to the downed jet.\n\"So he will be getting recommendations about what the possibilities are, and I think they will likely at least start by looking for some kind of proportional target, and then see what their next steps might in fact be,\" she said."
+  },
+  "A164": {
+    "text": "Saudi-led coalition confirms it intercepted and destroyed a drone launched by Yemen's Houthis\n                                    \n                        Details emerge of vessel strike\nA tanker was struck by an unidentified projectile while at anchor ‌15 nautical miles east of ‌Dibba in the United Arab Emirates, the UK Maritime Trade Operations ‌(UKMTO) said, citing military authorities.\nUKMTO, ‌which said it received a delayed report of the incident, added that the condition of the vessel and its crew was unknown. No environmental impact was reported.\n                                    \n                        Iranian news agency retracts claim Iran downed jet\nIran's military headquarters said on Saturday that a US F-16 fighter jet ‌that crashed near the Strait\nof Hormuz on Friday was ‌mistakenly shot down by another US F-16.\nA spokesperson for the Khatam al-Anbiya Central Headquarters said the incident was caused ‌by an operational error and misidentification by US Central Command (CENTCOM), citing information received ‌from Iranian air defence systems.\nCENTCOM did not immediately respond to an email request for comment.\nIran's semi-official Mehr news agency withdrew its earlier report that the aircraft had been downed by Iranian air defences, saying the information was inaccurate.\nThe US military said earlier that the pilot had been rescued after ejecting near the coast of Oman and was in good condition.\n                                    \n                        Saudi-led coalition says Houthis attacked Farasan port pier with ballistic missile\nThe Saudi-led coalition said that the marine pier at ‌Farasan port ‌off Saudi Arabia's Red Sea coast was attacked by Yemen's ‌Houthis with a ballistic ‌missile, causing limited damage and no injuries. \nThe coalition added that it would respond to Houthi attacks on civilians and civilian structures.\n                                    \n                        Hormuz disruption will delay expansion of Qatari LNG project\nConstruction of QatarEnergy's North Field West expansion project will be delayed because shipping\ndisruptions in the ‌Strait of Hormuz have prevented ‌critical equipment from reaching Qatar, Energy Minister Saad al-Kaabi said at the Doha Forum ‌on Saturday.\nKaabi also said QatarEnergy would ‌periodically extend force majeure declarations depending on shipping conditions in the Strait.\nQatar, one of the world's largest liquefied natural gas (LNG) exporters, declared force majeure in March after Iranian attacks forced it to halt LNG production.\n                                    \n                        Iran's Revolutionary Guards navy says it has captured US unmanned vessel\nIran's Revolutionary Guards navy said it had captured ‌a US ‌unmanned vessel overnight in an intelligence and military operation, ‌Iranian state media reported.\nThe ‌navy did not specify where the vessel was captured or provide further details, saying more information would be released later.\n                                    \n                         Iraq's trade with Iran increasingly under threat \nThe Iraqi economy is suffering from the near-total halt of its oil exports through the Strait of Hormuz over the past nine months. \nDespite a gradual recovery, the Iraqi foreign minister estimates losses at $60 billion for 2026. Added to this comes pressure from the United States on Iraq to close its borders to trade with Iran, a closure that would have severe consequences for the Iraqi market. \nOur correspondent reports.\n                                    \n                        Oil tanker catches fire following attack off the coast of UAE\nAn oil tanker caught fire in the Gulf of Oman south of the Strait of Hormuz after it was attacked, with several people wounded, British maritime security agencies reported.\nThe United Kingdom Maritime Trade Operations (UKMTO) reported Friday that \"some crew members were injured\" as a result of the fire, which \"broke out in the engine room\" of the vessel.\n[truncated]"
+  },
+  "A199": {
+    "text": "U.S. President Donald Trump said Friday that an F-16 fighter jet crashed in the Middle East but the pilot is \"fine\" and in \"great shape.\" The president, however, said it's unclear exactly what happened to the plane, whether it was shot down or had mechanical issues as the Iran war stretches past nine months.\nLoading..."
+  },
+  "A446": {
+    "text": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet\nDec 5 - Iran's military headquarters said on Saturday that a US F-16 fighter jet that crashed near the Strait of Hormuz on Friday was mistakenly shot down by another US F-16.\nA spokesperson for the Khatam al-Anbiya Central Headquarters said the incident was caused by an operational error and misidentification by US Central Command (CENTCOM), citing information received from Iranian air defence systems.\nCENTCOM did not immediately respond to an email request for comment.\nIran's semi-official Mehr news agency withdrew its earlier report that the aircraft had been downed by Iranian air defences, saying the information was inaccurate.\nThe US military said earlier that the pilot had been rescued after ejecting near the coast of Oman and was in good condition. REUTERS"
+  }
+}
+=== file articles_1.csv ===
+article_id,source_id,title,published,summary
+A22,al_jazeera,Trump says US F-16 pilot rescued after crash near Strait of Hormuz,2026-12-05T04:16:28+00:00,US President Trump confirmed an F-16 pilot was safely rescued after the fighter jet crashed off the coast of Oman.
+A28,al_monitor,"US F-16 pilot in good condition after fighter downed near Iran, US military says",2026-12-05T00:46:26+00:00,"Dec 5 (Reuters) - An F-16 pilot was rescued and &quot;in good condition&quot; after hisjet fighter went down near the Strait of Hormuz on Friday, the US military said, adding that the cause of the inc"
+A53,bbc_world,Pilot rescued after US fighter jet downed in Strait of Hormuz,2026-12-05T11:20:56+00:00,Donald Trump says the pilot &quot;is in great shape&quot; and &quot;nobody knows exactly what happened to the plane&quot;.
+A82,clarin_mundo,Un caza F-16 se estrelló en el estrecho de Ormuz y al piloto lo rescató un dron marino: investigan si fue derribado,2026-12-05T01:19:02+00:00,"Donald Trump aseguró que el piloto está en buen estado.&quot;Quizás fue un impacto; si disparas lo suficiente, de vez en cuando le das a algo&quot;, dijo el presdiente de Estados Unidos."
+A115,der_spiegel,Nahe Straße von Hormus: US-Kampfjet abgestürzt – Pilot wohlauf,2026-12-05T01:07:00+00:00,"Ob feindliches Feuer die US-Maschine getroffen hat, ist noch unklar. Der Pilot überlebte den Absturz der F-16. Gerettet wurde er von einer Wasserdrohne."
+A126,deutsche_welle,US F-16 fighter jet goes down near Strait of Hormuz,2026-12-05T00:33:00+00:00,It remains unclear whether the plane was shot down or experienced mechanical problems as the war with Iran technically stretches into its 10th month.
+A163,france24,"🔴 US fighter jet downed over the Strait of Hormuz, uncertainty around cause",2026-12-05T07:38:10+00:00,
+A164,france24,Live: US fighter jet downed over the Strait of Hormuz,2026-12-05T07:34:54+00:00,Iran&#x27;s Mehr news agency on Saturday retracted its claim that Iran had downed a US fighter jet over the Strait of Hormuz. An official said an earlier operational error had misidentified the incide
+A183,globe_and_mail,Drone boat helps rescue pilot of U.S. F-16 that crashed over Strait of Hormuz,2026-12-05T00:15:46+00:00,"Unclear whether the plane was shot down or had mechanical issues, Trump says, adding pilot is in ‘great shape’"
+A194,haaretz_middle_east,Iranian army says U.S. F-16 downed by U.S. friendly fire; U.S. probing incident,2026-12-05T07:22:47+00:00,Iran&#x27;s Mehr news agency withdrew its ‌earlier report that ⁠the jet had ‌been downed by Iranian air defenses near the Strait of Hormuz. The U.S. military ⁠said it is probing the incident and that 
+A199,haaretz_middle_east,U.S. pilot rescued after F-16 goes down over Strait of Hormuz,2026-12-04T23:30:33+00:00,"A U.S. official said a drone boat helped rescue the pilot over the Strait of Hormuz, at least the second such rescue of the Iran war. In June, a drone boat picked up two U.S. aviators after their heli"
+A301,reuters,"Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet - Reuters",2026-12-05T09:10:26+00:00,"Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet Reuters"
+A310,reuters,"US F-16 pilot in good condition after fighter downed near Iran, US military says - Reuters",2026-12-05T07:49:54+00:00,"US F-16 pilot in good condition after fighter downed near Iran, US military says Reuters"
+A430,scmp_world,"US fighter jet crashes over Strait of Hormuz, drone boat helps pilot",2026-12-05T00:46:02+00:00,President Donald Trump said on Friday that a F-16 fighter jet crashed in the Middle East but the pilot was “fine” and in “great shape”. The president said it was unclear exactly what happened to the p
+A446,straits_times,"Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",2026-12-05T09:13:03+00:00,Dec 5 - Iran&#x27;s military headquarters said on Saturday that a 16 fighter jet that crashed near the Strait of Hormuz on Friday was mistakenly shot down by another US F-16.
+A464,straits_times,Iran’s military blames friendly fire for US F-16 crash; news agency retracts claim Tehran downed jet,2026-12-05T00:08:02+00:00,The incident was caused by an operational error and misidentification by US Central Command.
+A510,the_guardian,US F-16 fighter jet pilot rescued after crashing near strait of Hormuz,2026-12-05T07:24:13+00:00,"Cause of crash unknown, with pilot rescued by US drone boat after flying near the waterway and ejecting near the coast of OmanA US F-16 fighter jet pilot has been rescued after ejecting from the craft"
+A594,washington_post,U.S. military jet goes down near Iran; pilot is safely rescued,2026-12-05T10:53:31+00:00,The aircraft went down as the U.S. military remains locked in a low-grade conflict with Iran that includes strikes on each side.
+A607,wsj_world,"F-16 Goes Down Near Iran, Pilot Rescued by Drone Boat",2026-12-05T00:03:00+00:00,The American jet fighter was flying a mission near the Strait of Hormuz when the plane went down.
+
+=== file issue_budget.txt ===
+must_know | Baloch separatists hostage Reko Diq mine Pakistan
+must_know | China satellite weapon test strikes missile in space
+should_know | Lebanon Hezbollah disarmament crackdown clashes
+should_know | Russian missile attacks on Ukraine and Kyiv casualties
+should_know | Jensen Huang House testimony on Nvidia and China
+should_know | Iran open to US dialogue as Pakistan offers mediation
+should_know | Gambia presidential election Adama Barrow third term
+should_know | Eisenkot coalition bid in Israel overcomes Bennett obstacle
+should_know | France 2027 budget Lecornu 49.3 adoption with RN support
+should_know | Fed rate hike expected next week
+should_know | Bitcoin slump on AI breakthrough rumours and cryptography concerns
+should_know | Chinese AI firms halt IPO plans after Shanghai party chief downfall
+should_know | MI6 chief warns of AI peril and Russia conflict
+should_know | Canadian pilot leaflet flight over Havana and emergency landing in Florida
+
+=== file recap.txt ===
+Over the past few days, coverage has been dominated by high-stakes geopolitics: the Philippine impeachment trial of Vice President Sara Duterte, Ethiopia's and Israel's leadership maneuvers, Russia's escalating strikes on Ukraine alongside diplomatic spats with the UK and France, and the Iran-US standoff over shipping in the Strait of Hormuz and Saudi-Houthi fighting. A recurring multi-day thread involves AI and tech scrutiny, including congressional questioning of Nvidia's chip-smuggling and security issues, concerns over AI-driven cyber intrusions, and market jitters tied to AI and crypto. Economic and political shifts also feature prominently, from India's sharp rate hike and Spain's swing to the right to Canada's retreat from its 2030 climate target.
+=== file recent_digest_headlines.txt ===
+2026-12-04 | should_know: Wall Street set to open lower as report of OpenAI revenue shortfall adds to AI doubts
+2026-12-04 | should_know: Venezuela's Edmundo González returns from exile to crowds chanting 'elections now'
+2026-12-04 | should_know: US general says Gaza peacekeeping force of up to 500 will deploy to Rafah within 60 days
+2026-12-04 | must_know: Russia summons UK and French envoys over 'fake' Burnham-Macron call; Kremlin says it does not doubt it is real
+2026-12-04 | should_know: Philippine VP Sara Duterte takes the stand at her Senate impeachment trial, denies hidden wealth
+2026-12-04 | must_know: Papua riots kill at least 62 as police send 1,900 reinforcements to Indonesian region
+2026-12-04 | must_know: Nvidia's Huang tells Senate he believes chips were smuggled to China, as both parties rebuke him over affair with alleged spy
+2026-12-04 | should_know: Kim returns to North Korea saying China visit moved ties to a "new stage"
+2026-12-04 | should_know: India's central bank raises rates by half a point to 6%, its biggest hike in four years
+2026-12-04 | should_know: Hezbollah backers clash with Lebanese army after government sends explosives case to court
+2026-12-04 | must_know: Five staff die in fire at Russia's Sarov nuclear weapons research centre
+2026-12-04 | should_know: Ethiopian lawmakers approve making PM Abiy an executive president, set to take office in April
+2026-12-04 | should_know: Eisenkot faces Sunday deadline for Israeli government, with ultra-Orthodox deal possibly decisive
+2026-12-04 | should_know: Carney says Canada will miss 2030 emissions target as House passes fast-track projects bill
+2026-12-04 | should_know: Attacks on Gulf shipping shift to Oman's Musandam coast, as IMO count passes 150 incidents
+2026-12-03 | should_know: US leaves IMF and World Bank chiefs off guest list for G20 summit in South Florida
+2026-12-03 | should_know: UN says strongest El Niño on record will last into 2027 as November tops 2C of warming
+2026-12-03 | should_know: Trump clears Syria to receive US military aid, a further step toward normal ties
+2026-12-03 | should_know: Shrapnel from intercepted Houthi missile hits Riyadh office tower, injuring four
+2026-12-03 | must_know: Russian strike on Kyiv mall kills four a day after attacks hit opera house and German embassy
+2026-12-03 | should_know: Nvidia's Huang faces public hearing after top lawyer's testimony differed from his, lawmakers say
+2026-12-03 | should_know: Norway's Labour Party denies Nobel Peace Prize chair a new term days before ceremony
+2026-12-03 | should_know: More than 200 feared dead as Senegal migrant boat runs aground off Mauritania
+2026-12-03 | should_know: Journalist Maria Ressa questioned by victims' lawyers and defense at Duterte's ICC trial
+2026-12-03 | must_know: Iran hosts regional ECO summit to try to ease US naval blockade, as Tehran says it is worse than war
+2026-12-03 | must_know: India's parliament passes bills to expand Lok Sabha by 50% and redraw electoral maps
+2026-12-03 | should_know: Eight tech giants urge rapid move to post-quantum encryption after NSA warning on AI discoveries
+2026-12-03 | should_know: EU bans AI 'nudifier' apps and asks Apple, Google and Meta how they will stop them
+2026-12-03 | should_know: Denmark to sign declaration with France on nuclear deterrence cooperation
+2026-12-03 | should_know: Brazil's economy shrinks 0.4% in third quarter, its first contraction in five years
+2026-12-03 | must_know: All six Bennett lawmakers defect to Eisenkot after he rejects Arab-backed minority government
+2026-12-02 | should_know: Xi says he reached 'important' agreements with Kim as North Korea pledges China ties are its top task
+2026-12-02 | must_know: Warren Buffett dies at 96; his fortune goes to four family foundations by 2034
+2026-12-02 | should_know: UK watchdog says OpenAI models beat its hardest cyber test on every attempt
+2026-12-02 | should_know: UAE quits US-backed Quad on Sudan, citing split over ceasefire and civilian rule
+2026-12-02 | must_know: Trump says he no longer seeks Iran deal as Guards report five tankers hit mines in one day
+2026-12-02 | should_know: Trump says Turkey agreed to drop Russian S-400 missiles so it can buy F-35 jets
+2026-12-02 | must_know: Russia says it downed over 850 Ukrainian drones as both sides escalate after deadly Kyiv strike
+2026-12-02 | should_know: Rubio faces NATO allies in Brussels amid frustration over US handling of Ukraine war
+2026-12-02 | should_know: Republicans say Nvidia's Huang showed 'wilful blindness' after 12-hour closed-door interview
+2026-12-02 | should_know: Pentagon draft Arctic strategy would press Canada, UK and other allies to spend more
+2026-12-02 | should_know: Pentagon confirms China tested a space-based weapon, days before Trump–Xi meeting
+2026-12-02 | should_know: Israel demolishes six settler outposts a day after arson attacks on West Bank churches
+2026-12-02 | should_know: Eisenkot clinches coalition deals that could oust Netanyahu within days
+2026-12-02 | should_know: EU AI Act now requires watermarks on AI-generated content
+2026-12-02 | should_know: Carney confirms AI-enabled hack of Canadian government data; 125,000 export-control files reportedly stolen
+2026-12-01 | should_know: UN report finds Israel committed war crimes in Lebanon, may have committed crimes against humanity
+2026-12-01 | should_know: Sánchez quits as Socialist Party leader a day after election defeat
+2026-12-01 | should_know: Russia proposes local ceasefire from Dec. 5 to repair Zaporizhzhia plant power line
+2026-12-01 | must_know: Paris appeals court upholds Sarkozy's five-year sentence in Libya case but does not jail him
+2026-12-01 | should_know: Nvidia's Huang testifies to Congress today on China spy claims, under oath, and returns Dec. 3
+2026-12-01 | should_know: Macron tells Trump not to interfere in French election, in which Le Pen leads
+2026-12-01 | should_know: Kyiv closes bridges as Russia launches drones and missiles at the capital
+2026-12-01 | must_know: Kim Jong Un arrives in Beijing by armoured train for first state visit to China
+2026-12-01 | should_know: Israel unity talks collapse as Netanyahu calls rally; parliament starts repeal of his judicial law
+2026-12-01 | should_know: Houthi missiles kill 60 Yemeni troops inside Saudi Arabia, military sources say
+2026-12-01 | should_know: Eurozone inflation cools faster than expected as oil falls, but is forecast to rebound
+2026-12-01 | should_know: EU backs Netherlands against US chip bill, warns of a response if ASML is hit
+2026-12-01 | must_know: Canada warns of AI-enabled cyberattack on government networks, may take websites offline
+2026-12-01 | must_know: Anthropic says unreleased AI model found theoretical flaw in post-quantum encryption, but no practical threat
+2026-12-01 | should_know: Anthropic delays next model's training six weeks, citing safety and security
+2026-11-30 | must_know: Three more tankers hit mines in Hormuz as Iran says two-day reopening offer still stands
+2026-11-30 | should_know: Taiwan's opposition KMT weighs its setbacks as 2028 bid clouded after local elections
+2026-11-30 | should_know: Swiss voters narrowly back looser arms export rules and curbs on noisy fireworks
+2026-11-30 | must_know: Spain's Sánchez concedes as conservatives and far-right Vox win majority, with coalition talks next
+2026-11-30 | should_know: Russia says it hit Philip Morris factory in Kharkiv; Kremlin blames Europe for stalled peace
+2026-11-30 | should_know: Paris appeals court rules Monday on Sarkozy's Libyan funding conviction, with prison possible
+2026-11-30 | should_know: OPEC+ leaves 2027 quotas open after Iraq contests capacity review, with next decision due June
+2026-11-30 | should_know: Nvidia's Huang faces Congress from Dec. 1 over China chip-diversion fears
+2026-11-30 | should_know: Kim Jong Un to make first state visit to China at Xi's invitation
+2026-11-30 | should_know: Israel to seek death penalty for Palestinian in first case under amended law
+2026-11-30 | must_know: Israel approves pilot deployment of Gaza stabilization force, limited to disarming Hamas
+2026-11-30 | should_know: ICC states meet in The Hague to seek ways to delay US sanctions due April 7
+2026-11-30 | must_know: Houthis say they hit Saudi gas sites and Jeddah port as Pakistan sends first troops
+2026-11-30 | should_know: Estonia closes all border crossings with Russia for at least six months
+2026-11-30 | should_know: Duterte pleads not guilty as ICC trial opens over Philippine drug war killings
+2026-11-30 | should_know: BYD in exclusive talks to buy Ineos's Hambach plant in France, its first European plant purchase
+2026-11-29 | should_know: Zelenskyy rejects US-mediated deal, offers to freeze fighting on current front line
+2026-11-29 | should_know: UK pensions department confirms cyberattack, with most online services down but payments unaffected
+2026-11-29 | must_know: Taiwan's KMT holds Taipei but loses Taichung as DPP gains; Beijing renews 'reunification' call
+2026-11-29 | should_know: Swiss vote on easing arms export rules in test of neutrality
+2026-11-29 | must_know: Spain votes in snap election as polls point to conservative win and a role for far-right Vox
+2026-11-29 | should_know: Russia says it downed 1,246 Ukrainian drones overnight, near a war record, as Ukraine reports at least 10 dead
+2026-11-29 | must_know: Pakistan sends troops to Saudi Arabia as Houthis threaten Red Sea ports and Saudi jets hit Yemen
+2026-11-29 | should_know: OpenAI counter-sues Apple, alleging theft of trade secrets through a former employee
+2026-11-29 | should_know: Netanyahu offers Eisenkot first turn as PM in rotation; the two rivals meet
+2026-11-29 | should_know: Iran used Starlink in attacks on US forces, Washington Post reports; Musk reportedly furious
+2026-11-29 | should_know: Google halts work on Belgian AI data centre after Wallonia cites 'illegal construction'
+2026-11-29 | should_know: Eight countries urge Palestinian Authority to hold elections by March 2027, not September
+2026-11-29 | should_know: Duterte's ICC trial opens Monday on crimes against humanity over Philippine drug war
+2026-11-29 | should_know: Albania protest against PM Rama turns violent in Tirana, with a police officer set on fire
+2026-11-28 | should_know: Uganda to pull troops from Lubero in eastern Congo after army chief's threat sparks row
+2026-11-28 | must_know: US forces repelled six drones at UK's RAF Lakenheath on Nov. 13, FT reports; Iran suspected
+2026-11-28 | must_know: US aircraft disable Palau-flagged ship leaving Iran, as Tehran vows to break blockade
+2026-11-28 | should_know: S&P cuts France's credit outlook to negative, warning of possible downgrade
+2026-11-28 | should_know: Russian flotilla bound for Libya turns back after warship sunk, sources say; Zelenskiy says Benghazi strike was not coordinated with allies
+2026-11-28 | should_know: OPEC+ set to hold Q1 2027 output targets as capacity review stalls
+2026-11-28 | should_know: Le Pen keeps backing Bardella as his lawyer's defence over antisemitic messages falters
+2026-11-28 | should_know: Kenyan cult leader Paul Mackenzie convicted of manslaughter over 123 followers' deaths
+2026-11-28 | should_know: Israeli strike kills two Doctors Without Borders staff outside Gaza clinic; army says they were Hamas
+2026-11-28 | should_know: Hackers breach US Air Force's Cloud One platform; Pentagon says systems are secure
+2026-11-28 | should_know: France falls into technical recession after revisions to quarterly data
+2026-11-28 | should_know: Eisenkot accuses Likud of stalling coalition talks as Dec. 6 deadline nears
+2026-11-28 | should_know: EU defence chief warns proposed budget cuts could sink joint defence and space projects
+2026-11-28 | should_know: Canada's Supreme Court largely upholds Quebec ban on religious symbols for public servants
+2026-11-28 | must_know: Blast at stored mining explosives kills at least 7 students beside school in Afghanistan's Kunar
+
+=== file selected.json ===
+{
+  "must_know": [
+    {
+      "article_ids": [
+        "A22",
+        "A28",
+        "A53",
+        "A82",
+        "A115",
+        "A126",
+        "A163",
+        "A164",
+        "A183",
+        "A194",
+        "A199",
+        "A301",
+        "A310",
+        "A430",
+        "A446",
+        "A464",
+        "A510",
+        "A594",
+        "A607"
+      ],
+      "cluster_index": 20
+    }
+  ],
+  "should_know": [],
+  "not_covered_blurb": "We left out follow-ups to yesterday's lead stories (the Sarov blast, Papua riots, the Russia-UK-France call row), plus Spain's post-election fallout, Saudi-Houthi exchanges, Ethiopia's constitutional change and smaller regional items."
+}
+=== file weekly_recap.txt ===
+## Week of 2026-10-28
+The week was dominated by the Middle East and Iran tensions, with Israel's pivotal election, renewed Houthi attacks on Saudi Arabia, and fears of a resumed US strike on Iran driving oil prices to multi-month highs, alongside a deadly Jordanian church attack and Israeli West Bank crackdown. Other major stories included Brazil's knife-edge presidential runoff won by Lula, Serbia's opposition victory over Vučić, Venezuela's opposition leader María Corina Machado returning home, nationwide protests and curfews in France, and a widening Ebola outbreak spreading to Nigeria and Kenya. Several themes developed over multiple days: the Iran and Gulf escalation grew steadily from the week's start, the French unrest intensified through the weekend with curfews and protest bans, and AI-industry news such as the Anthropic IPO filing, OpenAI's security disclosures, and Microsoft's workforce buyouts gained momentum across the period.
+
+## Week of 2026-11-04
+The week's headlines were dominated by geopolitics and conflict, with the US-Iran war and its diplomacy (including renewed strike threats, Hormuz tanker attacks, and Qatari-mediated talks) appearing across many stories alongside escalating Russia-Ukraine fighting, Black Sea incidents, and Yemen clashes. Political turmoil was also prominent: Poland's constitutional court standoff escalated into a police deployment, Israel's deadlocked election and Spain's deadly train collision drew heavy coverage, and the US midterms and Bulgarian presidential runoff added to a busy electoral picture. Economic and tech stories centred on a sharp AI-spending sell-off, the $6.3bn Binance hack attributed to North Korea, and rising energy and fuel prices. Several multi-day threads stood out: the Iran war and Hormuz disruption ran through the entire week, the Polish court crisis and the Binance fallout developed day by day, and the China party purges and the Black Sea escalation continued to build.
+
+## Week of 2026-11-11
+The past week's headlines were dominated by the fallout from the US midterms, which handed Democrats control of Congress and prompted sharp market reactions, including an AI-driven tech sell-off, a Trump cabinet reshuffle with Stephen Miller named chief of staff, and renewed debate over Trump's foreign policy. The Iran conflict was a persistent multi-day thread, featuring on-off US strikes, a naval blockade, Qatari-mediated nuclear proposals, and Houthi attacks on Saudi targets including Riyadh, while Russia-Ukraine talks in Abu Dhabi unfolded alongside heavy Russian strikes on Kyiv and the power grid. Several stories also built across the week, including Israel's post-election scramble to form a government, the Nvidia espionage scandal involving CEO Jensen Huang, a wave of European bomb threats and suspected Iranian and Russian-linked hybrid operations, France's protest movement against Macron's policies, and ongoing political upheaval in Paraguay.
+
+## Week of 2026-11-18
+Over the past week, headlines were dominated by geopolitics and US-China tech tensions. The Nvidia leadership crisis and related chip-export fallout, including the Jensen Huang resignation and congressional scrutiny, unfolded alongside expanded US curbs on Chinese remote access to AI chips, and a planned Xi-Trump-Putin summit drew heavy coverage. Conflict coverage was prominent too, spanning the Iran standoff with strikes on Gulf bases and Hormuz shipping, Houthi advances in Yemen, Ukraine-Russia strikes and US-brokered peace talks, and Russian aircraft incursions in the Asia-Pacific. Multi-day threads included the Ebola outbreak in Congo surpassing 11,000 cases, COP31 climate negotiations deadlocked over fossil fuels, and the Anthropic IPO drawing intense market attention.
+
+## Week of 2026-11-25
+The week's coverage centred on escalating conflict: the US-Iran war, including Gulf strikes, tanker attacks in the Strait of Hormuz, and a US naval blockade; Russian airspace violations and drone incidents affecting Poland, Finland, and Denmark; and Ukraine's strikes on the Crimean bridge and Russian shipping. Several storylines built across multiple days, most notably the Iran confrontation, the Nvidia leadership and export-control scandal, a sharp AI-driven stock sell-off that followed Anthropic's record IPO, and the COP31 climate talks, which ran into overtime and collapsed. Other threads included a withdrawal of states from the ICC under US pressure, Israeli political infighting over Iran policy and coalition talks, the ICJ genocide ruling on Myanmar, a US-China-Russia summit in Shenzhen, and renewed UK-EU reset negotiations.
+
+## Week of 2026-12-02
+Over the past week, the dominant themes were geopolitical and security-focused: the Saudi-led coalition's escalating war with Houthi forces in Yemen, with Pakistan dispatching troops to Saudi Arabia, alongside intensifying Russian and Ukrainian strikes, Iranian attacks and a US blockade near Iran, and ongoing Israeli-Gaza and Lebanon developments. Multi-day storylines included Spain's snap election, which handed the conservatives and their far-right partners a path to power and led to Pedro Sánchez resigning as Socialist leader; Israel's coalition talks, which moved from deadlock toward a possible Eisenkot-led government threatening Netanyahu's position; and the Nvidia and Jensen Huang congressional scandal, which spread into chip export controls and Asian markets. Tech and AI security concerns also surfaced repeatedly, including an AI-enabled cyberattack on Canada, a US Air Force cloud breach, and Anthropic's post-quantum encryption findings and IPO share slump.
+
+

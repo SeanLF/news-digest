@@ -1,0 +1,39 @@
+{
+  "plan": {
+    "index": 6,
+    "tier": "should_know",
+    "storyIds": [
+      "A197",
+      "A327",
+      "A448",
+      "A489",
+      "A611"
+    ],
+    "contextIds": [
+      "A197",
+      "A327",
+      "A448",
+      "A489",
+      "A611"
+    ],
+    "clusterIndex": 115
+  },
+  "story": {
+    "headline": "Iran's president says Tehran is open to US dialogue as Pakistan offers Islamabad talks",
+    "summary": "Iran's president said the country is ready for dialogue with the United States, and Pakistan offered to host talks in Islamabad. Tehran is seeking guarantees against further attacks and compensation for damage from earlier strikes. Mediation efforts to end the war have been largely stalled in recent weeks. Separately, President Trump called the war's political toll a \"small price to pay\" and hinted at full-scale war. Many Republicans have blamed the conflict for the party's heavy midterm defeat.",
+    "sources": [
+      {
+        "article_id": "A197"
+      },
+      {
+        "article_id": "A327"
+      },
+      {
+        "article_id": "A489"
+      },
+      {
+        "article_id": "A448"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "plan": {
+    "index": 0,
+    "tier": "must_know",
+    "storyIds": [
+      "A22",
+      "A28",
+      "A53",
+      "A82",
+      "A115",
+      "A126",
+      "A163",
+      "A164",
+      "A183",
+      "A194",
+      "A199",
+      "A301",
+      "A310",
+      "A430",
+      "A446",
+      "A464",
+      "A510",
+      "A594",
+      "A607"
+    ],
+    "contextIds": [
+      "A22",
+      "A28",
+      "A53",
+      "A82",
+      "A115",
+      "A126",
+      "A163",
+      "A164",
+      "A183",
+      "A194",
+      "A199",
+      "A301",
+      "A310",
+      "A430",
+      "A446",
+      "A464",
+      "A510",
+      "A594",
+      "A607"
+    ],
+    "clusterIndex": 20
+  },
+  "story": {
+    "headline": "US F-16 pilot rescued by drone boat near Hormuz; Iran says US jet shot down another, then Mehr retracts its own claim",
+    "summary": "A US Air Force F-16 pilot ejected near the coast of Oman on Friday and was rescued, US Central Command said, adding that the cause is under investigation. Iran's military headquarters said another US F-16 shot the jet down by mistake, while the Mehr news agency withdrew its earlier claim that Iranian air defences did it. President Trump said \"maybe it was hit\" but that it could have been a mechanical problem.",
+    "why_it_matters": "The cause decides the US response: a hit by Iranian fire could prompt strikes like those after the June Apache downing, while friendly fire or mechanical failure would leave Washington with nothing to retaliate for.",
+    "sources": [
+      {
+        "article_id": "A28"
+      },
+      {
+        "article_id": "A53"
+      },
+      {
+        "article_id": "A22"
+      },
+      {
+        "article_id": "A301"
+      },
+      {
+        "article_id": "A446"
+      },
+      {
+        "article_id": "A164"
+      },
+      {
+        "article_id": "A199"
+      }
+    ],
+    "reporting_varies": [
+      {
+        "source": "BBC",
+        "angle": "Cites a US official telling CBS News the jet is believed to have been hit by a surface-to-air missile, which sits against Trump's statement that nobody knows what happened.",
+        "bias": "Center",
+        "article_id": "A53"
+      },
+      {
+        "source": "Straits Times (Reuters)",
+        "angle": "Reports Iran's military headquarters saying the jet was mistakenly shot down by another US F-16, an operational error by US Central Command.",
+        "bias": "Center",
+        "article_id": "A446"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "plan": {
+    "index": 11,
+    "tier": "should_know",
+    "storyIds": [
+      "A192",
+      "A360"
+    ],
+    "contextIds": [
+      "A192",
+      "A360"
+    ],
+    "clusterIndex": 112
+  },
+  "story": {
+    "headline": "Bitcoin slides toward $50,000 as fears of AI-driven code-breaking hit crypto",
+    "summary": "Bitcoin kept falling on Friday after a 9% overnight slump, pulling the global crypto market's value below US$2 trillion. The Globe and Mail links the drop to an unusual call from U.S. technology firms for stronger cryptography. Reuters reports investors moving into quantum-safe assets as bitcoin heads toward $50,000.",
+    "sources": [
+      {
+        "article_id": "A192"
+      },
+      {
+        "article_id": "A360"
+      }
+    ]
+  }
+}

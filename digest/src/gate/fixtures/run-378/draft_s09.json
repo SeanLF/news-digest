@@ -1,0 +1,22 @@
+{
+  "plan": {
+    "index": 9,
+    "tier": "should_know",
+    "storyIds": [
+      "A224"
+    ],
+    "contextIds": [
+      "A224"
+    ],
+    "clusterIndex": 134
+  },
+  "story": {
+    "headline": "French PM Lecornu favours 49.3 to pass 2027 budget as National Rally signals it will let it through",
+    "summary": "Prime minister Sébastien Lecornu, after weighing the route of ordinances, now prefers using Article 49.3 of the Constitution to adopt the 2027 budget bill, Le Monde reports. The National Rally says it is ready not to block the plan; the source text is cut off before further detail.",
+    "sources": [
+      {
+        "article_id": "A224"
+      }
+    ]
+  }
+}

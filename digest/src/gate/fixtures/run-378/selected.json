@@ -1,0 +1,206 @@
+{
+  "must_know": [
+    {
+      "cluster_index": 20,
+      "article_ids": [
+        "A22",
+        "A28",
+        "A53",
+        "A82",
+        "A115",
+        "A126",
+        "A163",
+        "A164",
+        "A183",
+        "A194",
+        "A199",
+        "A301",
+        "A310",
+        "A430",
+        "A446",
+        "A464",
+        "A510",
+        "A594",
+        "A607"
+      ]
+    },
+    {
+      "cluster_index": 8,
+      "article_ids": [
+        "A10",
+        "A24",
+        "A51",
+        "A107",
+        "A125",
+        "A166",
+        "A185",
+        "A230",
+        "A257",
+        "A263",
+        "A284",
+        "A313",
+        "A605"
+      ]
+    },
+    {
+      "cluster_index": 177,
+      "article_ids": [
+        "A320"
+      ]
+    }
+  ],
+  "should_know": [
+    {
+      "cluster_index": 2,
+      "article_ids": [
+        "A3",
+        "A34",
+        "A81",
+        "A130",
+        "A196",
+        "A369",
+        "A389"
+      ]
+    },
+    {
+      "cluster_index": 16,
+      "article_ids": [
+        "A18",
+        "A221",
+        "A363",
+        "A367",
+        "A445",
+        "A475",
+        "A511"
+      ]
+    },
+    {
+      "cluster_index": 21,
+      "article_ids": [
+        "A23",
+        "A39",
+        "A50",
+        "A61",
+        "A64",
+        "A75",
+        "A112",
+        "A191",
+        "A231",
+        "A267",
+        "A280",
+        "A306",
+        "A308",
+        "A314",
+        "A315",
+        "A318",
+        "A324",
+        "A333",
+        "A336",
+        "A352",
+        "A452",
+        "A460",
+        "A461",
+        "A462",
+        "A465",
+        "A466",
+        "A470",
+        "A513",
+        "A589",
+        "A593",
+        "A612",
+        "A613",
+        "A621"
+      ]
+    },
+    {
+      "cluster_index": 115,
+      "article_ids": [
+        "A197",
+        "A327",
+        "A448",
+        "A489",
+        "A611"
+      ]
+    },
+    {
+      "cluster_index": 10,
+      "article_ids": [
+        "A12",
+        "A123",
+        "A154",
+        "A165",
+        "A226",
+        "A279",
+        "A365",
+        "A453"
+      ]
+    },
+    {
+      "cluster_index": 58,
+      "article_ids": [
+        "A91",
+        "A268",
+        "A541",
+        "A597",
+        "A610"
+      ]
+    },
+    {
+      "cluster_index": 134,
+      "article_ids": [
+        "A224"
+      ]
+    },
+    {
+      "cluster_index": 183,
+      "article_ids": [
+        "A340",
+        "A362",
+        "A439"
+      ]
+    },
+    {
+      "cluster_index": 112,
+      "article_ids": [
+        "A192",
+        "A360"
+      ]
+    },
+    {
+      "cluster_index": 186,
+      "article_ids": [
+        "A349"
+      ]
+    },
+    {
+      "cluster_index": 23,
+      "article_ids": [
+        "A26",
+        "A135",
+        "A300",
+        "A447"
+      ]
+    },
+    {
+      "cluster_index": 22,
+      "article_ids": [
+        "A25",
+        "A65",
+        "A84",
+        "A85",
+        "A170",
+        "A264",
+        "A270",
+        "A328",
+        "A335",
+        "A436",
+        "A437",
+        "A490",
+        "A516",
+        "A596",
+        "A614"
+      ]
+    }
+  ],
+  "not_covered_blurb": "We left out follow-ups to yesterday's lead stories (the Sarov blast, Papua riots, the Russia-UK-France call row), plus Spain's post-election fallout, Saudi-Houthi exchanges, Ethiopia's constitutional change and smaller regional items."
+}

@@ -1,0 +1,23 @@
+{
+  "plan": {
+    "index": 2,
+    "tier": "must_know",
+    "storyIds": [
+      "A320"
+    ],
+    "contextIds": [
+      "A320"
+    ],
+    "clusterIndex": 177
+  },
+  "story": {
+    "headline": "China fired satellite weapon at a missile in space test, Reuters reports",
+    "summary": "Reuters, citing sources, reports that China fired a satellite weapon at a missile in a space test it describes as unprecedented.",
+    "why_it_matters": "A test against a missile, rather than a satellite target, would be a different kind of space-weapon trial, though the sole source here gives no further detail to confirm it.",
+    "sources": [
+      {
+        "article_id": "A320"
+      }
+    ]
+  }
+}

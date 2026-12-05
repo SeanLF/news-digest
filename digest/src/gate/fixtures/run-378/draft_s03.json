@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "index": 3,
+    "tier": "should_know",
+    "storyIds": [
+      "A3",
+      "A34",
+      "A81",
+      "A130",
+      "A196",
+      "A369",
+      "A389"
+    ],
+    "contextIds": [
+      "A3",
+      "A34",
+      "A81",
+      "A130",
+      "A196",
+      "A369",
+      "A389"
+    ],
+    "clusterIndex": 2
+  },
+  "story": {
+    "headline": "Hezbollah calls 'day of rage' as ally Berri declines to back its cabinet walkout",
+    "summary": "Hezbollah supporters protested across Lebanon on Friday and clashed with security forces in Beirut. Parliament speaker Nabih Berri, a longtime ally, distanced himself from the group's cabinet walkout under U.S. and Saudi pressure, according to Haaretz and Reuters. Near the Grand Serail, protesters threw stones and fireworks and troops fired tear gas; the army said it arrested 13 people and five soldiers were wounded. The protests, now in their fourth day, began after the cabinet sent a seized Hezbollah explosives shipment to the judiciary, and senior official Wafiq Safa said \"there is no turning back\".",
+    "sources": [
+      {
+        "article_id": "A34"
+      },
+      {
+        "article_id": "A130"
+      },
+      {
+        "article_id": "A369"
+      },
+      {
+        "article_id": "A389"
+      },
+      {
+        "article_id": "A196"
+      },
+      {
+        "article_id": "A3"
+      }
+    ]
+  }
+}

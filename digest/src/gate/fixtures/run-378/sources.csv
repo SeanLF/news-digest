@@ -1,0 +1,37 @@
+id,name,bias,factuality,perspective
+al_jazeera,Al Jazeera,lean-left,mixed,middle_east
+al_monitor,Al-Monitor,lean-left,high,middle_east
+ars_technica,Ars Technica,center,high,tech
+bbc_world,BBC World,center,mostly-factual,british
+cbc_news,CBC News,lean-left,high,canadian
+clarin_mundo,Clarín,lean-right,high,argentine
+daily_maverick,Daily Maverick,center,mostly-factual,south_african
+der_spiegel,Der Spiegel,lean-left,high,german
+deutsche_welle,Deutsche Welle,lean-left,high,german
+economist_americas,Economist Americas,center,high,western
+economist_asia,Economist Asia,center,high,western
+economist_europe,Economist Europe,center,high,western
+economist_international,Economist International,center,high,western
+economist_middle_east_africa,Economist Middle East & Africa,center,high,western
+financial_times,Financial Times,center,high,western_finance
+france24,France 24,center,high,french_international
+globe_and_mail,Globe and Mail,lean-right,high,canadian
+haaretz_middle_east,Haaretz Middle East,left,high,israeli
+haaretz_world,Haaretz World,left,high,israeli
+hacker_news,Hacker News,center,unrated,tech
+le_monde,Le Monde,lean-left,high,french
+nikkei_asia,Nikkei Asia,lean-right,high,japanese
+npr_world,NPR World,lean-left,high,american
+nyt_world,NYT World,lean-left,high,american
+rappler,Rappler,lean-left,high,filipino
+rest_of_world,Rest of World,center,mixed,global_tech
+reuters,Reuters,center,very-high,wire_service
+scmp_asia,SCMP Asia,lean-left,mixed,asian
+scmp_china,SCMP China,lean-left,mixed,asian
+scmp_world,SCMP World,lean-left,mixed,asian
+straits_times,Straits Times,lean-right,mostly-factual,singaporean
+the_diplomat,The Diplomat,center,high,asia_pacific
+the_guardian,The Guardian,lean-left,high,western
+the_verge,The Verge,lean-left,high,tech
+washington_post,Washington Post,lean-left,mostly-factual,american
+wsj_world,WSJ World,lean-right,mostly-factual,american

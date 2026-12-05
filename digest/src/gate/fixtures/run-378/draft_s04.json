@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "index": 4,
+    "tier": "should_know",
+    "storyIds": [
+      "A18",
+      "A221",
+      "A363",
+      "A367",
+      "A445",
+      "A475",
+      "A511"
+    ],
+    "contextIds": [
+      "A18",
+      "A221",
+      "A363",
+      "A367",
+      "A445",
+      "A475",
+      "A511"
+    ],
+    "clusterIndex": 16
+  },
+  "story": {
+    "headline": "Russian ballistic missiles kill four in Kyiv and Kaniv; Zelenskyy says Ukraine lacks Patriot interceptors",
+    "summary": "Four people were killed by Russian attacks overnight and on Saturday morning, Zelenskyy said, after ballistic missiles hit Kyiv and the town of Kaniv. He said all 25 cruise missiles were shot down, along with most of the 123 long-range drones, but Ukraine has no interceptors for ballistic missiles and needs Patriot missiles. Officials had earlier reported two dead and at least 11 wounded in Kyiv on Friday evening. The Cherkasy governor said the dam at Kaniv, the town's only road across the Dnipro, was closed to traffic after structural damage.",
+    "sources": [
+      {
+        "article_id": "A18"
+      },
+      {
+        "article_id": "A445"
+      },
+      {
+        "article_id": "A363"
+      },
+      {
+        "article_id": "A475"
+      }
+    ]
+  }
+}

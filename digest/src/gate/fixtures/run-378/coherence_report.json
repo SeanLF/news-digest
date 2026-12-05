@@ -1,0 +1,709 @@
+{
+  "results": [
+    {
+      "headline": "US F-16 pilot rescued by drone boat near Hormuz; Iran says US jet shot down another, then Mehr retracts its own claim",
+      "article_ids": [
+        "A28",
+        "A53",
+        "A22",
+        "A301",
+        "A446",
+        "A164",
+        "A199"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Pilot rescued by drone boat near Hormuz",
+          "supported_by": [
+            "A53",
+            "A28"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Ejected near coast of Oman; CENTCOM says cause under investigation",
+          "supported_by": [
+            "A28",
+            "A53"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Iran military says another US F-16 shot it down",
+          "supported_by": [
+            "A446",
+            "A164",
+            "A28",
+            "A53"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Mehr withdrew claim air defences downed it",
+          "supported_by": [
+            "A446",
+            "A164",
+            "A53"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Trump: 'maybe it was hit' or mechanical problem",
+          "supported_by": [
+            "A28",
+            "A22",
+            "A199"
+          ]
+        },
+        {
+          "field": "why_it_matters",
+          "text": "US wave of strikes after June Apache downing",
+          "supported_by": [
+            "A28",
+            "A53"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Separatists kill 5 and hold about two dozen hostages at Barrick's Reko Diq mine in Pakistan",
+      "article_ids": [
+        "A24",
+        "A51",
+        "A10",
+        "A263",
+        "A284",
+        "A313",
+        "A185",
+        "A125"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Five killed, about two dozen hostages",
+          "supported_by": [
+            "A24",
+            "A51",
+            "A263"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Four civilians and a security member killed, per Bugti",
+          "supported_by": [
+            "A24",
+            "A51",
+            "A263"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "More than 950 people secured including foreigners",
+          "supported_by": [
+            "A24",
+            "A51",
+            "A125"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "At least two Australians and two South Africans among hostages",
+          "supported_by": [
+            "A51",
+            "A24"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "BLF claimed responsibility",
+          "supported_by": [
+            "A24",
+            "A51",
+            "A10"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Toronto-based Barrick confirmed the attack",
+          "supported_by": [
+            "A125",
+            "A24"
+          ]
+        },
+        {
+          "field": "why_it_matters",
+          "text": "Reko Diq among world's largest undeveloped copper-gold deposits",
+          "supported_by": [
+            "A24",
+            "A51"
+          ]
+        },
+        {
+          "field": "why_it_matters",
+          "text": "Pakistan placing hopes on mining; heavily fortified compound",
+          "supported_by": [
+            "A24"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "China fired satellite weapon at a missile in space test, Reuters reports",
+      "article_ids": [
+        "A320"
+      ],
+      "pass": true,
+      "reason": "Matches source article",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "China fired satellite weapon at missile in space test",
+          "supported_by": [
+            "A320"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Reuters citing sources; described as unprecedented",
+          "supported_by": [
+            "A320"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Hezbollah calls 'day of rage' as ally Berri declines to back its cabinet walkout",
+      "article_ids": [
+        "A34",
+        "A130",
+        "A369",
+        "A389",
+        "A196",
+        "A3"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Hezbollah 'day of rage'",
+          "supported_by": [
+            "A130",
+            "A369"
+          ]
+        },
+        {
+          "field": "headline",
+          "text": "Berri declines to back cabinet walkout",
+          "supported_by": [
+            "A196",
+            "A389"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Army arrested 13, five soldiers wounded",
+          "supported_by": [
+            "A34"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Protests in fourth day over explosives case sent to judiciary",
+          "supported_by": [
+            "A34",
+            "A130"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Safa: 'there is no turning back'",
+          "supported_by": [
+            "A34"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "US and Saudi pressure on Berri",
+          "supported_by": [
+            "A196",
+            "A389"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Russian ballistic missiles kill four in Kyiv and Kaniv; Zelenskyy says Ukraine lacks Patriot interceptors",
+      "article_ids": [
+        "A18",
+        "A445",
+        "A363",
+        "A475"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Four killed in Kyiv and Kaniv",
+          "supported_by": [
+            "A18",
+            "A445"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "25 cruise missiles all downed; most of 123 drones",
+          "supported_by": [
+            "A18",
+            "A445"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Two dead, at least 11 wounded in Kyiv Friday evening",
+          "supported_by": [
+            "A475",
+            "A363"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Kaniv dam closed, only road across Dnipro",
+          "supported_by": [
+            "A18",
+            "A445"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Nvidia's Huang said 'I don't recall' 138 times in closed-door testimony, transcript shows",
+      "article_ids": [
+        "A50",
+        "A23",
+        "A460",
+        "A64",
+        "A191",
+        "A314",
+        "A333",
+        "A267"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "'I do not recall' 138 times",
+          "supported_by": [
+            "A50",
+            "A23",
+            "A460"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "'I do not know' 122 times; nearly 12 hours; two House committees",
+          "supported_by": [
+            "A50",
+            "A23"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Trump hopes Huang stays",
+          "supported_by": [
+            "A191",
+            "A64"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Huang before House intelligence panel Dec. 10",
+          "supported_by": [
+            "A314"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Nvidia delayed 10-Q, admitted management failings",
+          "supported_by": [
+            "A333",
+            "A23",
+            "A64"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Iran's president says Tehran is open to US dialogue as Pakistan offers Islamabad talks",
+      "article_ids": [
+        "A197",
+        "A327",
+        "A489",
+        "A448"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Pezeshkian says ready for dialogue; Pakistan offers Islamabad talks",
+          "supported_by": [
+            "A197",
+            "A489"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Iran seeks guarantees and compensation",
+          "supported_by": [
+            "A197",
+            "A489"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Mediation largely stalled in recent weeks",
+          "supported_by": [
+            "A489"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Trump 'small price to pay', hinted at full-scale war",
+          "supported_by": [
+            "A448"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Many Republicans blamed the war for midterm defeat",
+          "supported_by": [
+            "A448"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Gambians vote with marbles as President Barrow, favoured to win, seeks third term",
+      "article_ids": [
+        "A12",
+        "A123",
+        "A154",
+        "A165",
+        "A453",
+        "A365"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Barrow favoured, seeks third term",
+          "supported_by": [
+            "A12",
+            "A123",
+            "A165",
+            "A453"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Voter worry over prices, jobs, electricity",
+          "supported_by": [
+            "A123",
+            "A12",
+            "A453"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Barrow to revive term-limit push",
+          "supported_by": [
+            "A12",
+            "A453"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Critics say bid meant to entrench power",
+          "supported_by": [
+            "A154"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Results expected Sunday",
+          "supported_by": [
+            "A12",
+            "A123",
+            "A165"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Eisenkot rebuffs Netanyahu's unity push and nears ultra-Orthodox deal ahead of Sunday deadline",
+      "article_ids": [
+        "A541",
+        "A597",
+        "A268",
+        "A610",
+        "A91"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Eisenkot rebuffs Netanyahu's unity push",
+          "supported_by": [
+            "A597"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "UTJ finance committee chair and draft exemption deal",
+          "supported_by": [
+            "A541"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Tasked by Herzog; vowed not to seek extension",
+          "supported_by": [
+            "A541",
+            "A91"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Hopes for government within a week",
+          "supported_by": [
+            "A268"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "French PM Lecornu favours 49.3 to pass 2027 budget as National Rally signals it will let it through",
+      "article_ids": [
+        "A224"
+      ],
+      "pass": true,
+      "reason": "Matches source article",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Lecornu prefers Article 49.3; RN ready not to block",
+          "supported_by": [
+            "A224"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Ordinance route examined first",
+          "supported_by": [
+            "A224"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "US economy loses 6,000 jobs in November as Fed is still seen raising rates next week",
+      "article_ids": [
+        "A439",
+        "A340",
+        "A362"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "summary",
+          "text": "Lost 6,000 jobs vs 86,000 forecast; unemployment 4.0%",
+          "supported_by": [
+            "A439"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Prior two months revised down by combined 78,000",
+          "supported_by": [
+            "A439"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Fed hike expected next week, two more in 2027",
+          "supported_by": [
+            "A340"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Gold heads for second weekly gain",
+          "supported_by": [
+            "A362"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Bitcoin slides toward $50,000 as fears of AI-driven code-breaking hit crypto",
+      "article_ids": [
+        "A192",
+        "A360"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Bitcoin slides toward $50,000 on AI encryption threat",
+          "supported_by": [
+            "A360"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "9% overnight slump; crypto market below US$2 trillion",
+          "supported_by": [
+            "A192"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Globe and Mail links drop to tech firms' call for stronger cryptography",
+          "supported_by": [
+            "A192"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Investors moving into quantum-safe assets",
+          "supported_by": [
+            "A360"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Chinese AI firms halt IPO plans after Shanghai party chief's downfall, sources say",
+      "article_ids": [
+        "A349"
+      ],
+      "pass": true,
+      "reason": "Matches source article",
+      "claims": [
+        {
+          "field": "headline",
+          "text": "Chinese AI firms halt IPO plans after Shanghai chief's downfall",
+          "supported_by": [
+            "A349"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "MI6 chief warns Russia will step up AI-driven 'cognitive warfare' in Europe, says conflict is not inevitable",
+      "article_ids": [
+        "A26",
+        "A135",
+        "A300",
+        "A447"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "summary",
+          "text": "Metreweli at Doha Forum on Saturday",
+          "supported_by": [
+            "A26",
+            "A447"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Sabotage, assassination attempts, espionage, cyberattacks",
+          "supported_by": [
+            "A26",
+            "A447"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "'Completely fake' Burnham-Macron call story",
+          "supported_by": [
+            "A26",
+            "A447"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "No plan to inflict 'strategic defeat' on Russia",
+          "supported_by": [
+            "A26",
+            "A447"
+          ]
+        }
+      ]
+    },
+    {
+      "headline": "Canadian pilot drops leaflets and mashed potatoes over Havana, then lands in Florida",
+      "article_ids": [
+        "A65",
+        "A170",
+        "A490",
+        "A84",
+        "A596",
+        "A516",
+        "A614"
+      ],
+      "pass": true,
+      "reason": "Matches source articles",
+      "claims": [
+        {
+          "field": "summary",
+          "text": "Leaflets and instant mashed potato packets over Havana Friday",
+          "supported_by": [
+            "A170"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Díaz-Canel: 'a clear counterrevolutionary provocation'",
+          "supported_by": [
+            "A65",
+            "A490",
+            "A516"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Pilot Steve Mylrea, Canadian, with dog, in US custody",
+          "supported_by": [
+            "A84",
+            "A516",
+            "A596"
+          ]
+        },
+        {
+          "field": "summary",
+          "text": "Cuban military jet flew low over capital",
+          "supported_by": [
+            "A490",
+            "A170"
+          ]
+        }
+      ]
+    }
+  ]
+}

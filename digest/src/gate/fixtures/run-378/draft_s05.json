@@ -1,0 +1,107 @@
+{
+  "plan": {
+    "index": 5,
+    "tier": "should_know",
+    "storyIds": [
+      "A23",
+      "A39",
+      "A50",
+      "A61",
+      "A64",
+      "A75",
+      "A112",
+      "A191",
+      "A231",
+      "A267",
+      "A280",
+      "A306",
+      "A308",
+      "A314",
+      "A315",
+      "A318",
+      "A324",
+      "A333",
+      "A336",
+      "A352",
+      "A452",
+      "A460",
+      "A461",
+      "A462",
+      "A465",
+      "A466",
+      "A470",
+      "A513",
+      "A589",
+      "A593",
+      "A612",
+      "A613",
+      "A621"
+    ],
+    "contextIds": [
+      "A23",
+      "A39",
+      "A50",
+      "A61",
+      "A64",
+      "A75",
+      "A112",
+      "A191",
+      "A231",
+      "A267",
+      "A280",
+      "A306",
+      "A308",
+      "A314",
+      "A315",
+      "A318",
+      "A324",
+      "A333",
+      "A336",
+      "A352",
+      "A452",
+      "A460",
+      "A461",
+      "A462",
+      "A465",
+      "A466",
+      "A470",
+      "A513",
+      "A589",
+      "A593",
+      "A612",
+      "A613",
+      "A621"
+    ],
+    "clusterIndex": 21
+  },
+  "story": {
+    "headline": "Nvidia's Huang said 'I don't recall' 138 times in closed-door testimony, transcript shows",
+    "summary": "Released transcripts show Jensen Huang said \"I don't recall\" 138 times and \"I do not know\" 122 times during nearly 12 hours of questioning by two House committees. President Trump defended him a day after the Senate grilling, saying he hopes Huang stays, and Reuters reports Huang will appear before a House intelligence panel on Dec. 10. Nvidia has delayed its 10-Q filing and admitted management failings, according to Reuters.",
+    "sources": [
+      {
+        "article_id": "A50"
+      },
+      {
+        "article_id": "A23"
+      },
+      {
+        "article_id": "A460"
+      },
+      {
+        "article_id": "A64"
+      },
+      {
+        "article_id": "A191"
+      },
+      {
+        "article_id": "A314"
+      },
+      {
+        "article_id": "A333"
+      },
+      {
+        "article_id": "A267"
+      }
+    ]
+  }
+}

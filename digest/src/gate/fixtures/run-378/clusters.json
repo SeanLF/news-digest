@@ -1,0 +1,2105 @@
+{
+  "clusters": [
+    {
+      "story": "Gaza displaced families winter storms flooded tents",
+      "article_ids": [
+        "A1",
+        "A7",
+        "A441"
+      ]
+    },
+    {
+      "story": "Pretorius youngest to score Test T20 and ODI centuries",
+      "article_ids": [
+        "A2"
+      ]
+    },
+    {
+      "story": "Lebanon Hezbollah disarmament crackdown clashes",
+      "article_ids": [
+        "A3",
+        "A34",
+        "A81",
+        "A130",
+        "A196",
+        "A369",
+        "A389"
+      ]
+    },
+    {
+      "story": "conflict negotiation in Trump's hard power era",
+      "article_ids": [
+        "A4"
+      ]
+    },
+    {
+      "story": "Bancroft Test selection after Sandpapergate",
+      "article_ids": [
+        "A5",
+        "A532"
+      ]
+    },
+    {
+      "story": "Chelsea vs Liverpool Premier League match",
+      "article_ids": [
+        "A6",
+        "A528"
+      ]
+    },
+    {
+      "story": "Taiz Yemen war school closures",
+      "article_ids": [
+        "A8"
+      ]
+    },
+    {
+      "story": "Bayern Munich beat Paderborn to reach Bundesliga summit",
+      "article_ids": [
+        "A9"
+      ]
+    },
+    {
+      "story": "Baloch separatists hostage Reko Diq mine Pakistan",
+      "article_ids": [
+        "A10",
+        "A24",
+        "A51",
+        "A107",
+        "A125",
+        "A166",
+        "A185",
+        "A230",
+        "A257",
+        "A263",
+        "A284",
+        "A313",
+        "A605"
+      ]
+    },
+    {
+      "story": "PSG beat Toulouse Ligue 1 winning streak",
+      "article_ids": [
+        "A11"
+      ]
+    },
+    {
+      "story": "Gambia presidential election Adama Barrow third term",
+      "article_ids": [
+        "A12",
+        "A123",
+        "A154",
+        "A165",
+        "A226",
+        "A279",
+        "A365",
+        "A453"
+      ]
+    },
+    {
+      "story": "St. Louis warehouse fire",
+      "article_ids": [
+        "A13"
+      ]
+    },
+    {
+      "story": "Mike Waltz named White House press secretary",
+      "article_ids": [
+        "A14",
+        "A52",
+        "A113",
+        "A124",
+        "A167",
+        "A182",
+        "A235",
+        "A256",
+        "A303",
+        "A428",
+        "A455",
+        "A512"
+      ]
+    },
+    {
+      "story": "Spurs reach NBA Cup semifinals Wembanyama",
+      "article_ids": [
+        "A15"
+      ]
+    },
+    {
+      "story": "affordability politics versus climate policy",
+      "article_ids": [
+        "A16"
+      ]
+    },
+    {
+      "story": "Spain election far right mainstream party accommodation",
+      "article_ids": [
+        "A17",
+        "A501",
+        "A616"
+      ]
+    },
+    {
+      "story": "Russian missile attacks on Ukraine and Kyiv casualties",
+      "article_ids": [
+        "A18",
+        "A221",
+        "A363",
+        "A367",
+        "A445",
+        "A475",
+        "A511"
+      ]
+    },
+    {
+      "story": "John Bolton sentenced for mishandling classified information",
+      "article_ids": [
+        "A19",
+        "A32",
+        "A54",
+        "A78",
+        "A118",
+        "A171",
+        "A181",
+        "A307",
+        "A344",
+        "A429",
+        "A433",
+        "A457",
+        "A553"
+      ]
+    },
+    {
+      "story": "Fujian traffic tunnel fire truck driver arrested",
+      "article_ids": [
+        "A20",
+        "A55",
+        "A304",
+        "A416",
+        "A514"
+      ]
+    },
+    {
+      "story": "ICE officer shooting in San Antonio Texas",
+      "article_ids": [
+        "A21",
+        "A111",
+        "A312",
+        "A427",
+        "A454"
+      ]
+    },
+    {
+      "story": "Iran blames friendly fire for US F-16 crash",
+      "article_ids": [
+        "A22",
+        "A28",
+        "A53",
+        "A82",
+        "A115",
+        "A126",
+        "A163",
+        "A164",
+        "A183",
+        "A194",
+        "A199",
+        "A301",
+        "A310",
+        "A430",
+        "A446",
+        "A464",
+        "A510",
+        "A594",
+        "A607"
+      ]
+    },
+    {
+      "story": "Jensen Huang House testimony on Nvidia and China",
+      "article_ids": [
+        "A23",
+        "A39",
+        "A50",
+        "A61",
+        "A64",
+        "A75",
+        "A112",
+        "A191",
+        "A231",
+        "A267",
+        "A280",
+        "A306",
+        "A308",
+        "A314",
+        "A315",
+        "A318",
+        "A324",
+        "A333",
+        "A336",
+        "A352",
+        "A452",
+        "A460",
+        "A461",
+        "A462",
+        "A465",
+        "A466",
+        "A470",
+        "A513",
+        "A589",
+        "A593",
+        "A612",
+        "A613",
+        "A621"
+      ]
+    },
+    {
+      "story": "Canadian pilot leaflet flight over Havana and emergency landing in Florida",
+      "article_ids": [
+        "A25",
+        "A65",
+        "A84",
+        "A85",
+        "A170",
+        "A264",
+        "A270",
+        "A328",
+        "A335",
+        "A436",
+        "A437",
+        "A490",
+        "A516",
+        "A596",
+        "A614"
+      ]
+    },
+    {
+      "story": "MI6 chief warns of AI peril and Russia conflict",
+      "article_ids": [
+        "A26",
+        "A135",
+        "A300",
+        "A447"
+      ]
+    },
+    {
+      "story": "US Army prepares execution of Nidal Hasan",
+      "article_ids": [
+        "A27",
+        "A56",
+        "A59",
+        "A79",
+        "A117",
+        "A184",
+        "A302",
+        "A319",
+        "A325",
+        "A432",
+        "A476",
+        "A483",
+        "A515"
+      ]
+    },
+    {
+      "story": "Latin American bloc bid for UN secretary-general",
+      "article_ids": [
+        "A29",
+        "A281"
+      ]
+    },
+    {
+      "story": "France expels pro-Palestinian Swedish academic",
+      "article_ids": [
+        "A30",
+        "A172",
+        "A547"
+      ]
+    },
+    {
+      "story": "Qatar emir Trump regional diplomacy call",
+      "article_ids": [
+        "A31",
+        "A391"
+      ]
+    },
+    {
+      "story": "Iran Syria debt dispute",
+      "article_ids": [
+        "A33",
+        "A35",
+        "A200",
+        "A271",
+        "A354"
+      ]
+    },
+    {
+      "story": "China Sudan reconstruction deal",
+      "article_ids": [
+        "A36"
+      ]
+    },
+    {
+      "story": "California law requires human customer service agents",
+      "article_ids": [
+        "A37"
+      ]
+    },
+    {
+      "story": "Canadian man LA Fire Department search and ICE arrest",
+      "article_ids": [
+        "A38",
+        "A80"
+      ]
+    },
+    {
+      "story": "robot soldier startup collapse co-founder lawsuit",
+      "article_ids": [
+        "A40"
+      ]
+    },
+    {
+      "story": "Chrome to distrust popular HTTPS certificates post-quantum transition",
+      "article_ids": [
+        "A41"
+      ]
+    },
+    {
+      "story": "Ars Live talk on making AI benefit society",
+      "article_ids": [
+        "A42",
+        "A46",
+        "A49"
+      ]
+    },
+    {
+      "story": "Trump FDA push to split MMR vaccine",
+      "article_ids": [
+        "A43"
+      ]
+    },
+    {
+      "story": "European crackdown on Russia shadow fleet",
+      "article_ids": [
+        "A44",
+        "A122",
+        "A159"
+      ]
+    },
+    {
+      "story": "DARPA disaster triage challenge robots and drones",
+      "article_ids": [
+        "A45"
+      ]
+    },
+    {
+      "story": "Rocket Report space launch industry roundup",
+      "article_ids": [
+        "A47"
+      ]
+    },
+    {
+      "story": "El Niño worsening climate crisis and food insecurity",
+      "article_ids": [
+        "A48",
+        "A287"
+      ]
+    },
+    {
+      "story": "South Africa ANC returns to power despite DA gains",
+      "article_ids": [
+        "A57",
+        "A95"
+      ]
+    },
+    {
+      "story": "Jaan Tallinn warns AI extinction risk without government action",
+      "article_ids": [
+        "A58"
+      ]
+    },
+    {
+      "story": "Russia claims of leaked Burnham-Macron call",
+      "article_ids": [
+        "A60",
+        "A77",
+        "A88",
+        "A106",
+        "A168",
+        "A178"
+      ]
+    },
+    {
+      "story": "Sarov Russian nuclear centre explosion kills five",
+      "article_ids": [
+        "A62",
+        "A69",
+        "A127",
+        "A274",
+        "A356",
+        "A601",
+        "A620"
+      ]
+    },
+    {
+      "story": "Chris Hemsworth charged by man at Avengers event",
+      "article_ids": [
+        "A63"
+      ]
+    },
+    {
+      "story": "Trump posthumously pardons Billie Holiday",
+      "article_ids": [
+        "A66",
+        "A376",
+        "A459",
+        "A518"
+      ]
+    },
+    {
+      "story": "second judge blocks Trump triumphal arch construction",
+      "article_ids": [
+        "A67"
+      ]
+    },
+    {
+      "story": "face of viral AI chatbot modelled on real woman",
+      "article_ids": [
+        "A68"
+      ]
+    },
+    {
+      "story": "Cubans scavenge washed-up goods on northwestern beach",
+      "article_ids": [
+        "A70"
+      ]
+    },
+    {
+      "story": "deadly riots in Indonesia Papua region",
+      "article_ids": [
+        "A71"
+      ]
+    },
+    {
+      "story": "Delhi toxic air pollution affecting daily life",
+      "article_ids": [
+        "A72"
+      ]
+    },
+    {
+      "story": "Abby Choi murder case Hong Kong",
+      "article_ids": [
+        "A73",
+        "A399",
+        "A400",
+        "A401",
+        "A402",
+        "A403",
+        "A404",
+        "A405",
+        "A406",
+        "A407",
+        "A408",
+        "A410",
+        "A411",
+        "A412"
+      ]
+    },
+    {
+      "story": "BBC investigation into limoncello methanol poisoning deaths",
+      "article_ids": [
+        "A74",
+        "A348",
+        "A536"
+      ]
+    },
+    {
+      "story": "Warren Buffett buried in private ceremony",
+      "article_ids": [
+        "A76",
+        "A89",
+        "A134",
+        "A156",
+        "A187",
+        "A298",
+        "A473"
+      ]
+    },
+    {
+      "story": "SK Hynix drops New York chip factory plan",
+      "article_ids": [
+        "A83",
+        "A243",
+        "A339",
+        "A346",
+        "A463"
+      ]
+    },
+    {
+      "story": "Spain Vox immigration policy clash with employers before elections",
+      "article_ids": [
+        "A86"
+      ]
+    },
+    {
+      "story": "OECD raises global growth forecast to 3.2%",
+      "article_ids": [
+        "A87"
+      ]
+    },
+    {
+      "story": "US military boat strikes on alleged drug traffickers death toll tracker",
+      "article_ids": [
+        "A90",
+        "A537"
+      ]
+    },
+    {
+      "story": "Eisenkot coalition bid in Israel overcomes Bennett obstacle",
+      "article_ids": [
+        "A91",
+        "A268",
+        "A541",
+        "A597",
+        "A610"
+      ]
+    },
+    {
+      "story": "South Africa data centre future and electricity abundance",
+      "article_ids": [
+        "A92",
+        "A100",
+        "A102"
+      ]
+    },
+    {
+      "story": "UCT scientist deploys deep-sea instrument on underwater mountain",
+      "article_ids": [
+        "A93"
+      ]
+    },
+    {
+      "story": "MTI Johann Steynberg missing bitcoin book excerpt",
+      "article_ids": [
+        "A94"
+      ]
+    },
+    {
+      "story": "Gqeberha police officer arrested over perlemoen poaching ties",
+      "article_ids": [
+        "A96"
+      ]
+    },
+    {
+      "story": "Craven Week 2026 doping violations and sample tampering",
+      "article_ids": [
+        "A97"
+      ]
+    },
+    {
+      "story": "summer food safety and food waste tips",
+      "article_ids": [
+        "A98",
+        "A142"
+      ]
+    },
+    {
+      "story": "UPL directors Cornubia chemical pollution trial",
+      "article_ids": [
+        "A99"
+      ]
+    },
+    {
+      "story": "study finds nutrition influencer misinformation on social media",
+      "article_ids": [
+        "A101"
+      ]
+    },
+    {
+      "story": "Mark Carney to receive Charlemagne Prize 2027",
+      "article_ids": [
+        "A103",
+        "A188"
+      ]
+    },
+    {
+      "story": "French journalist Pyongyang marathon infiltration doubts",
+      "article_ids": [
+        "A104",
+        "A606"
+      ]
+    },
+    {
+      "story": "Trump-brokered Armenia-Azerbaijan peace deal viability",
+      "article_ids": [
+        "A105"
+      ]
+    },
+    {
+      "story": "Anastasia Potapova tennis star political controversy",
+      "article_ids": [
+        "A108"
+      ]
+    },
+    {
+      "story": "Spiegel correspondent attacked in West Bank settler violence",
+      "article_ids": [
+        "A109",
+        "A438"
+      ]
+    },
+    {
+      "story": "Le Pen former aides fraud investigation over fake expenses",
+      "article_ids": [
+        "A110"
+      ]
+    },
+    {
+      "story": "Judge allows Kennedy Center closure for Trump renovations",
+      "article_ids": [
+        "A114",
+        "A322",
+        "A435"
+      ]
+    },
+    {
+      "story": "Zelensky doubles minimum soldier pay from January",
+      "article_ids": [
+        "A116"
+      ]
+    },
+    {
+      "story": "fighting in gas pipelines near Kupiansk Ukraine",
+      "article_ids": [
+        "A119"
+      ]
+    },
+    {
+      "story": "Trump says Putin unlikely to attend G20 Florida summit",
+      "article_ids": [
+        "A120",
+        "A383",
+        "A431",
+        "A469",
+        "A480",
+        "A617"
+      ]
+    },
+    {
+      "story": "EU rules on recognition of parenthood stalled",
+      "article_ids": [
+        "A121",
+        "A146",
+        "A175",
+        "A608"
+      ]
+    },
+    {
+      "story": "Christine Lagarde elected World Economic Forum chair",
+      "article_ids": [
+        "A128",
+        "A189",
+        "A323",
+        "A434",
+        "A477",
+        "A619"
+      ]
+    },
+    {
+      "story": "Crete protests over migrant arrivals from Libya",
+      "article_ids": [
+        "A129"
+      ]
+    },
+    {
+      "story": "Sri Lankan youth choose German vocational training",
+      "article_ids": [
+        "A131"
+      ]
+    },
+    {
+      "story": "Afghanistan Bonn Agreement 25th anniversary retrospective",
+      "article_ids": [
+        "A132"
+      ]
+    },
+    {
+      "story": "US gun sales surge after midterms",
+      "article_ids": [
+        "A133",
+        "A359"
+      ]
+    },
+    {
+      "story": "Major League Baseball labor dispute",
+      "article_ids": [
+        "A136"
+      ]
+    },
+    {
+      "story": "UK exceeded electricity interconnector trading limits",
+      "article_ids": [
+        "A137"
+      ]
+    },
+    {
+      "story": "UK NHS pharma spending falls despite US pricing deal",
+      "article_ids": [
+        "A138"
+      ]
+    },
+    {
+      "story": "Rise of populist right analysis after a decade",
+      "article_ids": [
+        "A139"
+      ]
+    },
+    {
+      "story": "Global Majority play review at Bush Theatre",
+      "article_ids": [
+        "A140"
+      ]
+    },
+    {
+      "story": "Investors buying the dip in stocks",
+      "article_ids": [
+        "A141",
+        "A345",
+        "A604"
+      ]
+    },
+    {
+      "story": "Reynolds pushes quantum-led UK re-industrialisation",
+      "article_ids": [
+        "A143"
+      ]
+    },
+    {
+      "story": "Airtel Money joins FTSE 100 London listing",
+      "article_ids": [
+        "A144"
+      ]
+    },
+    {
+      "story": "Pride and Prejudice nightwear fashion guide",
+      "article_ids": [
+        "A145",
+        "A560"
+      ]
+    },
+    {
+      "story": "Vistry housebuilder financial crisis",
+      "article_ids": [
+        "A147"
+      ]
+    },
+    {
+      "story": "Competition for well-paid post-retirement jobs",
+      "article_ids": [
+        "A148"
+      ]
+    },
+    {
+      "story": "UK government advice to open second bank account over AI fears",
+      "article_ids": [
+        "A149"
+      ]
+    },
+    {
+      "story": "Calls to abolish UK stamp duty",
+      "article_ids": [
+        "A150",
+        "A375"
+      ]
+    },
+    {
+      "story": "Zameer Choudrey UBL alleged Iranian money laundering",
+      "article_ids": [
+        "A151"
+      ]
+    },
+    {
+      "story": "Global pension funds shift away from US assets",
+      "article_ids": [
+        "A152"
+      ]
+    },
+    {
+      "story": "Jeanine Basquiat interview on Basquiat Netflix documentary",
+      "article_ids": [
+        "A153"
+      ]
+    },
+    {
+      "story": "Essay on the value of winter hardships",
+      "article_ids": [
+        "A155"
+      ]
+    },
+    {
+      "story": "GCSE performance measure changes threaten language degrees",
+      "article_ids": [
+        "A157"
+      ]
+    },
+    {
+      "story": "NATO military exercises on Estonia-Russia border",
+      "article_ids": [
+        "A158",
+        "A179"
+      ]
+    },
+    {
+      "story": "UK and France accuse Russia over fake transcript",
+      "article_ids": [
+        "A160",
+        "A269",
+        "A351",
+        "A442"
+      ]
+    },
+    {
+      "story": "Paris museums mark centenary of Claude Monet's death",
+      "article_ids": [
+        "A161",
+        "A218"
+      ]
+    },
+    {
+      "story": "FRANCE 24 two decades coverage at Cannes Film Festival",
+      "article_ids": [
+        "A162"
+      ]
+    },
+    {
+      "story": "Ethiopia parliament approves constitutional change for Abiy Ahmed presidency",
+      "article_ids": [
+        "A169"
+      ]
+    },
+    {
+      "story": "Photographer Rankin shares stories behind celebrity portraits",
+      "article_ids": [
+        "A173"
+      ]
+    },
+    {
+      "story": "Starlink terminals found in Iran's Revolutionary Guards ranks",
+      "article_ids": [
+        "A174"
+      ]
+    },
+    {
+      "story": "France tribute to victims of racist attack in Yvelines",
+      "article_ids": [
+        "A176",
+        "A177"
+      ]
+    },
+    {
+      "story": "Students protest across Europe demanding change",
+      "article_ids": [
+        "A180"
+      ]
+    },
+    {
+      "story": "Toronto council considers moratorium on data centres",
+      "article_ids": [
+        "A186"
+      ]
+    },
+    {
+      "story": "Japanese court recognizes overseas same-sex marriage",
+      "article_ids": [
+        "A190"
+      ]
+    },
+    {
+      "story": "Bitcoin slump on AI breakthrough rumours and cryptography concerns",
+      "article_ids": [
+        "A192",
+        "A360"
+      ]
+    },
+    {
+      "story": "Sara Duterte testifies in impeachment trial",
+      "article_ids": [
+        "A193",
+        "A294",
+        "A299",
+        "A598"
+      ]
+    },
+    {
+      "story": "China-linked hackers use AI to breach US agencies",
+      "article_ids": [
+        "A195",
+        "A316",
+        "A317",
+        "A342"
+      ]
+    },
+    {
+      "story": "Iran open to US dialogue as Pakistan offers mediation",
+      "article_ids": [
+        "A197",
+        "A327",
+        "A448",
+        "A489",
+        "A611"
+      ]
+    },
+    {
+      "story": "UNESCO inscribes Jerusalem ka'ak as cultural heritage",
+      "article_ids": [
+        "A198",
+        "A488"
+      ]
+    },
+    {
+      "story": "Google Play Integrity blocks alternative operating systems",
+      "article_ids": [
+        "A201"
+      ]
+    },
+    {
+      "story": "AI threat to post-quantum cryptography standards",
+      "article_ids": [
+        "A202",
+        "A204",
+        "A297",
+        "A311"
+      ]
+    },
+    {
+      "story": "BetterSPICE open-source circuit simulator release",
+      "article_ids": [
+        "A203"
+      ]
+    },
+    {
+      "story": "OpenAI disproves smooth four-dimensional Poincaré conjecture",
+      "article_ids": [
+        "A205",
+        "A208",
+        "A211",
+        "A538"
+      ]
+    },
+    {
+      "story": "Tinybrowser browser running inside a browser",
+      "article_ids": [
+        "A206"
+      ]
+    },
+    {
+      "story": "Make Me a Million-Bench AI company-building benchmark",
+      "article_ids": [
+        "A207"
+      ]
+    },
+    {
+      "story": "upgrading SSH and PGP keys to modern elliptic curves",
+      "article_ids": [
+        "A209"
+      ]
+    },
+    {
+      "story": "Nvidia delays quarterly filing over internal control weaknesses",
+      "article_ids": [
+        "A210",
+        "A237",
+        "A364"
+      ]
+    },
+    {
+      "story": "unverified claim that ECC P-256 was broken",
+      "article_ids": [
+        "A212"
+      ]
+    },
+    {
+      "story": "C64 3D game written in assembly by an LLM",
+      "article_ids": [
+        "A213",
+        "A215"
+      ]
+    },
+    {
+      "story": "measuring AI model capabilities for frontier pacing",
+      "article_ids": [
+        "A214"
+      ]
+    },
+    {
+      "story": "Darling project running Steam and Mac OS 9 apps",
+      "article_ids": [
+        "A216"
+      ]
+    },
+    {
+      "story": "Thunderbird becomes Thunderbird Technologies Corporation",
+      "article_ids": [
+        "A217"
+      ]
+    },
+    {
+      "story": "open source volumetric capture project",
+      "article_ids": [
+        "A219"
+      ]
+    },
+    {
+      "story": "rare books destroyed in Oakland truck crash",
+      "article_ids": [
+        "A220"
+      ]
+    },
+    {
+      "story": "Cédric Villani on AI transforming mathematics",
+      "article_ids": [
+        "A222"
+      ]
+    },
+    {
+      "story": "2027 French presidential left-wing campaign rallies",
+      "article_ids": [
+        "A223"
+      ]
+    },
+    {
+      "story": "France 2027 budget Lecornu 49.3 adoption with RN support",
+      "article_ids": [
+        "A224"
+      ]
+    },
+    {
+      "story": "Le Monde caregiver profile of dermatologist Aurélie Du-Tha",
+      "article_ids": [
+        "A225"
+      ]
+    },
+    {
+      "story": "Julie Martinez assault in Clichy-la-Garenne",
+      "article_ids": [
+        "A227"
+      ]
+    },
+    {
+      "story": "Téléthon 2026 Goldman surprise appearance",
+      "article_ids": [
+        "A228"
+      ]
+    },
+    {
+      "story": "private jet round-the-world trips carbon emissions",
+      "article_ids": [
+        "A229"
+      ]
+    },
+    {
+      "story": "Iraqi-Kurdish migrant smuggling network dismantled across Channel",
+      "article_ids": [
+        "A232"
+      ]
+    },
+    {
+      "story": "Paris mayor Grégoire replaces chief of staff",
+      "article_ids": [
+        "A233",
+        "A472"
+      ]
+    },
+    {
+      "story": "France summer drought heatwave fish die-off",
+      "article_ids": [
+        "A234"
+      ]
+    },
+    {
+      "story": "TSMC accelerates US expansion with Trump backing",
+      "article_ids": [
+        "A236",
+        "A305",
+        "A347",
+        "A382",
+        "A419",
+        "A585"
+      ]
+    },
+    {
+      "story": "AI chatbots taking over China's education",
+      "article_ids": [
+        "A238",
+        "A246",
+        "A254",
+        "A283",
+        "A426",
+        "A458"
+      ]
+    },
+    {
+      "story": "Kobe vacancy tax on condos, Japan's first such law",
+      "article_ids": [
+        "A239",
+        "A247",
+        "A249",
+        "A258",
+        "A414",
+        "A494",
+        "A500"
+      ]
+    },
+    {
+      "story": "Daiichi Life deploys Anthropic Mythos for cybersecurity",
+      "article_ids": [
+        "A240"
+      ]
+    },
+    {
+      "story": "Honda promotes ace developer to president",
+      "article_ids": [
+        "A241",
+        "A443"
+      ]
+    },
+    {
+      "story": "sushi carried to cities by shinkansen bullet train",
+      "article_ids": [
+        "A242"
+      ]
+    },
+    {
+      "story": "Mitsubishi Motors Philippines hybrid export hub",
+      "article_ids": [
+        "A244"
+      ]
+    },
+    {
+      "story": "Danantara new deals amid governance concerns",
+      "article_ids": [
+        "A245"
+      ]
+    },
+    {
+      "story": "Chiang Mai travel guide to seasonal blooms",
+      "article_ids": [
+        "A248"
+      ]
+    },
+    {
+      "story": "Indonesian punk band Dongker solidarity concerts",
+      "article_ids": [
+        "A250"
+      ]
+    },
+    {
+      "story": "Osaka Expo audit finds missing building cost records",
+      "article_ids": [
+        "A251"
+      ]
+    },
+    {
+      "story": "Singapore-Malaysia Airlines earlier flight switching pact",
+      "article_ids": [
+        "A252",
+        "A499"
+      ]
+    },
+    {
+      "story": "South Korea youth return to work via public-private programs",
+      "article_ids": [
+        "A253",
+        "A262"
+      ]
+    },
+    {
+      "story": "Sharp LCD plant sale to Renesas",
+      "article_ids": [
+        "A255"
+      ]
+    },
+    {
+      "story": "Nikkei Asia author profile page",
+      "article_ids": [
+        "A259",
+        "A260"
+      ]
+    },
+    {
+      "story": "Tokyo Stock Exchange fewest IPOs in 13 years",
+      "article_ids": [
+        "A261",
+        "A368"
+      ]
+    },
+    {
+      "story": "Moscow demands release of Russian journalist in ICE custody",
+      "article_ids": [
+        "A265",
+        "A390"
+      ]
+    },
+    {
+      "story": "Van Hollen says Lutnick knew of Nvidia chip smuggling warnings",
+      "article_ids": [
+        "A266",
+        "A321"
+      ]
+    },
+    {
+      "story": "King Charles AI principles avoid tough regulation",
+      "article_ids": [
+        "A272",
+        "A366",
+        "A486",
+        "A522"
+      ]
+    },
+    {
+      "story": "Turkey seeks return of looted antiquities",
+      "article_ids": [
+        "A273"
+      ]
+    },
+    {
+      "story": "Nepal summer flood death toll tops 5,000",
+      "article_ids": [
+        "A275",
+        "A520"
+      ]
+    },
+    {
+      "story": "Ukrainian commanders propose plan to break front deadlock",
+      "article_ids": [
+        "A276",
+        "A600"
+      ]
+    },
+    {
+      "story": "Venezuela oil contracts review if opposition wins election",
+      "article_ids": [
+        "A277",
+        "A330",
+        "A334",
+        "A485",
+        "A548",
+        "A599",
+        "A602"
+      ]
+    },
+    {
+      "story": "Canada Alto high-speed rail farm and cost dispute",
+      "article_ids": [
+        "A278",
+        "A353",
+        "A396",
+        "A618"
+      ]
+    },
+    {
+      "story": "Rohingya refugees preserve food traditions in camps",
+      "article_ids": [
+        "A282"
+      ]
+    },
+    {
+      "story": "Benjamin Day sentenced for Dexter-inspired murder",
+      "article_ids": [
+        "A285",
+        "A380",
+        "A440"
+      ]
+    },
+    {
+      "story": "Than Nhon rescues friend from train tracks",
+      "article_ids": [
+        "A286"
+      ]
+    },
+    {
+      "story": "Journalist smuggles story out of communist Poland",
+      "article_ids": [
+        "A288",
+        "A331",
+        "A479"
+      ]
+    },
+    {
+      "story": "Sonko-Faye rift in Senegal politics",
+      "article_ids": [
+        "A289"
+      ]
+    },
+    {
+      "story": "20 essential songs tribute to Dong Abay",
+      "article_ids": [
+        "A290"
+      ]
+    },
+    {
+      "story": "Paolina Massidda on representing drug war victims at ICC",
+      "article_ids": [
+        "A291",
+        "A292"
+      ]
+    },
+    {
+      "story": "Leon dog recovery and pet crematorium controversy",
+      "article_ids": [
+        "A293"
+      ]
+    },
+    {
+      "story": "Bandilla Music Store sells local handcrafted guitars",
+      "article_ids": [
+        "A295"
+      ]
+    },
+    {
+      "story": "Week in photos November 28 to December 4 2026",
+      "article_ids": [
+        "A296",
+        "A583"
+      ]
+    },
+    {
+      "story": "Trump Media transfers $25 million for Blockchain.com margin call",
+      "article_ids": [
+        "A309"
+      ]
+    },
+    {
+      "story": "China satellite weapon test strikes missile in space",
+      "article_ids": [
+        "A320"
+      ]
+    },
+    {
+      "story": "WHO agency finds cannabis smoking probably causes cancer",
+      "article_ids": [
+        "A326",
+        "A577"
+      ]
+    },
+    {
+      "story": "US judge orders return of woman deported to Ghana",
+      "article_ids": [
+        "A329",
+        "A444",
+        "A487"
+      ]
+    },
+    {
+      "story": "Oracle CDS and bond yields hit record levels",
+      "article_ids": [
+        "A332"
+      ]
+    },
+    {
+      "story": "US surprise job losses in November",
+      "article_ids": [
+        "A337",
+        "A372"
+      ]
+    },
+    {
+      "story": "Austria extends compulsory military service to nine months",
+      "article_ids": [
+        "A338"
+      ]
+    },
+    {
+      "story": "Fed rate hike expected next week",
+      "article_ids": [
+        "A340",
+        "A362",
+        "A439"
+      ]
+    },
+    {
+      "story": "India finds expired flavouring at Reliance bottler",
+      "article_ids": [
+        "A341"
+      ]
+    },
+    {
+      "story": "Drake appeals court hearing in Not Like Us defamation case",
+      "article_ids": [
+        "A343"
+      ]
+    },
+    {
+      "story": "Chinese AI firms halt IPO plans after Shanghai party chief downfall",
+      "article_ids": [
+        "A349"
+      ]
+    },
+    {
+      "story": "Uzbek ruling party elects president's daughter as leader",
+      "article_ids": [
+        "A350"
+      ]
+    },
+    {
+      "story": "Bank of England urges lenders to upgrade quantum security",
+      "article_ids": [
+        "A355"
+      ]
+    },
+    {
+      "story": "YouTube considers opening ad sales to outside firms",
+      "article_ids": [
+        "A357"
+      ]
+    },
+    {
+      "story": "Roche activates security measures after cyber attack",
+      "article_ids": [
+        "A358"
+      ]
+    },
+    {
+      "story": "Italy urges firms to map encryption systems for AI and quantum threats",
+      "article_ids": [
+        "A361",
+        "A478"
+      ]
+    },
+    {
+      "story": "Eli Lilly launches weight-loss pill in China",
+      "article_ids": [
+        "A370"
+      ]
+    },
+    {
+      "story": "Trump faces assertive Congress before Democrats take House",
+      "article_ids": [
+        "A371",
+        "A615"
+      ]
+    },
+    {
+      "story": "Couche-Tard exclusive talks to buy Cumberland Farms",
+      "article_ids": [
+        "A373"
+      ]
+    },
+    {
+      "story": "Saudi Arabia intercepts Houthi ballistic missile toward Riyadh",
+      "article_ids": [
+        "A374",
+        "A467"
+      ]
+    },
+    {
+      "story": "Tesla rolls out assisted-driving upgrade in China",
+      "article_ids": [
+        "A377"
+      ]
+    },
+    {
+      "story": "Adani Dharavi slum revamp clears Supreme Court hurdle",
+      "article_ids": [
+        "A378"
+      ]
+    },
+    {
+      "story": "Iraqi reformist leader calls for disarmament with cleric backing",
+      "article_ids": [
+        "A379"
+      ]
+    },
+    {
+      "story": "US consumer sentiment improves in early December",
+      "article_ids": [
+        "A381"
+      ]
+    },
+    {
+      "story": "US farm income falls nearly 15% despite government payments",
+      "article_ids": [
+        "A384"
+      ]
+    },
+    {
+      "story": "Trump response to Epstein files bill",
+      "article_ids": [
+        "A385",
+        "A545"
+      ]
+    },
+    {
+      "story": "New US chip curbs tighten bank scrutiny of Asian AI data centre financing",
+      "article_ids": [
+        "A386"
+      ]
+    },
+    {
+      "story": "Allies weigh sanctions to disrupt Russian fuel shipments",
+      "article_ids": [
+        "A387"
+      ]
+    },
+    {
+      "story": "Hungary reassesses Russian-backed Paks nuclear expansion",
+      "article_ids": [
+        "A388"
+      ]
+    },
+    {
+      "story": "Swara Baby Products $86 million IPO undersubscribed on final day",
+      "article_ids": [
+        "A392"
+      ]
+    },
+    {
+      "story": "Lula warns Mercosur trade rift deepens",
+      "article_ids": [
+        "A393"
+      ]
+    },
+    {
+      "story": "Volkswagen union says deal unrealistic this year as strikes near",
+      "article_ids": [
+        "A394"
+      ]
+    },
+    {
+      "story": "Madagascar court seeks international warrant for former president",
+      "article_ids": [
+        "A395",
+        "A482"
+      ]
+    },
+    {
+      "story": "Washington judge blocks voter-approved transgender school sports ban",
+      "article_ids": [
+        "A397"
+      ]
+    },
+    {
+      "story": "Hungarian PM accuses Orban of using intelligence agencies politically",
+      "article_ids": [
+        "A398",
+        "A556"
+      ]
+    },
+    {
+      "story": "Governor Edward Youde death in Beijing 1986",
+      "article_ids": [
+        "A409"
+      ]
+    },
+    {
+      "story": "West Kowloon venue green water and turf health complaints",
+      "article_ids": [
+        "A413"
+      ]
+    },
+    {
+      "story": "Chinese suppliers building African defence industries",
+      "article_ids": [
+        "A415"
+      ]
+    },
+    {
+      "story": "Quemoy new chief Beijing outreach",
+      "article_ids": [
+        "A417"
+      ]
+    },
+    {
+      "story": "Princeton researcher Eva Yi Xie released from ICE custody",
+      "article_ids": [
+        "A418"
+      ]
+    },
+    {
+      "story": "Cryptography paper misreading triggers crypto sell-off",
+      "article_ids": [
+        "A420"
+      ]
+    },
+    {
+      "story": "Former US Air Force chief on China sixth-gen jets",
+      "article_ids": [
+        "A421"
+      ]
+    },
+    {
+      "story": "China hollow aircraft compared to UFO files object",
+      "article_ids": [
+        "A422"
+      ]
+    },
+    {
+      "story": "Looted bronzes returned to China after Bonhams Paris auction",
+      "article_ids": [
+        "A423"
+      ]
+    },
+    {
+      "story": "Western media axis of malice rhetoric",
+      "article_ids": [
+        "A424"
+      ]
+    },
+    {
+      "story": "Kim Jong-un China visit dairy factory economic focus",
+      "article_ids": [
+        "A425",
+        "A493"
+      ]
+    },
+    {
+      "story": "AfD Saxony-Anhalt state premier vote for Ulrich Siegmund",
+      "article_ids": [
+        "A449",
+        "A450",
+        "A492"
+      ]
+    },
+    {
+      "story": "IUCN red list update on sei whales and Indonesian pig disease",
+      "article_ids": [
+        "A451"
+      ]
+    },
+    {
+      "story": "Chinese immigrant dies after Brooklyn subway teen attack",
+      "article_ids": [
+        "A456",
+        "A542"
+      ]
+    },
+    {
+      "story": "Daily news roundup of five stories",
+      "article_ids": [
+        "A468"
+      ]
+    },
+    {
+      "story": "France and Baltic states accord against Russian hybrid threats",
+      "article_ids": [
+        "A471"
+      ]
+    },
+    {
+      "story": "Migrant boat sinks off Tunisia killing 23",
+      "article_ids": [
+        "A474"
+      ]
+    },
+    {
+      "story": "Brazil police investigation into wildfires on Indigenous reserve",
+      "article_ids": [
+        "A481"
+      ]
+    },
+    {
+      "story": "UN migration agency support for US deportees in Cameroon",
+      "article_ids": [
+        "A484"
+      ]
+    },
+    {
+      "story": "Joshua Kerry pleads not guilty to Ann Widdecombe murder",
+      "article_ids": [
+        "A491"
+      ]
+    },
+    {
+      "story": "Australian public opinion on China and US survey",
+      "article_ids": [
+        "A495",
+        "A579"
+      ]
+    },
+    {
+      "story": "Yuan borrowing boom and global currency status",
+      "article_ids": [
+        "A496"
+      ]
+    },
+    {
+      "story": "Afghan mass returns and children's displacement risks",
+      "article_ids": [
+        "A497"
+      ]
+    },
+    {
+      "story": "China blood-smuggling crackdown fetal sex test ring",
+      "article_ids": [
+        "A498"
+      ]
+    },
+    {
+      "story": "King and Gandhi nonviolence legacy today",
+      "article_ids": [
+        "A502"
+      ]
+    },
+    {
+      "story": "Modi government delimitation bill using 2011 census",
+      "article_ids": [
+        "A503"
+      ]
+    },
+    {
+      "story": "Best books of 2026 list",
+      "article_ids": [
+        "A504",
+        "A565",
+        "A566"
+      ]
+    },
+    {
+      "story": "Huw Edwards case and online child sexual abuse imagery opinion",
+      "article_ids": [
+        "A505",
+        "A519"
+      ]
+    },
+    {
+      "story": "Shannon Abloh on Virgil Abloh legacy and exhibition",
+      "article_ids": [
+        "A506"
+      ]
+    },
+    {
+      "story": "Sex scandals fail to topple powerful men under Trump",
+      "article_ids": [
+        "A507"
+      ]
+    },
+    {
+      "story": "Hiroshima survivor Setsuko Thurlow nuclear disarmament hope",
+      "article_ids": [
+        "A508"
+      ]
+    },
+    {
+      "story": "Chapecoense crash survivor Alan Ruschel interview",
+      "article_ids": [
+        "A509"
+      ]
+    },
+    {
+      "story": "Polish bare-knuckle fighter Janusz Magdon dies after bout",
+      "article_ids": [
+        "A517"
+      ]
+    },
+    {
+      "story": "Podemos chaotic decline and electoral rout",
+      "article_ids": [
+        "A521"
+      ]
+    },
+    {
+      "story": "Nicholas Celozzi film on mob role in JFK assassination",
+      "article_ids": [
+        "A523"
+      ]
+    },
+    {
+      "story": "Guardian Blind Date column Neil and Katrin",
+      "article_ids": [
+        "A524"
+      ]
+    },
+    {
+      "story": "Erin O'Connor interview on celebrity crush and career",
+      "article_ids": [
+        "A525"
+      ]
+    },
+    {
+      "story": "Premier League matchday buildup Manchester United clash",
+      "article_ids": [
+        "A526",
+        "A527"
+      ]
+    },
+    {
+      "story": "De Zerbi Tottenham preview before Arsenal derby",
+      "article_ids": [
+        "A529"
+      ]
+    },
+    {
+      "story": "Twickenham Stadium concert plan council ruling dispute",
+      "article_ids": [
+        "A530"
+      ]
+    },
+    {
+      "story": "Charlotte Ehioghae breaks Raelene Boyle U20 200m record",
+      "article_ids": [
+        "A531"
+      ]
+    },
+    {
+      "story": "Verstappen renewed commitment ahead of Abu Dhabi GP",
+      "article_ids": [
+        "A533"
+      ]
+    },
+    {
+      "story": "Lani Pallister wins 1500m freestyle hat-trick at short course worlds",
+      "article_ids": [
+        "A534"
+      ]
+    },
+    {
+      "story": "Pedro Sánchez defeat and lessons for European left",
+      "article_ids": [
+        "A535"
+      ]
+    },
+    {
+      "story": "Edith Pritchett cartoon",
+      "article_ids": [
+        "A539"
+      ]
+    },
+    {
+      "story": "Pete Songi Christmas countdown cartoon",
+      "article_ids": [
+        "A540"
+      ]
+    },
+    {
+      "story": "Robert Boulin exhumation cold case investigation",
+      "article_ids": [
+        "A543"
+      ]
+    },
+    {
+      "story": "France returns remains of Indigenous people from human zoo",
+      "article_ids": [
+        "A544"
+      ]
+    },
+    {
+      "story": "Thai canned coconut milk ban over monkey labour",
+      "article_ids": [
+        "A546"
+      ]
+    },
+    {
+      "story": "Cotton Capital podcast on slavery legacy and UK class",
+      "article_ids": [
+        "A549"
+      ]
+    },
+    {
+      "story": "Shabana Mahmood meets LGBTQ+ groups over pride police comments",
+      "article_ids": [
+        "A550"
+      ]
+    },
+    {
+      "story": "Reform mayor Luke Campbell quits party",
+      "article_ids": [
+        "A551"
+      ]
+    },
+    {
+      "story": "Nan Goldin condemns Gaza disclaimer at Hayward Gallery",
+      "article_ids": [
+        "A552",
+        "A567"
+      ]
+    },
+    {
+      "story": "Houellebecq novel suspended after rape allegations",
+      "article_ids": [
+        "A554"
+      ]
+    },
+    {
+      "story": "NASA astronaut Anil Menon runs marathon in space",
+      "article_ids": [
+        "A555"
+      ]
+    },
+    {
+      "story": "Rufai Ismaila best phone picture feature",
+      "article_ids": [
+        "A557"
+      ]
+    },
+    {
+      "story": "It's Florida, Man comedy series review",
+      "article_ids": [
+        "A558"
+      ]
+    },
+    {
+      "story": "The Trip to the Northern Lights TV review",
+      "article_ids": [
+        "A559"
+      ]
+    },
+    {
+      "story": "Doctor Foster final series return",
+      "article_ids": [
+        "A561"
+      ]
+    },
+    {
+      "story": "Solana Nigerian pop new track",
+      "article_ids": [
+        "A562"
+      ]
+    },
+    {
+      "story": "EsDeeKid Wembley arena concert review",
+      "article_ids": [
+        "A563"
+      ]
+    },
+    {
+      "story": "Agatha Christie disappearance 1926 archive",
+      "article_ids": [
+        "A564"
+      ]
+    },
+    {
+      "story": "week's best-rated culture reviews",
+      "article_ids": [
+        "A568"
+      ]
+    },
+    {
+      "story": "Tim Dowling pergola column",
+      "article_ids": [
+        "A569"
+      ]
+    },
+    {
+      "story": "Yotam Ottolenghi Christmas recipes",
+      "article_ids": [
+        "A570"
+      ]
+    },
+    {
+      "story": "Philip Khoury Christmas cookie recipes",
+      "article_ids": [
+        "A571"
+      ]
+    },
+    {
+      "story": "upside-down recipes viral trend",
+      "article_ids": [
+        "A572"
+      ]
+    },
+    {
+      "story": "Endo Kazutoshi restaurant booking frenzy",
+      "article_ids": [
+        "A573"
+      ]
+    },
+    {
+      "story": "Firebird baked banana old fashioned cocktail",
+      "article_ids": [
+        "A574"
+      ]
+    },
+    {
+      "story": "Jonathan Anderson Dior Dublin show",
+      "article_ids": [
+        "A575"
+      ]
+    },
+    {
+      "story": "Michael Caine personal style tribute",
+      "article_ids": [
+        "A576"
+      ]
+    },
+    {
+      "story": "women autoimmune misdiagnosis experiences",
+      "article_ids": [
+        "A578"
+      ]
+    },
+    {
+      "story": "Guardian Saturday quiz",
+      "article_ids": [
+        "A580"
+      ]
+    },
+    {
+      "story": "Guardian kids quiz dinosaurs Einstein",
+      "article_ids": [
+        "A581"
+      ]
+    },
+    {
+      "story": "restoration of 1960s modernist house",
+      "article_ids": [
+        "A582"
+      ]
+    },
+    {
+      "story": "Chamberlain data policy AI training",
+      "article_ids": [
+        "A584"
+      ]
+    },
+    {
+      "story": "opinion piece on drug use",
+      "article_ids": [
+        "A586"
+      ]
+    },
+    {
+      "story": "ex-NASA contractor rover wheel theft plea",
+      "article_ids": [
+        "A587"
+      ]
+    },
+    {
+      "story": "The Verge 2026 holiday gift guide",
+      "article_ids": [
+        "A588"
+      ]
+    },
+    {
+      "story": "AirPods entry-level Black Friday discount",
+      "article_ids": [
+        "A590"
+      ]
+    },
+    {
+      "story": "Sonos iOS home screen widgets",
+      "article_ids": [
+        "A591"
+      ]
+    },
+    {
+      "story": "Brad Bird Netflix sci-fi film review",
+      "article_ids": [
+        "A592"
+      ]
+    },
+    {
+      "story": "AI linking names in Holocaust records",
+      "article_ids": [
+        "A595"
+      ]
+    },
+    {
+      "story": "US arrests Russian journalist Mikhail Akinchenko",
+      "article_ids": [
+        "A603"
+      ]
+    },
+    {
+      "story": "German defense minister warns US over Putin's Europe vision",
+      "article_ids": [
+        "A609"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "plan": {
+    "index": 1,
+    "tier": "must_know",
+    "storyIds": [
+      "A10",
+      "A24",
+      "A51",
+      "A107",
+      "A125",
+      "A166",
+      "A185",
+      "A230",
+      "A257",
+      "A263",
+      "A284",
+      "A313",
+      "A605"
+    ],
+    "contextIds": [
+      "A10",
+      "A24",
+      "A51",
+      "A107",
+      "A125",
+      "A166",
+      "A185",
+      "A230",
+      "A257",
+      "A263",
+      "A284",
+      "A313",
+      "A605"
+    ],
+    "clusterIndex": 8
+  },
+  "story": {
+    "headline": "Separatists kill 5 and hold about two dozen hostages at Barrick's Reko Diq mine in Pakistan",
+    "summary": "Armed fighters attacked a camp at the Reko Diq copper and gold project in Balochistan's Chagai district. Chief Minister Sarfraz Bugti said four civilians and a security force member were killed, and that security forces had secured more than 950 people, including foreigners. An operation is under way to free about two dozen hostages held in one part of the camp. The hostages include at least two Australians and, reportedly, at least two South Africans. The Balochistan Liberation Front claimed responsibility. Barrick, the Toronto-based operator, confirmed the attack.",
+    "why_it_matters": "Reko Diq is one of the world's largest undeveloped copper-gold deposits, and Pakistan is placing heavy hopes on it. A large-scale breach of a heavily fortified camp, with foreign nationals seized, tests whether the state can protect the investment.",
+    "sources": [
+      {
+        "article_id": "A24"
+      },
+      {
+        "article_id": "A51"
+      },
+      {
+        "article_id": "A10"
+      },
+      {
+        "article_id": "A263"
+      },
+      {
+        "article_id": "A284"
+      },
+      {
+        "article_id": "A313"
+      },
+      {
+        "article_id": "A185"
+      },
+      {
+        "article_id": "A125"
+      }
+    ],
+    "reporting_varies": [
+      {
+        "source": "Al Jazeera",
+        "angle": "Reports the provincial chief minister called the attackers an 'Indian proxy', an accusation New Delhi denies. It also quotes its correspondent calling the attack 'bad news for the government'.",
+        "bias": "Pakistan routinely makes this claim; the correspondent's remark is analysis.",
+        "article_id": "A24"
+      },
+      {
+        "source": "BBC",
+        "angle": "Notes that officials first blamed the Balochistan Liberation Army, while the BLF, a different group, claimed the attack.",
+        "bias": "Stresses the discrepancy in attribution.",
+        "article_id": "A51"
+      }
+    ]
+  }
+}

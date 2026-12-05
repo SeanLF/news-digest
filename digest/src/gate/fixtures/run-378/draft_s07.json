@@ -1,0 +1,51 @@
+{
+  "plan": {
+    "index": 7,
+    "tier": "should_know",
+    "storyIds": [
+      "A12",
+      "A123",
+      "A154",
+      "A165",
+      "A226",
+      "A279",
+      "A365",
+      "A453"
+    ],
+    "contextIds": [
+      "A12",
+      "A123",
+      "A154",
+      "A165",
+      "A226",
+      "A279",
+      "A365",
+      "A453"
+    ],
+    "clusterIndex": 10
+  },
+  "story": {
+    "headline": "Gambians vote with marbles as President Barrow, favoured to win, seeks third term",
+    "summary": "Gambians voted Saturday in a presidential election that incumbent Adama Barrow is favoured to win, despite voter worry about rising prices, jobs and unstable electricity. Barrow says he will revive a push for term limits if he wins a third mandate, while critics say his bid is meant to entrench his power. Voters drop marbles into drums, and final results are expected on Sunday.",
+    "sources": [
+      {
+        "article_id": "A12"
+      },
+      {
+        "article_id": "A123"
+      },
+      {
+        "article_id": "A154"
+      },
+      {
+        "article_id": "A165"
+      },
+      {
+        "article_id": "A453"
+      },
+      {
+        "article_id": "A365"
+      }
+    ]
+  }
+}

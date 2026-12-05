@@ -1,0 +1,32 @@
+{
+  "plan": {
+    "index": 10,
+    "tier": "should_know",
+    "storyIds": [
+      "A340",
+      "A362",
+      "A439"
+    ],
+    "contextIds": [
+      "A340",
+      "A362",
+      "A439"
+    ],
+    "clusterIndex": 183
+  },
+  "story": {
+    "headline": "US economy loses 6,000 jobs in November as Fed is still seen raising rates next week",
+    "summary": "The US lost 6,000 jobs in November against a forecast gain of 86,000, while unemployment dipped to 4.0%. The Bureau of Labour Statistics also cut the previous two months' job growth by a combined 78,000. Reuters says a Fed rate hike is still expected at next week's meeting, with two more seen in 2027, and gold is heading for a second weekly gain as the weak data eased worries about higher rates.",
+    "sources": [
+      {
+        "article_id": "A439"
+      },
+      {
+        "article_id": "A340"
+      },
+      {
+        "article_id": "A362"
+      }
+    ]
+  }
+}

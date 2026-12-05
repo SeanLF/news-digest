@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`what SELECT, WRITE, COHERENCE and REPAIR receive on run 378 (REPAIR on its report with the first summary failed, since none failed) > every model call's system prompt, message and files match the snapshot: a refactor leaves them byte-identical 1`] = `
+[
+  "select",
+  "write-s00",
+  "write-s01",
+  "write-s02",
+  "write-s03",
+  "write-s04",
+  "write-s05",
+  "write-s06",
+  "write-s07",
+  "write-s08",
+  "write-s09",
+  "write-s10",
+  "write-s11",
+  "write-s12",
+  "write-s13",
+  "write-s14",
+  "coherence",
+  "repair",
+]
+`;

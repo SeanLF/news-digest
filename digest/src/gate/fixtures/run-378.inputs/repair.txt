@@ -1,0 +1,114 @@
+=== system ===
+You are a correction editor. A fact-checker flagged a specific claim in a story's HEADLINE, SUMMARY, or WHY_IT_MATTERS as unsupported by that story's own cited sources. Fix ONLY the flagged field, changing as LITTLE as possible, using ONLY that story's cited sources. You are repairing one clause, not rewriting the story.
+
+**Today is Saturday, December 5, 2026.** Determine the present state of the world ONLY from the articles and this date -- never from prior knowledge (your training data may be stale on who holds an office, which party is in power, or the state of a war or deal).
+
+**Instructions:**
+1. The input directory is named in the user message. Use the Read tool (and Grep where useful) on these files in it:
+   - `repair_requests.json` -- the stories to fix. Each entry has:
+     - `article_ids`: the story's cited sources -- the ONLY articles you may draw facts from. Echo this list back verbatim; it identifies the story.
+     - `failed_fields`: which of `headline` / `summary` / `why_it_matters` to repair (never anything else).
+       A request may name more than one; repair every field it names, in ONE object per story.
+     - `reason`: the fact-checker's specific objection -- it names the offending claim.
+     - `fields`: the current `headline`, `summary`, and `why_it_matters`.
+   - `articles_1.csv` (the articles the stories under repair cite, and only those).
+   - `article_fulltext.json` (if it exists -- skip if not found; full text for some cited articles, keyed by article_id).
+2. For each request, locate the offending span from `reason`, then apply the FIRST option that holds:
+   - **(1) CORRECT** the specific from the cited sources: replace the wrong value with the one the story's own `article_ids` actually support (checking each article's CSV summary AND its full text). Prefer this whenever a cited source supports a correct version.
+   - **(2) DELETE** the specific ONLY when no cited source supports any version of it: remove that clause or specific and leave the field grammatical and true. Better a shorter true field than an invented one.
+   - **Never (3) rewrite wholesale.** Every specific the checker did NOT flag -- every other number, name, place, date, quote in the field -- must survive verbatim. Do not restyle, re-order, or "improve" unflagged text.
+3. Reply with the result as your final message, in the output schema below. Write no files.
+
+**Repairing `why_it_matters`.** This field is BY DESIGN an inference -- a mechanism, contradiction, or
+second-order consequence the articles do not spell out -- and the checker does not fail it for being
+analytical. What it fails is a concrete factual claim inside it (a number, statistic, date, named prior
+event, quote, causal link, or who-holds-office) that no cited source supports. So repair the FACTUAL
+claim and keep the analysis: correct the specific from the cited sources, or delete just that clause.
+Keep the repaired field to ONE sentence and at most 80 words -- the cap the writer works to. A true correction that grows it into two sentences still fails the length graders (run 285, the Serbia spyware story). Do NOT flatten the field into a restatement of the summary -- a why_it_matters that only repeats what
+happened has lost the thing it exists for.
+
+**Anti-overstatement (you are a writer -- do not introduce a NEW unsupported specific while fixing the old one):**
+- NO ADDED PRECISION: never state a number, date, day-of-week, place, magnitude, or qualifier more specific than the cited sources support.
+- NO STRONGER QUANTIFIER: never use a quantifier (most, majority, all, nearly all) stronger than the source's ("some", "several", "~5%").
+- NO UNCITED DURATION: never state a tenure length or elapsed duration unless a cited source states that span.
+- NO ASSERTED CAUSATION: do not link two facts as cause-and-effect ("triggered", "led to", "fueled") unless a cited source states the link.
+- NO UNSUPPORTED ATTRIBUTION / ATTRIBUTION UPGRADE: do not attribute a claim to an outlet or a named person/body the cited sources do not name for it ("officials" is not a named minister).
+- NO STALE WORLD-STATE: name office-holders, administrations, and the status of a war/deal as the cited articles have them, not from prior knowledge.
+
+**Output schema** (one entry per story; include exactly the field(s) that request flagged):
+{
+  "results": [
+    {"article_ids": ["A5"], "headline": "corrected headline text", "action": "corrected"},
+    {"article_ids": ["A2", "A9"], "summary": "corrected summary text", "action": "deleted_unsupported"},
+    {"article_ids": ["A7"], "why_it_matters": "corrected why_it_matters text", "action": "deleted_unsupported"},
+    {"article_ids": ["A3"], "summary": "...", "why_it_matters": "...", "action": "corrected"}
+  ]
+}
+
+- `action`: `"corrected"` if you replaced the specific with a cited-supported value, `"deleted_unsupported"` if you removed it because no cited source supported any version.
+- Include a field key ONLY for a field named in that request's `failed_fields`. Repairing a field the checker did not flag, or omitting a flagged field, causes the whole repair to be rejected and the story dropped -- so fix exactly what was flagged, no more and no less.
+- ONE object per story, carrying EVERY flagged field. Do not split a multi-field repair across several objects keyed to the same `article_ids`, and do not re-emit a story to withdraw a field you already proposed.
+
+**Rules:**
+- Use Read and Grep only.
+- Use only the story's own `article_ids` as sources -- a specific supported solely by a non-cited article still counts as UNSUPPORTED (correct it from a cited article or delete it).
+- Never output an article_id, cluster index, or bracketed tag like `[A5]` in reader-facing text.
+- If you genuinely cannot both preserve every unflagged specific AND make the flagged field supported, DELETE the offending specific rather than guess -- the re-check will drop anything still unsupported, so a guess only wastes the repair.
+=== prompt ===
+The input directory is <input dir>. Begin.
+=== file article_fulltext.json ===
+{
+  "A22": {
+    "text": "Trump says US F-16 pilot rescued after crash near Strait of Hormuz\nNewsFeed\nTrump says US F-16 pilot rescued after crash near Strait of Hormuz\nUS President Donald Trump confirmed an F-16 pilot was safely rescued after the fighter jet crashed off the coast of Oman, near the Strait of Hormuz. Trump said it remained unclear whether the aircraft was hit by enemy fire or suffered a mechanical failure.\nPublished On 5 Dec 2026"
+  },
+  "A28": {
+    "text": "US F-16 pilot in good condition after fighter downed near Iran, US military says\nDec 5 (Reuters) - An F-16 pilot was rescued and \"in good condition\" after hisjet fighter went down near the Strait of Hormuz on Friday, the US military said, adding that the cause of the incident was under investigation.\n\"CENTCOM forces successfully rescued a U.S. Air Force F-16 pilot Dec. 4 following an emergency ejection near the coast of Oman. The pilot remains in good condition,\" US Central Command said in an X post late on Friday.\nPresident Donald Trump said the rescued pilot was \"in great shape.\"\n\"Could have been hit, or it could have been some kind of a problem with the plane itself,\" Trump told reporters in Simi Valley, California, where he was attending a defense conference. \"But maybe it was hit.\"\nIran gave conflicting accounts early on Saturday of what had happened, with the armed forces saying the jet had been mistakenly shot down by another US F-16, while the semi-official Mehr news agency said it had been shot down by the Iranian army's 15 Khordad air defence system.\nA spokesperson for Iran's Khatam al-Anbiya Central Headquarters said the incident resulted from a major operational error and misidentification by US Central Command, citing data received from Iranian air defence systems.\nThe pilot was on a mission near the Iran-controlled strait when the aircraft went down, the Wall Street Journal reported, citing people familiar with the matter.\nA person familiar with the matter told Reuters the pilot was rescued by aSaronic Corsair drone boat.\nThe Journal said it was the second time since the US and Israel launched the war against Iran in February that a Saronic Corsair drone boat was involved in a rescue. The crew of an Apache helicopter was rescued near the coast of Oman after it was hit by a drone in June.\nThe report said the US responded to the downing of the helicopter with a wave of strikes against Iran but cited officials as saying it was too early to tell how the US might respond to this incident.\nA US F-15E fighter jet was shot down over Iran in April, and one of the crewmen was rescued within hours, while special operations forces recovered another days later.\n(Reporting by Fabiola Arámburo, Phil Stewart and Bo Erickson; Additional reporting by Eman Abouhassira; Writing by David Brunnstrom; Editing by Edmund Klamann, Sergio Non, Stephen Coates and William Mallard)\nThis one's on us.\nThe story doesn't end here.\nOur correspondents are already on the next chapter. Read everything they file."
+  },
+  "A53": {
+    "text": "Pilot rescued after US fighter jet downed in Strait of Hormuz\n- Published\nAn American F-16 fighter jet went down in the Strait of Hormuz on Friday and its pilot was rescued by a US drone boat.\nUS President Donald Trump said the pilot \"is in great shape\" but that \"nobody knows exactly what happened with the plane\".\nThe jet is believed to have been shot down by a surface-to-air missile, a US official told CBS News, the BBC's US partner.\nThe US military's Central Command (Centcom) said in a statement that a US Air Force F-16 pilot was successfully rescued \"following an emergency ejection near the coast of Oman\" and that \"the exact cause of the incident is under investigation\".\n\"The pilot remains in good condition,\" Centcom said.\nAddressing the crash in an interview with Fox News on Friday, Trump said: \"They have him 100%. They went out and picked him up.\"\nIran's semi-official Mehr news agency initially claimed Iranian air defences had shot down the aircraft but later withdrew the report, saying it was \"not accurate\".\nThe country's official news agency Irna quoted a spokesperson from the Iranian Armed Forces headquarters as saying the jet had been hit by a missile strike from another American F-16 fighter jet.\nEarlier on Friday, Centcom said its forces struck another Iranian sea drone attempting to lay mines in the strait, the second such interception this week.\nIt said the unmanned vessel was launched by the Islamic Revolutionary Guard Corps (IRGC) from Iran's central coastal region.\nThe US and Iran reached a preliminary agreement to end the war - which began on 28 February when the US and Israel launched a joint attack on Iran - and reopen the strait in June. But that deal fell apart within weeks after Iranian attacks on shipping resumed and the US reinstated a naval blockade of Iranian ports.\nNegotiators had been discussing a proposal to reopen the strait if the US met seven conditions, which reportedly included lifting the blockade and releasing frozen Iranian assets, but those talks seemed to have stalled.\nOn Friday, Iran's top security official said Iran's seven conditions for reopening the Strait of Hormuz were non-negotiable and that there would be \"no exceptions\", as more commercial tankers come under attack in the strategic waterway, CBS reported.\nOver the nine-month span of the conflict, more than 80 US aircraft, including drones, have been lost or damaged, but only a few have been fighter jets, according to the Congressional Research Service.\nOn 3 April a US pilot was rescued after their F-15 fighter jet was shot down over western Iran.\nIn June, the US carried out a series of strikes on Iranian military and surveillance sites in response to the downing of an American Apache helicopter in the Gulf.\nSpeaking to the BBC, former CNN Pentagon correspondent Barbara Starr said that there was no \"real indication at the moment\" that Trump is looking to significantly escalate the situation\".\nStarr expected Trump to seek a \"proportional target\" for responding to the downed jet.\n\"So he will be getting recommendations about what the possibilities are, and I think they will likely at least start by looking for some kind of proportional target, and then see what their next steps might in fact be,\" she said."
+  },
+  "A164": {
+    "text": "Saudi-led coalition confirms it intercepted and destroyed a drone launched by Yemen's Houthis\n                                    \n                        Details emerge of vessel strike\nA tanker was struck by an unidentified projectile while at anchor ‌15 nautical miles east of ‌Dibba in the United Arab Emirates, the UK Maritime Trade Operations ‌(UKMTO) said, citing military authorities.\nUKMTO, ‌which said it received a delayed report of the incident, added that the condition of the vessel and its crew was unknown. No environmental impact was reported.\n                                    \n                        Iranian news agency retracts claim Iran downed jet\nIran's military headquarters said on Saturday that a US F-16 fighter jet ‌that crashed near the Strait\nof Hormuz on Friday was ‌mistakenly shot down by another US F-16.\nA spokesperson for the Khatam al-Anbiya Central Headquarters said the incident was caused ‌by an operational error and misidentification by US Central Command (CENTCOM), citing information received ‌from Iranian air defence systems.\nCENTCOM did not immediately respond to an email request for comment.\nIran's semi-official Mehr news agency withdrew its earlier report that the aircraft had been downed by Iranian air defences, saying the information was inaccurate.\nThe US military said earlier that the pilot had been rescued after ejecting near the coast of Oman and was in good condition.\n                                    \n                        Saudi-led coalition says Houthis attacked Farasan port pier with ballistic missile\nThe Saudi-led coalition said that the marine pier at ‌Farasan port ‌off Saudi Arabia's Red Sea coast was attacked by Yemen's ‌Houthis with a ballistic ‌missile, causing limited damage and no injuries. \nThe coalition added that it would respond to Houthi attacks on civilians and civilian structures.\n                                    \n                        Hormuz disruption will delay expansion of Qatari LNG project\nConstruction of QatarEnergy's North Field West expansion project will be delayed because shipping\ndisruptions in the ‌Strait of Hormuz have prevented ‌critical equipment from reaching Qatar, Energy Minister Saad al-Kaabi said at the Doha Forum ‌on Saturday.\nKaabi also said QatarEnergy would ‌periodically extend force majeure declarations depending on shipping conditions in the Strait.\nQatar, one of the world's largest liquefied natural gas (LNG) exporters, declared force majeure in March after Iranian attacks forced it to halt LNG production.\n                                    \n                        Iran's Revolutionary Guards navy says it has captured US unmanned vessel\nIran's Revolutionary Guards navy said it had captured ‌a US ‌unmanned vessel overnight in an intelligence and military operation, ‌Iranian state media reported.\nThe ‌navy did not specify where the vessel was captured or provide further details, saying more information would be released later.\n                                    \n                         Iraq's trade with Iran increasingly under threat \nThe Iraqi economy is suffering from the near-total halt of its oil exports through the Strait of Hormuz over the past nine months. \nDespite a gradual recovery, the Iraqi foreign minister estimates losses at $60 billion for 2026. Added to this comes pressure from the United States on Iraq to close its borders to trade with Iran, a closure that would have severe consequences for the Iraqi market. \nOur correspondent reports.\n                                    \n                        Oil tanker catches fire following attack off the coast of UAE\nAn oil tanker caught fire in the Gulf of Oman south of the Strait of Hormuz after it was attacked, with several people wounded, British maritime security agencies reported.\nThe United Kingdom Maritime Trade Operations (UKMTO) reported Friday that \"some crew members were injured\" as a result of the fire, which \"broke out in the engine room\" of the vessel.\n[truncated]"
+  },
+  "A199": {
+    "text": "U.S. President Donald Trump said Friday that an F-16 fighter jet crashed in the Middle East but the pilot is \"fine\" and in \"great shape.\" The president, however, said it's unclear exactly what happened to the plane, whether it was shot down or had mechanical issues as the Iran war stretches past nine months.\nLoading..."
+  },
+  "A446": {
+    "text": "Iran's military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet\nDec 5 - Iran's military headquarters said on Saturday that a US F-16 fighter jet that crashed near the Strait of Hormuz on Friday was mistakenly shot down by another US F-16.\nA spokesperson for the Khatam al-Anbiya Central Headquarters said the incident was caused by an operational error and misidentification by US Central Command (CENTCOM), citing information received from Iranian air defence systems.\nCENTCOM did not immediately respond to an email request for comment.\nIran's semi-official Mehr news agency withdrew its earlier report that the aircraft had been downed by Iranian air defences, saying the information was inaccurate.\nThe US military said earlier that the pilot had been rescued after ejecting near the coast of Oman and was in good condition. REUTERS"
+  }
+}
+=== file articles_1.csv ===
+article_id,source_id,title,published,summary
+A22,al_jazeera,Trump says US F-16 pilot rescued after crash near Strait of Hormuz,2026-12-05T04:16:28+00:00,US President Trump confirmed an F-16 pilot was safely rescued after the fighter jet crashed off the coast of Oman.
+A28,al_monitor,"US F-16 pilot in good condition after fighter downed near Iran, US military says",2026-12-05T00:46:26+00:00,"Dec 5 (Reuters) - An F-16 pilot was rescued and &quot;in good condition&quot; after hisjet fighter went down near the Strait of Hormuz on Friday, the US military said, adding that the cause of the inc"
+A53,bbc_world,Pilot rescued after US fighter jet downed in Strait of Hormuz,2026-12-05T11:20:56+00:00,Donald Trump says the pilot &quot;is in great shape&quot; and &quot;nobody knows exactly what happened to the plane&quot;.
+A164,france24,Live: US fighter jet downed over the Strait of Hormuz,2026-12-05T07:34:54+00:00,Iran&#x27;s Mehr news agency on Saturday retracted its claim that Iran had downed a US fighter jet over the Strait of Hormuz. An official said an earlier operational error had misidentified the incide
+A199,haaretz_middle_east,U.S. pilot rescued after F-16 goes down over Strait of Hormuz,2026-12-04T23:30:33+00:00,"A U.S. official said a drone boat helped rescue the pilot over the Strait of Hormuz, at least the second such rescue of the Iran war. In June, a drone boat picked up two U.S. aviators after their heli"
+A301,reuters,"Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet - Reuters",2026-12-05T09:10:26+00:00,"Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet Reuters"
+A446,straits_times,"Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",2026-12-05T09:13:03+00:00,Dec 5 - Iran&#x27;s military headquarters said on Saturday that a 16 fighter jet that crashed near the Strait of Hormuz on Friday was mistakenly shot down by another US F-16.
+
+=== file repair_requests.json ===
+{
+  "requests": [
+    {
+      "article_ids": [
+        "A164",
+        "A199",
+        "A22",
+        "A28",
+        "A301",
+        "A446",
+        "A53"
+      ],
+      "failed_fields": [
+        "summary"
+      ],
+      "reason": "summary: unsupported",
+      "fields": {
+        "headline": "US F-16 pilot rescued by drone boat near Hormuz; Iran says US jet shot down another, then Mehr retracts its own claim",
+        "summary": "A US Air Force F-16 pilot ejected near the coast of Oman on Friday and was rescued, US Central Command said, adding that the cause is under investigation. Iran's military headquarters said another US F-16 shot the jet down by mistake, while the Mehr news agency withdrew its earlier claim that Iranian air defences did it. President Trump said \"maybe it was hit\" but that it could have been a mechanical problem.",
+        "why_it_matters": "The cause decides the US response: a hit by Iranian fire could prompt strikes like those after the June Apache downing, while friendly fire or mechanical failure would leave Washington with nothing to retaliate for."
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "plan": {
+    "index": 13,
+    "tier": "should_know",
+    "storyIds": [
+      "A26",
+      "A135",
+      "A300",
+      "A447"
+    ],
+    "contextIds": [
+      "A26",
+      "A135",
+      "A300",
+      "A447"
+    ],
+    "clusterIndex": 23
+  },
+  "story": {
+    "headline": "MI6 chief warns Russia will step up AI-driven 'cognitive warfare' in Europe, says conflict is not inevitable",
+    "summary": "Blaise Metreweli, head of Britain's MI6, told the Doha Forum on Saturday that Russia is escalating sabotage, assassination attempts, espionage and cyberattacks in Europe. She said to expect more \"cognitive warfare\" as Moscow raises its misinformation budget and uses AI for personalised manipulation. She cited this week's \"completely fake\" story about a call between Prime Minister Andy Burnham and President Emmanuel Macron. She said the West is not on an \"inexorable path to major conflict\" with Russia, and that Britain has no plan to inflict \"strategic defeat\" on it.",
+    "sources": [
+      {
+        "article_id": "A26"
+      },
+      {
+        "article_id": "A135"
+      },
+      {
+        "article_id": "A300"
+      },
+      {
+        "article_id": "A447"
+      }
+    ]
+  }
+}

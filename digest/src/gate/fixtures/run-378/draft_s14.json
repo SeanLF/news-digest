@@ -1,0 +1,68 @@
+{
+  "plan": {
+    "index": 14,
+    "tier": "should_know",
+    "storyIds": [
+      "A25",
+      "A65",
+      "A84",
+      "A85",
+      "A170",
+      "A264",
+      "A270",
+      "A328",
+      "A335",
+      "A436",
+      "A437",
+      "A490",
+      "A516",
+      "A596",
+      "A614"
+    ],
+    "contextIds": [
+      "A25",
+      "A65",
+      "A84",
+      "A85",
+      "A170",
+      "A264",
+      "A270",
+      "A328",
+      "A335",
+      "A436",
+      "A437",
+      "A490",
+      "A516",
+      "A596",
+      "A614"
+    ],
+    "clusterIndex": 22
+  },
+  "story": {
+    "headline": "Canadian pilot drops leaflets and mashed potatoes over Havana, then lands in Florida",
+    "summary": "A small plane flew over Havana on Friday and dropped leaflets calling for the \"independence\" of Cubans, along with packets of instant mashed potatoes. President Miguel Díaz-Canel called it \"a clear counterrevolutionary provocation\" and Cuba condemned a violation of its airspace. The pilot, Canadian Steve Mylrea, flew with his dog and reportedly landed in southern Florida, where he was taken into US custody. A Cuban military jet reportedly flew low over the capital afterward.",
+    "sources": [
+      {
+        "article_id": "A65"
+      },
+      {
+        "article_id": "A170"
+      },
+      {
+        "article_id": "A490"
+      },
+      {
+        "article_id": "A84"
+      },
+      {
+        "article_id": "A596"
+      },
+      {
+        "article_id": "A516"
+      },
+      {
+        "article_id": "A614"
+      }
+    ]
+  }
+}
