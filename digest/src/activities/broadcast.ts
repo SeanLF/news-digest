@@ -53,8 +53,10 @@ export interface BroadcastResult {
 
 class RateLimited extends Error {}
 class ResendFailure extends Error {
-  constructor(readonly error: ErrorResponse) {
+  readonly error: ErrorResponse;
+  constructor(error: ErrorResponse) {
     super(`Resend ${error.name}: ${error.message}`);
+    this.error = error;
   }
 }
 type Reply<T> = { data: T; error: null } | { data: null; error: ErrorResponse };

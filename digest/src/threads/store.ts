@@ -15,7 +15,10 @@ export interface RenderContext {
 }
 
 export class ThreadStore {
-  constructor(readonly db: Sql) {}
+  readonly db: Sql;
+  constructor(db: Sql) {
+    this.db = db;
+  }
 
   async activeThreads(beforeRunId: number, dormantAfter: number): Promise<ActiveThread[]> {
     const rows = await this.db.all<{ id: number; label: string }>(

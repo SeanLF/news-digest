@@ -13,7 +13,9 @@ type Vec = Map<string, number>;
 export class TfidfMatcher {
   private readonly idf = new Map<string, number>();
   private readonly vectors: Vec[];
-  constructor(private readonly headlines: string[]) {
+  private readonly headlines: string[];
+  constructor(headlines: string[]) {
+    this.headlines = headlines;
     const docs = headlines.map(tokenize);
     const df = new Map<string, number>();
     for (const d of docs) for (const w of new Set(d)) df.set(w, (df.get(w) ?? 0) + 1);

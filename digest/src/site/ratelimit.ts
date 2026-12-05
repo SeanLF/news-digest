@@ -1,9 +1,11 @@
 export class RateLimiter {
   private readonly windows = new Map<string, { start: number; count: number }>();
-  constructor(
-    private readonly max: number,
-    private readonly windowMs: number,
-  ) {}
+  private readonly max: number;
+  private readonly windowMs: number;
+  constructor(max: number, windowMs: number) {
+    this.max = max;
+    this.windowMs = windowMs;
+  }
 
   check(key: string, now: number): boolean {
     for (const [k, w] of this.windows) if (now - w.start >= this.windowMs) this.windows.delete(k);

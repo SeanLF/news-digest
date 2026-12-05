@@ -4,12 +4,10 @@ import { resendBaseUrl } from "../resend/destination.js";
 export const RESEND_TIMEOUT_MS = 30_000;
 
 class BoundedResend extends Resend {
-  constructor(
-    key: string,
-    baseUrl: string,
-    private readonly bounds: { timeoutMs: number; signal?: () => AbortSignal | undefined },
-  ) {
+  private readonly bounds: { timeoutMs: number; signal?: () => AbortSignal | undefined };
+  constructor(key: string, baseUrl: string, bounds: { timeoutMs: number; signal?: () => AbortSignal | undefined }) {
     super(key, { baseUrl });
+    this.bounds = bounds;
   }
   override fetchRequest<T>(path: string, options: RequestInit = {}): Promise<ResendReply<T>> {
     const outer = this.bounds.signal?.();
@@ -37,11 +35,10 @@ export type SendEmail = (email: Email, opts?: { idempotencyKey?: string }) => Pr
 export type ResendEmails = Pick<Resend["emails"], "send">;
 
 export class ResendSendError extends Error {
-  constructor(
-    message: string,
-    readonly statusCode: number | null,
-  ) {
+  readonly statusCode: number | null;
+  constructor(message: string, statusCode: number | null) {
     super(message);
+    this.statusCode = statusCode;
     this.name = "ResendSendError";
   }
 }
