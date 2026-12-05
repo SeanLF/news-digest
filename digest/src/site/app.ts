@@ -1,4 +1,4 @@
-import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
+import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/server";
 import { type Context, Hono } from "hono";
 import { log } from "../log.ts";
 import { type ArchivePage, biasMap, fetchArchive, fragmentHtml, DEFAULT_LIMIT } from "./archive.ts";
@@ -36,7 +36,8 @@ import {
   verifyToken,
 } from "./subscribe.ts";
 import { OLDER_PAGE, threadDetail, threadIndex } from "./threads.ts";
-import { SEARCH_LIMIT, isValidDate, sanitizeQuery } from "./text.ts";
+import { isValidDate } from "../contracts/date.ts";
+import { SEARCH_LIMIT, sanitizeQuery } from "./text.ts";
 import { proxyTarget, validQueryLang, validTranslatePath } from "./translate.ts";
 
 export interface SiteDeps {
@@ -404,7 +405,7 @@ export function siteApp(deps: SiteDeps): Hono {
     if (c.req.method !== "POST") return c.body(null, 405, { allow: "POST" });
     if (!mcpLimiter.check(clientKey(c.req.header("x-forwarded-for")), nowMs()))
       return text(c, "Too many requests", 429);
-    const server = mcpServer(data, cfg);
+    const server = await mcpServer(data, cfg);
     const transport = new WebStandardStreamableHTTPServerTransport({ enableJsonResponse: true });
     await server.connect(transport);
     return transport.handleRequest(c.req.raw);

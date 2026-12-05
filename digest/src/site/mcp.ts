@@ -1,136 +1,97 @@
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
-import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { z } from "zod";
+import { McpServer } from "@modelcontextprotocol/server";
+import { McpRegistrar } from "@orpc/mcp";
+import { ORPCError, implement } from "@orpc/server";
+import { archiveContract } from "../contracts/archive.ts";
 import { stripArticleIds } from "../contracts/leaks.ts";
 import { log } from "../log.ts";
 import type { SiteConfig } from "./config.ts";
 import type { SiteData } from "./data.ts";
 import { issueMarkdown } from "./markdown.ts";
-import { isValidDate } from "./text.ts";
 import { threadDetail, threadIndex } from "./threads.ts";
 
-const READ_ONLY = { readOnlyHint: true, openWorldHint: false } as const;
-
-const date = z.string().refine(isValidDate, "a date of the form YYYY-MM-DD");
-
-const ok = (text: string): CallToolResult => ({ content: [{ type: "text", text }] });
-const failed = (text: string): CallToolResult => ({ content: [{ type: "text", text }], isError: true });
-const clean = (s: string): string => stripArticleIds(s).replace(/\s+/g, " ").trim();
-
-function guarded<A>(tool: string, run: (args: A) => Promise<CallToolResult>): (args: A) => Promise<CallToolResult> {
-  return async (args) => {
-    try {
-      return await run(args);
-    } catch (e) {
-      log.error({ site: "mcp", tool, error: String(e) });
-      return failed("The archive is unavailable; try again shortly.");
-    }
-  };
+interface Ctx {
+  data: SiteData;
+  digestName: string;
 }
 
-export function mcpServer(data: SiteData, cfg: Pick<SiteConfig, "digestName">): McpServer {
-  const server = new McpServer({ name: cfg.digestName, version: "1.0.0" });
+const clean = (s: string): string => stripArticleIds(s).replace(/\s+/g, " ").trim();
 
-  server.registerTool(
-    "list_issues",
-    {
-      title: "List issues",
-      description: "Lists the archive, newest first: date, issue number and the one-line preheader of each issue.",
-      inputSchema: {
-        before: date.optional().describe("Only issues dated before this day (YYYY-MM-DD)"),
-        limit: z.number().int().min(1).max(30).default(10).describe("How many issues, 1 to 30"),
-      },
-      annotations: READ_ONLY,
-    },
-    guarded("list_issues", async ({ before, limit }) => {
-      const rows = await data.archive({ before, limit });
-      if (rows.length === 0) return ok("No issues.");
-      return ok(rows.map((r) => `${r.date} (issue ${r.issueNo}): ${clean(r.preheader)}`).join("\n"));
+const UNAVAILABLE = "The archive is unavailable; try again shortly.";
+
+async function guarded<R>(tool: string, run: () => Promise<R>): Promise<R> {
+  try {
+    return await run();
+  } catch (e) {
+    if (e instanceof ORPCError) throw e;
+    log.error({ site: "mcp", tool, error: String(e) });
+    throw new ORPCError("INTERNAL_SERVER_ERROR", { message: UNAVAILABLE });
+  }
+}
+
+const os = implement(archiveContract).$context<Ctx>();
+
+const router = os.router({
+  list_issues: os.list_issues.handler(({ input: { before, limit }, context }) =>
+    guarded("list_issues", async () => {
+      const rows = await context.data.archive({ before, limit });
+      return { issues: rows.map((r) => ({ date: r.date, issueNo: r.issueNo, preheader: clean(r.preheader) })) };
     }),
-  );
+  ),
 
-  server.registerTool(
-    "get_issue",
-    {
-      title: "Get an issue",
-      description: "Returns one issue as Markdown, the same text the site serves at /issues/<date>.md.",
-      inputSchema: {
-        date: z
-          .union([z.literal("latest"), date])
-          .describe('The issue\'s date (YYYY-MM-DD), or "latest" for the newest issue'),
-      },
-      annotations: READ_ONLY,
-    },
-    guarded("get_issue", async (args) => {
-      const day = args.date === "latest" ? await data.latestIssueDate() : args.date;
-      if (!day) return failed("There are no issues yet.");
-      const issue = await data.issue(day);
-      if (!issue) return failed(`There is no issue dated ${day}.`);
-      if (issue.markdown === null) return failed(`The issue dated ${day} has no Markdown version.`);
-      return ok(issueMarkdown(cfg.digestName, day, issue.markdown));
+  get_issue: os.get_issue.handler(({ input, context, errors }) =>
+    guarded("get_issue", async () => {
+      const day = input.date === "latest" ? await context.data.latestIssueDate() : input.date;
+      if (!day) throw errors.NOT_FOUND({ message: "There are no issues yet." });
+      const issue = await context.data.issue(day);
+      if (!issue) throw errors.NOT_FOUND({ message: `There is no issue dated ${day}.` });
+      if (issue.markdown === null)
+        throw errors.NOT_FOUND({ message: `The issue dated ${day} has no Markdown version.` });
+      return { date: day, markdown: issueMarkdown(context.digestName, day, issue.markdown) };
     }),
-  );
+  ),
 
-  server.registerTool(
-    "search",
-    {
-      title: "Search stories",
-      description: "Full-text search over story headlines in every issue; returns the date and headline of each hit.",
-      inputSchema: {
-        query: z.string().trim().min(1).max(200).describe("Words to look for"),
-        limit: z.number().int().min(1).max(20).default(10).describe("How many hits, 1 to 20"),
-      },
-      annotations: READ_ONLY,
-    },
-    guarded("search", async ({ query, limit }) => {
-      const hits = await data.search(query, limit);
-      if (hits.length === 0) return ok("No matches.");
-      return ok(hits.map((h) => `${h.date ?? "undated"}: ${clean(h.headline)}`).join("\n"));
+  search: os.search.handler(({ input: { query, limit }, context }) =>
+    guarded("search", async () => {
+      const hits = await context.data.search(query, limit);
+      return { hits: hits.map((h) => ({ date: h.date ?? null, headline: clean(h.headline) })) };
     }),
-  );
+  ),
 
-  server.registerTool(
-    "list_threads",
-    {
-      title: "List threads",
-      description: "Lists the stories the digest follows over time, ongoing first: id, label, status and last update.",
-      inputSchema: {
-        limit: z.number().int().min(1).max(30).default(10).describe("How many threads, 1 to 30"),
-      },
-      annotations: READ_ONLY,
-    },
-    guarded("list_threads", async ({ limit }) => {
-      const page = await threadIndex(data, undefined, limit);
+  list_threads: os.list_threads.handler(({ input: { limit }, context }) =>
+    guarded("list_threads", async () => {
+      const page = await threadIndex(context.data, undefined, limit);
       const rows = [...page.ongoing, ...page.older].slice(0, limit);
-      if (rows.length === 0) return ok("No threads.");
-      return ok(rows.map((t) => `${t.id}: ${clean(t.label)} (${t.status}, last updated ${t.updatedAt})`).join("\n"));
+      return {
+        threads: rows.map((t) => ({ id: t.id, label: clean(t.label), status: t.status, updatedAt: t.updatedAt })),
+      };
     }),
-  );
+  ),
 
-  server.registerTool(
-    "get_thread",
-    {
-      title: "Get a thread",
-      description: "Returns one thread as Markdown: its label, status, dated installments and open questions.",
-      inputSchema: { id: z.number().int().positive().describe("The thread id from list_threads") },
-      annotations: READ_ONLY,
-    },
-    guarded("get_thread", async ({ id }) => {
-      const t = await threadDetail(data, id);
-      if (!t) return failed(`There is no thread ${id}.`);
-      let out = `# ${clean(t.label)}\n\nStatus: ${t.status}\n`;
-      if (t.mergedInto !== null) out += `\nThread ${id} was merged into thread ${t.mergedInto}.\n`;
-      out += "\n## Installments\n";
-      for (const e of t.entries) {
-        out += `\n### ${e.day}: ${clean(e.headline)}\n`;
-        if (e.issueDate) out += `\nIssue: ${e.issueDate}\n`;
-        for (const f of e.facts) out += `\n- ${f}\n`;
-      }
-      if (t.openQuestions.length > 0)
-        out += `\n## Open questions\n\n${t.openQuestions.map((q) => `- ${q}`).join("\n")}\n`;
-      return ok(out);
+  get_thread: os.get_thread.handler(({ input: { id }, context, errors }) =>
+    guarded("get_thread", async () => {
+      const t = await threadDetail(context.data, id);
+      if (!t) throw errors.NOT_FOUND({ message: `There is no thread ${id}.` });
+      return {
+        id,
+        label: clean(t.label),
+        status: t.status,
+        mergedInto: t.mergedInto,
+        installments: t.entries.map((e) => ({
+          day: e.day,
+          headline: clean(e.headline),
+          issueDate: e.issueDate,
+          facts: e.facts,
+        })),
+        openQuestions: t.openQuestions,
+      };
     }),
-  );
+  ),
+});
 
+const registrar = new McpRegistrar(router);
+
+export async function mcpServer(data: SiteData, cfg: Pick<SiteConfig, "digestName">): Promise<McpServer> {
+  const server = new McpServer({ name: cfg.digestName, version: "1.0.0" });
+  await registrar.register(server, { context: { data, digestName: cfg.digestName } });
   return server;
 }

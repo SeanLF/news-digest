@@ -1,7 +1,9 @@
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { readFileSync } from "node:fs";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import type { Hono } from "hono";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
+import { archiveContract } from "../contracts/archive.ts";
 import { type SiteData } from "./data.ts";
 import { fakeData, testApp } from "./testing.ts";
 
@@ -81,6 +83,15 @@ async function connect(app: Hono, headers: Record<string, string> = {}) {
 }
 
 const textOf = (r: unknown): string => (r as { content: { text: string }[] }).content.map((c) => c.text).join("\n");
+const structured = (r: unknown): unknown => (r as { structuredContent: unknown }).structuredContent;
+const errorOf = (r: unknown): { code: string; message: string } =>
+  z.object({ code: z.string(), message: z.string() }).parse(JSON.parse(textOf(r)));
+
+const matchesOutputSchema = async (tool: keyof typeof archiveContract, value: unknown): Promise<boolean> => {
+  const schema = archiveContract[tool]["~orpc"].outputSchemas![0]!;
+  const result = await schema["~standard"].validate(value);
+  return result.issues === undefined;
+};
 
 describe("/mcp", () => {
   it("lists the five read-only tools", async () => {
@@ -93,7 +104,10 @@ describe("/mcp", () => {
       "list_threads",
       "search",
     ]);
-    for (const t of tools) expect(t.annotations?.readOnlyHint).toBe(true);
+    for (const t of tools) {
+      expect(t.annotations).toMatchObject({ readOnlyHint: true, openWorldHint: false });
+      expect(t.outputSchema, t.name).toBeDefined();
+    }
   });
 
   it("get_issue returns the Markdown the .md route serves", async () => {
@@ -101,48 +115,87 @@ describe("/mcp", () => {
     const client = await connect(app);
     const r = await client.callTool({ name: "get_issue", arguments: { date: "2026-09-21" } });
     const served = await (await app.request("/issues/2026-09-21.md")).text();
-    expect(textOf(r)).toBe(served);
-    expect(textOf(r).slice(0, 300)).toContain("## Story for 2026-09-21");
+    expect(structured(r)).toEqual({ date: "2026-09-21", markdown: served });
+    expect(JSON.stringify(structured(r))).toContain("## Story for 2026-09-21");
+    expect(await matchesOutputSchema("get_issue", structured(r))).toBe(true);
   });
 
   it("get_issue latest returns the newest issue", async () => {
     const client = await connect(testApp(data()));
-    expect(textOf(await client.callTool({ name: "get_issue", arguments: { date: "latest" } }))).toContain("2026-09-22");
+    const r = await client.callTool({ name: "get_issue", arguments: { date: "latest" } });
+    expect(structured(r)).toMatchObject({ date: "2026-09-22" });
+    expect(JSON.stringify(structured(r))).toContain("Story for 2026-09-22");
   });
 
-  it("get_issue on an unknown date is an error result", async () => {
+  it("get_issue on an unknown date is a NOT_FOUND error result with today's message", async () => {
     const client = await connect(testApp(data()));
     const r = await client.callTool({ name: "get_issue", arguments: { date: "2020-01-01" } });
     expect(r.isError).toBe(true);
-    expect(textOf(r)).toBe("There is no issue dated 2020-01-01.");
+    expect(errorOf(r)).toMatchObject({ code: "NOT_FOUND", message: "There is no issue dated 2020-01-01." });
+  });
+
+  it("get_issue says so when there are no issues yet", async () => {
+    const client = await connect(testApp(data({ latestIssueDate: async () => undefined })));
+    const r = await client.callTool({ name: "get_issue", arguments: { date: "latest" } });
+    expect(errorOf(r)).toMatchObject({ code: "NOT_FOUND", message: "There are no issues yet." });
   });
 
   it("get_thread follows a merge", async () => {
     const client = await connect(testApp(data()));
-    const text = textOf(await client.callTool({ name: "get_thread", arguments: { id: 4 } }));
-    expect(text).toContain("# Rate path");
-    expect(text).toContain("merged into thread 5");
-    expect(text).toContain("The bank held rates");
+    const r = await client.callTool({ name: "get_thread", arguments: { id: 4 } });
+    expect(structured(r)).toMatchObject({ id: 4, label: "Rate path", mergedInto: 5 });
+    expect(JSON.stringify(structured(r))).toContain("The bank held rates");
+    expect(await matchesOutputSchema("get_thread", structured(r))).toBe(true);
   });
 
-  it("get_thread on an unknown id is an error result", async () => {
+  it("get_thread on an unknown id is a NOT_FOUND error result", async () => {
     const client = await connect(testApp(data()));
-    expect((await client.callTool({ name: "get_thread", arguments: { id: 99 } })).isError).toBe(true);
+    const r = await client.callTool({ name: "get_thread", arguments: { id: 99 } });
+    expect(r.isError).toBe(true);
+    expect(errorOf(r)).toMatchObject({ code: "NOT_FOUND", message: "There is no thread 99." });
   });
 
   it("search returns date and headline", async () => {
     const client = await connect(testApp(data()));
-    expect(textOf(await client.callTool({ name: "search", arguments: { query: "rates" } }))).toBe(
-      "2026-09-22: Rates hold steady",
-    );
+    const r = await client.callTool({ name: "search", arguments: { query: "rates" } });
+    expect(structured(r)).toEqual({ hits: [{ date: "2026-09-22", headline: "Rates hold steady" }] });
+    expect(await matchesOutputSchema("search", structured(r))).toBe(true);
   });
 
   it("list_issues and list_threads list rows", async () => {
     const client = await connect(testApp(data()));
-    expect(textOf(await client.callTool({ name: "list_issues", arguments: {} }))).toContain(
-      "2026-09-21 (issue 6): Storm lands",
+    const issues = await client.callTool({ name: "list_issues", arguments: {} });
+    expect(structured(issues)).toMatchObject({
+      issues: [
+        { date: "2026-09-22", issueNo: 7, preheader: "Rates hold" },
+        { date: "2026-09-21", issueNo: 6, preheader: "Storm lands" },
+      ],
+    });
+    expect(await matchesOutputSchema("list_issues", structured(issues))).toBe(true);
+    const threads = await client.callTool({ name: "list_threads", arguments: {} });
+    expect(structured(threads)).toMatchObject({ threads: [{ id: 5, label: "Rate path", status: "active" }] });
+    expect(await matchesOutputSchema("list_threads", structured(threads))).toBe(true);
+  });
+
+  it("an empty archive lists no issues", async () => {
+    const client = await connect(testApp(data({ archive: async () => [] })));
+    expect(structured(await client.callTool({ name: "list_issues", arguments: {} }))).toEqual({ issues: [] });
+  });
+
+  it("a failing store answers with the generic unavailable message and leaks nothing", async () => {
+    const client = await connect(
+      testApp(
+        data({
+          archive: async () => {
+            throw new Error("connection to 10.0.0.5 refused");
+          },
+        }),
+      ),
     );
-    expect(textOf(await client.callTool({ name: "list_threads", arguments: {} }))).toContain("5: Rate path (active");
+    const r = await client.callTool({ name: "list_issues", arguments: {} });
+    expect(r.isError).toBe(true);
+    expect(errorOf(r).message).toBe("The archive is unavailable; try again shortly.");
+    expect(textOf(r)).not.toContain("10.0.0.5");
   });
 
   it("rejects inputs out of range", async () => {
@@ -174,8 +227,11 @@ describe("/mcp", () => {
       ["list_threads", {}],
       ["get_thread", { id: 4 }],
     ] as const;
-    for (const [name, args] of calls)
-      expect(textOf(await client.callTool({ name, arguments: args }))).not.toMatch(/\bA\d+\b/);
+    for (const [name, args] of calls) {
+      const r = await client.callTool({ name, arguments: args });
+      expect(textOf(r)).not.toMatch(/\bA\d+\b/);
+      expect(JSON.stringify(structured(r))).not.toMatch(/\bA\d+\b/);
+    }
   });
 
   it("answers the 61st request in a minute from one client with 429", async () => {
@@ -202,5 +258,13 @@ describe("/mcp", () => {
       expect(res.headers.get("allow")).toBe("POST");
       expect(res.headers.get("access-control-allow-origin")).toBeNull();
     }
+  });
+});
+
+describe("the oRPC MCP beta", () => {
+  it("runs the @orpc/mcp the site was checked against, so a bump of the beta is a deliberate change", () => {
+    expect(
+      JSON.parse(readFileSync(new URL("../../node_modules/@orpc/mcp/package.json", import.meta.url), "utf8")),
+    ).toMatchObject({ version: "2.0.0-beta.54" });
   });
 });

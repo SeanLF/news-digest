@@ -21,7 +21,10 @@
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.332",
     "@hono/node-server": "2.1.11",
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@orpc/contract": "2.0.0-beta.54",
+    "@orpc/mcp": "2.0.0-beta.54",
+    "@orpc/server": "2.0.0-beta.54",
     "@posthog/ai": "8.23.0",
     "@temporalio/activity": "1.27.0",
     "@temporalio/client": "1.27.0",
@@ -52,6 +55,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",
+    "@modelcontextprotocol/client": "2.4.0",
     "@mozilla/readability": "0.6.0",
     "@temporalio/testing": "1.27.0",
     "@types/jsdom": "30.0.0",

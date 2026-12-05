@@ -101,3 +101,12 @@ the deploy runs in the image still run `src/*.ts` directly; a dependency-cruiser
 
 Reverses the robots.txt half of 68ff4736: full text fetches the page whatever the host's robots.txt says, as it did
 before. Tracking parameters are still dropped before the fetch. Protego is no longer a dependency.
+
+## 2026-12-05 — The MCP tools are an oRPC contract (supersedes "Step 12 is on the official MCP SDK")
+
+Sean: the tools "look hand-rolled vs from contracts or orpc". The plan already accepted a pinned beta for the MCP
+surface; refusing `@orpc/mcp` for being a beta was a misreading. `contracts/archive.ts` holds the five procedures with
+Zod input and output schemas; `site/mcp.ts` implements them and `@orpc/mcp` 2.0.0-beta.54 serves them on
+`@modelcontextprotocol/server` 2.4.0, pinned with a canary test. Results are structured (JSON text plus
+`structuredContent`, MCP's form for structured output); a missing issue or thread is a `NOT_FOUND` error. The tool
+metadata (`mcp.tool`) lives on the contract, so `contracts/` may import `@orpc/contract` and `@orpc/mcp`.
