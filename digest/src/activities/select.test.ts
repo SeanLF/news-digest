@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { articleIndexFor, freshDb } from "../store/test-db.ts";
-import { checkSelected } from "../contracts/selected.ts";
+import { checkSelected, SELECT_CAPS } from "../contracts/selected.ts";
 import { selectActivity, SELECT_OUTPUT } from "./select.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
@@ -92,6 +92,20 @@ describe("select activity", () => {
     expect(checkSelected({ must_know: [{ cluster_index: 0, article_ids: [] }], should_know: [] }, new Set())).toEqual([
       "must_know[0] cites no articles",
     ]);
+  });
+  it("checkSelected flags a tier over its cap", () => {
+    const known = new Set(["A1"]);
+    const picks = Array.from({ length: 7 }, (_, i) => ({ cluster_index: i, article_ids: ["A1"] }));
+    expect(checkSelected({ must_know: picks, should_know: [] }, known)).toEqual([
+      "must_know has 7 picks; the cap is 6",
+    ]);
+    expect(checkSelected({ must_know: picks.slice(0, 6), should_know: [] }, known)).toEqual([]);
+  });
+  it("select.md states the same hard caps as SELECT_CAPS", () => {
+    const md = readFileSync(join(AGENTS, "select.md"), "utf8");
+    const mustMax = md.match(/`must_know` \(target [^)]*hard max (\d+)\)/)?.[1];
+    const shouldMax = md.match(/`should_know` \(target [^)]*hard max (\d+)\)/)?.[1];
+    expect({ must_know: Number(mustMax), should_know: Number(shouldMax) }).toEqual(SELECT_CAPS);
   });
   it("force replaces; a missing required input is non-retryable", async () => {
     const { store, seen, select } = await setup(good);
