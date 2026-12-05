@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.js";
-import { checkDraft, DRAFT_OUTPUT, type CheckerShape, type Draft } from "../activities/coherence.js";
+import { checkDraft, DRAFT_OUTPUT, type CheckerShape } from "../activities/coherence.js";
+import type { Draft } from "../contracts/draft.js";
 import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.js";
 
 interface Config {

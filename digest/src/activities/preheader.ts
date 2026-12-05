@@ -8,7 +8,7 @@ import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type SdkQuery } from "../runner/run-stage.js";
 import type { ArtifactStore, Pointer } from "../store/artifacts.js";
 import type { StoryPlan } from "./index.js";
-import type { DraftStory } from "./write.js";
+import type { DraftStory } from "../contracts/draft.js";
 
 export const PREHEADER_OUTPUT = "preheader.json";
 export const preheaderLine = (text: string): string => (JSON.parse(text) as { line: string }).line;

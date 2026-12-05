@@ -4,41 +4,26 @@ import { join } from "node:path";
 import { Context } from "@temporalio/activity";
 import { CancelledFailure } from "@temporalio/common";
 import { z } from "zod";
-import { CoherenceReportSchema, type CoherenceReport, type Claim } from "../contracts/coherence.js";
+import { CoherenceReportSchema, type CoherenceReport } from "../contracts/coherence.js";
+import type { Draft } from "../contracts/draft.js";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
 import { leaksInternalId } from "../contracts/leaks.js";
 import { itemIds, normHeadline, resultMatches } from "../contracts/match.js";
+import {
+  FIELDS,
+  RepairedSchema,
+  type Field,
+  type RepairRequest,
+  type Resolution,
+  type ResolutionDoc,
+} from "../contracts/repair.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type SdkQuery } from "../runner/run-stage.js";
 import type { Pointer } from "../store/artifacts.js";
 import { citedCorpus } from "./cited.js";
-import { draftFrom, runChecker, type CoherenceDeps, type Draft } from "./coherence.js";
+import { draftFrom, runChecker, type CoherenceDeps } from "./coherence.js";
 
 export const REPAIR_OUTPUT = "repair_resolution.json";
-const FIELDS = ["headline", "summary", "why_it_matters"] as const;
-type Field = (typeof FIELDS)[number];
-
-export interface RepairRequest {
-  article_ids: string[];
-  failed_fields: Field[];
-  reason: string;
-  fields: Record<Field, string>;
-}
-export interface Resolution {
-  article_ids: string[];
-  status: "repaired" | "guard_failed" | "recheck_failed";
-  recheck_pass: boolean;
-  patched_fields: Partial<Record<Field, string>>;
-  guard?: string;
-  claims?: Claim[];
-}
-export interface ResolutionDoc {
-  input: string;
-  results: Resolution[];
-  recheck?: CoherenceReport;
-  fault?: string;
-}
-
 export function buildRepairRequests(draft: Draft, report: CoherenceReport): RepairRequest[] {
   const failed = report.results.filter((r) => !r.pass);
   const out: RepairRequest[] = [];
@@ -64,14 +49,6 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
   return out;
 }
 
-const Patch = z.object({
-  article_ids: z.array(z.string()),
-  action: z.string().optional(),
-  headline: z.string().optional(),
-  summary: z.string().optional(),
-  why_it_matters: z.string().optional(),
-});
-export const RepairedSchema = z.object({ results: z.array(Patch) });
 const key = (ids: string[]) => [...new Set(ids)].toSorted().join(",");
 
 export function applyRepairs(requests: RepairRequest[], repaired: z.infer<typeof RepairedSchema>): Resolution[] {

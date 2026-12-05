@@ -6,13 +6,14 @@ import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
 import { z } from "zod";
+import { BranchDraftSchema, type DraftStory } from "../contracts/draft.js";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
+import { SelectedSchema } from "../contracts/selected.js";
 import { log } from "../log.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type SdkQuery } from "../runner/run-stage.js";
 import type { ArtifactStore, Pointer } from "../store/artifacts.js";
 import type { StoryPlan } from "./index.js";
-import { SelectedSchema } from "./select.js";
 import { recordOperatorNote } from "./operator-note.js";
 
 export const WRITE_BRANCH_BUDGET_USD = 1.0;
@@ -63,21 +64,6 @@ export function planStories(
     }
   return { plans, dropped };
 }
-
-const DraftStory = z.object({
-  headline: z.string(),
-  summary: z.string(),
-  why_it_matters: z.string().optional(),
-  sources: z.array(z.object({ article_id: z.string() })),
-  reporting_varies: z
-    .array(z.object({ source: z.string(), angle: z.string(), bias: z.string(), article_id: z.string().optional() }))
-    .optional(),
-});
-export const BranchDraftSchema = z.object({
-  must_know: z.array(DraftStory).optional(),
-  should_know: z.array(DraftStory).optional(),
-});
-export type DraftStory = z.infer<typeof DraftStory>;
 
 export function checkBranch(
   draft: z.infer<typeof BranchDraftSchema>,

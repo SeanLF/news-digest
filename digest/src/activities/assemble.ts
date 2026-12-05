@@ -13,8 +13,8 @@ import type { ArtifactStore, Pointer } from "../store/artifacts.js";
 import { claimKey, storyKey, type AttributionDoc } from "./attribute.js";
 import { draftFrom } from "./coherence.js";
 import { preheaderLine, truncateOnWordBoundary } from "./preheader.js";
-import type { ResolutionDoc } from "./repair.js";
-import { SelectedSchema } from "./select.js";
+import type { ResolutionDoc } from "../contracts/repair.js";
+import { SelectedSchema } from "../contracts/selected.js";
 
 export const SELECTIONS_OUTPUT = "selections.json";
 

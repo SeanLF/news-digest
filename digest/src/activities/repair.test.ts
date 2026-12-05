@@ -5,9 +5,11 @@ import { join } from "node:path";
 import type { SdkQuery } from "../runner/run-stage.js";
 import { ArtifactStore } from "../store/artifacts.js";
 import { freshDb } from "../store/test-db.js";
-import { repairActivity, REPAIR_OUTPUT, type ResolutionDoc } from "./repair.js";
+import type { ResolutionDoc } from "../contracts/repair.js";
+import { repairActivity, REPAIR_OUTPUT } from "./repair.js";
 import { describe, expect, it } from "vitest";
-import { applyRepairs, buildRepairRequests, resolve, type RepairRequest } from "./repair.js";
+import type { RepairRequest } from "../contracts/repair.js";
+import { applyRepairs, buildRepairRequests, resolve } from "./repair.js";
 
 const s = (h: string, ids: string[]) => ({
   headline: h,

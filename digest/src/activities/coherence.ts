@@ -2,13 +2,13 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { CoherenceReportSchema, coherenceReportJsonSchema, type CoherenceReport } from "../contracts/coherence.js";
+import type { Draft, DraftStory } from "../contracts/draft.js";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
 import { itemIds, normHeadline, resultMatches } from "../contracts/match.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type OnUsage, type SdkQuery, type UsageRecord } from "../runner/run-stage.js";
 import type { ArtifactStore, Pointer } from "../store/artifacts.js";
 import type { StoryPlan } from "./index.js";
-import type { DraftStory } from "./write.js";
 import { citedCorpus, draftIds } from "./cited.js";
 import { recordOperatorNote } from "./operator-note.js";
 
@@ -49,8 +49,6 @@ export function unbackedFails(report: CoherenceReport, toolCalls: { name: string
     .map((t) => t.target.trim().toLowerCase());
   return report.results.filter((r) => !r.pass && !pats.some((p) => r.reason.toLowerCase().includes(p))).length;
 }
-
-export type Draft = { must_know: DraftStory[]; should_know: DraftStory[]; preheader: string };
 
 export async function draftFrom(store: ArtifactStore, drafts: Pointer[]): Promise<Draft> {
   const out: Draft = { must_know: [], should_know: [], preheader: "" };

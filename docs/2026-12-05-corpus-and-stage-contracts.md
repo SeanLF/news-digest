@@ -312,11 +312,11 @@ thirteen and makes resume correct by construction.
 | fetch | feed XML | `Fetched` type, unchecked | link required, safe URL, 20,000-char raw guard | - |
 | prepare | `Fetched[]` | none: CSVs + index | dedup at 0.8, link scrub, 1,500-char summary cut | - |
 | cluster-extract | rows | `ExtractItemsSchema` (`cluster/tags.ts`) | batch scope, fallback at most 25% | English tags |
-| select | all articles, clusters, recaps | `SelectedSchema` (`activities/select.ts`) | ids known, non-empty | must-know at most 6, should-know at most 14 |
+| select | all articles, clusters, recaps | `SelectedSchema` (`contracts/selected.ts`) | ids known, non-empty | must-know at most 6, should-know at most 14 |
 | fulltext | selected ids | none (`id -> text`) | sentence cut + `[truncated]`, SSRF guard | - |
-| write | the story's own articles + full text | `BranchDraftSchema` (`activities/write.ts`) | no ids outside its evidence, fields non-empty, issue budget | no fabrication, no added precision, no asserted causation, the cut-off rule |
+| write | the story's own articles + full text | `BranchDraftSchema` (`contracts/draft.ts`) | no ids outside its evidence, fields non-empty, issue budget | no fabrication, no added precision, no asserted causation, the cut-off rule |
 | coherence | cited articles | `CoherenceReportSchema` (`contracts/`) | every story covered | three probes, cited only |
-| repair | cited articles + requests | `RepairedSchema` (`activities/repair.ts`) | flagged fields only, recheck must pass | correct or delete, never add |
+| repair | cited articles + requests | `RepairedSchema` (`contracts/repair.ts`) | flagged fields only, recheck must pass | correct or delete, never add |
 | attribute | drafts, report, full text | `replySchema` (`activities/attribute.ts`) | - | quote grounding |
 | assemble | all of the above | `SelectionsSchema` (`contracts/`) | preheader length | - |
 | pre-send / run-health | the issue / the run | - | `INTERNAL_ID_LEAK`, `EMPTY_FIELD`, `STORY_COUNT`, `ZERO_STORIES`, ... | - |

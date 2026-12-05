@@ -14,7 +14,7 @@ import type { UsageRow } from "../store/usage.js";
 import { MODEL_FANOUT_LIMIT } from "../workflow/bounded.js";
 import { loadArticles } from "./cluster.js";
 import { draftFrom } from "./coherence.js";
-import type { ResolutionDoc } from "./repair.js";
+import type { ResolutionDoc } from "../contracts/repair.js";
 
 export const ATTRIBUTION_OUTPUT = "attribution.json";
 const PER_STORY_BUDGET_USD = 0.5;

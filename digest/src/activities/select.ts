@@ -4,8 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { z } from "zod";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
+import { SelectedSchema, selectedJsonSchema, type Selected } from "../contracts/selected.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type SdkQuery } from "../runner/run-stage.js";
 import type { ArtifactStore, Pointer } from "../store/artifacts.js";
@@ -14,15 +14,6 @@ import { recordOperatorNote } from "./operator-note.js";
 export const SELECT_OUTPUT = "selected.json";
 export const REQUIRED = ["clusters.json", "recap.txt", "sources.csv"];
 const OPTIONAL = ["weekly_recap.txt", "yesterday_headlines.txt"];
-
-const Pick = z.object({ cluster_index: z.number().int(), article_ids: z.array(z.string()) });
-export const SelectedSchema = z.object({
-  must_know: z.array(Pick),
-  should_know: z.array(Pick),
-  not_covered_blurb: z.string().optional(),
-});
-export type Selected = z.infer<typeof SelectedSchema>;
-export const selectedJsonSchema = (): Record<string, unknown> => z.toJSONSchema(SelectedSchema, { target: "draft-07" });
 
 export function checkSelected(s: Selected, knownIds: ReadonlySet<string>): string[] {
   const problems: string[] = [];
