@@ -99,7 +99,7 @@ def test_a_fetch_that_outlives_its_limit_is_no_page_even_if_the_stream_ends_clea
 def test_a_trickling_host_is_logged_as_over_its_limit(monkeypatch, caplog):
     monkeypatch.setattr(fulltext, "_PER_FETCH_WALL_S", 1.0)
     with _trickling(BODY_TRICKLE, interval=0.05) as port, caplog.at_level("INFO"):
-        assert fulltext._fetch_one("A1", f"http://127.0.0.1:{port}/a", 4000, allow=_exempt(port)) == ("A1", None)
+        assert fulltext._fetch_one("A1", f"http://127.0.0.1:{port}/a", 4000, allow=_exempt(port)) == ("A1", None, {})
     assert "A1" in caplog.text
 
 

@@ -102,6 +102,38 @@ describe("fulltext", () => {
       outcome: "completed",
     });
   });
+  it("stores an object result's page facts beside its text, scrubbed, and leaves absent keys out", async () => {
+    const { store, acts } = await setup();
+    const p = await acts.storeFulltext(300, {
+      tasks: 3,
+      results: {
+        A1: {
+          text: "Body.",
+          meta: { by: "Ada, see https://x.com/a", genre: "Opinion", publisher: "The Paper", free: false },
+        },
+        A2: { text: "Plain." },
+        A5: "Old form.",
+      },
+      outcome: "completed",
+    });
+    expect(JSON.parse(await store.get(p))).toEqual({
+      A1: { text: "Body.", by: "Ada, see [link]", genre: "Opinion", publisher: "The Paper", free: false },
+      A2: { text: "Plain." },
+      A5: { text: "Old form." },
+    });
+  });
+  it("the top-up stores an object result the same way", async () => {
+    const { store, acts } = await setup();
+    await acts.storeFulltextTopup(300, {
+      tasks: 1,
+      results: { A5: { text: "Fresh.", meta: { free: true } }, A2: "Old." },
+      outcome: "completed",
+    });
+    expect(JSON.parse(await store.get((await store.find(300, FULLTEXT_OUTPUT))!))).toEqual({
+      A5: { text: "Fresh.", free: true },
+      A2: { text: "Old." },
+    });
+  });
   it("an unavailable fetcher stores an empty map, so the run goes on without full text", async () => {
     const { store, acts } = await setup();
     const p = await acts.storeFulltext(300, { tasks: 3, results: {}, outcome: "unavailable" });

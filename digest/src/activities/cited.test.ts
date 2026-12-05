@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { inlineCorpus } from "../cli/run-stage.ts";
-import { citedFiles, draftIds } from "./cited.ts";
+import type { StoryPlan } from "../contracts/plan.ts";
+import type { Selected } from "../contracts/selected.ts";
+import { writeFiles } from "../render/model/write.ts";
+import { ArtifactStore } from "../store/artifacts.ts";
+import { migratedDb } from "../store/test-db.ts";
+import { citedCorpus, citedFiles, draftIds } from "./cited.ts";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -22,6 +27,17 @@ describe("cited articles", () => {
     expect(out["articles_1.csv"]).toBe(`${HEADER}\nA1,bbc,One,2026-12-05,"a, quoted"\nA9,bbc,Nine,2026-12-05,n\n`);
     expect(JSON.parse(out["article_fulltext.json"]!)).toEqual({ A1: "one text" });
   });
+  it("shows the model only { text } for an entry that carries page facts", () => {
+    const withMeta: [string, string][] = [
+      ...files.slice(0, 2),
+      [
+        "article_fulltext.json",
+        JSON.stringify({ A1: { text: "one text", by: "Ada", free: false }, A2: { text: "x" } }),
+      ],
+    ];
+    const out = Object.fromEntries(citedFiles(withMeta, draftIds(draft)));
+    expect(JSON.parse(out["article_fulltext.json"]!)).toEqual({ A1: { text: "one text" } });
+  });
   it("the stage-runner CLI's inline corpus is the same cited view, so a local run checks what production does", () => {
     const dir = mkdtempSync(join(tmpdir(), "cited-"));
     for (const [n, t] of files) writeFileSync(join(dir, n), t);
@@ -30,5 +46,32 @@ describe("cited articles", () => {
     expect(corpus).toContain("A9,bbc,Nine");
     expect(corpus).not.toContain("A2,bbc,Two");
     expect(corpus).not.toContain("two text");
+  });
+  it("citedCorpus shows the model only { text } for an entry that carries page facts", async () => {
+    const store = new ArtifactStore(await migratedDb([{ id: 1, runAt: "2026-12-05 10:25:00" }]));
+    await store.put(1, "articles_1.csv", `${HEADER}\nA1,bbc,One,2026-12-05,n\n`);
+    await store.put(1, "article_index.json", JSON.stringify({ A1: { url: "https://example.org/1" } }));
+    await store.put(
+      1,
+      "article_fulltext.json",
+      JSON.stringify({ A1: { text: "one text", by: "Ada", genre: "Opinion", publisher: "P", free: true } }),
+    );
+    const out = Object.fromEntries(await citedCorpus(store, 1, new Set(["A1"])));
+    expect(JSON.parse(out["article_fulltext.json"]!)).toEqual({ A1: { text: "one text" } });
+  });
+  it("writeFiles shows the model only { text } for a kept entry that carries page facts", () => {
+    const plan: StoryPlan = { index: 0, tier: "must_know", storyIds: ["A1"], contextIds: ["A1"] };
+    const selected = { must_know: [{ cluster_index: 0, article_ids: ["A1"] }], should_know: [] } as unknown as Selected;
+    const out = Object.fromEntries(
+      writeFiles({
+        selected,
+        plan,
+        header: HEADER.split(","),
+        rows: [{ article_id: "A1", source_id: "bbc", title: "One", published: "", summary: "" }],
+        fulltext: { A1: { text: "one text", by: "Ada", free: false }, A2: { text: "x" } },
+        shared: new Map(),
+      }),
+    );
+    expect(JSON.parse(out["article_fulltext.json"]!)).toEqual({ A1: { text: "one text" } });
   });
 });

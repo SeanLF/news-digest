@@ -2,6 +2,7 @@ import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
 import { ARTICLE_HEADER } from "../contracts/article.ts";
 import { articleRows } from "../render/model/articles.ts";
+import { modelFulltext } from "../render/model/write.ts";
 import type { ArtifactStore } from "../store/artifacts.ts";
 import { loadCorpus } from "../store/corpus.ts";
 
@@ -30,7 +31,14 @@ export function citedFiles(files: [string, string][], ids: Set<string>): [string
   const fulltext = files.find(([n]) => n === FULLTEXT)?.[1];
   if (fulltext !== undefined) {
     const all = JSON.parse(fulltext) as Record<string, unknown>;
-    out.push([FULLTEXT, JSON.stringify(Object.fromEntries(Object.entries(all).filter(([k]) => ids.has(k))), null, 2)]);
+    out.push([
+      FULLTEXT,
+      JSON.stringify(
+        modelFulltext(all, (k) => ids.has(k)),
+        null,
+        2,
+      ),
+    ]);
   }
   return out;
 }
@@ -43,7 +51,14 @@ export async function citedCorpus(store: ArtifactStore, runId: number, ids: Set<
   ];
   if ((await store.names(runId)).includes(FULLTEXT)) {
     const all = JSON.parse(await store.content(runId, FULLTEXT)) as Record<string, unknown>;
-    out.push([FULLTEXT, JSON.stringify(Object.fromEntries(Object.entries(all).filter(([k]) => ids.has(k))), null, 2)]);
+    out.push([
+      FULLTEXT,
+      JSON.stringify(
+        modelFulltext(all, (k) => ids.has(k)),
+        null,
+        2,
+      ),
+    ]);
   }
   return out;
 }

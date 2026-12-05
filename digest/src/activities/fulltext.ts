@@ -7,6 +7,20 @@ export const FULLTEXT_HEALTH = "fulltext_health.json";
 export const FULLTEXT_TOPUP_HEALTH = "fulltext_topup_health.json";
 const SETTLED = new Set(["completed", "no_candidates"]);
 
+type Fetched = FulltextFetch["results"][string];
+
+function fulltextEntry(fetched: Fetched): Record<string, unknown> {
+  if (typeof fetched === "string") return { text: scrubUrls(fetched) };
+  const { by, genre, publisher, free } = fetched.meta ?? {};
+  return {
+    text: scrubUrls(fetched.text),
+    ...(by ? { by: scrubUrls(by) } : {}),
+    ...(genre ? { genre: scrubUrls(genre) } : {}),
+    ...(publisher ? { publisher: scrubUrls(publisher) } : {}),
+    ...(typeof free === "boolean" ? { free } : {}),
+  };
+}
+
 export function candidateIds(
   selected: unknown,
   perStory: number,
@@ -91,8 +105,8 @@ export function fulltextActivities(deps: {
     },
     async storeFulltextTopup(runId: number, fetched: FulltextFetch, force = false): Promise<Pointer> {
       const current = await store.find(runId, FULLTEXT_OUTPUT);
-      const merged = { ...(current ? (JSON.parse(await store.get(current)) as Record<string, { text: string }>) : {}) };
-      for (const [id, body] of Object.entries(fetched.results)) merged[id] = { text: scrubUrls(body) };
+      const merged = { ...(current ? (JSON.parse(await store.get(current)) as Record<string, unknown>) : {}) };
+      for (const [id, body] of Object.entries(fetched.results)) merged[id] = fulltextEntry(body);
       const health = JSON.stringify({
         tasks: fetched.tasks,
         extracted: Object.keys(fetched.results).length,
@@ -106,7 +120,7 @@ export function fulltextActivities(deps: {
     },
     async storeFulltext(runId: number, fetched: FulltextFetch, force = false): Promise<Pointer> {
       const payload = Object.fromEntries(
-        Object.entries(fetched.results).map(([id, text]) => [id, { text: scrubUrls(text) }]),
+        Object.entries(fetched.results).map(([id, body]) => [id, fulltextEntry(body)]),
       );
       const write = (name: string, text: string) =>
         force ? store.replace(runId, name, text) : store.put(runId, name, text);

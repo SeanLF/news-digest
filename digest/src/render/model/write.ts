@@ -29,6 +29,20 @@ export function budgetText(lines: readonly BudgetLine[], plan: StoryPlan): strin
   return others.length ? others.map((b) => `${b.tier} | ${b.story}\n`).join("") : undefined;
 }
 
+export function modelFulltext(
+  fulltext: Record<string, unknown>,
+  keep: (id: string) => boolean,
+): Record<string, unknown> {
+  return Object.fromEntries(
+    Object.entries(fulltext)
+      .filter(([k]) => keep(k))
+      .map(([k, entry]) => [
+        k,
+        entry !== null && typeof entry === "object" && "text" in entry ? { text: entry.text } : entry,
+      ]),
+  );
+}
+
 export function writeFiles(input: {
   selected: Selected;
   plan: StoryPlan;
@@ -53,7 +67,11 @@ export function writeFiles(input: {
   if (input.fulltext)
     raw.push([
       "article_fulltext.json",
-      JSON.stringify(Object.fromEntries(Object.entries(input.fulltext).filter(([k]) => keep.has(k))), null, 2),
+      JSON.stringify(
+        modelFulltext(input.fulltext, (k) => keep.has(k)),
+        null,
+        2,
+      ),
     ]);
   for (const f of WRITE_SHARED) {
     const text = input.shared.get(f);

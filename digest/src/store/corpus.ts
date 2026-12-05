@@ -10,7 +10,7 @@ interface Row {
   summary: string;
 }
 type Index = Record<string, { url: string; author?: string }>;
-type Fulltext = Record<string, { text?: string }>;
+type Fulltext = Record<string, { text?: string; by?: string; genre?: string; publisher?: string; free?: boolean }>;
 
 export async function loadCorpus(store: ArtifactStore, runId: number): Promise<Article[]> {
   const names = await store.names(runId);
@@ -36,17 +36,28 @@ export async function loadCorpus(store: ArtifactStore, runId: number): Promise<A
     for (const r of rows) {
       const entry = index[r.article_id];
       if (!entry) throw new Error(`article ${r.article_id} has no entry in article_index.json`);
-      const body = fulltext[r.article_id]?.text;
+      const page = fulltext[r.article_id];
+      const body = page?.text;
+      const by = page?.by || entry.author;
       const ninjs: Ninjs = {
         uri: entry.url,
         altIds: [{ role: "digest-article-id", value: r.article_id }],
         headlines: [{ role: "main", value: r.title }],
         ...(r.summary ? { descriptions: [{ role: "summary" as const, value: r.summary }] } : {}),
         ...(body ? { bodies: [{ role: "main" as const, contentType: "text/plain" as const, value: body }] } : {}),
-        ...(entry.author ? { by: entry.author } : {}),
+        ...(by ? { by } : {}),
+        ...(page?.genre ? { genres: [{ name: page.genre }] } : {}),
+        ...(page?.publisher ? { infoSources: [{ name: page.publisher, role: "publisher" as const }] } : {}),
         ...(r.published ? { firstCreated: r.published } : {}),
       };
-      articles.push(ArticleSchema.parse({ id: r.article_id, sourceId: r.source_id, ninjs }));
+      articles.push(
+        ArticleSchema.parse({
+          id: r.article_id,
+          sourceId: r.source_id,
+          ninjs,
+          ...(typeof page?.free === "boolean" ? { accessibleForFree: page.free } : {}),
+        }),
+      );
     }
   }
   return articles;

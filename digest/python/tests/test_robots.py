@@ -57,7 +57,7 @@ def test_a_wildcard_rule_on_a_tracking_parameter_allows_the_stripped_article_url
 def test_disallow_everything_disallows_and_the_page_is_never_fetched(net, caplog):
     with _serving(_robots(200, b"User-agent: *\nDisallow: /\n")) as (port, hits), caplog.at_level("INFO"):
         net["port"] = port
-        assert fulltext._fetch_one("A1", "http://news.test/story", 4000) == ("A1", None)
+        assert fulltext._fetch_one("A1", "http://news.test/story", 4000) == ("A1", None, {})
     assert hits == ["/robots.txt"]
     assert "robots.txt disallows news.test" in caplog.text
     assert "/story" not in caplog.text

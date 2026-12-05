@@ -41,6 +41,24 @@ describe("article contract", () => {
     const bad = articles.filter((a) => !validate(a.ninjs)).map((a) => [a.id, validate.errors]);
     expect(bad).toEqual([]);
   });
+  it("an article with a page byline, genre, publisher and free flag still validates against the IPTC schema", async () => {
+    const [a] = await loadCorpus(await run378(), 378);
+    const full = ArticleSchema.parse({
+      ...a,
+      ninjs: {
+        ...a!.ninjs,
+        by: "Ada, Grace",
+        genres: [{ name: "Opinion" }],
+        infoSources: [{ name: "The Paper", role: "publisher" }],
+      },
+      accessibleForFree: false,
+    });
+    const ajv = new Ajv2020({ strict: false, validateFormats: false });
+    ajv.addSchema({}, "https://geojson.org/schema/GeoJSON.json");
+    const validate = ajv.compile(SCHEMA);
+    expect(validate(full.ninjs)).toBe(true);
+    expect(full.accessibleForFree).toBe(false);
+  });
   it("ArticleSchema rejects a key ninjs does not name", async () => {
     const [a] = await loadCorpus(await run378(), 378);
     expect(ArticleSchema.safeParse({ ...a, ninjs: { ...a!.ninjs, extra: 1 } }).success).toBe(false);

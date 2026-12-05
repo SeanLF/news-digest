@@ -61,6 +61,29 @@ describe("loadCorpus", () => {
     });
     expect((await loadCorpus(store, 1)).map((a) => a.ninjs.by)).toEqual(["Jane Doe", undefined, undefined]);
   });
+  it("takes the page's by over the feed's, and maps genre, publisher and free", async () => {
+    const store = await storeWith({
+      "articles_1.csv": `${HEADER}\nA1,a,One,,\nA2,b,Two,,\nA3,c,Three,,\n`,
+      "article_index.json": JSON.stringify({
+        ...INDEX,
+        A1: { url: "https://example.org/1", author: "Feed Author" },
+        A2: { url: "https://example.org/2", author: "Feed Author" },
+      }),
+      "article_fulltext.json": JSON.stringify({
+        A1: { text: "Body", by: "Page Author", genre: "Opinion", publisher: "The Paper", free: false },
+        A2: { text: "Body", free: true },
+      }),
+    });
+    const [a1, a2, a3] = await loadCorpus(store, 1);
+    expect(a1!.ninjs.by).toBe("Page Author");
+    expect(a1!.ninjs.genres).toEqual([{ name: "Opinion" }]);
+    expect(a1!.ninjs.infoSources).toEqual([{ name: "The Paper", role: "publisher" }]);
+    expect(a1!.accessibleForFree).toBe(false);
+    expect(a2!.ninjs.by).toBe("Feed Author");
+    expect(a2!.ninjs.genres).toBeUndefined();
+    expect(a2!.accessibleForFree).toBe(true);
+    expect(a3!.accessibleForFree).toBeUndefined();
+  });
   it("loads without full text when article_fulltext.json is absent", async () => {
     const store = await storeWith({
       "articles_1.csv": `${HEADER}\nA1,a,One,,s\n`,

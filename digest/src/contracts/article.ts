@@ -13,6 +13,8 @@ export const NinjsSchema = z.strictObject({
     .optional(),
   firstCreated: z.string().optional(),
   by: z.string().optional(),
+  genres: z.array(z.strictObject({ name: z.string() })).optional(),
+  infoSources: z.array(z.strictObject({ name: z.string(), role: z.literal("publisher") })).optional(),
 });
 export type Ninjs = z.infer<typeof NinjsSchema>;
 
@@ -27,6 +29,7 @@ export const ArticleSchema = z.strictObject({
   }),
   sourceId: z.string(),
   ninjs: NinjsSchema,
+  accessibleForFree: z.boolean().optional(),
 });
 export type Article = z.infer<typeof ArticleSchema>;
 

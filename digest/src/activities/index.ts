@@ -15,9 +15,15 @@ export interface ExtractBatch {
   ids: string[];
 }
 export type FulltextTask = [articleId: string, url: string];
+export interface FulltextMeta {
+  by?: string;
+  genre?: string;
+  publisher?: string;
+  free?: boolean;
+}
 export interface FulltextFetch {
   tasks: number;
-  results: Record<string, string>;
+  results: Record<string, string | { text: string; meta?: FulltextMeta }>;
   outcome: string;
 }
 export interface FulltextPlan {

@@ -244,7 +244,7 @@ def test_decoding_keeps_non_ascii_text():
 def test_a_refused_fetch_is_logged_with_the_domain_only(net, caplog):
     net.names["intranet.test"] = ["10.9.8.7"]
     with caplog.at_level("INFO"):
-        assert fulltext._fetch_one("A1", "http://intranet.test/secret-path", 4000) == ("A1", None)
+        assert fulltext._fetch_one("A1", "http://intranet.test/secret-path", 4000) == ("A1", None, {})
     assert "A1" in caplog.text
     assert "intranet.test" in caplog.text
     assert "secret-path" not in caplog.text

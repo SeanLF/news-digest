@@ -412,27 +412,125 @@ def truncate_at_sentence(text: str, max_chars: int) -> str:
     return window.rstrip() + _TRUNCATION_MARKER
 
 
+_ARTICLE_TYPES = frozenset(
+    {
+        "NewsArticle",
+        "Article",
+        "ReportageNewsArticle",
+        "AnalysisNewsArticle",
+        "OpinionNewsArticle",
+        "BackgroundNewsArticle",
+        "ReviewNewsArticle",
+        "BlogPosting",
+        "LiveBlogPosting",
+    }
+)
+_GENRES = {
+    "OpinionNewsArticle": "Opinion",
+    "AnalysisNewsArticle": "Analysis",
+    "BackgroundNewsArticle": "Background",
+    "ReviewNewsArticle": "Review",
+}
+_META_CAP = 200
+
+
+def _jsonld_objects(value) -> list[dict]:
+    if isinstance(value, list):
+        return [o for item in value for o in _jsonld_objects(item)]
+    if not isinstance(value, dict):
+        return []
+    found = [value]
+    found.extend(_jsonld_objects(value.get("@graph")))
+    return found
+
+
+def _jsonld_types(obj: dict) -> list[str]:
+    raw = obj.get("@type")
+    if isinstance(raw, str):
+        return [raw]
+    if isinstance(raw, list):
+        return [t for t in raw if isinstance(t, str)]
+    return []
+
+
+def _author_names(author) -> list[str]:
+    if isinstance(author, str):
+        return [author.strip()]
+    if isinstance(author, dict):
+        name = author.get("name")
+        return [name.strip()] if isinstance(name, str) else []
+    if isinstance(author, list):
+        return [n for item in author for n in _author_names(item)]
+    return []
+
+
+def _extract_jsonld(html: str) -> dict:
+    """Byline, genre, publisher and free-to-read flag from the page's first article JSON-LD object.
+    Returns only the keys it found; never raises."""
+    meta: dict = {}
+    try:
+        from lxml import html as lxml_html
+
+        tree = lxml_html.fromstring(html)
+        blocks = tree.xpath(
+            '//script[translate(@type, "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")="application/ld+json"]'
+        )
+        article = None
+        for block in blocks:
+            try:
+                parsed = json.loads(block.text_content())
+            except ValueError:
+                continue
+            for obj in _jsonld_objects(parsed):
+                if _ARTICLE_TYPES.intersection(_jsonld_types(obj)):
+                    article = obj
+                    break
+            if article is not None:
+                break
+        if article is None:
+            return meta
+        names = list(dict.fromkeys(n for n in _author_names(article.get("author")) if n))
+        if names:
+            meta["by"] = ", ".join(names)[:_META_CAP]
+        for type_name in _jsonld_types(article):
+            if type_name in _GENRES:
+                meta["genre"] = _GENRES[type_name]
+                break
+        publisher = article.get("publisher")
+        name = publisher.get("name") if isinstance(publisher, dict) else None
+        if isinstance(name, str) and name.strip():
+            meta["publisher"] = name.strip()[:_META_CAP]
+        free = article.get("isAccessibleForFree")
+        if free is True or free in ("true", "True"):
+            meta["free"] = True
+        elif free is False or free in ("false", "False"):
+            meta["free"] = False
+    except Exception:
+        return meta
+    return meta
+
+
 def _fetch_one(
     article_id: str, url: str, max_chars: int, max_doc_chars: int = 0, allow: frozenset[tuple[str, int]] = frozenset()
-) -> tuple[str, str | None]:
-    """Fetch + extract one article. Returns (article_id, text) on success, (article_id, None) on
+) -> tuple[str, str | None, dict]:
+    """Fetch + extract one article. Returns (article_id, text, meta) on success, (article_id, None, {}) on
     any failure -- never raises, so one bad article can't take down the batch."""
     url = strip_tracking(url)
     try:
         if not _robots_allowed(url, allow):
             logger.info("fulltext: robots.txt disallows %s", _domain(url))
-            return article_id, None
+            return article_id, None, {}
         body = _download(url, allow=allow)
     except FetchRefused as e:
         logger.info("fulltext: fetch refused for %s (%s): %s", article_id, _domain(url), e)
-        return article_id, None
+        return article_id, None, {}
     except Exception as e:  # urllib3, ssl and socket errors are not enumerable
         # The type only: urllib3's messages name the request path.
         logger.info("fulltext: fetch failed for %s (%s): %s", article_id, _domain(url), type(e).__name__)
-        return article_id, None
+        return article_id, None, {}
     if not body:
         logger.info("fulltext: fetch returned nothing for %s (%s)", article_id, _domain(url))
-        return article_id, None
+        return article_id, None, {}
     downloaded = _decode(body)
 
     # Cheap pre-parse cap: extraction cost is superlinear in node count. A heuristic, NOT the
@@ -445,7 +543,7 @@ def _fetch_one(
             len(downloaded),
             max_doc_chars,
         )
-        return article_id, None
+        return article_id, None, {}
 
     try:
         # A bot wall or consent page has no title, date and URL of its own; an article does. No url=:
@@ -457,12 +555,12 @@ def _fetch_one(
         text = doc.text if doc else None
     except Exception as e:
         logger.info("fulltext: extract failed for %s (%s): %s: %s", article_id, _domain(url), type(e).__name__, e)
-        return article_id, None
+        return article_id, None, {}
     if not text or not text.strip():
         logger.info("fulltext: extract returned nothing for %s (%s)", article_id, _domain(url))
-        return article_id, None
+        return article_id, None, {}
 
-    return article_id, truncate_at_sentence(text.strip(), max_chars)
+    return article_id, truncate_at_sentence(text.strip(), max_chars), _extract_jsonld(downloaded)
 
 
 def _collect_inline(
@@ -471,9 +569,9 @@ def _collect_inline(
     max_chars: int,
     deadline_s: float,
     max_doc_chars: int,
-    on_result: Callable[[str, str], None] | None = None,
+    on_result: Callable[[str, str | dict], None] | None = None,
     allow: frozenset[tuple[str, int]] = frozenset(),
-) -> tuple[dict[str, str], int]:
+) -> tuple[dict[str, str | dict], int]:
     """Fetch + extract every task on a thread pool, taking whatever finished by ``deadline_s``.
     Returns the results and how many fetches the deadline left unfinished.
 
@@ -484,7 +582,7 @@ def _collect_inline(
     ``on_result`` fires as each extraction lands, because under a hard kill only what has already
     been handed over survives.
     """
-    results: dict[str, str] = {}
+    results: dict[str, str | dict] = {}
     unfinished = 0
     collected = 0
     executor = ThreadPoolExecutor(max_workers=_MAX_WORKERS)
@@ -493,11 +591,12 @@ def _collect_inline(
         try:
             for future in as_completed(futures, timeout=deadline_s):
                 collected += 1
-                aid, text = future.result()
+                aid, text, meta = future.result()
                 if text:
-                    results[aid] = text
+                    result = {"text": text, "meta": meta} if meta else text
+                    results[aid] = result
                     if on_result is not None:
-                        on_result(aid, text)
+                        on_result(aid, result)
         except TimeoutError:
             # Not `not f.done()`: a fetch that finished after the timeout was never collected either.
             unfinished = len(futures) - collected
@@ -538,7 +637,7 @@ def _relay_worker_logs(stderr: bytes) -> None:
         logger.warning("fulltext: worker emitted %d more log lines, suppressed", len(lines) - _MAX_RELAYED_LOG_LINES)
 
 
-def _parse_worker_results(stdout: bytes) -> tuple[dict[str, str], int, str | None]:
+def _parse_worker_results(stdout: bytes) -> tuple[dict[str, str | dict], int, str | None]:
     """Read the worker's JSONL results, the count of lines that could not be read, and the
     worker's own status line (`{"outcome": ...}`), if it wrote one.
 
@@ -546,7 +645,7 @@ def _parse_worker_results(stdout: bytes) -> tuple[dict[str, str], int, str | Non
     than discarding the batch with it. The count is returned because a silent skip and an empty
     batch are otherwise the same observation.
     """
-    results: dict[str, str] = {}
+    results: dict[str, str | dict] = {}
     skipped = 0
     status: str | None = None
     for line in stdout.decode("utf-8", "replace").splitlines():
@@ -558,11 +657,12 @@ def _parse_worker_results(stdout: bytes) -> tuple[dict[str, str], int, str | Non
                 status = row["outcome"]
                 continue
             aid, text = row["id"], row["text"]
+            meta = row.get("meta")
         except ValueError, KeyError, TypeError:
             skipped += 1
             continue
         if isinstance(aid, str) and isinstance(text, str) and text:
-            results[aid] = text
+            results[aid] = {"text": text, "meta": meta} if isinstance(meta, dict) and meta else text
         else:
             skipped += 1
     return results, skipped, status
@@ -575,7 +675,7 @@ def _collect_isolated(
     deadline_s: float,
     max_doc_chars: int,
     allow: frozenset[tuple[str, int]] = frozenset(),
-) -> tuple[dict[str, str], str]:
+) -> tuple[dict[str, str | dict], str]:
     """Run `_collect_inline` in a child process the parent can kill, and return what it produced.
 
     THE BOUND (docs/lessons/a-deadline-on-the-waiter-does-not-bound-the-worker.md). `deadline_s`
@@ -685,8 +785,9 @@ def _worker_main(argv: list[str]) -> int:
         logger.warning("fulltext: worker got an unreadable request: %s: %s", type(e).__name__, e)
         return 1
 
-    def _emit(article_id: str, text: str) -> None:
-        sys.stdout.write(json.dumps({"id": article_id, "text": text}) + "\n")
+    def _emit(article_id: str, result: str | dict) -> None:
+        row = {"id": article_id, **result} if isinstance(result, dict) else {"id": article_id, "text": result}
+        sys.stdout.write(json.dumps(row) + "\n")
         sys.stdout.flush()
 
     try:
