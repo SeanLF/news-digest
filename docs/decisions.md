@@ -34,3 +34,11 @@ code keeps to syntax Node can strip (`erasableSyntaxOnly`, `verbatimModuleSyntax
 file. An entry point checks `import.meta.main`, never its own file name. The site stays an esbuild bundle (one
 file, no `node_modules` in its image). seanfloyd-infra's `bin/deploy-digest` runs `src/cli/*.ts`, falling back to
 `dist/cli/*.js` in images built before e577001f, so rollbacks to them still work.
+
+## 2026-12-05 — Step 3b (stories matched by plan index) deferred
+
+The contracts plan's step 3b would carry each story's plan index through WRITE, COHERENCE, REPAIR and ATTRIBUTE
+and match results by it, replacing the match by article set or headline. Measured on all 172 stored runs: two
+stories shared an article set once (run 225) and a headline never, and no coherence call is recorded as rejected
+for an unmatched story. The fix changes the checker's prompt and output schema (a replayed behaviour change) for
+one collision in 172 issues, so it waits until a collision recurs or step 9 removes the old artifacts anyway.
