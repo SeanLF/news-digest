@@ -7,14 +7,9 @@ import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { freshDb } from "../store/test-db.ts";
-import {
-  buildInlineGrepBody,
-  buildReadLoopBody,
-  coherenceActivity,
-  COHERENCE_OUTPUT,
-  DRAFT_OUTPUT,
-  unbackedFails,
-} from "./coherence.ts";
+import { coherenceActivity, COHERENCE_OUTPUT, DRAFT_OUTPUT } from "./coherence.ts";
+import { unbackedFails } from "../contracts/coherence.ts";
+import { buildInlineGrepBody, buildReadLoopBody } from "../render/model/coherence.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const PROD = new URL("../../agents/coherence.md", import.meta.url).pathname;

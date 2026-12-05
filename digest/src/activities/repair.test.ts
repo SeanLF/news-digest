@@ -9,7 +9,7 @@ import type { ResolutionDoc } from "../contracts/repair.ts";
 import { repairActivity, REPAIR_OUTPUT } from "./repair.ts";
 import { describe, expect, it } from "vitest";
 import type { RepairRequest } from "../contracts/repair.ts";
-import { applyRepairs, buildRepairRequests, resolve } from "./repair.ts";
+import { applyRepairs, buildRepairRequests, resolveRepairs } from "../contracts/repair.ts";
 
 const s = (h: string, ids: string[]) => ({
   headline: h,
@@ -80,10 +80,14 @@ describe("repair", () => {
     const applied = applyRepairs([req], { results: [{ article_ids: ["A1"], summary: "Fixed." }] });
     const scoped = { must_know: [{ ...s("H", ["A1"]), summary: "Fixed." }], should_know: [], preheader: "" };
     expect(
-      resolve(applied, { results: [{ headline: "H", article_ids: ["A1"], pass: true, reason: "ok" }] }, scoped)[0],
+      resolveRepairs(
+        applied,
+        { results: [{ headline: "H", article_ids: ["A1"], pass: true, reason: "ok" }] },
+        scoped,
+      )[0],
     ).toMatchObject({ status: "repaired", recheck_pass: true });
     expect(
-      resolve(
+      resolveRepairs(
         applied,
         {
           results: [
@@ -94,9 +98,9 @@ describe("repair", () => {
         scoped,
       )[0]?.status,
     ).toBe("recheck_failed");
-    expect(resolve(applied, { results: [] }, scoped)[0]?.status).toBe("recheck_failed");
+    expect(resolveRepairs(applied, { results: [] }, scoped)[0]?.status).toBe("recheck_failed");
     expect(
-      resolve(
+      resolveRepairs(
         applied,
         {
           results: [
@@ -113,7 +117,7 @@ describe("repair", () => {
     const scoped = { must_know: [{ ...s("H", ["A1"]), summary: "Fixed." }], should_know: [], preheader: "" };
     const claims = [{ field: "summary" as const, text: "the fix", supported_by: ["A1"] }];
     expect(
-      resolve(
+      resolveRepairs(
         applied,
         { results: [{ headline: "H", article_ids: ["A1"], pass: true, reason: "ok", claims }] },
         scoped,

@@ -4,98 +4,26 @@ import { join } from "node:path";
 import { Context } from "@temporalio/activity";
 import { CancelledFailure } from "@temporalio/common";
 import { z } from "zod";
-import { CoherenceReportSchema, type CoherenceReport } from "../contracts/coherence.ts";
+import { CoherenceReportSchema } from "../contracts/coherence.ts";
 import type { Draft } from "../contracts/draft.ts";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
-import { leaksInternalId } from "../contracts/leaks.ts";
-import { itemIds, normHeadline, resultMatches } from "../contracts/match.ts";
 import {
-  FIELDS,
+  applyRepairs,
+  buildRepairRequests,
+  repairKey,
+  resolveRepairs,
   RepairedSchema,
-  type Field,
-  type RepairRequest,
   type Resolution,
   type ResolutionDoc,
 } from "../contracts/repair.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { Pointer } from "../store/artifacts.ts";
+import { repairFiles } from "../render/model/repair.ts";
+import { inputMessage } from "../render/model/message.ts";
 import { citedCorpus } from "./cited.ts";
 import { draftFrom, runChecker, type CoherenceDeps } from "./coherence.ts";
 
 export const REPAIR_OUTPUT = "repair_resolution.json";
-export function buildRepairRequests(draft: Draft, report: CoherenceReport): RepairRequest[] {
-  const failed = report.results.filter((r) => !r.pass);
-  const out: RepairRequest[] = [];
-  for (const item of [...draft.must_know, ...draft.should_know]) {
-    const ids = itemIds(item.sources);
-    const matches = failed.filter((r) => resultMatches(r, ids, normHeadline(item.headline)));
-    if (!matches.length) continue;
-    const fields = new Set<Field>();
-    let usable = true;
-    for (const m of matches) {
-      const f = m.failed_fields ?? [];
-      if (!f.length) usable = false;
-      f.forEach((x) => fields.add(x));
-    }
-    if (!usable || !fields.size) continue;
-    out.push({
-      article_ids: [...ids].toSorted(),
-      failed_fields: [...fields].toSorted(),
-      reason: matches.map((m) => m.reason).join("; "),
-      fields: { headline: item.headline, summary: item.summary, why_it_matters: item.why_it_matters ?? "" },
-    });
-  }
-  return out;
-}
-
-const key = (ids: string[]) => [...new Set(ids)].toSorted().join(",");
-
-export function applyRepairs(requests: RepairRequest[], repaired: z.infer<typeof RepairedSchema>): Resolution[] {
-  const merged = new Map<string, Partial<Record<Field, string>>>();
-  for (const r of repaired.results) {
-    if (!r.article_ids.length) continue;
-    const m = merged.get(key(r.article_ids)) ?? {};
-    for (const f of FIELDS) if (r[f] !== undefined) m[f] = r[f];
-    merged.set(key(r.article_ids), m);
-  }
-  return requests.map((req) => {
-    const base = { article_ids: req.article_ids, recheck_pass: false, patched_fields: {} };
-    const patch = merged.get(key(req.article_ids));
-    if (!patch) return { ...base, status: "guard_failed", guard: "missing from repaired output" };
-    const present = FIELDS.filter((f) => patch[f] !== undefined);
-    if (present.join() !== [...req.failed_fields].toSorted((a, b) => FIELDS.indexOf(a) - FIELDS.indexOf(b)).join())
-      return {
-        ...base,
-        status: "guard_failed",
-        guard: `repaired fields ${present.join(",")} do not match flagged ${req.failed_fields.join(",")}`,
-      };
-    for (const f of present) {
-      const v = patch[f] ?? "";
-      if (!v.trim()) return { ...base, status: "guard_failed", guard: `${f} is empty` };
-      if (leaksInternalId(v)) return { ...base, status: "guard_failed", guard: `${f} leaks an internal id` };
-    }
-    return {
-      ...base,
-      status: "recheck_failed",
-      patched_fields: Object.fromEntries(present.map((f) => [f, patch[f]!])),
-    };
-  });
-}
-
-export function resolve(applied: Resolution[], recheck: CoherenceReport, scoped: Draft): Resolution[] {
-  const stories = [...scoped.must_know, ...scoped.should_know];
-  return applied.map((a) => {
-    if (a.status !== "recheck_failed") return a;
-    const story = stories.find((s) => key(s.sources.map((x) => x.article_id)) === key(a.article_ids));
-    if (!story) return a;
-    const hits = recheck.results.filter((r) => resultMatches(r, itemIds(story.sources), normHeadline(story.headline)));
-    if (!hits.length || !hits.every((r) => r.pass)) return a;
-    const claims = hits.flatMap((r) => r.claims ?? []);
-    return { ...a, status: "repaired", recheck_pass: true, ...(claims.length ? { claims } : {}) };
-  });
-}
-
 export interface RepairDeps extends CoherenceDeps {
   query?: SdkQuery;
   maxAttempts: number;
@@ -131,18 +59,13 @@ export function repairActivity(deps: RepairDeps) {
       const dir = mkdtempSync(join(tmpdir(), `repair-${runId}-`));
       let repaired: z.infer<typeof RepairedSchema>;
       try {
-        const files: [string, string][] = [["repair_requests.json", JSON.stringify({ requests }, null, 2)]];
-        files.push(...(await citedCorpus(store, runId, new Set(requests.flatMap((r) => r.article_ids)))));
-        for (const [n, raw] of files) {
-          const text = scrubUrls(raw);
-          assertNoUrls(text);
-          writeFileSync(join(dir, n), text);
-        }
+        const cited = await citedCorpus(store, runId, new Set(requests.flatMap((r) => r.article_ids)));
+        for (const [n, text] of repairFiles(requests, cited)) writeFileSync(join(dir, n), text);
         const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "repair.md"), "utf8"));
         deps.heartbeat?.();
         const r = await runStage(
           spec,
-          { userMessage: `The input directory is ${dir}. Begin.`, inputDir: dir },
+          { userMessage: inputMessage(dir), inputDir: dir },
           {
             today: await store.runDate(runId),
             runId,
@@ -161,15 +84,15 @@ export function repairActivity(deps: RepairDeps) {
       applied = applyRepairs(requests, repaired);
       const toCheck = applied.filter((a) => a.status === "recheck_failed");
       if (!toCheck.length) return write({ input, results: applied });
-      const byKey = new Map(toCheck.map((a) => [key(a.article_ids), a.patched_fields]));
+      const byKey = new Map(toCheck.map((a) => [repairKey(a.article_ids), a.patched_fields]));
       const scoped: Draft = { must_know: [], should_know: [], preheader: "" };
       for (const tier of ["must_know", "should_know"] as const)
         for (const s of draft[tier]) {
-          const p = byKey.get(key(s.sources.map((x) => x.article_id)));
+          const p = byKey.get(repairKey(s.sources.map((x) => x.article_id)));
           if (p) scoped[tier].push({ ...s, ...p });
         }
       const checked = await runChecker(deps, runId, JSON.stringify(scoped, null, 2), { stage: "repair_recheck" });
-      return write({ input, results: resolve(applied, checked.report, scoped), recheck: checked.report });
+      return write({ input, results: resolveRepairs(applied, checked.report, scoped), recheck: checked.report });
     } catch (e) {
       if (e instanceof CancelledFailure || deps.signal?.()?.aborted) throw e;
       if (currentAttempt() < deps.maxAttempts) throw e;
