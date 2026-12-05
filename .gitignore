@@ -4,6 +4,7 @@ CLAUDE.local.md
 .claude/*
 !.claude/commands/
 !.claude/agents/
+!.claude/skills/
 
 # Runtime data
 data/
