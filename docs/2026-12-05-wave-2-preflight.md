@@ -63,3 +63,19 @@ Stage B, the runtime changes: the worker runs `node src/...ts`, and `dist/` goes
 Not affected: the site, which esbuild bundles from `src/` (it needs no `tsc`). Temporal bundles the workflow from
 `.ts` in its tests already. Stage B and the infra script land together and deploy together; until Sean asks for a
 deploy, both sit on main unshipped, and `bin/deploy-digest` must not run between the two commits.
+
+## Wave 3 pre-flight (steps 5-12), checked 2026-12-05
+
+| Assumption | How checked | Result | Unlocks |
+|---|---|---|---|
+| Honouring robots.txt costs little | 48 runs of full text against each host's robots.txt for `news-digest/1.0` | with tracking parameters dropped, only WSJ refuses (1 full text in 48 runs); Google News refuses `/rss/articles`, which never yielded a full text (0 of 2,609) | step 7 robots (68ff4736) |
+| Production's environment passes the schema | seanfloyd-infra tofu, every variable the worker gets | only `DIGEST_RUN_AT` (11:25) among the typed ones, which tofu validates the same way | step 5 (6bacdaa0) |
+| The email size check has margin | `email.html` of runs 341-378 | 341-353 sent 101-117 KB (clipped); since the 2026-11-10 fix at most 76,212 bytes | `EMAIL_SIZE` at 92,160 (752cde11) |
+| Every public page is a page | routes in `site/app.ts` | `/archive` is an htmx fragment, `/privacy` redirects off the site, `/subscribe` is POST-only: not axe targets | 58d1bac0 |
+| schema-dts takes IPTC's URI for digitalSourceType | typecheck | no: a closed schema.org enumeration; `TrainedAlgorithmicMediaDigitalSource` is its member | b8c928f5 |
+| A resume key can be stable across resumes | `today` in every stage | `store.runDate(runId)`, the run's date, not the clock | step 8b (4b842064) |
+| Old runs can be resumed after 8b | NULL key path | an output stored before the column existed is judged by validity alone, as before | same |
+| Step 9 can stop writing the legacy files now | readers of `articles_N.csv` | the model inputs read the corpus (a5a226ee); grounding, judge fixtures and the stage replay read stored CSVs of old runs; contract waits for a deploy | decision 2026-12-05 |
+| MJML 5 is a way off the alpha | 14 issues rendered with both | 1.5 times the bytes: past the clip in production | step 10 spike |
+| React components run without a build | `node a.tsx` on node:26 | Node 26 strips types but does not transform JSX: components use `createElement` in `.ts` | step 10 spike |
+| `@orpc/mcp` is usable | npm | only oRPC 2.0 betas; the official MCP SDK 1.32.2 has a web-standard transport and was already installed as the Agent SDK's peer | step 12 on the SDK (9c0769e1) |
