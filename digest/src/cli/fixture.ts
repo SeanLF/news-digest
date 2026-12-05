@@ -30,7 +30,7 @@ export function exportFixture(rawDir: string, outDir: string): void {
   plantFixture(outDir);
 }
 
-if (process.argv[1]?.endsWith("fixture.js")) {
+if (import.meta.main) {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === "export" && a && b) {
     exportFixture(a, b);

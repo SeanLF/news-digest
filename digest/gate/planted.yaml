@@ -6,10 +6,10 @@ prompts: ["planted278"]
 # Both sides of the spec's pre-registered checker fork (§2.2): inline+Grep, and the Read loop. The
 # threshold is the old Read loop's band: not worse on recall, not worse on false drops.
 providers:
-  - id: file://../dist/gate/checker-provider.js
+  - id: file://../src/gate/checker-provider.ts
     label: inline-grep
     config: { fixtureDir: ../evals/fixtures/coherence-planted/planted278, today: "2026-08-28", shape: inline-grep }
-  - id: file://../dist/gate/checker-provider.js
+  - id: file://../src/gate/checker-provider.ts
     label: read-loop
     config: { fixtureDir: ../evals/fixtures/coherence-planted/planted278, today: "2026-08-28", shape: read-loop }
 tests:
@@ -19,4 +19,4 @@ tests:
       maxFalseDrops: 3
     assert:
       - type: javascript
-        value: file://../dist/gate/planted-assert.js
+        value: file://../src/gate/planted-assert.ts

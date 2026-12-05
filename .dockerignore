@@ -11,7 +11,6 @@ __pycache__/
 CLAUDE.local.md
 digest/node_modules/
 evals/node_modules/
-digest/dist/
 digest/bundle/
 digest/sbom.cdx.json
 # Local, gitignored artefacts under digest/ that the worker image COPYs wholesale: eval run configs

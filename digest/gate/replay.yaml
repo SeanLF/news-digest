@@ -5,10 +5,10 @@
 description: SELECT at high effort against the default, run 319
 prompts: ["run {{run}}"]
 providers:
-  - id: file://../dist/gate/replay-provider.js
+  - id: file://../src/gate/replay-provider.ts
     label: select-default
     config: { mode: select }
-  - id: file://../dist/gate/replay-provider.js
+  - id: file://../src/gate/replay-provider.ts
     label: select-high
     config: { mode: select, overrides: { select: { effort: high } } }
 tests:
@@ -19,4 +19,4 @@ tests:
       rule: { failed: { max: 0 }, mustAgree: { min: 0.5 } }
     assert:
       - type: javascript
-        value: file://../dist/gate/replay-assert.js
+        value: file://../src/gate/replay-assert.ts

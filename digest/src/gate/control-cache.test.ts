@@ -17,7 +17,7 @@ import {
 import type { Plant } from "./plant.ts";
 
 const config = `
-prompts: [file://../dist/gate/judge-prompt.js]
+prompts: [file://../src/gate/judge-prompt.ts]
 providers:
   - id: anthropic:claude-agent-sdk
     label: claude-opus-5-5
@@ -190,14 +190,14 @@ const tree = () => {
   const gate = join(root, "digest", "gate");
   const planted = join(root, "evals", "fixtures", "gate", "day-345", "planted");
   mkdirSync(join(planted, "inputs"), { recursive: true });
-  mkdirSync(join(root, "digest", "dist", "gate"), { recursive: true });
-  mkdirSync(join(root, "digest", "dist", "contracts"), { recursive: true });
+  mkdirSync(join(root, "digest", "src", "gate"), { recursive: true });
+  mkdirSync(join(root, "digest", "src", "contracts"), { recursive: true });
   writeFileSync(join(gate, "..", "gate.keep"), "");
   mkdirSync(gate, { recursive: true });
   writeFileSync(join(gate, "judges.yaml"), config);
   writeFileSync(join(gate, "rubric.md"), "# rubric");
-  for (const f of ["gate/judge-prompt.js", ...JUDGE_CODE.map((c) => c.replace("../dist/", ""))])
-    writeFileSync(join(root, "digest", "dist", f), `// ${f}`);
+  for (const f of ["gate/judge-prompt.ts", ...JUDGE_CODE.map((c) => c.replace("../src/", ""))])
+    writeFileSync(join(root, "digest", "src", f), `// ${f}`);
   writeFileSync(join(planted, "plants.json"), "{}");
   writeFileSync(join(planted, "digest.html"), "<p>");
   writeFileSync(join(planted, "inputs", "articles_1.csv"), "id,title\nA1,x");
@@ -217,7 +217,7 @@ describe("judgeFiles", () => {
     writeFileSync(join(t.planted, "inputs", "articles_1.csv"), "id,title\nA1,y");
     expect(keyOf(t)).not.toBe(before);
   });
-  it("changes the judge's key when the compiled code that builds the prompt or scores the verdict changes", () => {
+  it("changes the judge's key when the code that builds the prompt or scores the verdict changes", () => {
     for (const code of JUDGE_CODE) {
       const t = tree();
       const before = keyOf(t);
@@ -228,11 +228,7 @@ describe("judgeFiles", () => {
   it("names every local module the judge prompt imports", () => {
     const source = readFileSync(new URL("./judge-prompt.ts", import.meta.url), "utf8");
     const local = [...source.matchAll(/from "(\.\.?\/[^"]+)"/g)].map(
-      (m) =>
-        `../dist/${m[1]!
-          .replace(/^\.\.\//, "")
-          .replace(/^\.\//, "gate/")
-          .replace(/\.ts$/, ".js")}`,
+      (m) => `../src/${m[1]!.replace(/^\.\.\//, "").replace(/^\.\//, "gate/")}`,
     );
     expect(JUDGE_CODE).toEqual(expect.arrayContaining(local));
   });

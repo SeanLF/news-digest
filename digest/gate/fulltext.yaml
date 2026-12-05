@@ -3,12 +3,12 @@
 description: fulltext extractor fork
 prompts: ["{{key}}"]
 providers:
-  - { id: file://../dist/gate/extract-provider.js, label: trafilatura, config: { arm: trafilatura } }
-  - { id: file://../dist/gate/extract-provider.js, label: defuddle, config: { arm: defuddle } }
-  - { id: file://../dist/gate/extract-provider.js, label: readability, config: { arm: readability } }
-  - { id: file://../dist/gate/extract-provider.js, label: dom-smoothie, config: { arm: dom-smoothie } }
-tests: file://../dist/gate/extract-tests.js
+  - { id: file://../src/gate/extract-provider.ts, label: trafilatura, config: { arm: trafilatura } }
+  - { id: file://../src/gate/extract-provider.ts, label: defuddle, config: { arm: defuddle } }
+  - { id: file://../src/gate/extract-provider.ts, label: readability, config: { arm: readability } }
+  - { id: file://../src/gate/extract-provider.ts, label: dom-smoothie, config: { arm: dom-smoothie } }
+tests: file://../src/gate/extract-tests.ts
 defaultTest:
   assert:
     - type: javascript
-      value: file://../dist/gate/extract-score.js
+      value: file://../src/gate/extract-score.ts

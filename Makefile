@@ -71,7 +71,7 @@ dev-up: ## Start the dev stack: pipeline on Temporal, site, resend-fake, one pro
 	docker volume create news-digest_claude-sessions >/dev/null  # the worker's Claude Code login, shared by every project; a no-op once it exists
 	$(COMPOSE) build $(DEV_BUILD)
 	$(COMPOSE) up -d --wait $(DEV_SERVICES)
-	$(COMPOSE) exec -T digest-worker node dist/cli/set-current.js  # a versioned worker gets no runs until its build is current
+	$(COMPOSE) exec -T digest-worker node src/cli/set-current.ts  # a versioned worker gets no runs until its build is current
 	@$(MAKE) --no-print-directory dev-urls COMPOSE='$(COMPOSE)'
 
 dev-urls: ## Where the dev stack answers (OrbStack domains)
@@ -93,7 +93,7 @@ dev-import: ## Replace the dev stack's product database with a copy of the prod 
 	$(MAKE) --no-print-directory dev-up COMPOSE='$(COMPOSE)' DEV_BUILD='$(filter-out resend-fake,$(DEV_BUILD))'
 
 backfill-markdown: ## Fill each stored issue's Markdown from its HTML where the pipeline wrote none (the imported issues; a rerun is a no-op)
-	$(COMPOSE) run --rm --no-deps digest-worker node dist/cli/backfill-markdown.js
+	$(COMPOSE) run --rm --no-deps digest-worker node src/cli/backfill-markdown.ts
 
 dev-mail-clear: ## Empty resend-fake: caught mail and the dev audience's contacts, which otherwise survive restarts
 	$(COMPOSE) exec -T resend-fake node -e "fetch('http://127.0.0.1:8025/api/reset', { method: 'POST', headers: { 'x-resend-fake-reset': 'yes' } }).then(async (r) => { console.log(await r.text()); process.exit(r.ok ? 0 : 1); }, (e) => { console.error(String(e)); process.exit(1); })"
@@ -105,7 +105,7 @@ digest-approve digest-reject digest-retry digest-abort: DATE ?= $(shell date -u 
 digest-retry digest-abort: WORKFLOW ?= digest-$(DATE)
 
 digest-start: ## Start today's (UTC) DigestWorkflow on the dev stack and wait for it (ARGS=--force: run today again, published, never re-sent; DATE=2026-09-18 ARGS="--resume 300"; LIMIT=40: a cheap test run on 40 articles, one per source in turn)
-	$(COMPOSE) run --rm --no-deps digest-worker node dist/cli/start.js $(DATE) $(ARGS) $(if $(LIMIT),--limit $(LIMIT))
+	$(COMPOSE) run --rm --no-deps digest-worker node src/cli/start.ts $(DATE) $(ARGS) $(if $(LIMIT),--limit $(LIMIT))
 
 digest-approve: ## Send a held run now instead of at the hold's end (DATE defaults to today, UTC; a resumed run's is the DATE it was started with)
 	$(COMPOSE) exec -T temporal temporal workflow signal --workflow-id digest-$(DATE) --name approve --input '{"decision":"approve"}'
@@ -120,7 +120,7 @@ digest-abort: ## End a parked run unsent (WORKFLOW as for digest-retry)
 	$(COMPOSE) exec -T temporal temporal workflow signal --workflow-id $(WORKFLOW) --name retry --input '{"decision":"abort"}'
 
 digest-schedule: ## Create or update the daily schedule (at DIGEST_RUN_AT) on the dev stack's Temporal
-	$(COMPOSE) run --rm --no-deps digest-worker node dist/cli/schedule.js
+	$(COMPOSE) run --rm --no-deps digest-worker node src/cli/schedule.ts
 
 schema-types: ## Regenerate digest/src/store/schema.gen.ts, the product schema's row types, from the migrations on a fresh database in ci-pg (CI fails while it is stale)
 	docker compose run --rm --build -T -v "$(CURDIR)/digest/src/store:/app/digest/src/store" ci-ts sh scripts/schema-types.sh
@@ -132,7 +132,7 @@ replay: ## Replay model stages of stored runs via promptfoo, each call on a copy
 	@stamp=$$(date -u +%Y%m%dT%H%M%SZ)-$$$$; $(COMPOSE) up -d --wait digest-pg && \
 	$(COMPOSE) run --rm --build --no-deps $(EVAL_MOUNTS) -e REPLAY_ADMIN_URL=postgres://postgres:digest@digest-pg:5432/postgres digest-replay \
 	  sh -c "$(PROMPTFOO_IN) eval -c $${CONFIG:-gate/replay.yaml} --repeat $${REPS:-1} -j $${J:-8} --no-cache -o /app/data/replay-$$stamp.json; s=\$$?; \
-	  node dist/cli/ledger.js --eval replay --config $${CONFIG:-gate/replay.yaml} --sha $(EVAL_SHA) /app/data/replay-$$stamp.json; exit \$$s"
+	  node src/cli/ledger.ts --eval replay --config $${CONFIG:-gate/replay.yaml} --sha $(EVAL_SHA) /app/data/replay-$$stamp.json; exit \$$s"
 
 band: $(PROMPTFOO) ## Same-day curation band of the TypeScript workflow via promptfoo, on a copy of the dev stack's database (the run and date are pinned in digest/gate/band.yaml; REPS=3; model calls, ~$2.50/rep)
 	@stamp=band_$$(date -u +%Y%m%dT%H%M%SZ | tr 'A-Z' 'a-z'); \
@@ -141,9 +141,9 @@ band: $(PROMPTFOO) ## Same-day curation band of the TypeScript workflow via prom
 	  -c "SELECT count(pg_terminate_backend(pid)) FROM pg_stat_activity WHERE datname = 'digest'" -c "CREATE DATABASE $$stamp TEMPLATE digest" >/dev/null; made=$$?; \
 	$(COMPOSE) exec -T digest-pg psql -q -U postgres -c "ALTER DATABASE digest ALLOW_CONNECTIONS true"; test $$made = 0 && \
 	DIGEST_DB_NAME=$$stamp BROADCAST_ENABLED=false $(COMPOSE) up -d --build --wait digest-worker python-worker && \
-	$(COMPOSE) exec -T digest-worker node dist/cli/set-current.js && \
-	(cd digest && npm run build && BAND_DB=postgres://postgres:digest@127.0.0.1:$${DIGEST_PG_PORT:-5433}/$$stamp TEMPORAL_ADDRESS=127.0.0.1:$${TEMPORAL_PORT:-7233} $(PROMPTFOO) eval -c gate/band.yaml --repeat $${REPS:-3} -j 1 --no-cache -o ../data/$$stamp.json; s=$$?; \
-	  node dist/cli/ledger.js --eval band --config gate/band.yaml --sha $(EVAL_SHA) ../data/$$stamp.json; exit $$s); status=$$?; \
+	$(COMPOSE) exec -T digest-worker node src/cli/set-current.ts && \
+	(cd digest && BAND_DB=postgres://postgres:digest@127.0.0.1:$${DIGEST_PG_PORT:-5433}/$$stamp TEMPORAL_ADDRESS=127.0.0.1:$${TEMPORAL_PORT:-7233} $(PROMPTFOO) eval -c gate/band.yaml --repeat $${REPS:-3} -j 1 --no-cache -o ../data/$$stamp.json; s=$$?; \
+	  node src/cli/ledger.ts --eval band --config gate/band.yaml --sha $(EVAL_SHA) ../data/$$stamp.json; exit $$s); status=$$?; \
 	$(COMPOSE) up -d --force-recreate digest-worker >/dev/null; exit $$status  # the worker goes back to the digest database, broadcast on
 
 judges: ## Two judge families on a gate fixture (FIXTURE=day-349, or e.g. day-305/python): REPS=5 on the digest, plus the planted-defect control (PLANTED_REPS=3 on CONTROL_FIXTURE=day-345's planted copy) only for a judge with no passing control for its version in evals/results/controls.jsonl (FORCE_CONTROL=1 runs it anyway); RESUME=1 after a run died (Codex quota) redoes only its errored or missing judgements; PROVIDERS=claude for one family (a diagnostic: the gate needs both); a judge that fails the control fails the run (model calls, ~$5, ~$7 with the control)
@@ -164,19 +164,19 @@ fixture: ## Export production run RUN=N as the judge fixture evals/fixtures/gate
 	names=$$(bin/ops artifacts $(RUN) | jq -re '.rows[] | select(.status == "current") | .name' | grep -E '$(FIXTURE_ARTIFACTS)') && \
 	for n in $$names; do bin/ops artifact $(RUN) $$n > $$raw/$$n || exit 1; done && bin/ops run $(RUN) > $$raw/run.json && \
 	$(COMPOSE) run --rm --build --no-deps -v "$(CURDIR)/evals/fixtures:/app/evals/fixtures" digest-replay \
-	  node dist/cli/fixture.js export /app/data/fixture-raw/$(RUN) /app/evals/fixtures/gate/day-$(RUN)
+	  node src/cli/fixture.ts export /app/data/fixture-raw/$(RUN) /app/evals/fixtures/gate/day-$(RUN)
 
 grounding: ## Check each number, date and name a gate fixture's digest shows against that story's own cited articles; prints the unsupported ones as JSON (FIXTURE=day-349 or day-349/planted; advisory, no model calls)
 	@$(COMPOSE) run --rm --build --no-deps -v "$(CURDIR)/evals/fixtures:/app/evals/fixtures:ro" digest-replay \
-	  node dist/cli/grounding.js /app/evals/fixtures/gate/$${FIXTURE:-day-349}
+	  node src/cli/grounding.ts /app/evals/fixtures/gate/$${FIXTURE:-day-349}
 
 planted: ## COHERENCE planted-defect band on the new runner via promptfoo, in the worker container (REPS=3; ~$1/rep)
 	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); cfg=$${CONFIG:-gate/planted.yaml}; $(EVAL_RUN) sh -c "$(PROMPTFOO_IN) eval -c $$cfg --repeat $${REPS:-3} -j 1 --no-cache -o ../data/planted-$$stamp.json; s=\$$?; \
-	  node dist/cli/ledger.js --eval planted --config $$cfg --sha $(EVAL_SHA) ../data/planted-$$stamp.json; exit \$$s"
+	  node src/cli/ledger.ts --eval planted --config $$cfg --sha $(EVAL_SHA) ../data/planted-$$stamp.json; exit \$$s"
 
 fulltext-fork: $(PROMPTFOO) ## Fulltext fork: every extractor arm over a saved corpus via promptfoo, on the host (DIR=data/fulltext-fork-<stamp>)
 	@test -n "$(DIR)" || { echo "DIR=data/fulltext-fork-<stamp> is required"; exit 2; }
-	cd digest && npm run build --silent && FULLTEXT_FORK_DIR="$(CURDIR)/$(DIR)" $(PROMPTFOO) eval -c gate/fulltext.yaml -j 4 --no-cache -o "$(CURDIR)/$(DIR)/results.json"
+	cd digest && FULLTEXT_FORK_DIR="$(CURDIR)/$(DIR)" $(PROMPTFOO) eval -c gate/fulltext.yaml -j 4 --no-cache -o "$(CURDIR)/$(DIR)/results.json"
 
 # Evals that make model calls run in the worker image, as production calls do: the Claude Code binary
 # the SDK spawns refuses to run nested inside a Claude Code session, and the image is the pinned one.

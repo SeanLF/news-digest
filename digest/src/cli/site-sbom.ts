@@ -71,7 +71,7 @@ export function siteSbom(lock: Lock, meta: Metafile, name = "digest-site"): Bom 
   };
 }
 
-if (process.argv[1]?.endsWith("site-sbom.js")) {
+if (import.meta.main) {
   const [lockPath, metaPath, out] = process.argv.slice(2);
   if (!lockPath || !metaPath || !out) {
     console.error("usage: site-sbom <package-lock.json> <metafile.json> <out.cdx.json>");

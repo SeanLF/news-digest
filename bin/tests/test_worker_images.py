@@ -65,7 +65,7 @@ def _start(tmp_path: Path, migrate_rc: int) -> tuple[int, list[str]]:
     assert m, "the worker target sets its own CMD"
     log = tmp_path / "calls"
     node = tmp_path / "node"
-    node.write_text(f'#!/bin/sh\necho "$1" >> {log}\n[ "$1" = dist/cli/migrate.js ] && exit {migrate_rc}\nexit 0\n')
+    node.write_text(f'#!/bin/sh\necho "$1" >> {log}\n[ "$1" = src/cli/migrate.ts ] && exit {migrate_rc}\nexit 0\n')
     node.chmod(0o755)
     env = {**os.environ, "PATH": f"{tmp_path}:{os.environ['PATH']}"}
     rc = subprocess.run(json.loads(m.group(1)), env=env).returncode
@@ -73,8 +73,8 @@ def _start(tmp_path: Path, migrate_rc: int) -> tuple[int, list[str]]:
 
 
 def test_the_worker_migrates_the_schema_then_polls(tmp_path):
-    assert _start(tmp_path, 0) == (0, ["dist/cli/migrate.js", "dist/worker.js"])
+    assert _start(tmp_path, 0) == (0, ["src/cli/migrate.ts", "src/worker.ts"])
 
 
 def test_a_failed_migration_exits_non_zero_and_never_starts_the_worker(tmp_path):
-    assert _start(tmp_path, 3) == (3, ["dist/cli/migrate.js"])
+    assert _start(tmp_path, 3) == (3, ["src/cli/migrate.ts"])

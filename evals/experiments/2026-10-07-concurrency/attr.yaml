@@ -2,9 +2,9 @@
 description: concurrency probe, ATTRIBUTE on Haiku, run 319
 prompts: ["run {{run}}"]
 providers:
-  - id: file:///app/digest/dist/gate/replay-provider.js
+  - id: file:///app/digest/src/gate/replay-provider.ts
     label: attribute-haiku
     config: { mode: attribute }
 tests:
   - vars: { run: 319, rule: {} }
-    assert: [{ type: javascript, value: "file:///app/digest/dist/gate/replay-assert.js" }]
+    assert: [{ type: javascript, value: "file:///app/digest/src/gate/replay-assert.ts" }]

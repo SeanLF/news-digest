@@ -19,7 +19,7 @@ export async function backfillMarkdown(db: Sql): Promise<{ filled: number; faile
   return { filled, failed };
 }
 
-if (process.argv[1]?.endsWith("backfill-markdown.js")) {
+if (import.meta.main) {
   const { filled, failed } = await backfillMarkdown(openDb(dbUrl()));
   console.log(
     `backfill-markdown: ${filled} issue revisions filled${failed.length ? `; no Markdown from ${failed.join(", ")}` : ""}`,

@@ -30,10 +30,10 @@ FROM base AS build
 COPY digest/package.json digest/package-lock.json ./
 RUN npm ci
 COPY digest/ ./
-# tsc for the worker, esbuild for the site, the site's SBOM from the lockfile and the bundle's
+# esbuild for the site, the site's SBOM from the lockfile and the bundle's
 # metafile (an image with no node_modules gives a scanner nothing to read), then drop the dev toolchain;
 # the worker takes its node_modules from prod-deps.
-RUN npm run build && npm run bundle:site && npm run sbom:site && rm -rf node_modules
+RUN npm run bundle:site && npm run sbom:site && rm -rf node_modules
 
 # The web tier: the bundle, its assets and the two files it reads, and no node_modules. It needs node
 # and nothing else (no shell, npm or apt), so it runs on distroless's Node, which is the same Debian and
@@ -67,7 +67,7 @@ ENV GIT_SHA=${GIT_SHA}
 ARG OCI_REVISION=""
 LABEL org.opencontainers.image.revision="${OCI_REVISION}"
 USER appuser
-CMD ["node", "dist/worker.js"]
+CMD ["node", "src/worker.ts"]
 
 # Local only: the Codex judge is a native binary, and the slim image has no system CA store for it
 # (Node and the Bun-built Claude CLI carry their own).
@@ -88,4 +88,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=300s --start-interval=2s 
   CMD test -n "$(find /tmp/worker-alive -mmin -1)"
 # The schema first: a failed migration exits the container before the worker polls, so it never turns
 # healthy and Kamal stops the deploy with the old worker still running.
-CMD ["sh", "-c", "node dist/cli/migrate.js && exec node dist/worker.js"]
+CMD ["sh", "-c", "node src/cli/migrate.ts && exec node src/worker.ts"]

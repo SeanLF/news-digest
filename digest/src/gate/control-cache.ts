@@ -12,9 +12,9 @@ export const JUDGE_PACKAGES: Readonly<Record<string, readonly string[]>> = {
 };
 
 export const JUDGE_CODE: readonly string[] = [
-  "../dist/contracts/ids.js",
-  "../dist/gate/control.js",
-  "../dist/gate/verdict.js",
+  "../src/contracts/ids.ts",
+  "../src/gate/control.ts",
+  "../src/gate/verdict.ts",
 ];
 
 const read = (f: string): string => readFileSync(f, "utf8");

@@ -33,7 +33,7 @@ export function groundFixture(dir: string, sourcesFile?: string) {
   };
 }
 
-if (process.argv[1]?.endsWith("grounding.js")) {
+if (import.meta.main) {
   const dir = process.argv[2];
   if (!dir) {
     console.error("usage: grounding <fixture-dir> (e.g. evals/fixtures/gate/day-349 or its planted/)");

@@ -272,7 +272,7 @@ describe("broadcast: at most once per digest date (the 2026-06-16 rule)", () => 
       await s.db.run("UPDATE sends SET claimed_at = $1", [at.toISOString()]);
       const fake = fakeMail({});
       await expect(s.make(fake.mail).broadcast(300, s.email)).rejects.toThrow(
-        /claimed.*node dist\/cli\/clear-claim\.js 2026-09-08/,
+        /claimed.*node src\/cli\/clear-claim\.ts 2026-09-08/,
       );
       expect(fake.names().filter((n) => n === "create" || n === "send")).toEqual([]);
     }

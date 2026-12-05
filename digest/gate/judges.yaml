@@ -3,9 +3,9 @@
 # negative control: a judge must name the planted specifics (control.ts) before any score counts.
 # Run with `make judges` (scripts/judges.sh), which runs this file on the digest, and on the planted
 # copy only for a judge whose version (this file, the rubric, the prompt, the SDK and CLI versions:
-# control-cache.ts) has no passing control yet, then dist/cli/agreement.js.
+# control-cache.ts) has no passing control yet, then src/cli/agreement.ts.
 description: whole-digest judges, band first
-prompts: [file://../dist/gate/judge-prompt.js]
+prompts: [file://../src/gate/judge-prompt.ts]
 providers:
   - id: anthropic:claude-agent-sdk
     label: claude-opus-5-5

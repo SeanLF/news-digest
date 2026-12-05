@@ -103,7 +103,7 @@ async function main(outDir: string, address = process.env["TEMPORAL_ADDRESS"] ??
       const worker = await Worker.create({
         connection,
         taskQueue,
-        workflowsPath: new URL("../workflow/digest.workflow.js", import.meta.url).pathname,
+        workflowsPath: new URL("../workflow/digest.workflow.ts", import.meta.url).pathname,
         activities: { ...stubActivities(), ...s.activities },
       });
       await worker.runUntil(async () => {
@@ -121,4 +121,4 @@ async function main(outDir: string, address = process.env["TEMPORAL_ADDRESS"] ??
     }
   });
 }
-if (process.argv[1]?.endsWith("record-histories.js")) await main(process.argv[2] ?? "src/workflow/histories");
+if (import.meta.main) await main(process.argv[2] ?? "src/workflow/histories");

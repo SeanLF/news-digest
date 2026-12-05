@@ -1,6 +1,6 @@
 # make replay CONFIG=/app/evals/experiments/2026-12-05-summaries-select/replay.yaml REPS=5 J=2
 # (bin/db-clone --live first, then digest_clone_r378: a copy with run 378's fetch-cut summaries restored
-# from the live feeds by node dist/cli/refetch-summaries.js 378; model calls, about $0.26 a call)
+# from the live feeds by node src/cli/refetch-summaries.ts 378; model calls, about $0.26 a call)
 #
 # Step 0 of docs/2026-12-05-corpus-and-stage-contracts.md: does 841d35e8..b5d57952 (summaries whole up
 # to 1,500 characters, cut at a word and marked) move what SELECT picks on run 378?
@@ -13,12 +13,12 @@
 description: summaries whole at prepare, SELECT on run 378, five reps per arm
 prompts: ["run {{run}}"]
 providers:
-  - id: file:///app/digest/dist/gate/replay-provider.js
+  - id: file:///app/digest/src/gate/replay-provider.ts
     label: control
     config: { mode: select, from: cluster }
-  - id: file:///app/digest/dist/gate/replay-provider.js
+  - id: file:///app/digest/src/gate/replay-provider.ts
     label: treatment
     config: { mode: select, from: prepare, template: digest_clone_r378 }
 tests:
   - vars: { run: 378, rule: { failed: { max: 0 } } }
-    assert: [{ type: javascript, value: "file:///app/digest/dist/gate/replay-assert.js" }]
+    assert: [{ type: javascript, value: "file:///app/digest/src/gate/replay-assert.ts" }]

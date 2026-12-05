@@ -27,7 +27,7 @@ export async function checkInjections(ctx: PageCtx, dates: string[], issue: Site
   return misses;
 }
 
-if (process.argv[1]?.endsWith("check-injections.js")) {
+if (import.meta.main) {
   const cfg = siteConfig({ ...process.env, RESEND_API_KEY: "", RESEND_AUDIENCE_ID: "" });
   const db = openDb(dbUrl());
   const dates = (await db.all<{ date: string }>("SELECT DISTINCT issue_date::text AS date FROM issues ORDER BY 1")).map(

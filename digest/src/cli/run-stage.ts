@@ -45,7 +45,7 @@ export function inlineCorpus(inputDir: string): string {
   return corpus;
 }
 
-if (process.argv[1]?.endsWith("run-stage.js")) {
+if (import.meta.main) {
   const inv = buildInvocation(process.argv.slice(2));
   const spec = parseAgentSpec(readFileSync(inv.agentPath, "utf8"));
   const result = await runStage(

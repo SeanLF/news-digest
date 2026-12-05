@@ -44,4 +44,4 @@ export async function clearClaim(db: Sql, date: string): Promise<boolean> {
     (await db.run("DELETE FROM sends WHERE issue_date=$1 AND resend_id IS NULL AND status='claimed'", [date])) === 1
   );
 }
-export const clearClaimCommand = (date: string): string => `node dist/cli/clear-claim.js ${date}`;
+export const clearClaimCommand = (date: string): string => `node src/cli/clear-claim.ts ${date}`;

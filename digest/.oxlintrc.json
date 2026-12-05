@@ -30,7 +30,6 @@
     "typescript/await-thenable": "error"
   },
   "ignorePatterns": [
-    "dist/**",
     "node_modules/**"
   ],
   "overrides": [

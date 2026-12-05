@@ -49,7 +49,7 @@ pass() {
   [ -s "$out" ] || { echo "judges: the eval in $db wrote no results" >&2; return 1; }
 }
 
-plan=$(node dist/cli/control.js plan --fixture "$CFX" --reps "$PLANTED_REPS" --controls "$CONTROLS" --pin "codex=$CODEX_VERSION" \
+plan=$(node src/cli/control.ts plan --fixture "$CFX" --reps "$PLANTED_REPS" --controls "$CONTROLS" --pin "codex=$CODEX_VERSION" \
   ${PROVIDERS:+--providers "$PROVIDERS"} ${FORCE_CONTROL:+--force} --out "$OUT-control-plan.json") || exit 2
 tag=$(echo "$plan" | sed -n 1p)
 need=$(echo "$plan" | sed -n 2p)
@@ -61,13 +61,13 @@ if [ -n "$need" ]; then
   pass "$state/control" "$OUT-planted.json" -c "gate/$RUN.planted.yaml" --repeat "$PLANTED_REPS" -j 1 --no-cache --filter-providers "$need" || exit 2
   planted=$OUT-planted.json
 fi
-node dist/cli/control.js settle --plan "$OUT-control-plan.json" --controls "$CONTROLS" ${planted:+--planted "$planted"} \
+node src/cli/control.ts settle --plan "$OUT-control-plan.json" --controls "$CONTROLS" ${planted:+--planted "$planted"} \
   --sha "$EVAL_SHA" --out "$OUT-control.json" || exit 2
-node dist/cli/agreement.js "../evals/fixtures/gate/$FX" "$OUT.json" "$OUT-control.json" "$REPS" "$OUT-report.json"
+node src/cli/agreement.ts "../evals/fixtures/gate/$FX" "$OUT.json" "$OUT-control.json" "$REPS" "$OUT-report.json"
 rc=$?
 v=fail
 [ $rc = 0 ] && v=pass
 grep -q '"verdict": "incomplete"' "$OUT-report.json" 2>/dev/null || rm -f "$state/clean/unfinished" "$state/control/unfinished"
-node dist/cli/ledger.js --eval judges --config "gate/judges.yaml:$FX" --sha "$EVAL_SHA" --verdict $v \
+node src/cli/ledger.ts --eval judges --config "gate/judges.yaml:$FX" --sha "$EVAL_SHA" --verdict $v \
   --note "data/$(basename "$OUT")-report.json${RESUME:+, resumed}" --control "$OUT-control.json" "$OUT.json" $planted
 exit $rc

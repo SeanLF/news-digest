@@ -46,6 +46,6 @@ describe("the day's broadcast state", () => {
     expect(await broadcastState(draft, 300)).toMatchObject({ status: "draft", id: "b1" });
   });
   it("the clear command names the CLI and the date", () => {
-    expect(clearClaimCommand("2026-09-08")).toBe("node dist/cli/clear-claim.js 2026-09-08");
+    expect(clearClaimCommand("2026-09-08")).toBe("node src/cli/clear-claim.ts 2026-09-08");
   });
 });

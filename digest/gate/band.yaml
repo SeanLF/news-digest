@@ -6,7 +6,7 @@
 description: same-day curation band, TypeScript workflow
 prompts: ["run {{run}} on {{date}}"]
 providers:
-  - id: file://../dist/gate/workflow-provider.js
+  - id: file://../src/gate/workflow-provider.ts
 tests:
   - vars: { run: 347, date: "2026-11-04" }
     assert:

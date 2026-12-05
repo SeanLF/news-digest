@@ -125,7 +125,7 @@ describe("alertEmail", () => {
     });
     expect(e.subject).toBe("[Alert] digest-2026-09-23 failed with a send claim held (run 305)");
     expect(e.html).toContain("Check Resend");
-    expect(e.html).toContain("node dist/cli/clear-claim.js 2026-09-23");
+    expect(e.html).toContain("node src/cli/clear-claim.ts 2026-09-23");
   });
   it("run-failed with a draft created but its send unconfirmed says delivery is unknown, and to check Resend before any resume", () => {
     const e = alertEmail({

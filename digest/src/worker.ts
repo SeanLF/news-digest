@@ -28,7 +28,7 @@ export async function runWorker(address = process.env["TEMPORAL_ADDRESS"] ?? "lo
     connection,
     namespace: temporalNamespace(),
     taskQueue: TASK_QUEUE,
-    workflowsPath: new URL("./workflow/digest.workflow.js", import.meta.url).pathname,
+    workflowsPath: new URL("./workflow/digest.workflow.ts", import.meta.url).pathname,
     activities: workerActivities(),
     workerDeploymentOptions: deploymentOptions(),
   });
@@ -39,7 +39,7 @@ export async function runWorker(address = process.env["TEMPORAL_ADDRESS"] ?? "lo
     stopTouching();
   }
 }
-if (process.argv[1]?.endsWith("worker.js")) {
+if (import.meta.main) {
   Runtime.install({ logger: temporalLogger(log) });
   await runWorker();
 }
