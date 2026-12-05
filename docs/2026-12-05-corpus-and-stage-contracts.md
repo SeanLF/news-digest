@@ -5,22 +5,40 @@ shipped "the source text is cut off before further detail" in the Le Monde budge
 
 ## Requirements
 
-In Sean's words where he gave them; every plan step below names the rows it serves.
+In Sean's words where he gave them ("Sean"); the rest from `CLAUDE.md`, the code, or this review.
 
-| R | Requirement | Source |
+### Functional: what the system does
+
+| F | Requirement | Source |
 |---|---|---|
-| R1 | Readers never see text about our own machinery ("source text is cut off") or a fact completed from a fragment. | "why did today's digest say ..." |
-| R2 | Fix the shape, not the symptom: "the big picture and right problem shape". | Sean |
-| R3 | Cost stays near today's (~$2/day, $1.26 on run 378). | Sean |
-| R4 | Stages stay on the Claude Agent SDK so a change is tested locally on the plan: "messages api -> no". | Sean, `decisions.md` 2026-12-05 |
-| R5 | Store the schema.org `NewsArticle` data of the pages we fetch. | Sean |
-| R6 | Think in domains, contracts, schemas, data, UI and the seams between them; per seam: inputs, outputs, schemas, rules, properties. | Sean |
-| R7 | Adopt what an ecosystem already has; hand-roll nothing a standard or library covers. | Sean, standing rule |
-| R8 | Facts only from the RSS summary or the fetched text; the model never sees a URL; dedup is never skipped. | `CLAUDE.md` "Don't" |
-| R9 | Every step ships alone, tests first, and a change upstream of SELECT is replayed before it deploys. | `CLAUDE.md`, lesson *a-change-upstream-of-select-is-an-editorial-change* |
-| R10 | Wire copy is not counted as independent outlets on the bias bar. | memory: bias bar overstates independence |
-| R11 | The site helps the distribution goal (builder recognition, prod reach about zero). | memory: distribution |
-| R12 | Publishing and fetching stay lawful and polite: AI disclosure, robots rules, unsubscribe. | found in this pass |
+| F1 | Fetch the active feeds daily and keep what is new since the last run. | code |
+| F2 | Drop duplicates against recent digests and titles; never skip it. | `CLAUDE.md` |
+| F3 | Group articles into stories and pick must-know (at most 6) and should-know (at most 14). | `select.md` |
+| F4 | Write each story only from its own articles' summary or fetched text: nothing fabricated, no fragment completed, no text about our machinery ("source text is cut off"). | Sean ("why did today's digest say ..."), `CLAUDE.md` |
+| F5 | Check every story against its cited articles; repair or drop it; fail closed. | `decisions.md` 2026-07-22 |
+| F6 | Attribute each story to its outlets with their bias, and do not count wire copy as independent outlets. | memory: bias bar |
+| F7 | Continue story threads across issues. | code |
+| F8 | Render web and email; hold 15 minutes for approve or reject when a pre-send check fails; send; archive. | code |
+| F9 | Store the schema.org `NewsArticle` data of the pages we fetch. | Sean |
+| F10 | Say machine-readably, on our own pages, what each issue is and that it is AI-written. | review (gaps 3, 5) |
+
+### Non-functional: how well, within what
+
+| N | Requirement | Measure today | Source |
+|---|---|---|---|
+| N1 | Cost | about $2/day (run 378: $1.26) | Sean |
+| N2 | Deadline | run within 230 min (`RUN_DEADLINE_MS`); deploy refused within 25 min of a run | code |
+| N3 | Local testability | every stage runs on the dev stack on the Claude plan, so stages stay on the Agent SDK | Sean ("messages api -> no") |
+| N4 | Replay safety | workflow code deterministic; changes live in activities | `CLAUDE.md` |
+| N5 | Change safety | tests first; the hook's unit tests in about 8 s; a change upstream of SELECT replayed before deploy; a refactor proven byte-identical | `CLAUDE.md`, lessons |
+| N6 | Maintainability | one schema per seam in one home; adopt before hand-rolling; no comments in code | Sean, `CLAUDE.md` |
+| N7 | Security | the model never sees a URL; fetches pass the SSRF guard; the site reads as `digest_ro` | `CLAUDE.md`, code |
+| N8 | Footprint | box CX23, 4 GB, containers capped at 2 GB; the Mac's load kept low | memory |
+| N9 | Compliance and politeness | robots.txt (RFC 9309); conditional requests (RFC 9110); one-click unsubscribe (RFC 2369, 8058); AI Act Art. 50 disclosure | review |
+| N10 | Email size | under Gmail's 102 KB clip (16 of 21 runs over, open) | memory |
+| N11 | Accessibility | WCAG 2.2 on the site (audit open) | memory |
+| N12 | Observability | every model call in `model_calls`; run-health alerts; healthchecks.io | code |
+| N13 | Reach | the site helps builder recognition (prod reach about zero) | memory |
 
 ## The map
 
@@ -38,6 +56,27 @@ Strong seams: Editorial to Publication (`contracts/selections.ts`), every model 
 Site (read-only role). Weak seam: Corpus to Editorial. It has no schema; every stage takes the files
 matching `articles_*`, parses the CSV again (six places, `relax_column_count`), and joins by id string.
 Both of run 378's defects came through it.
+
+## Layers
+
+| Layer | Holds | Lives today | Should hold no |
+|---|---|---|---|
+| Domain | the concepts and their rules, pure: Article, Corpus, Story, Selection, ids, dedup, wire detection, cluster join, `checkSelected`, `checkBranch`, `buildRepairRequests`, leaks | `contracts/`, `cluster/`, `prepare/` in part; many rules inside `activities/` | I/O, clock, formats, model calls |
+| Data | persistence and formats: artifacts, tables, migrations, the catalogue, CSV/JSON (de)serialisation | `store/`, `db/`, `catalogue/`; parsing scattered through `activities/` | rules |
+| Logic | the use cases: one stage turns its inputs into a checked output; the workflow sequences the stages | `activities/`, `runner/`, `workflow/` | parsing, presentation |
+| UI | what a reader sees (web, email, site) and what a model sees (the prompt and its rendered input files) | `render/`, `templates/`, `design/`, `site/pages`, `agents/*.md`; model input rendered inside activities and prepare | rules, storage |
+| Wiring | construction and configuration | `activities/real.ts`, `worker.ts`, `deployment.ts`, `ops/env.ts`, `site/main.ts`, Docker, Kamal, tofu | logic |
+
+The mixing is in `activities/`. `write.ts` (275 lines) does 22 store or file calls, 8 CSV parses or
+stringifies, a model call and two rule checks; `threads.ts` (618 lines) has 11 CSV calls; `prepare`
+escapes HTML and splits files at 10,000 tokens for the Read tool, which is presentation for a model done
+in the data layer. Two well-known shapes fit and need no library: Functional Core, Imperative Shell, and
+Ports and Adapters. Temporal already enforces half of it: the workflow is pure orchestration, and
+activities are the shell. The target per stage is a thin activity: load (data) -> view (domain) -> render
+(UI) -> run the model (logic) -> check (domain) -> store (data). Dependencies point inward (wiring ->
+logic -> domain; data and UI as adapters), enforced by import rules in the linter (`oxlint`'s
+`no-restricted-imports` per directory, or dependency-cruiser), so `contracts/` cannot import `store/`,
+`runner/` or `node:fs`.
 
 ## Contract inventory (as of 47df6dc0)
 
@@ -65,34 +104,34 @@ data (HTML escaping, `[truncated]`, CSV).
 
 | Need | Adopt | Use | R |
 |---|---|---|---|
-| The article record | IPTC ninjs 3.2 ("News in JSON"), a profile: `headlines`, `descriptions`, `bodies`, `by`, `infoSources`, `genres`, `subjects`, `language`, `firstCreated`, `altIds`, `digitalSourceType` | Field names for `contracts/article.ts`; a test validates a corpus against IPTC's JSON Schema 2020-12 with ajv. The models never read ninjs; they read a render. | R6 R7 |
-| Page metadata | schema.org `NewsArticle` read with extruct (pinned, canary) in the Python worker | `by`, `genres` (`OpinionNewsArticle`), `infoSources` (an AP byline), `isAccessibleForFree`; 17 of 24 sources sampled publish it | R5 R10 |
-| Text boundaries | `Intl.Segmenter` (Unicode UAX #29, built into Node) | Word and grapheme boundaries for every cut, including scripts without spaces; replaces the regexes in `fitSummary` | R1 R7 |
-| Text identity | Unicode NFC (UAX #15) once at prepare | One normal form before dedup and matching (today NFKC/NFKD in three places) | R8 |
-| URL identity | WHATWG URL (`new URL`) plus a tracking-parameter list | Replaces the regex `canonicalUrl` for dedup | R7 R8 |
-| Language | BCP 47 tags, from the feed's `<language>` and the page | ninjs `language`; tells WRITE what it translates | R6 |
-| Claim to evidence | W3C Web Annotation `TextQuoteSelector` shape (`exact`, `prefix`, `suffix`) | COHERENCE claims and attribution quotes point at text a substring check can confirm | R1 R8 |
-| Properties | fast-check 4 + `@fast-check/vitest` | The cross-seam properties above; arbitraries by hand (Zod bridges are stale) | R6 R9 |
-| Topics (later) | IPTC Media Topics | A controlled vocabulary for cluster keywords and interest priorities; an editorial change | R6 |
+| The article record | IPTC ninjs 3.2 ("News in JSON"), a profile: `headlines`, `descriptions`, `bodies`, `by`, `infoSources`, `genres`, `subjects`, `language`, `firstCreated`, `altIds`, `digitalSourceType` | Field names for `contracts/article.ts`; a test validates a corpus against IPTC's JSON Schema 2020-12 with ajv. The models never read ninjs; they read a render. | N6 |
+| Page metadata | schema.org `NewsArticle` read with extruct (pinned, canary) in the Python worker | `by`, `genres` (`OpinionNewsArticle`), `infoSources` (an AP byline), `isAccessibleForFree`; 17 of 24 sources sampled publish it | F6 F9 |
+| Text boundaries | `Intl.Segmenter` (Unicode UAX #29, built into Node) | Word and grapheme boundaries for every cut, including scripts without spaces; replaces the regexes in `fitSummary` | F4 N6 |
+| Text identity | Unicode NFC (UAX #15) once at prepare | One normal form before dedup and matching (today NFKC/NFKD in three places) | F2 |
+| URL identity | WHATWG URL (`new URL`) plus a tracking-parameter list | Replaces the regex `canonicalUrl` for dedup | F2 N6 |
+| Language | BCP 47 tags, from the feed's `<language>` and the page | ninjs `language`; tells WRITE what it translates | F4 |
+| Claim to evidence | W3C Web Annotation `TextQuoteSelector` shape (`exact`, `prefix`, `suffix`) | COHERENCE claims and attribution quotes point at text a substring check can confirm | F4 F5 |
+| Properties | fast-check 4 + `@fast-check/vitest` | The cross-seam properties above; arbitraries by hand (Zod bridges are stale) | N5 |
+| Topics (later) | IPTC Media Topics | A controlled vocabulary for cluster keywords and interest priorities; an editorial change | F3 |
 
 Skip: oRPC (the seams are Temporal activities, already typed calls), schema-dts (types only, and the
 parse is in Python), data-contract standards such as ODCS (for many teams, not one box), Anthropic
-Citations (Messages API only, against R4).
+Citations (Messages API only, against N3).
 
 ## Gaps the requirements pass found
 
-1. **Robots rules (R12).** Full-text fetching does not read `robots.txt` (RFC 9309). The IETF AIPREF drafts
+1. **Robots rules (N9).** Full-text fetching does not read `robots.txt` (RFC 9309). The IETF AIPREF drafts
    (`draft-ietf-aipref-vocab`, `-attach`, which adds a `Content-Usage` rule to RFC 9309) are not RFCs yet:
    watch them, honour `robots.txt` now.
-2. **Polite fetching (R12, R3).** Feeds are fetched without conditional requests (`ETag` / `If-Modified-Since`,
+2. **Polite fetching (N9, N1).** Feeds are fetched without conditional requests (`ETag` / `If-Modified-Since`,
    RFC 9110); the Guardian already refuses a bare client.
-3. **AI disclosure (R12).** EU AI Act Article 50(4) applies from 2 August 2026 to AI-generated text published
+3. **AI disclosure (N9, F10).** EU AI Act Article 50(4) applies from 2 August 2026 to AI-generated text published
    on matters of public interest unless a person holds editorial responsibility. The site already says
    "Written by Claude" / "AI-written"; check the email says it too, and mark it machine-readably (ninjs
    `digitalSourceType`, schema.org on our pages).
-4. **Unsubscribe (R12).** `broadcast.ts` sets no `List-Unsubscribe` / `List-Unsubscribe-Post` (RFC 2369,
+4. **Unsubscribe (N9).** `broadcast.ts` sets no `List-Unsubscribe` / `List-Unsubscribe-Post` (RFC 2369,
    RFC 8058); confirm Resend's broadcasts add both, from the raw headers of a received issue.
-5. **Our own pages (R11).** Issue pages carry Open Graph only; the same mapping that reads schema.org can
+5. **Our own pages (F10, N13).** Issue pages carry Open Graph only; the same mapping that reads schema.org can
    write it (`NewsArticle` / `CollectionPage` JSON-LD) at no model cost.
 6. **Old runs.** Resume, the judge fixtures and the gate read the four legacy artifacts; the corpus loader
    must read them for as long as one can be resumed.
@@ -100,23 +139,23 @@ Citations (Messages API only, against R4).
 ## Plan
 
 Two rules: expand, migrate, contract; and a commit is either a refactor (the models' input byte-identical
-to a snapshot of run 378) or a behaviour change (replayed per R9), never both. All of it is inside
+to a snapshot of run 378) or a behaviour change (replayed per N5), never both. All of it is inside
 activities, so the workflow's command sequence does not change.
 
 | Step | Kind | What | R |
 |---|---|---|---|
-| 0 | behaviour | Replay SELECT on run 378 for 841d35e8..b5d57952, then deploy or not | R9 |
-| 1 | test | Snapshot what SELECT, WRITE, COHERENCE and REPAIR receive on run 378 (trimmed fixtures) | R9 |
-| 2 | refactor | `contracts/article.ts` (ninjs profile) and `loadCorpus(store, runId)` built from the four legacy artifacts; ninjs schema test | R6 R7 |
-| 3 | refactor | Per stage, `view(corpus) -> Input` and `render(Input) -> files`; one stage per commit, its snapshot unchanged; then the six CSV parsers go | R2 R6 |
-| 4 | test | fast-check properties: cited ids resolve to an article and a URL; same text for WRITE and COHERENCE; no URL, no unmarked cut | R1 R8 |
-| 5 | behaviour | SELECT caps as a code rule (count past overruns first); a run-health alarm for talk about the sources | R1 R6 |
-| 6 | behaviour | Presentation out of data: unescaped text, `truncated` as a field, the marker in render; cuts through `Intl.Segmenter`; NFC at prepare | R1 R7 |
-| 7 | behaviour | prepare writes `corpus.json`; the Python worker adds `by`, `genres`, `infoSources`, `isAccessibleForFree` from schema.org; robots.txt honoured | R5 R10 R12 |
-| 8 | behaviour | Site writes schema.org JSON-LD; conditional feed requests; unsubscribe and disclosure checks | R11 R12 |
-| 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | R2 |
+| 0 | behaviour | Replay SELECT on run 378 for 841d35e8..b5d57952, then deploy or not | F4 N5 |
+| 1 | test | Snapshot what SELECT, WRITE, COHERENCE and REPAIR receive on run 378 (trimmed fixtures) | N5 |
+| 2 | refactor | Domain: `contracts/article.ts` (ninjs profile); data: `loadCorpus(store, runId)` from the four legacy artifacts; ninjs schema test; the import rules for `contracts/` | N6 |
+| 3 | refactor | Per stage, one commit each, snapshot unchanged: `view` and `check` into the domain, `render` into the model UI, the activity left as the thin shell; then the six CSV parsers go | N6 |
+| 4 | test | fast-check properties: cited ids resolve to an article and a URL; same text for WRITE and COHERENCE; no URL, no unmarked cut | F4 N7 |
+| 5 | behaviour | SELECT caps as a code rule (count past overruns first); a run-health alarm for talk about the sources | F3 F4 |
+| 6 | behaviour | Presentation out of data: unescaped text, `truncated` as a field, the marker in render; cuts through `Intl.Segmenter`; NFC at prepare | F4 N6 |
+| 7 | behaviour | prepare writes `corpus.json`; the Python worker adds `by`, `genres`, `infoSources`, `isAccessibleForFree` from schema.org; robots.txt honoured | F6 F9 N9 |
+| 8 | behaviour | Site writes schema.org JSON-LD; conditional feed requests; unsubscribe and disclosure checks | F10 N9 N13 |
+| 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
 
-Not in scope: the Messages API (R4); Media Topics until steps 1-7 land; changing what SELECT reads beyond
+Not in scope: the Messages API (N3); Media Topics until steps 1-7 land; changing what SELECT reads beyond
 what step 0 already measures.
 
 ## Sources
