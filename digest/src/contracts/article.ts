@@ -28,3 +28,5 @@ export const ArticleSchema = z.strictObject({
   ninjs: NinjsSchema,
 });
 export type Article = z.infer<typeof ArticleSchema>;
+
+export const ARTICLE_HEADER = ["article_id", "source_id", "title", "published", "summary"] as const;

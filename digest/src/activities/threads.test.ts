@@ -10,7 +10,7 @@ import { log } from "../log.ts";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { openDb, type Db } from "../store/db.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import type { UsageRow } from "../store/usage.ts";
 import { THREAD_CONTEXT } from "./index.ts";
 import { WORKFLOW_RUN_TIMEOUT } from "../workflow/digest.workflow.ts";
@@ -89,6 +89,7 @@ async function setup(
   await db.exec("UPDATE runs SET status = 'completed', outcome = 'sent' WHERE id < 300");
   const store = new ArtifactStore(url);
   await store.put(RUN, "articles_1.csv", CSV);
+  await store.put(RUN, "article_index.json", articleIndexFor(CSV));
   await store.put(
     RUN,
     "clusters.json",

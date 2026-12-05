@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { checkBranch } from "../contracts/draft.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import type { StoryPlan } from "./index.ts";
 import { draftName, planStories, resolveClusterIndex, writeActivities } from "./write.ts";
 
@@ -89,11 +89,10 @@ describe("checkBranch", () => {
 
 async function setup(structured: unknown) {
   const store = new ArtifactStore(await freshDb([300]));
-  await store.put(
-    300,
-    "articles_1.csv",
-    'article_id,source_id,title,published,summary\nA1,hn,T1,2026-09-18,"Article URL: https://x.com/a"\nA2,bbc,T2,2026-09-18,S2\nA3,bbc,T3,2026-09-18,S3\n',
-  );
+  const csv =
+    'article_id,source_id,title,published,summary\nA1,hn,T1,2026-09-18,"Article URL: https://x.com/a"\nA2,bbc,T2,2026-09-18,S2\nA3,bbc,T3,2026-09-18,S3\n';
+  await store.put(300, "articles_1.csv", csv);
+  await store.put(300, "article_index.json", articleIndexFor(csv));
   await store.put(300, "clusters.json", JSON.stringify(clusters));
   await store.put(300, "article_fulltext.json", JSON.stringify({ A1: "full one", A3: "full three" }));
   await store.put(300, "recap.txt", "recap");

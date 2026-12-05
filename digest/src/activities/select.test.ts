@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import { checkSelected } from "../contracts/selected.ts";
 import { selectActivity, SELECT_OUTPUT } from "./select.ts";
 
@@ -42,11 +42,10 @@ function fakeQuery(
 
 async function setup(structured: unknown) {
   const store = new ArtifactStore(await freshDb([300]));
-  await store.put(
-    300,
-    "articles_1.csv",
-    'article_id,source_id,title,published,summary\nA1,hn,Jemalloc,2026-09-18,Article URL: https://github.com/x\n"A2",bbc,Vote,2026-09-18,"Count, early"\n',
-  );
+  const csv =
+    'article_id,source_id,title,published,summary\nA1,hn,Jemalloc,2026-09-18,Article URL: https://github.com/x\n"A2",bbc,Vote,2026-09-18,"Count, early"\n';
+  await store.put(300, "articles_1.csv", csv);
+  await store.put(300, "article_index.json", articleIndexFor(csv));
   await store.put(300, "clusters.json", '{"clusters":[{"story":"s","article_ids":["A1","A2"]}]}');
   await store.put(300, "recap.txt", "recap");
   await store.put(300, "sources.csv", "id,name\nhn,HN\n");

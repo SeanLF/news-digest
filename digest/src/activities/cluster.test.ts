@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import type { UsageRow } from "../store/usage.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import { TRUNCATED } from "../prepare/text.ts";
 import { buildExtractPrompt, clusterActivities, planBatches, type Article } from "./cluster.ts";
 
@@ -43,6 +43,7 @@ const sweden = (id: string) => ({
 async function setup(structured: unknown) {
   const store = new ArtifactStore(await freshDb([300]));
   await store.put(300, "articles_1.csv", CSV);
+  await store.put(300, "article_index.json", articleIndexFor(CSV));
   const seen: { prompts: string[]; options?: Options } = { prompts: [] };
   const rows: UsageRow[] = [];
   const acts = clusterActivities({

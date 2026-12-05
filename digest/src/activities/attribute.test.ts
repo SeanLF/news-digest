@@ -3,7 +3,7 @@ import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import { attributeActivity, quoteFound, type AttributionDoc } from "./attribute.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
@@ -38,11 +38,10 @@ function replying(...replies: Record<string, Verdict[]>[]) {
 
 async function setup(claims: unknown[], resolution: unknown[] = []) {
   const store = new ArtifactStore(await freshDb([300]));
-  await store.put(
-    300,
-    "articles_1.csv",
-    "article_id,source_id,title,published,summary\nA1,bbc,Pope in Paris,2026-09-26T19:48:00+00:00,An estimated 700&#x27;000 gathered\nA2,f24,Mass in Paris,2026-09-26T20:28:00+00:00,Pope Leo XIV celebrates Mass in front of 800000 people\nA3,aj,Olive tree,2026-09-26T10:00:00+00:00,Mamdani plants a tree\n",
-  );
+  const csv =
+    "article_id,source_id,title,published,summary\nA1,bbc,Pope in Paris,2026-09-26T19:48:00+00:00,An estimated 700&#x27;000 gathered\nA2,f24,Mass in Paris,2026-09-26T20:28:00+00:00,Pope Leo XIV celebrates Mass in front of 800000 people\nA3,aj,Olive tree,2026-09-26T10:00:00+00:00,Mamdani plants a tree\n";
+  await store.put(300, "articles_1.csv", csv);
+  await store.put(300, "article_index.json", articleIndexFor(csv));
   await store.put(
     300,
     "article_fulltext.json",

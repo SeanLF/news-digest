@@ -2,7 +2,8 @@ import { parseArticles } from "../fetch/feeds.ts";
 import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.ts";
 import { describe, expect, it } from "vitest";
 import { TfidfMatcher, tokenize } from "./dedup.ts";
-import { capAcrossSources, prepareArticles, toCsv, ARTICLE_HEADER, MAX_SUMMARY_LENGTH } from "./prepare.ts";
+import { capAcrossSources, prepareArticles, toCsv, MAX_SUMMARY_LENGTH } from "./prepare.ts";
+import { ARTICLE_HEADER } from "../contracts/article.ts";
 import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate, TRUNCATED } from "./text.ts";
 
 describe("prepare text helpers", () => {

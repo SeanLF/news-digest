@@ -19,3 +19,10 @@ export async function migratedDb(runs: { id: number; runAt: string }[] = []): Pr
 
 export const freshDb = (runIds: number[] = [300]): Promise<string> =>
   migratedDb(runIds.map((id) => ({ id, runAt: "2026-09-18 10:25:40" })));
+
+export function articleIndexFor(csv: string): string {
+  const entries = [...csv.matchAll(/^"?(A\d+)"?,([^,\n]*),/gm)].map(
+    ([, id, sourceId]) => [id!, { url: `https://example.org/${id}`, source_id: sourceId! }] as const,
+  );
+  return JSON.stringify(Object.fromEntries(entries));
+}

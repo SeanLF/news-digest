@@ -3,17 +3,19 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
-import { parse } from "csv-parse/sync";
 import { z } from "zod";
 import { BranchDraftSchema, checkBranch } from "../contracts/draft.ts";
+import { ARTICLE_HEADER } from "../contracts/article.ts";
 import type { StoryPlan } from "../contracts/plan.ts";
 import { SelectedSchema } from "../contracts/selected.ts";
 import { log } from "../log.ts";
 import { inputMessage } from "../render/model/message.ts";
+import { articleRows } from "../render/model/articles.ts";
 import { type BudgetLine, WRITE_SHARED, writeFiles } from "../render/model/write.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { recordOperatorNote } from "./operator-note.ts";
 
 export const WRITE_BRANCH_BUDGET_USD = 1.0;
@@ -77,30 +79,11 @@ export interface WriteDeps {
 export const WRITE_BRANCHES = "write_branches.json";
 export const ISSUE_BUDGET = "issue_budget.json";
 
-async function runArticles(
-  store: ArtifactStore,
-  runId: number,
-): Promise<{ ids: Set<string>; header: string[]; rows: Record<string, string>[] }> {
-  const rows: Record<string, string>[] = [];
-  let header: string[] = [];
-  for (const name of (await store.names(runId)).filter((n) => /^articles_\d+\.csv$/.test(n))) {
-    const text = await store.content(runId, name);
-    const recs = parse<Record<string, string>>(text, {
-      columns: true,
-      skip_empty_lines: true,
-      relax_column_count: true,
-    });
-    if (recs[0] && header.length === 0) header = Object.keys(recs[0]);
-    rows.push(...recs);
-  }
-  return { ids: new Set(rows.map((r) => r["article_id"] ?? "").filter(Boolean)), header, rows };
-}
-
 export function writeActivities(deps: WriteDeps) {
   const { store } = deps;
   return {
     planStories: async (runId: number, selected: Pointer, clusters: Pointer): Promise<{ plans: StoryPlan[] }> => {
-      const { ids } = await runArticles(store, runId);
+      const ids = new Set((await loadCorpus(store, runId)).map((a) => a.id));
       const clustersJson = await store.get(clusters);
       const { plans, dropped } = planStories(await store.get(selected), clustersJson, ids);
       await store.replace(runId, WRITE_BRANCHES, JSON.stringify({ dropped }));
@@ -143,7 +126,7 @@ export function writeActivities(deps: WriteDeps) {
         await store.quarantine(runId, name);
       }
       const sel = SelectedSchema.parse(JSON.parse(await store.get(selected)));
-      const { header, rows } = await runArticles(store, runId);
+      const corpus = await loadCorpus(store, runId);
       const ft = await store.find(runId, "article_fulltext.json");
       const shared = new Map<string, string>();
       for (const f of WRITE_SHARED) {
@@ -154,8 +137,8 @@ export function writeActivities(deps: WriteDeps) {
       const files = writeFiles({
         selected: sel,
         plan,
-        header,
-        rows,
+        header: [...ARTICLE_HEADER],
+        rows: articleRows(corpus),
         ...(ft ? { fulltext: JSON.parse(await store.get(ft)) as Record<string, unknown> } : {}),
         shared,
         ...(budget ? { budget: JSON.parse(await store.get(budget)) as BudgetLine[] } : {}),

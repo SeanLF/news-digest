@@ -3,20 +3,16 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
-import { parse } from "csv-parse/sync";
 import { checkSelected, SelectedSchema, selectedJsonSchema } from "../contracts/selected.ts";
 import { isArticleCsv, SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles } from "../render/model/select.ts";
 import { inputMessage } from "../render/model/message.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { recordOperatorNote } from "./operator-note.ts";
 
 export const SELECT_OUTPUT = "selected.json";
-const articleIds = (csv: string): string[] =>
-  parse<Record<string, string>>(csv, { columns: true, skip_empty_lines: true, relax_column_count: true }).flatMap((r) =>
-    r["article_id"] ? [r["article_id"]] : [],
-  );
 
 export interface SelectDeps {
   signal?: () => AbortSignal | undefined;
@@ -52,7 +48,7 @@ export function selectActivity(deps: SelectDeps) {
       if (p) stored.set(name, await store.get(p));
     }
     const files = selectFiles(stored);
-    const known = new Set(files.filter(([n]) => isArticleCsv(n)).flatMap(([, text]) => articleIds(text)));
+    const known = new Set((await loadCorpus(store, runId)).map((a) => a.id));
     const dir = mkdtempSync(join(tmpdir(), `select-${runId}-`));
     try {
       for (const [name, text] of files) writeFileSync(join(dir, name), text);

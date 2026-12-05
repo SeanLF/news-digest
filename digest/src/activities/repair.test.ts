@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import type { ResolutionDoc } from "../contracts/repair.ts";
 import { repairActivity, REPAIR_OUTPUT } from "./repair.ts";
 import { describe, expect, it } from "vitest";
@@ -170,11 +170,10 @@ function model(opts: { patch?: unknown; recheckPass?: boolean; fail?: Error }): 
 
 async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
   const store = new ArtifactStore(await freshDb([300]));
-  await store.put(
-    300,
-    "articles_1.csv",
-    "article_id,source_id,title,published,summary\nA5,bbc,Deal,2026-09-18,Deal signed on Friday\nA6,bbc,Other,2026-09-18,o\n",
-  );
+  const csv =
+    "article_id,source_id,title,published,summary\nA5,bbc,Deal,2026-09-18,Deal signed on Friday\nA6,bbc,Other,2026-09-18,o\n";
+  await store.put(300, "articles_1.csv", csv);
+  await store.put(300, "article_index.json", articleIndexFor(csv));
   await store.put(300, "article_fulltext.json", JSON.stringify({ A5: "Deal text", A6: "Other text" }));
   const d0 = await store.put(
     300,

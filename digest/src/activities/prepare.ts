@@ -1,5 +1,6 @@
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
+import { ARTICLE_HEADER } from "../contracts/article.ts";
 import { log } from "../log.ts";
 import {
   previousHeadlines,
@@ -11,7 +12,6 @@ import {
   yesterdayTxt,
 } from "../prepare/context.ts";
 import {
-  ARTICLE_HEADER,
   capAcrossSources,
   DEDUP_SIMILARITY_THRESHOLD,
   prepareArticles,

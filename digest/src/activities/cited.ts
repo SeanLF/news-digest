@@ -1,7 +1,9 @@
 import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
-import { ARTICLE_HEADER } from "../prepare/prepare.ts";
+import { ARTICLE_HEADER } from "../contracts/article.ts";
+import { articleRows } from "../render/model/articles.ts";
 import type { ArtifactStore } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 
 const ARTICLES = /^articles_(\d+)\.csv$/;
 export const FULLTEXT = "article_fulltext.json";
@@ -34,8 +36,14 @@ export function citedFiles(files: [string, string][], ids: Set<string>): [string
 }
 
 export async function citedCorpus(store: ArtifactStore, runId: number, ids: Set<string>): Promise<[string, string][]> {
-  const files: [string, string][] = [];
-  for (const name of (await store.names(runId)).filter(isCorpusFile))
-    files.push([name, await store.content(runId, name)]);
-  return citedFiles(files, ids);
+  const corpus = await loadCorpus(store, runId);
+  const rows = articleRows(corpus.filter((a) => ids.has(a.id)));
+  const out: [string, string][] = [
+    ["articles_1.csv", stringify(rows, { header: true, columns: [...ARTICLE_HEADER], record_delimiter: "\n" })],
+  ];
+  if ((await store.names(runId)).includes(FULLTEXT)) {
+    const all = JSON.parse(await store.content(runId, FULLTEXT)) as Record<string, unknown>;
+    out.push([FULLTEXT, JSON.stringify(Object.fromEntries(Object.entries(all).filter(([k]) => ids.has(k))), null, 2)]);
+  }
+  return out;
 }

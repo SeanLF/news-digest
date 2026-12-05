@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { openDb } from "../store/db.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import { PROD_POLICY, replay } from "./stage-replay.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
@@ -15,11 +15,9 @@ const WORKFLOW = readFileSync(new URL("../workflow/digest.workflow.ts", import.m
 
 async function selectInputs(run: number, withClusters = true): Promise<ArtifactStore> {
   const store = new ArtifactStore(await freshDb([run]));
-  await store.put(
-    run,
-    "articles_1.csv",
-    "article_id,source_id,title,published,summary\nA1,bbc,Vote,2026-09-18,Count\n",
-  );
+  const csv = "article_id,source_id,title,published,summary\nA1,bbc,Vote,2026-09-18,Count\n";
+  await store.put(run, "articles_1.csv", csv);
+  await store.put(run, "article_index.json", articleIndexFor(csv));
   if (withClusters) await store.put(run, "clusters.json", '{"clusters":[{"story":"s","article_ids":["A1"]}]}');
   await store.put(run, "recap.txt", "recap");
   await store.put(run, "sources.csv", "id,name\nbbc,BBC\n");
@@ -108,12 +106,11 @@ describe("stage replay", () => {
     const store = new ArtifactStore(dbUrl);
     await store.put(507, "sources.csv", "id,name,bias,factuality,perspective\nbbc,BBC,center,high,national\n");
     await store.put(507, "recap.txt", "recap");
-    await store.put(
-      507,
-      "articles_1.csv",
-      "article_id,source_id,title,published,summary\nA1,bbc,Vote,2026-09-18,Cou\n",
-    );
-    await store.put(507, "articles_2.csv", "article_id,source_id,title,published,summary\nA9,bbc,Stale,2026-09-18,s\n");
+    const csv1 = "article_id,source_id,title,published,summary\nA1,bbc,Vote,2026-09-18,Cou\n";
+    const csv2 = "article_id,source_id,title,published,summary\nA9,bbc,Stale,2026-09-18,s\n";
+    await store.put(507, "articles_1.csv", csv1);
+    await store.put(507, "articles_2.csv", csv2);
+    await store.put(507, "article_index.json", articleIndexFor(csv1 + csv2));
     await store.put(507, "clusters.json", '{"clusters":[{"story":"old","article_ids":["A9"]}]}');
     const full = "The count ends tonight and the opposition leads in every district reported so far.";
     await openDb(dbUrl).run(

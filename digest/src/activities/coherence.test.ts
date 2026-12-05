@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { articleIndexFor, freshDb } from "../store/test-db.ts";
 import { coherenceActivity, COHERENCE_OUTPUT, DRAFT_OUTPUT } from "./coherence.ts";
 import { unbackedFails } from "../contracts/coherence.ts";
 import { buildInlineGrepBody, buildReadLoopBody } from "../render/model/coherence.ts";
@@ -50,11 +50,10 @@ const story = (h: string, ids: string[]) => ({
 
 async function setup(report: unknown, toolCalls: { name: string; target: string }[] = []) {
   const store = new ArtifactStore(await freshDb([300]));
-  await store.put(
-    300,
-    "articles_1.csv",
-    "article_id,source_id,title,published,summary\nA1,hn,T,2026-09-18,https://x.com/y\nA2,bbc,T2,2026-09-18,s\n",
-  );
+  const csv =
+    "article_id,source_id,title,published,summary\nA1,hn,T,2026-09-18,https://x.com/y\nA2,bbc,T2,2026-09-18,s\n";
+  await store.put(300, "articles_1.csv", csv);
+  await store.put(300, "article_index.json", articleIndexFor(csv));
   const d0 = await store.put(
     300,
     "draft_s00.json",
@@ -154,10 +153,15 @@ describe("coherence activity", () => {
       ],
     };
     const { store, seen, act, drafts } = await setup(report);
-    await store.put(
+    const csv2 = "article_id,source_id,title,published,summary\nA3,bbc,Uncited,2026-09-18,u\n";
+    await store.put(300, "articles_2.csv", csv2);
+    await store.replace(
       300,
-      "articles_2.csv",
-      "article_id,source_id,title,published,summary\nA3,bbc,Uncited,2026-09-18,u\n",
+      "article_index.json",
+      JSON.stringify({
+        ...JSON.parse(articleIndexFor("article_id,source_id,title,published,summary\nA1,hn,T,x,s\nA2,bbc,T2,x,s\n")),
+        ...JSON.parse(articleIndexFor(csv2)),
+      }),
     );
     await store.put(300, "article_fulltext.json", JSON.stringify({ A2: "Yen text", A3: "Uncited text" }));
     await act(300, drafts, ft);

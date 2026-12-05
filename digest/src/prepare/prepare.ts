@@ -17,7 +17,6 @@ export const MAX_TITLE_LENGTH = 500;
 export const MAX_SUMMARY_LENGTH = 1500;
 export const MAX_TOKENS_PER_FILE = 10_000;
 export const DEDUP_SIMILARITY_THRESHOLD = 0.8;
-export const ARTICLE_HEADER = ["article_id", "source_id", "title", "published", "summary"] as const;
 
 export interface Source {
   id: string;

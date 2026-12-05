@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
-import { parse } from "csv-parse/sync";
 import { joinTags, type Cluster } from "../cluster/join.ts";
 import {
   coerceTag,
@@ -19,6 +18,7 @@ import { fitSummary } from "../prepare/text.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import type { ExtractBatch } from "./index.ts";
 
 export const EXTRACT_BATCH = 40;
@@ -36,26 +36,13 @@ export interface Article {
 }
 
 export async function loadArticles(store: ArtifactStore, runId: number): Promise<Article[]> {
-  const out: Article[] = [];
-  for (const name of (await store.names(runId)).filter((n) => /^articles_\d+\.csv$/.test(n))) {
-    const p = await store.find(runId, name);
-    if (!p) continue;
-    const rows = parse<Record<string, string>>(await store.get(p), {
-      columns: true,
-      skip_empty_lines: true,
-      relax_column_count: true,
-    });
-    for (const r of rows)
-      if (r["article_id"])
-        out.push({
-          article_id: r["article_id"],
-          title: r["title"] ?? "",
-          summary: r["summary"] ?? "",
-          source_id: r["source_id"] ?? "",
-          published: r["published"] ?? "",
-        });
-  }
-  return out;
+  return (await loadCorpus(store, runId)).map((a) => ({
+    article_id: a.id,
+    title: a.ninjs.headlines[0]!.value,
+    summary: a.ninjs.descriptions?.[0]?.value ?? "",
+    source_id: a.sourceId,
+    published: a.ninjs.firstCreated ?? "",
+  }));
 }
 
 export function planBatches(articles: Article[], size = EXTRACT_BATCH): ExtractBatch[] {

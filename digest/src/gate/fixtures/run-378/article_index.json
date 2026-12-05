@@ -1,0 +1,5591 @@
+{
+  "A1": {
+    "url": "https://example.org/A1",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Gaza families face winter storms in fragile, flooded tents",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A2": {
+    "url": "https://example.org/A2",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "South Africa’s Pretorius becomes youngest to sweep Test, T20, and ODI 100s",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A3": {
+    "url": "https://example.org/A3",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "What’s next for Lebanon; could Hezbollah clash with the government?",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A4": {
+    "url": "https://example.org/A4",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Stopping war in Trump’s age of hard power | Episode 3",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A5": {
+    "url": "https://example.org/A5",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Sandpapergate did not sway Bancroft selection, says Australia’s McDonald",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A6": {
+    "url": "https://example.org/A6",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Chelsea vs Liverpool LIVE: Premier League",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A7": {
+    "url": "https://example.org/A7",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "‘Enough with the siege’: Gaza’s residents battle floodwaters and disease",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A8": {
+    "url": "https://example.org/A8",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "In Yemen’s besieged Taiz, war forces children to learn from home",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A9": {
+    "url": "https://example.org/A9",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Olise fires Bayern back to Bundesliga summit with 1-0 win against Paderborn",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A10": {
+    "url": "https://example.org/A10",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A11": {
+    "url": "https://example.org/A11",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Ten-man PSG beat Toulouse to win 10th straight Ligue 1 game",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A12": {
+    "url": "https://example.org/A12",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "The Gambia votes for new president with incumbent Barrow leading in polls",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A13": {
+    "url": "https://example.org/A13",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Massive fire engulfs St. Louis warehouse in US",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A14": {
+    "url": "https://example.org/A14",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Trump names UN envoy Mike Waltz as White House press secretary",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A15": {
+    "url": "https://example.org/A15",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Wembanyama shines again as Spurs down Mavericks to reach NBA Cup semifinals",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A16": {
+    "url": "https://example.org/A16",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "The peril of affordability politics",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A17": {
+    "url": "https://example.org/A17",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Why Europe is struggling to contain the rise of the far right",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A18": {
+    "url": "https://example.org/A18",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "At least four people killed in Russian attack on Ukraine",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A19": {
+    "url": "https://example.org/A19",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Trump mocks California county, renames forest after John Wayne",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A20": {
+    "url": "https://example.org/A20",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Truck driver arrested in China after traffic tunnel fire kills 26 people",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A21": {
+    "url": "https://example.org/A21",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Man in hospital after being shot by ICE officer in Texas",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A22": {
+    "url": "https://example.org/A22",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Trump says US F-16 pilot rescued after crash near Strait of Hormuz",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A23": {
+    "url": "https://example.org/A23",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "In closed-door testimony, Nvidia’s Huang said ‘I don’t know’ 122 times",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A24": {
+    "url": "https://example.org/A24",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "At least 5 killed as fighters take hostages at Pakistani copper-gold mine",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A25": {
+    "url": "https://example.org/A25",
+    "source_id": "al_jazeera",
+    "bias": "lean-left",
+    "original_title": "Pilot films anti-government leaflet drop stunt over Cuban capital",
+    "name": "Al Jazeera",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A26": {
+    "url": "https://example.org/A26",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "UK MI6 spy chief warns of AI peril, says conflict with Russia not &#x27;inexorable&#x27;",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": "reuters"
+  },
+  "A27": {
+    "url": "https://example.org/A27",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "US Army prepares to execute Fort Hood shooter Nidal Hasan",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A28": {
+    "url": "https://example.org/A28",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "US F-16 pilot in good condition after fighter downed near Iran, US military says",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": "reuters"
+  },
+  "A29": {
+    "url": "https://example.org/A29",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "Latin America, Caribbean bloc says &#x27;we have the merit&#x27; to head UN",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": "reuters"
+  },
+  "A30": {
+    "url": "https://example.org/A30",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "France expels pro-Palestinian Swedish academic",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A31": {
+    "url": "https://example.org/A31",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "Qatar&#x27;s emir, Trump discuss regional diplomacy, maritime security and Gaza",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": "reuters"
+  },
+  "A32": {
+    "url": "https://example.org/A32",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "John Bolton sentenced to 6 months in prison for mishandling classified documents",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A33": {
+    "url": "https://example.org/A33",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "Iran&#x27;s debt dispute with Syria exposes Tehran&#x27;s lost influence: What to know",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A34": {
+    "url": "https://example.org/A34",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "Hezbollah supporters, Lebanese troops face off in Beirut",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A35": {
+    "url": "https://example.org/A35",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "Israeli military says it killed six armed men in south Syria buffer zone",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A36": {
+    "url": "https://example.org/A36",
+    "source_id": "al_monitor",
+    "bias": "lean-left",
+    "original_title": "China signs $14M reconstruction deal with Sudan as army makes gains",
+    "name": "Al-Monitor",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A37": {
+    "url": "https://example.org/A37",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "California to chatbot-weary customers: Starting in 2027, you can demand a human agent",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A38": {
+    "url": "https://example.org/A38",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Canadian moron enrages LA Fire Department, gets nabbed by ICE after social media stunt",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A39": {
+    "url": "https://example.org/A39",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "“Unbelievable”: Jensen Huang’s biggest stumbles at the Senate hearing",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A40": {
+    "url": "https://example.org/A40",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Robo-soldier startup imploding after co-founder firing, missed payrolls",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A41": {
+    "url": "https://example.org/A41",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Chrome will stop trusting popular HTTPS certificates in March",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A42": {
+    "url": "https://example.org/A42",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Ars Live: How to make sure AI benefits society",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A43": {
+    "url": "https://example.org/A43",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Trump bafflingly wants MMR vaccine split; FDA is bafflingly pursuing it: Report",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A44": {
+    "url": "https://example.org/A44",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "The European Space Agency is seeking its own human spaceflight program",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A45": {
+    "url": "https://example.org/A45",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Robot dogs and drones win DARPA&#x27;s disaster triage challenge",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A46": {
+    "url": "https://example.org/A46",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Research roundup: 6 cool science stories we almost missed",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A47": {
+    "url": "https://example.org/A47",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Rocket Report: Iran phones a friend for ICBMs; Amazon shores up launch capacity",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A48": {
+    "url": "https://example.org/A48",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "An unprecedented El Niño is making a bad climate situation worse",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A49": {
+    "url": "https://example.org/A49",
+    "source_id": "ars_technica",
+    "bias": "center",
+    "original_title": "Win hardware, collectibles, and more in the 2026 Ars Technica Charity Drive",
+    "name": "Ars Technica",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A50": {
+    "url": "https://example.org/A50",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Huang said &#x27;I do not recall&#x27; and &#x27;I don&#x27;t know&#x27; more than 250 times in closed-door testimony",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A51": {
+    "url": "https://example.org/A51",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Five killed and foreign hostages seized in militant attack on Pakistan mine",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A52": {
+    "url": "https://example.org/A52",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "US Ambassador to UN Mike Waltz named as new White House press secretary",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A53": {
+    "url": "https://example.org/A53",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Pilot rescued after US fighter jet downed in Strait of Hormuz",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A54": {
+    "url": "https://example.org/A54",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Ex-Trump adviser John Bolton jailed for mishandling classified material",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A55": {
+    "url": "https://example.org/A55",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Highway tunnel fire in China kills 26, state media reports",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A56": {
+    "url": "https://example.org/A56",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "&#x27;There&#x27;s no way to prepare&#x27;: The Americans who have witnessed firing squad executions",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A57": {
+    "url": "https://example.org/A57",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "&#x27;It&#x27;s unfair&#x27;: South Africans voted for change and some are not happy the ANC is back",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A58": {
+    "url": "https://example.org/A58",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Keep AI under human control or risk extinction, Anthropic investor warns",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A59": {
+    "url": "https://example.org/A59",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "US Supreme Court will not stop Fort Hood attacker&#x27;s execution",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A60": {
+    "url": "https://example.org/A60",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Russia&#x27;s claims of Burnham-Macron call &#x27;a new low&#x27;, say UK and France",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A61": {
+    "url": "https://example.org/A61",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "The biggest revelations of Jensen Huang&#x27;s week in Washington",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A62": {
+    "url": "https://example.org/A62",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Five killed in explosion at Russian nuclear centre, officials say",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A63": {
+    "url": "https://example.org/A63",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Chris Hemsworth charged at by man at Avengers event",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A64": {
+    "url": "https://example.org/A64",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Trump defends Jensen Huang day after Nvidia CEO&#x27;s grilling in Congress",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A65": {
+    "url": "https://example.org/A65",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Cuba condemns plane dropping leaflets for &#x27;violation&#x27; of its airspace",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A66": {
+    "url": "https://example.org/A66",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Trump posthumously pardons jazz legend Billie Holiday",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A67": {
+    "url": "https://example.org/A67",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Second US judge blocks Trump&#x27;s plan to build giant arch",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A68": {
+    "url": "https://example.org/A68",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Meet the face behind a viral AI chatbot",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A69": {
+    "url": "https://example.org/A69",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "What we know about deadly accident at Russian nuclear centre",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A70": {
+    "url": "https://example.org/A70",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Why are Cubans scavenging for goods on a beach?",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A71": {
+    "url": "https://example.org/A71",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "How deadly riots in Indonesia&#x27;s Papua region unfolded",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A72": {
+    "url": "https://example.org/A72",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "The air in our city is now so toxic, we limit our three-year-old&#x27;s time outside",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A73": {
+    "url": "https://example.org/A73",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "She spent millions on her ex-husband and his family - then they brutally killed her",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A74": {
+    "url": "https://example.org/A74",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "New questions raised by BBC investigation into couple&#x27;s limoncello poisoning deaths",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A75": {
+    "url": "https://example.org/A75",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Analysis: Trump&#x27;s total backing for Nvidia&#x27;s boss comes with stark political risk",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A76": {
+    "url": "https://example.org/A76",
+    "source_id": "bbc_world",
+    "bias": "center",
+    "original_title": "Warren Buffett made billions - here&#x27;s what you can learn from his approach to money",
+    "name": "BBC World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A77": {
+    "url": "https://example.org/A77",
+    "source_id": "cbc_news",
+    "bias": "lean-left",
+    "original_title": "Why Russia is treating a crude, fake Burnham-Macron &#x27;wiretap&#x27; as the real thing",
+    "name": "CBC News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A78": {
+    "url": "https://example.org/A78",
+    "source_id": "cbc_news",
+    "bias": "lean-left",
+    "original_title": "Trump adviser-turned-critic John Bolton gets 6 months in prison in classified documents case",
+    "name": "CBC News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A79": {
+    "url": "https://example.org/A79",
+    "source_id": "cbc_news",
+    "bias": "lean-left",
+    "original_title": "Fort Hood shooter makes last-ditch attempt to block execution after Supreme Court denial",
+    "name": "CBC News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A80": {
+    "url": "https://example.org/A80",
+    "source_id": "cbc_news",
+    "bias": "lean-left",
+    "original_title": "Canadian streamer Jacob Hillhouse detained by ICE after &#x27;idiotic&#x27; L.A. floodwater stunt",
+    "name": "CBC News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A81": {
+    "url": "https://example.org/A81",
+    "source_id": "cbc_news",
+    "bias": "lean-left",
+    "original_title": "Death of 6-year-old boy highlights dangers of mines in southern Lebanon",
+    "name": "CBC News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A82": {
+    "url": "https://example.org/A82",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Un caza F-16 se estrelló en el estrecho de Ormuz y al piloto lo rescató un dron marino: investigan si fue derribado",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A83": {
+    "url": "https://example.org/A83",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Una carpa precaria y temperaturas bajo cero: Nueva York demanda a ICE para frenar un centro de detención de mujeres",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A84": {
+    "url": "https://example.org/A84",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Quién es el piloto canadiense que sobrevoló Cuba y tiró panfletos: iba con su perro, es fanático de Trump y transmitió todo en vivo",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A85": {
+    "url": "https://example.org/A85",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "La avioneta denunciada por Cuba por sobrevolar La Habana y tirar panfletos anticastristas aterrizó de emergencia en EE.UU.: la piloteaba un canadiense que iba con su perro",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A86": {
+    "url": "https://example.org/A86",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "España: a menos de una semana de las elecciones, Vox ya choca con la patronal por el rol de la inmigración en la economía",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A87": {
+    "url": "https://example.org/A87",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Crecimiento mundial: el club de países desarrollados tiene un pronóstico &quot;bastante pesimista&quot;",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A88": {
+    "url": "https://example.org/A88",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Rusia insiste con la supuesta charla entre Macron y Burnham, un caso de manual de desinformación de Moscú",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A89": {
+    "url": "https://example.org/A89",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Antes de que el matrimonio abierto se popularizara, Warren Buffett hacía lo suyo",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A90": {
+    "url": "https://example.org/A90",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Seguimiento de las muertes de militares estadounidenses en ataques con embarcaciones",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A91": {
+    "url": "https://example.org/A91",
+    "source_id": "clarin_mundo",
+    "bias": "lean-right",
+    "original_title": "Eisenkot supera un obstáculo político en Israel en su intento por derrocar a Netanyahu",
+    "name": "Clarín",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A92": {
+    "url": "https://example.org/A92",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "DIGITAL DIVIDES: Geordin Hill-Lewis holds the key to South Africa’s data centre future",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A93": {
+    "url": "https://example.org/A93",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "2.4km below the surface, UCT scientist investigates an underwater mountain in the high seas",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A94": {
+    "url": "https://example.org/A94",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "BOOK EXCERPT: Who was MTI’s Johann Steynberg, the man behind 4,908 missing bitcoin?",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A95": {
+    "url": "https://example.org/A95",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "LOCAL ELECTIONS 2026: EFF withdraws from Tshwane coalition, blaming ANC’s attempt to ‘control the city’",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A96": {
+    "url": "https://example.org/A96",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "SELLING SECRETS: Gqeberha cop in the dock for alleged ties to perlemoen ‘kingpin&#x27;",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A97": {
+    "url": "https://example.org/A97",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "DRUG BUST: Former doping sample collector banned for trying to tamper with son’s Craven Week test",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A98": {
+    "url": "https://example.org/A98",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "Safe eating: Beyond the ‘sniff test’, ensuring food safety and preventing food waste this summer",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A99": {
+    "url": "https://example.org/A99",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "CHEMICAL LEGAL BATTLE: UPL ‘suits’ back in court over 2021 Cornubia chemical inferno",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A100": {
+    "url": "https://example.org/A100",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "An open letter to the President — where SA’s AI plan should begin",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A101": {
+    "url": "https://example.org/A101",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "With a pinch of salt — beware nutrition influencers selling fear, not facts",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A102": {
+    "url": "https://example.org/A102",
+    "source_id": "daily_maverick",
+    "bias": "center",
+    "original_title": "Watch — Geordin Hill-Lewis predicts a motion to dissolve Parliament by June 2027",
+    "name": "Daily Maverick",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A103": {
+    "url": "https://example.org/A103",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Kanadas Mark Carney: Karlspreis als Zeichen gegen US-Präsident Trump",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A104": {
+    "url": "https://example.org/A104",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Nordkorea: War diese Reporterin wirklich beim Marathon in Pjöngjang?",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A105": {
+    "url": "https://example.org/A105",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Armenien und Aserbaidschan: Was wurde aus Donald Trumps Frieden im Südkaukasus?",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A106": {
+    "url": "https://example.org/A106",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Ukraine-Krieg: Was ist dran am angeblichen Geheimtelefonat von Burnham und Macron?",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A107": {
+    "url": "https://example.org/A107",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Pakistan: Mehrere Tote nach Geiselnahme an Kupfer- und Goldmine",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A108": {
+    "url": "https://example.org/A108",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Anastasia Potapova: Wie der Tennisstar zum Politikum wurde",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A109": {
+    "url": "https://example.org/A109",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Westjordanland: SPIEGEL-Korrespondentin schildert Angriff im Podcast",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A110": {
+    "url": "https://example.org/A110",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Marine Le Pen: Justiz leitet Ermittlungen gegen Ex-Mitarbeiter ein",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A111": {
+    "url": "https://example.org/A111",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "USA: Mann bei ICE-Einsatz in San Antonio angeschossen",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A112": {
+    "url": "https://example.org/A112",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Jensen Huang: Sex, Chips, Spionage – so führte der US-Senat den Nvidia-Chef vor",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A113": {
+    "url": "https://example.org/A113",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Uno-Botschafter Mike Waltz wird Donald Trumps neuer Pressesprecher",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A114": {
+    "url": "https://example.org/A114",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "USA: Gericht erlaubt Schließung des Kennedy Centers",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A115": {
+    "url": "https://example.org/A115",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Nahe Straße von Hormus: US-Kampfjet abgestürzt – Pilot wohlauf",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A116": {
+    "url": "https://example.org/A116",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Russland-Ukraine-Krieg: Wolodymyr Selenskyj verdoppelt Mindestsold für Soldaten",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A117": {
+    "url": "https://example.org/A117",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Fort-Hood-Attentäter: Supreme Court erlaubt Hinrichtung von Nidal Hasan",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A118": {
+    "url": "https://example.org/A118",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "John Bolton: Sechs Monate Haft für Donald Trumps Ex-Berater",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A119": {
+    "url": "https://example.org/A119",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Ukraine: Schlachtfeld unter Tage – Kampfhandlungen in Pipelines bei Kupjansk - SPIEGEL TV",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A120": {
+    "url": "https://example.org/A120",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "G20 in Miami: Wladimir Putin kommt nicht, Sergej Lawrow führt Russlands Delegation an",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A121": {
+    "url": "https://example.org/A121",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Anerkennung von Elternschaft: Weiterhin keine EU-weiten Regeln",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A122": {
+    "url": "https://example.org/A122",
+    "source_id": "der_spiegel",
+    "bias": "lean-left",
+    "original_title": "Alexander Dobrindt verteidigt deutsches Vorgehen gegen Russlands Schattenflotte",
+    "name": "Der Spiegel",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A123": {
+    "url": "https://example.org/A123",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Barrow seeking third term in Gambia&#x27;s presidential election",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A124": {
+    "url": "https://example.org/A124",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "US: Trump appoints UN ambassador Mike Waltz as press secretary",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A125": {
+    "url": "https://example.org/A125",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Pakistan: Militants storm mining project and take foreign hostages",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A126": {
+    "url": "https://example.org/A126",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "US F-16 fighter jet goes down near Strait of Hormuz",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A127": {
+    "url": "https://example.org/A127",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Russia: What really happened at the nuclear research center blast?",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A128": {
+    "url": "https://example.org/A128",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Christine Lagarde elected to head WEF in Davos, as ECB stint wraps up",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A129": {
+    "url": "https://example.org/A129",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Crete: Protests as more and more refugees arrive from Libya",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A130": {
+    "url": "https://example.org/A130",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Protests, clashes in Lebanon as Hezbollah calls &#x27;day of rage&#x27;",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A131": {
+    "url": "https://example.org/A131",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Why more Sri Lankans choose Germany for vocational training",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A132": {
+    "url": "https://example.org/A132",
+    "source_id": "deutsche_welle",
+    "bias": "lean-left",
+    "original_title": "Looking at Afghanistan&#x27;s failed &#x27;Bonn Agreement&#x27; 25 years later",
+    "name": "Deutsche Welle",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A133": {
+    "url": "https://example.org/A133",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "US gun sales surge after Democratic sweep of midterm elections",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A134": {
+    "url": "https://example.org/A134",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "How Buffett’s outperformance peaked and faded",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A135": {
+    "url": "https://example.org/A135",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "UK spy chief warns over Russian use of AI for ‘cognitive warfare’",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A136": {
+    "url": "https://example.org/A136",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "The dispute rocking Major League Baseball",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A137": {
+    "url": "https://example.org/A137",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Britain regularly exceeded electricity trading limits with European neighbours",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A138": {
+    "url": "https://example.org/A138",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "UK pharma bill set to fall despite deal with Trump to spend more",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A139": {
+    "url": "https://example.org/A139",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "The rise of the populist right is not a mystery",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A140": {
+    "url": "https://example.org/A140",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Global Majority — queasy new drama questions state of global politics",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A141": {
+    "url": "https://example.org/A141",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "How long can investors continue to buy the dip?",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A142": {
+    "url": "https://example.org/A142",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "The season of misrule — a festive food &amp; drink special",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A143": {
+    "url": "https://example.org/A143",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Re-industrialising Britain means quantum not ‘nostalgia’, says Reynolds",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A144": {
+    "url": "https://example.org/A144",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Airtel Money shows London still has emerging-market pull",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A145": {
+    "url": "https://example.org/A145",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "What to wear to watch Pride and Prejudice?",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A146": {
+    "url": "https://example.org/A146",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "‘Stab in the back’: Renault clashes with Paris over EU car parts rules",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A147": {
+    "url": "https://example.org/A147",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "How the UK government’s favourite housebuilder was pushed to the brink",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A148": {
+    "url": "https://example.org/A148",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Where have all the ‘cushy’ retirement jobs gone?",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A149": {
+    "url": "https://example.org/A149",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Does the AI panic mean it’s time to stash cash under the mattress?",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A150": {
+    "url": "https://example.org/A150",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "It’s time to abolish stamp duty — a 300-year-old drag on growth",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A151": {
+    "url": "https://example.org/A151",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Tory lord chairs bank accused of laundering Iranian money through the UAE",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A152": {
+    "url": "https://example.org/A152",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Global pension plans shift away from US assets",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A153": {
+    "url": "https://example.org/A153",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "The Basquiat we didn’t know",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A154": {
+    "url": "https://example.org/A154",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "The Gambia heads to polls in test for fledgling democracy",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A155": {
+    "url": "https://example.org/A155",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Suffer more to savour more",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A156": {
+    "url": "https://example.org/A156",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "Warren Buffett and the triumph of the casino",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A157": {
+    "url": "https://example.org/A157",
+    "source_id": "financial_times",
+    "bias": "center",
+    "original_title": "GCSE shake-up threatens foreign language degrees, say academics",
+    "name": "Financial Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A158": {
+    "url": "https://example.org/A158",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Is NATO ready for a Russian attack on Estonia? Military exercises on the border",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A159": {
+    "url": "https://example.org/A159",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "EU and UK double down their efforts to curb Russia&#x27;s &#x27;shadow fleet&#x27;, used to dodge oil sanctions",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A160": {
+    "url": "https://example.org/A160",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "UK and France accuse Russia of stooping to &#x27;new low&#x27; over fake transcript",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A161": {
+    "url": "https://example.org/A161",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Paris museums celebrate French Impressionist Monet 100 years after his death",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A162": {
+    "url": "https://example.org/A162",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Starstruck in Cannes: FRANCE 24’s two decades at the world’s top film festival",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A163": {
+    "url": "https://example.org/A163",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "🔴 US fighter jet downed over the Strait of Hormuz, uncertainty around cause",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A164": {
+    "url": "https://example.org/A164",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Live: US fighter jet downed over the Strait of Hormuz",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A165": {
+    "url": "https://example.org/A165",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Gambians to vote with marbles for the next president as Barrow seeks third term",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A166": {
+    "url": "https://example.org/A166",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "At least 30 hostages taken at Canadian-run mine in Pakistan",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A167": {
+    "url": "https://example.org/A167",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Trump appoints UN Ambassador Mike Waltz as White House press secretary",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A168": {
+    "url": "https://example.org/A168",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Return of the Mac(ron)? Handling the Kremlin, A new reign in Spain, &amp; Beijing’s ‘Dictator Diplomacy’",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A169": {
+    "url": "https://example.org/A169",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Abiy Ahmed set to become president after lawmakers back major constitutional change",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A170": {
+    "url": "https://example.org/A170",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Plane drops mashed potatoes and &#x27;independence&#x27; leaflets over Havana",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A171": {
+    "url": "https://example.org/A171",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Ex-Trump adviser John Bolton sentenced to six months in prison over classified diaries",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A172": {
+    "url": "https://example.org/A172",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "France deports Swedish climate academic Andreas Malm over October 7 comments",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A173": {
+    "url": "https://example.org/A173",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Bowie, Madonna, Jagger: Photographer Rankin shares the stories behind his star portraits",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A174": {
+    "url": "https://example.org/A174",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Photo reveals Starlink equipment in the ranks of Iran’s Revolutionary Guards",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A175": {
+    "url": "https://example.org/A175",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Romania&#x27;s 20 years in the EU: An unfinished European journey (part 1)",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A176": {
+    "url": "https://example.org/A176",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "France: Tribute to the victims of the racist attack in the Yvelines",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A177": {
+    "url": "https://example.org/A177",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Black man killed in racially motivated attack near Paris honored at national tribute",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A178": {
+    "url": "https://example.org/A178",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Russia says hard to imagine negotiating with Europe as &#x27;transcript&#x27; dispute escalates",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A179": {
+    "url": "https://example.org/A179",
+    "source_id": "france24",
+    "bias": "center",
+    "original_title": "Estonia&#x27;s border closure with Russia leaves families divided as others dig in",
+    "name": "France 24",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A180": {
+    "url": "https://example.org/A180",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Across Europe, students take to the streets to demand change",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A181": {
+    "url": "https://example.org/A181",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Former Trump adviser John Bolton gets six months in prison for mishandling classified information",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A182": {
+    "url": "https://example.org/A182",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Trump picks UN Ambassador Mike Waltz as press secretary",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A183": {
+    "url": "https://example.org/A183",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Drone boat helps rescue pilot of U.S. F-16 that crashed over Strait of Hormuz",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A184": {
+    "url": "https://example.org/A184",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "U.S. Supreme Court won’t halt firing squad execution of Fort Hood shooter Nidal Hasan",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A185": {
+    "url": "https://example.org/A185",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Militants take hostages at Barrick mining project in Pakistan",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A186": {
+    "url": "https://example.org/A186",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Toronto city council set to consider moratorium on data centres",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A187": {
+    "url": "https://example.org/A187",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Warren Buffett buried in small ceremony attended by his children and sister",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A188": {
+    "url": "https://example.org/A188",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Poilievre avoids meeting with Trump administration in Washington at Carney’s request",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A189": {
+    "url": "https://example.org/A189",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Christine Lagarde elected as next World Economic Forum chair",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A190": {
+    "url": "https://example.org/A190",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "‘Groundbreaking’ Japanese court ruling recognizes overseas same-sex marriage",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A191": {
+    "url": "https://example.org/A191",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Trump says he hopes Nvidia’s Jensen Huang will stay while telling Republicans to press him as they wish",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A192": {
+    "url": "https://example.org/A192",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Why rumours of AI breakthroughs have bitcoin investors spooked",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A193": {
+    "url": "https://example.org/A193",
+    "source_id": "globe_and_mail",
+    "bias": "lean-right",
+    "original_title": "Philippine Vice-President Sara Duterte takes stand in impeachment trial as her father faces ICC proceedings",
+    "name": "Globe and Mail",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A194": {
+    "url": "https://example.org/A194",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "Iranian army says U.S. F-16 downed by U.S. friendly fire; U.S. probing incident",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A195": {
+    "url": "https://example.org/A195",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "Iran-linked hackers steal U.S. inmate data, send bomb threats to jails",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A196": {
+    "url": "https://example.org/A196",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "Lebanon parliament speaker distances himself from Hezbollah amid U.S., Saudi pressure",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A197": {
+    "url": "https://example.org/A197",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "Iranian president says Tehran is open to U.S. dialogue as Pakistan offers to mediate",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A198": {
+    "url": "https://example.org/A198",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "Jerusalem&#x27;s ka&#x27;ak is more than a bagel. UNESCO&#x27;s new cultural heritage gem is a vital Palestinian symbol",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A199": {
+    "url": "https://example.org/A199",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "U.S. pilot rescued after F-16 goes down over Strait of Hormuz",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A200": {
+    "url": "https://example.org/A200",
+    "source_id": "haaretz_middle_east",
+    "bias": "left",
+    "original_title": "IDF says it killed six armed men in southern Syria after drone downed",
+    "name": "Haaretz Middle East",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A201": {
+    "url": "https://example.org/A201",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Google Play Integrity locks out alternative operating systems",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A202": {
+    "url": "https://example.org/A202",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "NSA, NIST, and post-quantum cryptography",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A203": {
+    "url": "https://example.org/A203",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "BetterSPICE is a free, open-source SPICE circuit simulator",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A204": {
+    "url": "https://example.org/A204",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "What broke when I enabled PQC for Git and SSH",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A205": {
+    "url": "https://example.org/A205",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A206": {
+    "url": "https://example.org/A206",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Tinybrowser: A browser running directly in the browser",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A207": {
+    "url": "https://example.org/A207",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Make Me a Million-Bench: a benchmark where AIs build companies in the real world",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A208": {
+    "url": "https://example.org/A208",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "My OpenAI Dot made a discovery without me asking",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A209": {
+    "url": "https://example.org/A209",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A210": {
+    "url": "https://example.org/A210",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A211": {
+    "url": "https://example.org/A211",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "OpenAI&#x27;s matrix multiplication paper solved a harder problem in computer science",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A212": {
+    "url": "https://example.org/A212",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "I just heard from a reliable source that ECC P-256 was broken",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A213": {
+    "url": "https://example.org/A213",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "C64 3D first person game written in assembly by an LLM",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A214": {
+    "url": "https://example.org/A214",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Measuring model capabilities for pacing the frontier",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A215": {
+    "url": "https://example.org/A215",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Rust (game) is being rewritten in C#",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A216": {
+    "url": "https://example.org/A216",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Darling: Steam, WebKit and the Road to Mac OS 9",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A217": {
+    "url": "https://example.org/A217",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Our next chapter: Thunderbird Technologies Corporation",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A218": {
+    "url": "https://example.org/A218",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Claude still falls for old jailbreak exploits",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A219": {
+    "url": "https://example.org/A219",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Open Source Volumetric Capture",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A220": {
+    "url": "https://example.org/A220",
+    "source_id": "hacker_news",
+    "bias": "center",
+    "original_title": "Rare books destroyed in truck crash, upending Oakland man&#x27;s future",
+    "name": "Hacker News",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A221": {
+    "url": "https://example.org/A221",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Comment l’Ukraine pourchasse les Russes jusqu’en Afrique",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A222": {
+    "url": "https://example.org/A222",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Cédric Villani, médaille Fields : face à l’IA, « il faut retaper le grand édifice mathématique de la cave au grenier »",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A223": {
+    "url": "https://example.org/A223",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Présidentielle 2027 : Jean-Luc Mélenchon et Raphaël Glucksmann, deux meetings, deux dynamiques, dans un match à distance",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A224": {
+    "url": "https://example.org/A224",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Budget 2027 : le RN prêt à laisser passer le projet de Sébastien Lecornu",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A225": {
+    "url": "https://example.org/A225",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Le soignant qui a changé ma vie : « Ayant grandi avec un eczéma sévère, je m’étais en quelque sorte résignée. Jusqu’à ce que je rencontre Aurélie »",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A226": {
+    "url": "https://example.org/A226",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "En Gambie, l’ombre de l’ancien dictateur Yahya Jammeh plane sur la présidentielle du 5 décembre",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A227": {
+    "url": "https://example.org/A227",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Julie Martinez, élue d’opposition socialiste à Clichy-la-Garenne, hospitalisée à la suite d’une agression devant son domicile",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A228": {
+    "url": "https://example.org/A228",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Téléthon 2026 : Jean-Jacques Goldman fait une apparition surprise et offre son Grammy Award à la tombola",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A229": {
+    "url": "https://example.org/A229",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Le tour du monde en avion privé, un tourisme très polluant pour voyageurs très riches",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A230": {
+    "url": "https://example.org/A230",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Au Pakistan, au moins 5 morts dans l’attaque d’une mine suivie d’une prise d’otages par des séparatistes du Baloutchistan",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A231": {
+    "url": "https://example.org/A231",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "« En fait, vous êtes le PDG de Nvidia et la cadre avec qui vous avez eu une liaison ne fait plus partie de l’entreprise. Vous trouvez ça juste ? »",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A232": {
+    "url": "https://example.org/A232",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Un réseau irako-kurde de passeurs de migrants par la Manche démantelé",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A233": {
+    "url": "https://example.org/A233",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Le maire de Paris, Emmanuel Grégoire, change de directeur de cabinet et consolide sa garde rapprochée",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A234": {
+    "url": "https://example.org/A234",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "La faune aquatique meurtrie par un été de sécheresse et de canicule : « Il y a eu énormément de casse »",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A235": {
+    "url": "https://example.org/A235",
+    "source_id": "le_monde",
+    "bias": "lean-left",
+    "original_title": "Donald Trump nomme Mike Waltz porte-parole de la Maison Blanche",
+    "name": "Le Monde",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A236": {
+    "url": "https://example.org/A236",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "TSMC to accelerate US expansion at $265bn site with Trump&#x27;s backing - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A237": {
+    "url": "https://example.org/A237",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Nvidia probes Taiwan shipments, delays earnings filing - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A238": {
+    "url": "https://example.org/A238",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Ask the chatbot: How AI is taking over China&#x27;s education - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A239": {
+    "url": "https://example.org/A239",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Kobe passes vacancy tax on condos, marking Japan&#x27;s first such law - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A240": {
+    "url": "https://example.org/A240",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Japan insurer Daiichi Life to deploy Anthropic&#x27;s Mythos for cybersecurity - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A241": {
+    "url": "https://example.org/A241",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Honda set to promote 49-year-old ace developer to president - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A242": {
+    "url": "https://example.org/A242",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Japanese fervor for fresh fish sees sushi speeding to cities on shinkansen - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A243": {
+    "url": "https://example.org/A243",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "SK Hynix drops plans for $45bn chip factory in New York - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A244": {
+    "url": "https://example.org/A244",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Mitsubishi Motors to turn Philippines into hybrid export hub - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A245": {
+    "url": "https://example.org/A245",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Indonesian fund Danantara highlights new deals amid governance concerns - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A246": {
+    "url": "https://example.org/A246",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "China AI companies scramble for domestic chips as US clamps down - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A247": {
+    "url": "https://example.org/A247",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Fujitsu spearheads Japan-Taiwan initiative to comply with EU carbon tax - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A248": {
+    "url": "https://example.org/A248",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Flower power: How to see Chiang Mai in full bloom - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A249": {
+    "url": "https://example.org/A249",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Japan plans homegrown atomic-clock network for economic security - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A250": {
+    "url": "https://example.org/A250",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Indonesian punk band Dongker turns concerts into acts of solidarity - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A251": {
+    "url": "https://example.org/A251",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Osaka Expo failed to save records on building cost hikes: audit - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A252": {
+    "url": "https://example.org/A252",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Singapore-Malaysia Airlines pact to let travelers switch to earlier flights - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A253": {
+    "url": "https://example.org/A253",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "South Korea&#x27;s public-private push brings &#x27;resting&#x27; youth back to work - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A254": {
+    "url": "https://example.org/A254",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "China tech stocks slide as Nvidia scandal underlines AI data center pitfall - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A255": {
+    "url": "https://example.org/A255",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Sharp&#x27;s once-famed LCD plant to fetch unexpectedly high price from Renesas - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A256": {
+    "url": "https://example.org/A256",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Trump tabs UN Ambassador Michael Waltz as White House press secretary - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A257": {
+    "url": "https://example.org/A257",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Militants attack Barrick gold mine in Pakistan, take foreign hostages - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A258": {
+    "url": "https://example.org/A258",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "EVs top 5% of Japan&#x27;s new-car sales for 1st time as subsidies near end - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A259": {
+    "url": "https://example.org/A259",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "YIFAN YU - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A260": {
+    "url": "https://example.org/A260",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Nikkei Asia - Business, Politics, Economy and Tech News &amp; Analysis - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A261": {
+    "url": "https://example.org/A261",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "Tokyo Stock Exchange sees fewest IPOs in 13 years on tougher listing rules - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A262": {
+    "url": "https://example.org/A262",
+    "source_id": "nikkei_asia",
+    "bias": "lean-right",
+    "original_title": "South Korea court cuts Yoon&#x27;s sentence in drone case to 23 years - Nikkei Asia",
+    "name": "Nikkei Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A263": {
+    "url": "https://example.org/A263",
+    "source_id": "npr_world",
+    "bias": "lean-left",
+    "original_title": "Pakistani official says 5 killed in Balochistan mine camp attack and many held hostage",
+    "name": "NPR World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A264": {
+    "url": "https://example.org/A264",
+    "source_id": "npr_world",
+    "bias": "lean-left",
+    "original_title": "Planes drop leaflets over Havana calling for free Cuban elections",
+    "name": "NPR World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A265": {
+    "url": "https://example.org/A265",
+    "source_id": "npr_world",
+    "bias": "lean-left",
+    "original_title": "Moscow demands the release of a Russian TV journalist in ICE custody",
+    "name": "NPR World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A266": {
+    "url": "https://example.org/A266",
+    "source_id": "npr_world",
+    "bias": "lean-left",
+    "original_title": "Sen. Van Hollen on Nvidia scandal: &#x27;Howard Lutnick is right at the middle of this&#x27;",
+    "name": "NPR World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A267": {
+    "url": "https://example.org/A267",
+    "source_id": "npr_world",
+    "bias": "lean-left",
+    "original_title": "Senators call for subpoenas of Nvidia&#x27;s board. And, Gulf war could expand after recent strikes",
+    "name": "NPR World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A268": {
+    "url": "https://example.org/A268",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Eisenkot Says He Hopes to Have New Israel Government in Place in the Next Week",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A269": {
+    "url": "https://example.org/A269",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Kremlin Seizes on Implausible ‘Transcript’ to Block Europe From Ukraine Talks",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A270": {
+    "url": "https://example.org/A270",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Small Plane Drops Leaflets Calling for Overthrow of Cuba’s Government in Havana",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A271": {
+    "url": "https://example.org/A271",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Israel Says It Killed 6 Armed Militants in Southern Syria",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A272": {
+    "url": "https://example.org/A272",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "King Charles Urged Tech Giants to Put A.I. in ‘Service to Humanity.’ That May Have to Wait.",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A273": {
+    "url": "https://example.org/A273",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Turkey Says Its Ancient Treasures Were Stolen. It’s Her Job to Get Them Back.",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A274": {
+    "url": "https://example.org/A274",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Blast at a Top Russian Nuclear Weapons Center Kills 5, Officials Say",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A275": {
+    "url": "https://example.org/A275",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Nepal’s Official Death Toll From Summer Floods Rises Past 5,000",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A276": {
+    "url": "https://example.org/A276",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Can Ukraine Break the Deadlock at the Front? These Commanders Have a Plan.",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A277": {
+    "url": "https://example.org/A277",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Winner of Venezuela’s 2024 Presidential Vote, Edmundo González, Returns Home",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A278": {
+    "url": "https://example.org/A278",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Canada’s High-Speed Rail Plan Becomes a Fight Over Farms and Costs",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A279": {
+    "url": "https://example.org/A279",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Why Gambia’s Unique Marble Voting System Faces an Uncertain Future",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A280": {
+    "url": "https://example.org/A280",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Sympathy and Indignation in China After Huang’s Grilling in Congress",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A281": {
+    "url": "https://example.org/A281",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Sudan’s War Looms Over the Race to Lead the United Nations",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A282": {
+    "url": "https://example.org/A282",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Banished in a Genocide, With Food as One of the Last Links to Home",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A283": {
+    "url": "https://example.org/A283",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "U.S.-China A.I. Race Creates Leaves the Rest of the World Nervous",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A284": {
+    "url": "https://example.org/A284",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Insurgents in Pakistan Attack Vast Mining Project, Taking Hostages, Authorities Say",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A285": {
+    "url": "https://example.org/A285",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Forensics Student Obsessed With ‘Dexter’ Gets 25-Year Sentence for Murder",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A286": {
+    "url": "https://example.org/A286",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "He Saved a Man Lying on the Train Tracks, Then Realized It Was an Old Friend",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A287": {
+    "url": "https://example.org/A287",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "El Niño Drives Peru’s Anchovies Out of Reach",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A288": {
+    "url": "https://example.org/A288",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "There’s More Than One Way to Smuggle a Story Out of Communist Poland",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A289": {
+    "url": "https://example.org/A289",
+    "source_id": "nyt_world",
+    "bias": "lean-left",
+    "original_title": "Ousmane Sonko and Bassirou Diomaye Faye: Inside Senegal’s Political Rift",
+    "name": "NYT World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A290": {
+    "url": "https://example.org/A290",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "Santong paspasan: 20 makabuluhang piyesa bilang pagpupugay kay Dong Abay",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A291": {
+    "url": "https://example.org/A291",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "Rappler Talk: Paolina Massidda on representing drug war victims before ICC",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A292": {
+    "url": "https://example.org/A292",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "4 reasons why Maria Ressa’s ICC testimony matters",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A293": {
+    "url": "https://example.org/A293",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "What Leon’s recovery teaches us about caring for animals in life and death",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A294": {
+    "url": "https://example.org/A294",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "[Rear View] Sara’s strategy: I will not lie, but I will also forget",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A295": {
+    "url": "https://example.org/A295",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "Are local guitars being left behind? This music store owner believes otherwise",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A296": {
+    "url": "https://example.org/A296",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "The week in photos: November 28 to December 4, 2026",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A297": {
+    "url": "https://example.org/A297",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "Anthropic’s AI has poked new holes in global cyber security. How worried should we be?",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A298": {
+    "url": "https://example.org/A298",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "Warren Buffett, titan of the investment world, taught the power of patience in markets",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A299": {
+    "url": "https://example.org/A299",
+    "source_id": "rappler",
+    "bias": "lean-left",
+    "original_title": "Kuwentong pambata? Filipino picturebooks that talk about political violence",
+    "name": "Rappler",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A300": {
+    "url": "https://example.org/A300",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "UK MI6 spy chief warns of AI peril, says conflict with Russia not &#x27;inexorable&#x27; - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A301": {
+    "url": "https://example.org/A301",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A302": {
+    "url": "https://example.org/A302",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US Army prepares to execute Fort Hood shooter Nidal Hasan - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A303": {
+    "url": "https://example.org/A303",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump appoints Michael Waltz as White House press secretary - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A304": {
+    "url": "https://example.org/A304",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Truck fire in China kills 26 in Fujian highway tunnel, CCTV reports - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A305": {
+    "url": "https://example.org/A305",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "TSMC says it has not increased investment in Arizona factory - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A306": {
+    "url": "https://example.org/A306",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Takeaways from Nvidia CEO Huang&#x27;s US House testimony - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A307": {
+    "url": "https://example.org/A307",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump signs orders renaming California forest, peak after John Wayne airport dispute - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A308": {
+    "url": "https://example.org/A308",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Jensen Huang left many questions unanswered when lawmakers queried Nvidia CEO - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A309": {
+    "url": "https://example.org/A309",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump Media transfers $25 million to cover Blockchain.com margin call, source says - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A310": {
+    "url": "https://example.org/A310",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US F-16 pilot in good condition after fighter downed near Iran, US military says - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A311": {
+    "url": "https://example.org/A311",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Google, Mozilla move to ditch widely used cryptographic standard after NSA warning - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A312": {
+    "url": "https://example.org/A312",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "ICE agent shoots man in Texas, leaving him hospitalized - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A313": {
+    "url": "https://example.org/A313",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Militants kill 5 at Barrick&#x27;s Pakistan gold mine, foreign hostages held, 950 rescued - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A314": {
+    "url": "https://example.org/A314",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Nvidia&#x27;s Huang to appear before US House intelligence panel on December 10 - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A315": {
+    "url": "https://example.org/A315",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Huang&#x27;s &#x27;I don&#x27;t recall&#x27; testimony offers legal cover but angers Congress - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A316": {
+    "url": "https://example.org/A316",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "China-linked hackers used AI to breach US agencies, NYT reports - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A317": {
+    "url": "https://example.org/A317",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Chinese-linked hackers said to have hacked several US agencies, NYT reports - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A318": {
+    "url": "https://example.org/A318",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "As Huang falters before lawmakers, Nvidia board confronts governance test - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A319": {
+    "url": "https://example.org/A319",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US Supreme Court clears way for Fort Hood shooter&#x27;s execution - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A320": {
+    "url": "https://example.org/A320",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "EXCLUSIVE: China fired satellite weapon at missile in unprecedented space test, sources say - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A321": {
+    "url": "https://example.org/A321",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Pressure mounts on Lutnick ahead of US hearing on Nvidia, China chips - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A322": {
+    "url": "https://example.org/A322",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US judge allows Kennedy Center to close for Trump&#x27;s renovations - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A323": {
+    "url": "https://example.org/A323",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Christine Lagarde picked to head World Economic Forum, host of Davos summit - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A324": {
+    "url": "https://example.org/A324",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Nvidia taps Milbank&#x27;s Katyal to defend securities class action over Huang disclosures - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A325": {
+    "url": "https://example.org/A325",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "What to know about Fort Hood shooter Nidal Hasan&#x27;s execution in US - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A326": {
+    "url": "https://example.org/A326",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Cannabis smoking probably causes cancer, WHO research agency says - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A327": {
+    "url": "https://example.org/A327",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Iranian president says Iran is ready for dialogue with US - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A328": {
+    "url": "https://example.org/A328",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Cuba condemns airspace violation after plane flies over Havana, pamphlets scattered - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A329": {
+    "url": "https://example.org/A329",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US judge orders return of woman deported to Ghana, urges Congress to rein in ICE - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A330": {
+    "url": "https://example.org/A330",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "EXCLUSIVE: Exxon inspected key Venezuela oil project where China has stake, sources say - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A331": {
+    "url": "https://example.org/A331",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "German military chief says Russian missile incursion into Poland was a &#x27;clear signal&#x27; to the West - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A332": {
+    "url": "https://example.org/A332",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Oracle&#x27;s five-year CDS widens to new peak, bond yield hits record high - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A333": {
+    "url": "https://example.org/A333",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Nvidia delays 10-Q, admits management failings as scrutiny over Huang mounts - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A334": {
+    "url": "https://example.org/A334",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Venezuela oil contracts will be reviewed and could be changed if opposition wins election, adviser says - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A335": {
+    "url": "https://example.org/A335",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Shipwreck off Cuba&#x27;s north coast kicks off &#x27;treasure&#x27; hunt - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A336": {
+    "url": "https://example.org/A336",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump backs Nvidia&#x27;s Jensen Huang despite bipartisan grilling - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A337": {
+    "url": "https://example.org/A337",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US suffers surprise job losses in November, but labor market not unraveling - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A338": {
+    "url": "https://example.org/A338",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Austria to extend compulsory military service to nine months - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A339": {
+    "url": "https://example.org/A339",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "SK Hynix drops plans for $45 billion chip factory in New York - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A340": {
+    "url": "https://example.org/A340",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Fed rate hike seen next week, with two on tap in 2027 - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A341": {
+    "url": "https://example.org/A341",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "India finds expired flavouring at Reliance bottler of ex-cricketer Muralitharan - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A342": {
+    "url": "https://example.org/A342",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "EXCLUSIVE: Iran-linked hackers steal US inmate data, send bomb threats to jails - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A343": {
+    "url": "https://example.org/A343",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Drake faces skeptical appeals court in ‘Not Like Us’ defamation case - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A344": {
+    "url": "https://example.org/A344",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Former Trump adviser John Bolton sentenced to six months in prison in classified documents case - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A345": {
+    "url": "https://example.org/A345",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Wall Street records sharp drop as Nvidia sparks fresh AI worries - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A346": {
+    "url": "https://example.org/A346",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "New York Times to shut down APIs to protect content from unauthorized use - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A347": {
+    "url": "https://example.org/A347",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "TSMC says it will boost US investment by $100 billion as Trump breaks ground on Arizona expansion - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A348": {
+    "url": "https://example.org/A348",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US warns Britain not to extend BBC TV licence to streaming users - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A349": {
+    "url": "https://example.org/A349",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "EXCLUSIVE: Chinese AI firms halt IPO plans after Shanghai party chief&#x27;s downfall, sources say - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A350": {
+    "url": "https://example.org/A350",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Uzbek ruling party elects president&#x27;s powerful daughter as new leader - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A351": {
+    "url": "https://example.org/A351",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "UK and French leaders slam &#x27;disinformation&#x27; as Russia says &#x27;call&#x27; shows they want war - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A352": {
+    "url": "https://example.org/A352",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Under fire in Washington, Nvidia&#x27;s Huang finds sympathy in China - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A353": {
+    "url": "https://example.org/A353",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Canada&#x27;s Ivey PMI falls to four-month low in November - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A354": {
+    "url": "https://example.org/A354",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "EXCLUSIVE: Family of US journalist killed in Syria turns heat on firms investing in the country - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A355": {
+    "url": "https://example.org/A355",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "EXCLUSIVE: Bank of England urged lenders to upgrade quantum security as soon as possible, sources say - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A356": {
+    "url": "https://example.org/A356",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Five dead at Russian nuclear arms research facility after ammunition explosion - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A357": {
+    "url": "https://example.org/A357",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "YouTube discusses opening ad sales to outside firms, The Information reports - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A358": {
+    "url": "https://example.org/A358",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Roche activates security measures after possible cyber attack - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A359": {
+    "url": "https://example.org/A359",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump touts US industrial revival at defense forum - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A360": {
+    "url": "https://example.org/A360",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Bitcoin slides towards $50,000 as AI threat to encryption sends investors into quantum-safe assets - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A361": {
+    "url": "https://example.org/A361",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Italy urges firms to map encryption systems as AI, quantum threats grow - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A362": {
+    "url": "https://example.org/A362",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Gold heads for second weekly gain as weak US jobs data eases higher-rate worries - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A363": {
+    "url": "https://example.org/A363",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Russian missile attack kills two, injures at least 11 in Kyiv, officials say - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A364": {
+    "url": "https://example.org/A364",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Stocks slip on Nvidia filing delay - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A365": {
+    "url": "https://example.org/A365",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Incumbent Barrow seeks third term as Gambia votes for president - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A366": {
+    "url": "https://example.org/A366",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "King Charles and tech giants set out principles for human-centred AI - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A367": {
+    "url": "https://example.org/A367",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Zelenskiy says Ukraine hit Russian explosives maker, other military targets - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A368": {
+    "url": "https://example.org/A368",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Round-the-clock trading looms, bringing headaches and opportunities - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A369": {
+    "url": "https://example.org/A369",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Anti-government protesters gather across Lebanon in &#x27;day of rage&#x27; called by Hezbollah - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A370": {
+    "url": "https://example.org/A370",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Eli Lilly launches weight-loss pill in China - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A371": {
+    "url": "https://example.org/A371",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump gets taste of more aggressive Congress a month before Democrats take over - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A372": {
+    "url": "https://example.org/A372",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Oil falls after US employment declines, crude inventories build - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A373": {
+    "url": "https://example.org/A373",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Couche-Tard in exclusive talks to buy Cumberland Farms - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A374": {
+    "url": "https://example.org/A374",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Saudi Arabia says it destroyed ballistic missile launched by Yemen&#x27;s Houthis towards Riyadh region - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A375": {
+    "url": "https://example.org/A375",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Crypto rout unlikely to fuel unwind of stablecoin Treasury holdings - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A376": {
+    "url": "https://example.org/A376",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump pardons Billie Holiday nearly 80 years after her drug conviction - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A377": {
+    "url": "https://example.org/A377",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Tesla rolls out assisted-driving upgrade in China in regulatory breakthrough - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A378": {
+    "url": "https://example.org/A378",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Adani&#x27;s bid to revamp one of Asia&#x27;s largest slums clears top court hurdle - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A379": {
+    "url": "https://example.org/A379",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Reformist Iraqi leader calls for disarmament, gains backing of key cleric - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A380": {
+    "url": "https://example.org/A380",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "UK forensics student jailed for murder inspired by TV serial killer &quot;Dexter&quot; - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A381": {
+    "url": "https://example.org/A381",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US consumer sentiment improves further in early December - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A382": {
+    "url": "https://example.org/A382",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "TSMC to invest additional $100 billion in US - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A383": {
+    "url": "https://example.org/A383",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump says he does not think Putin will attend G20 summit - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A384": {
+    "url": "https://example.org/A384",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "US farm income drops nearly 15% despite surging government payments - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A385": {
+    "url": "https://example.org/A385",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Trump says will look at Epstein bill, warns of &#x27;very tricky territory&#x27; - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A386": {
+    "url": "https://example.org/A386",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "New US chip curbs prompt tighter bank scrutiny of Asia AI data centre financing - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A387": {
+    "url": "https://example.org/A387",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Ukraine&#x27;s allies weigh sanctions to disrupt fuel shipments to Russia - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A388": {
+    "url": "https://example.org/A388",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Hungary reassesses Russian-backed Paks nuclear project amid energy shift - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A389": {
+    "url": "https://example.org/A389",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Top ally distances himself from Lebanon&#x27;s Hezbollah as US and Saudi up pressure - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A390": {
+    "url": "https://example.org/A390",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "First commercially grown Russian bananas go on sale in Moscow - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A391": {
+    "url": "https://example.org/A391",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Qatar&#x27;s emir, Trump discuss regional diplomacy, maritime security and Gaza - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A392": {
+    "url": "https://example.org/A392",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "India&#x27;s Swara Baby Products&#x27; $86 million IPO gets bids for only 66% shares on final day - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A393": {
+    "url": "https://example.org/A393",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Lula warns South America&#x27;s Mercosur at ‘red line’ as trade rift deepens - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A394": {
+    "url": "https://example.org/A394",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Volkswagen deal unrealistic this year, union says, as strikes near - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A395": {
+    "url": "https://example.org/A395",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Madagascar court issues international warrant for ex-president - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A396": {
+    "url": "https://example.org/A396",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Canada&#x27;s economy swings back to job growth after three months of losses - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A397": {
+    "url": "https://example.org/A397",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Washington judge blocks voter-approved ban on transgender girls in school sports - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A398": {
+    "url": "https://example.org/A398",
+    "source_id": "reuters",
+    "bias": "center",
+    "original_title": "Hungarian PM says former PM Orban used intelligence agencies for political goals - Reuters",
+    "name": "Reuters",
+    "wire": true,
+    "wire_agency": "reuters"
+  },
+  "A399": {
+    "url": "https://example.org/A399",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Cold front to cool Hong Kong to 17 degrees Celsius after unusually warm spell",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A400": {
+    "url": "https://example.org/A400",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "‘Justice finally served’: Abby Choi’s close friend hails sentences for murderers",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A401": {
+    "url": "https://example.org/A401",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Put sentiment at the heart of Wang Fuk Court compulsory purchases, Bar chief says",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A402": {
+    "url": "https://example.org/A402",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Hong Kong eyes bigger role in global sports disputes after resolving 4 cases",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A403": {
+    "url": "https://example.org/A403",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Woman swindled out of almost HK$2m by fake tenant in romance investment scam",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A404": {
+    "url": "https://example.org/A404",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "A year on, how schools are helping struggling pupils cope with trauma of Tai Po fire",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A405": {
+    "url": "https://example.org/A405",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Record backing for sports events in Hong Kong not diluting quality, M Mark chief says",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A406": {
+    "url": "https://example.org/A406",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Should AI critique writing and check uniforms in Hong Kong schools?",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A407": {
+    "url": "https://example.org/A407",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "3 suspects wanted by police for allegedly robbing man of HK$200,000 watch and cash",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A408": {
+    "url": "https://example.org/A408",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Hong Kong accountants’ institute hacked, data of 110,000 current, ex-members leaked",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A409": {
+    "url": "https://example.org/A409",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Hong Kong governor Sir Edward Youde dies in Beijing in 1986 – SCMP archive",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A410": {
+    "url": "https://example.org/A410",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Major sails pitch: Hong Kong yacht economy draws overseas, mainland Chinese builders",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A411": {
+    "url": "https://example.org/A411",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "US Marshals vow to work with Hong Kong on crime, citing city’s duty as finance hub",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A412": {
+    "url": "https://example.org/A412",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Hong Kong considers free cyber scans for medical institutions using eHealth system",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A413": {
+    "url": "https://example.org/A413",
+    "source_id": "scmp_asia",
+    "bias": "lean-left",
+    "original_title": "Pools of green water left at West Kowloon venue amid concertgoers’ health complaints",
+    "name": "SCMP Asia",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A414": {
+    "url": "https://example.org/A414",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "As Japan’s military build-up gains steam, analysts say it may be hard to reverse",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A415": {
+    "url": "https://example.org/A415",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "How Chinese suppliers are helping African countries develop domestic defence industries",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A416": {
+    "url": "https://example.org/A416",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "26 killed in smoke-filled tunnel after truck catches fire in China’s Fujian province",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A417": {
+    "url": "https://example.org/A417",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "New chief of outlying Taiwanese island Quemoy wastes no time in reaching out to Beijing",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A418": {
+    "url": "https://example.org/A418",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "ICE releases Chinese Princeton PhD student Eva Yi Xie after judge’s ruling",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A419": {
+    "url": "https://example.org/A419",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A420": {
+    "url": "https://example.org/A420",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "A misread paper, a market panic and the real question: is encryption still safe?",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A421": {
+    "url": "https://example.org/A421",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "Why a former US Air Force chief is reassessing America’s edge over China’s sixth-gen jets",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A422": {
+    "url": "https://example.org/A422",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "China tests alien-like hollow aircraft resembling UFO flight in Pentagon files",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A423": {
+    "url": "https://example.org/A423",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "Looted bronzes handed back to China after being pulled from Bonhams auction in Paris",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A424": {
+    "url": "https://example.org/A424",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "The Western media of malice and the real axis of menace",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A425": {
+    "url": "https://example.org/A425",
+    "source_id": "scmp_china",
+    "bias": "lean-left",
+    "original_title": "What Kim’s trip to a Chinese dairy factory reveals about his economic priorities",
+    "name": "SCMP China",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A426": {
+    "url": "https://example.org/A426",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "How US and China tech sell-offs are different and the same",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A427": {
+    "url": "https://example.org/A427",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "US immigration agent shoots man in Texas, leaving him in critical surgery",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A428": {
+    "url": "https://example.org/A428",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Trump picks UN envoy Mike Waltz as his new White House press secretary",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A429": {
+    "url": "https://example.org/A429",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Trump renames California forest after John Wayne following airport removal",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A430": {
+    "url": "https://example.org/A430",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "US fighter jet crashes over Strait of Hormuz, drone boat helps pilot",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A431": {
+    "url": "https://example.org/A431",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Putin set to skip Trump-hosted G20 summit in Florida",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A432": {
+    "url": "https://example.org/A432",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "US Supreme Court refuses to halt execution of Fort Hood shooter Nidal Hasan",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A433": {
+    "url": "https://example.org/A433",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Trump adviser-turned-critic John Bolton gets 6 months in prison",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A434": {
+    "url": "https://example.org/A434",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Christine Lagarde elected as next World Economic Forum chair",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A435": {
+    "url": "https://example.org/A435",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "US judge allows Kennedy Centre to close for Trump’s renovations",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A436": {
+    "url": "https://example.org/A436",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Plane drops ‘independence’ leaflets – and mashed potato – over Cuba",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A437": {
+    "url": "https://example.org/A437",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Shipwreck off Cuba’s north coast kicks off ‘treasure’ hunt",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A438": {
+    "url": "https://example.org/A438",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Christian town in West Bank celebrates Christmas despite Israeli settler attacks",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A439": {
+    "url": "https://example.org/A439",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "US economy sheds 6,000 jobs in November, missing expectations",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A440": {
+    "url": "https://example.org/A440",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "UK student, 20, jailed for murder inspired by TV serial killer ‘Dexter’",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A441": {
+    "url": "https://example.org/A441",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Flooding increases health risks in winter for Gazans living in tents",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A442": {
+    "url": "https://example.org/A442",
+    "source_id": "scmp_world",
+    "bias": "lean-left",
+    "original_title": "Russia, UK and France trade barbs, summons over alleged call transcript",
+    "name": "SCMP World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A443": {
+    "url": "https://example.org/A443",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "As crisis bites, Cuba`s endangered sea turtles fend for themselves",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A444": {
+    "url": "https://example.org/A444",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Ghanaian woman&#x27;s ordeal shows stakes of US Supreme Court deportation clash",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A445": {
+    "url": "https://example.org/A445",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Four killed by Russian attacks on Ukraine, Zelenskiy says",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A446": {
+    "url": "https://example.org/A446",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Iran&#x27;s military blames friendly fire for US F-16 crash, Mehr retracts claim Iran downed jet",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A447": {
+    "url": "https://example.org/A447",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "UK MI6 spy chief warns of AI peril, says conflict with Russia not &#x27;inexorable&#x27;",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A448": {
+    "url": "https://example.org/A448",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Trump calls Iran war’s political toll a ‘small price to pay’ and hints at full-scale war",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A449": {
+    "url": "https://example.org/A449",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Explainer-How does the vote for Saxony-Anhalt state premier work?",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A450": {
+    "url": "https://example.org/A450",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Germany&#x27;s AfD in push to appoint first-ever state premier in Saxony-Anhalt",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A451": {
+    "url": "https://example.org/A451",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Sei whales rebound, swine fever ravages Indonesian pigs: IUCN",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A452": {
+    "url": "https://example.org/A452",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Sympathy and indignation in China after Jensen Huang’s grilling in US Congress",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A453": {
+    "url": "https://example.org/A453",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Incumbent Barrow seeks third term as Gambia votes for president",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A454": {
+    "url": "https://example.org/A454",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "ICE agent shoots man in Texas, leaving him hospitalised",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A455": {
+    "url": "https://example.org/A455",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Trump picks UN Ambassador Mike Waltz, who added a journalist to a Signal chat, as press secretary",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A456": {
+    "url": "https://example.org/A456",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Chinese immigrant who suffered severe head injuries after attack by teens in Brooklyn subway dies",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A457": {
+    "url": "https://example.org/A457",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Trump renames California forest after John Wayne days after removal of actor’s name from airport",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A458": {
+    "url": "https://example.org/A458",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "How the Nvidia spy scandal revealed the AI arms race of our time",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A459": {
+    "url": "https://example.org/A459",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Jazz legend Billie Holiday receives posthumous pardon",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A460": {
+    "url": "https://example.org/A460",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Jensen Huang said ‘I do not recall’ 138 times and ‘I don’t know’ 122 times during testimony",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A461": {
+    "url": "https://example.org/A461",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Jensen Huang’s affairs stir debate over gender double standards",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A462": {
+    "url": "https://example.org/A462",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Scams, lawsuits and data centres: The man married to Alice Huang",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A463": {
+    "url": "https://example.org/A463",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "SK Hynix drops plans for US$45 billion chip factory in New York",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A464": {
+    "url": "https://example.org/A464",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Iran’s military blames friendly fire for US F-16 crash; news agency retracts claim Tehran downed jet",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A465": {
+    "url": "https://example.org/A465",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Jensen Huang had security clearance until November, US lawmaker says",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A466": {
+    "url": "https://example.org/A466",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Nvidia delays 10-Q, admits management failings as scrutiny over Huang mounts",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A467": {
+    "url": "https://example.org/A467",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Saudi Arabia says it destroyed ballistic missile launched by Yemen&#x27;s Houthis towards Riyadh region",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A468": {
+    "url": "https://example.org/A468",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "While You Were Sleeping: 5 stories you might have missed, Dec 5, 2026",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A469": {
+    "url": "https://example.org/A469",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Trump says he does not think Putin will attend G20 summit",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A470": {
+    "url": "https://example.org/A470",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "As Huang falters before lawmakers, Nvidia board confronts governance test",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A471": {
+    "url": "https://example.org/A471",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "France and Baltic states seal accord to combat Russia’s hybrid ‘hostilities’",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A472": {
+    "url": "https://example.org/A472",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "108 school aides suspended in Paris this year over suspected sex abuse: Mayor",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A473": {
+    "url": "https://example.org/A473",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Warren Buffett has been buried in a small ceremony, his son tells AP",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A474": {
+    "url": "https://example.org/A474",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "At least 23 African migrants die after boat sinks off Tunisia",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A475": {
+    "url": "https://example.org/A475",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Russian missile attack kills two, injures at least 11 in Kyiv, officials say",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A476": {
+    "url": "https://example.org/A476",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "US Supreme Court won’t halt firing squad execution of Fort Hood shooter",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A477": {
+    "url": "https://example.org/A477",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Outgoing ECB head Christine Lagarde named World Economic Forum chief",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A478": {
+    "url": "https://example.org/A478",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Italy working to meet year-end deadline for quantum-safe migration strategy, sources say",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A479": {
+    "url": "https://example.org/A479",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "German military chief says Russian missile incursion into Poland was ‘clear signal’ to West",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A480": {
+    "url": "https://example.org/A480",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Russia’s Putin not expected at G-20 summit in US, says Trump",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A481": {
+    "url": "https://example.org/A481",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Brazil police launch investigation into fires on Indigenous territory",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A482": {
+    "url": "https://example.org/A482",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Madagascar court issues international warrant for ex-president",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A483": {
+    "url": "https://example.org/A483",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Explainer-What to know about Fort Hood shooter Nidal Hasan&#x27;s execution in US",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A484": {
+    "url": "https://example.org/A484",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "UN migration agency to extend support for US deportees in Cameroon",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A485": {
+    "url": "https://example.org/A485",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Venezuela oil contracts will be reviewed and could be changed if opposition wins election, adviser says",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A486": {
+    "url": "https://example.org/A486",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "King Charles and tech giants set out principles for human-centred AI",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A487": {
+    "url": "https://example.org/A487",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "US judge orders return of woman deported to Ghana, urges Congress to rein in ICE",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A488": {
+    "url": "https://example.org/A488",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Empty Christmas Eve seat among traditions listed by UNESCO for Poland, Lithuania and Ukraine",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A489": {
+    "url": "https://example.org/A489",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Iran’s president says country is ready for dialogue with US",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A490": {
+    "url": "https://example.org/A490",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Cuba slams airspace violation after plane flies over Havana, pamphlets scattered",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A491": {
+    "url": "https://example.org/A491",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "UK man pleads not guilty to Ann Widdecombe murder, plot against Nigel Farage",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A492": {
+    "url": "https://example.org/A492",
+    "source_id": "straits_times",
+    "bias": "lean-right",
+    "original_title": "Safeguards in place if far-right AfD enters state government: German interior ministers",
+    "name": "Straits Times",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A493": {
+    "url": "https://example.org/A493",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "Confident Kim’s State Visit to China",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A494": {
+    "url": "https://example.org/A494",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "JAI Ho: A Strategic Triad Is Finally Coming Together in the Indo-Pacific",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A495": {
+    "url": "https://example.org/A495",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "What Australians Think About China and the US",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A496": {
+    "url": "https://example.org/A496",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "The Yuan’s Borrowing Boom Alone Won’t Make It a Global Currency",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A497": {
+    "url": "https://example.org/A497",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "Amid Millions of Afghan Returns, Children and Youth Risk Being Overlooked",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A498": {
+    "url": "https://example.org/A498",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "From Sex Selection to State Security: China’s Blood-Smuggling Crackdown",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A499": {
+    "url": "https://example.org/A499",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "The Borders of Asia’s Digital Infrastructure: Can Singapore Regulate What It Does Not Own?",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A500": {
+    "url": "https://example.org/A500",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "Can China and Japan Reset Relations after the Shenzhen APEC Summit?",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A501": {
+    "url": "https://example.org/A501",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "What Spain’s Election Means for China",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A502": {
+    "url": "https://example.org/A502",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "Nonviolence or Nonexistence: King and Gandhi Today",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A503": {
+    "url": "https://example.org/A503",
+    "source_id": "the_diplomat",
+    "bias": "center",
+    "original_title": "Why the Modi Government Rushed to Pass the Delimitation Bill Using Old Census Data",
+    "name": "The Diplomat",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A504": {
+    "url": "https://example.org/A504",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The best books of 2026",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A505": {
+    "url": "https://example.org/A505",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Men like Huw Edwards click on sexual images of children and enable a world of degradation. They should know what that’s like | Margaret Simons",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A506": {
+    "url": "https://example.org/A506",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘My world flipped upside down’: Shannon Abloh on husband Virgil’s legacy and life without him",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A507": {
+    "url": "https://example.org/A507",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘Trump loves a bad boy’: why sex scandals fail to topple powerful men in the US",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A508": {
+    "url": "https://example.org/A508",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Eighty-one years since she was pulled from the rubble of Hiroshima, one woman still fights for her dream of a nuclear-free world",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A509": {
+    "url": "https://example.org/A509",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Chapecoense plane crash survivor Alan Ruschel: ‘I need to tell my story’",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A510": {
+    "url": "https://example.org/A510",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "US F-16 fighter jet pilot rescued after crashing near strait of Hormuz",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A511": {
+    "url": "https://example.org/A511",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "City of broken glass: Kharkiv’s clear-up becomes daily toil amid Russian bombs",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A512": {
+    "url": "https://example.org/A512",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Trump picks Mike Waltz as next White House press secretary",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A513": {
+    "url": "https://example.org/A513",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Jensen Huang said ‘I don’t recall’ 138 times during closed-door testimony, transcript shows",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A514": {
+    "url": "https://example.org/A514",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Twenty-six killed in China after truck catches fire in expressway tunnel",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A515": {
+    "url": "https://example.org/A515",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "US to execute Fort Hood shooter by military firing squad",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A516": {
+    "url": "https://example.org/A516",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Canadian pilot angers Cuba by dropping ‘freedom’ leaflets over Havana",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A517": {
+    "url": "https://example.org/A517",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Polish bare-knuckle fighter Janusz Magdon dies after bout, say promoters",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A518": {
+    "url": "https://example.org/A518",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Donald Trump posthumously pardons jazz great Billie Holiday",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A519": {
+    "url": "https://example.org/A519",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Good doc, bad doc: what Huw Edwards – Guilty and You Can See Everything tell us about blurred lines between access, truth and entertainment",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A520": {
+    "url": "https://example.org/A520",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘A flood without rain?’: A Nepal survivor on the ’tsunami’ that swept her home and livelihood away",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A521": {
+    "url": "https://example.org/A521",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Rivalries, rifts and an electoral rout: the chaotic demise of Podemos",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A522": {
+    "url": "https://example.org/A522",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘I’m greying. My muscles aren’t as bulgy as they once were’: Idris Elba on ageing, ambition and his ‘old mate’ King Charles",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A523": {
+    "url": "https://example.org/A523",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘I want to lay something out for you’: was the mob involved in the JFK assassination?",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A524": {
+    "url": "https://example.org/A524",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Blind date: ‘We went to the pub across the road and would’ve stayed longer if it hadn’t closed’",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A525": {
+    "url": "https://example.org/A525",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Erin O’Connor: ‘My celebrity crush? It’s between Snape from Harry Potter and Jessica Lange’",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A526": {
+    "url": "https://example.org/A526",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Pochettino faces ‘must-win’ Manchester United clash: Premier League buildup – matchday live",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A527": {
+    "url": "https://example.org/A527",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Manchester United should be relegated. It would be good for football and good for the world | Barney Ronay",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A528": {
+    "url": "https://example.org/A528",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Chelsea v Liverpool: Premier League – live",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A529": {
+    "url": "https://example.org/A529",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "De Zerbi is forging steel and style to offer Spurs hope before Arsenal test",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A530": {
+    "url": "https://example.org/A530",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Tensions rise as council ruling looms on RFU’s Twickenham concert plan",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A531": {
+    "url": "https://example.org/A531",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Australian sprint prodigy breaks Raelene Boyle’s 58-year-old U20 200m record at age of 15",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A532": {
+    "url": "https://example.org/A532",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Cameron Bancroft still in frame for Australia Test return despite friction, McDonald says",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A533": {
+    "url": "https://example.org/A533",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Verstappen’s rollercoaster ride ends on a high with more to come in 2027",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A534": {
+    "url": "https://example.org/A534",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Lani Pallister left frustrated after golden freestyle hat-trick: ‘I was chasing history’",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A535": {
+    "url": "https://example.org/A535",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The ousting of Spain’s socialists must alert the left in France and Italy to lessons of success and failure | Steve Bloomfield",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A536": {
+    "url": "https://example.org/A536",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "There is a world in which we drown in AI slop, and one where we fight for the BBC. Now’s the time to decide | Gaby Hinsliff",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A537": {
+    "url": "https://example.org/A537",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Beyond a joke: when Caribbean neighbours lack the ‘testicular fortitude’ to stand up to the US | Kenneth Mohammed",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A538": {
+    "url": "https://example.org/A538",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Our future is in the hands of maniacal tech bros with God delusions. There is something we can do to restrain them | Jonathan Freedland",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A539": {
+    "url": "https://example.org/A539",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Why not subscribe? The Edith Pritchett cartoon",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A540": {
+    "url": "https://example.org/A540",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Pete Songi on the countdown to Christmas – cartoon",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A541": {
+    "url": "https://example.org/A541",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Israel’s Eisenkot races to form government before Sunday deadline",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A542": {
+    "url": "https://example.org/A542",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "New York City chef dies after being beaten by teens in subway station",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A543": {
+    "url": "https://example.org/A543",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Who killed Robert Boulin? Nearly 50 years on, family of French minister hopes to find out",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A544": {
+    "url": "https://example.org/A544",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘A dark chapter in our history’: France returns remains of six Indigenous people kept in ‘human zoo’",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A545": {
+    "url": "https://example.org/A545",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Trump says he’d ‘rather not focus on’ Epstein files as he reviews bill seeking their release",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A546": {
+    "url": "https://example.org/A546",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Chained monkeys filmed picking coconuts prompts calls for Thai canned milk ban",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A547": {
+    "url": "https://example.org/A547",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Swedish climate academic Andreas Malm expelled from France after arrest",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A548": {
+    "url": "https://example.org/A548",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Venezuela opposition figure Edmundo González returns from exile after escaping Maduro crackdown",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A549": {
+    "url": "https://example.org/A549",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The UK’s divided working class: the legacy of transatlantic slavery? – podcast",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A550": {
+    "url": "https://example.org/A550",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Shabana Mahmood meets LGBTQ+ MPs and activists after comments on police at pride marches",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A551": {
+    "url": "https://example.org/A551",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Reform mayor Luke Campbell quits party citing ‘relentless press intrusion’",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A552": {
+    "url": "https://example.org/A552",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Gallery’s Gaza disclaimer ‘outrageous and unnecessary’, says Nan Goldin",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A553": {
+    "url": "https://example.org/A553",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "John Bolton sentenced to six months in prison for mishandling classified information",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A554": {
+    "url": "https://example.org/A554",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "French author Michel Houellebecq’s forthcoming novel suspended after rape allegations",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A555": {
+    "url": "https://example.org/A555",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "26.2 miles, 250 miles above Earth: Nasa astronaut to run marathon in space",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A556": {
+    "url": "https://example.org/A556",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Hungary’s prime minister says spying on critics was rife during Orbán’s tenure",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A557": {
+    "url": "https://example.org/A557",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘I thought it would be cool to give form to the idea of breaking news’: Rufai Ismaila’s best phone picture",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A558": {
+    "url": "https://example.org/A558",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "It’s Florida, Man review – stupid fun with celebrities pulling idiotic stunts",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A559": {
+    "url": "https://example.org/A559",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The Trip to the Northern Lights: perfect TV for the achingly sad middle-aged man",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A560": {
+    "url": "https://example.org/A560",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘I couldn’t have dreamed up a better Lizzy’: Pride and Prejudice is latest chapter in rise of Emma Corrin",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A561": {
+    "url": "https://example.org/A561",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘There will be sex!’ Doctor Foster returns for a final dose of toxic love, dirty dinner parties and slutdrops",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A562": {
+    "url": "https://example.org/A562",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The week’s best new tracks and the act you need to know: Solana’s boundary-stretching Nigerian pop",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A563": {
+    "url": "https://example.org/A563",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Masked and masterful, Liverpool rapper EsDeeKid deserves every inch of his hype",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A564": {
+    "url": "https://example.org/A564",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The disappearance of Agatha Christie – archive, 1926",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A565": {
+    "url": "https://example.org/A565",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The best crime and thrillers of 2026",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A566": {
+    "url": "https://example.org/A566",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Five of the best sports books of 2026",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A567": {
+    "url": "https://example.org/A567",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The Guide #272: Inside Nan Goldin’s visceral, emotionally-charged new exhibition",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A568": {
+    "url": "https://example.org/A568",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "From Pride and Prejudice to Placebo: the week in rave reviews",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A569": {
+    "url": "https://example.org/A569",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Tim Dowling: you say pergola, I say … I’ll never say that word out loud",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A570": {
+    "url": "https://example.org/A570",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Yotam Ottolenghi gets into the Christmas spirit – plus two exclusive festive recipes",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A571": {
+    "url": "https://example.org/A571",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Philip Khoury’s recipes for fig and almond cookies and rum cake cookies",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A572": {
+    "url": "https://example.org/A572",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Flipping tasty: 17 delicious upside-down recipes",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A573": {
+    "url": "https://example.org/A573",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Sold out in six minutes: Endo, the London restaurant that is harder to book than Glastonbury",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A574": {
+    "url": "https://example.org/A574",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Cocktail of the week: Firebird’s baked banana old fashioned – recipe | The good mixer",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A575": {
+    "url": "https://example.org/A575",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘Bursting with pride’: Dublin buzzes for Jonathan Anderson’s Dior show",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A576": {
+    "url": "https://example.org/A576",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Michael Caine’s swaggering style made him as memorable off-screen as on it",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A577": {
+    "url": "https://example.org/A577",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Smoking cannabis probably causes cancer, says World Health Organization",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A578": {
+    "url": "https://example.org/A578",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "‘The doctor basically told me I was lying’: 11 women with autoimmune conditions on being misdiagnosed",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A579": {
+    "url": "https://example.org/A579",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Australians outpace UK and USA as world’s longest distance hikers",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A580": {
+    "url": "https://example.org/A580",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Commandaria is a dessert wine from which island? The Saturday quiz",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A581": {
+    "url": "https://example.org/A581",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "Did dinosaurs evolve and how did Einstein get so smart? The kids’ quiz",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A582": {
+    "url": "https://example.org/A582",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "How we brought a modernist 1960s house back to life",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A583": {
+    "url": "https://example.org/A583",
+    "source_id": "the_guardian",
+    "bias": "lean-left",
+    "original_title": "The week around the world in 20 pictures",
+    "name": "The Guardian",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A584": {
+    "url": "https://example.org/A584",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A585": {
+    "url": "https://example.org/A585",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "TSMC breaks ground on fifth Arizona chipmaking plant",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A586": {
+    "url": "https://example.org/A586",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Drugs aren’t good for everyone",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A587": {
+    "url": "https://example.org/A587",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Ex-NASA contractor admits he tried to sell a stolen rover wheel on Facebook",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A588": {
+    "url": "https://example.org/A588",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "The Verge’s 2026 holiday gift guide",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A589": {
+    "url": "https://example.org/A589",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Trump is flip-flopping on Jensen Huang — or is he?",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A590": {
+    "url": "https://example.org/A590",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Apple’s latest entry-level AirPods are on sale for just $99 today",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A591": {
+    "url": "https://example.org/A591",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Sonos adds iPhone home screen widgets to its iOS app",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A592": {
+    "url": "https://example.org/A592",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "The director of The Incredibles made a slick sci-fi caper for Netflix",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A593": {
+    "url": "https://example.org/A593",
+    "source_id": "the_verge",
+    "bias": "lean-left",
+    "original_title": "Jensen Huang’s testimony does not compute",
+    "name": "The Verge",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A594": {
+    "url": "https://example.org/A594",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "U.S. military jet goes down near Iran; pilot is safely rescued",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A595": {
+    "url": "https://example.org/A595",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "AI is connecting names and faces across a patchwork of Holocaust records",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A596": {
+    "url": "https://example.org/A596",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "Canadian man flies plane over Cuba, drops pamphlets, crash-lands in Florida",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A597": {
+    "url": "https://example.org/A597",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "Eisenkot rebuffs 11th-hour unity government push by Netanyahu",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A598": {
+    "url": "https://example.org/A598",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "The Duterte dynasty is on trial, in Manila and The Hague",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A599": {
+    "url": "https://example.org/A599",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "Maduro-era judges and their critics vie for seats on Venezuela’s new Supreme Court",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A600": {
+    "url": "https://example.org/A600",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "Drones bring menorahs to Jewish soldiers in Ukraine ahead of Hanukkah",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A601": {
+    "url": "https://example.org/A601",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "5 killed in spontaneous blast at Russian nuclear facility, officials say",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A602": {
+    "url": "https://example.org/A602",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "Edmundo González, who proved he beat Maduro in 2024 vote, returns to Venezuela",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A603": {
+    "url": "https://example.org/A603",
+    "source_id": "washington_post",
+    "bias": "lean-left",
+    "original_title": "Moscow threatens retaliation after U.S. arrests Russian journalist",
+    "name": "Washington Post",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A604": {
+    "url": "https://example.org/A604",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "News Quiz for Dec. 5, 2026",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A605": {
+    "url": "https://example.org/A605",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Militants Take Hostages Including Foreigners in Attack on Mine in Pakistan",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A606": {
+    "url": "https://example.org/A606",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "The North Korean Youth Retreat Accused of Indoctrinating Ukrainian Children",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A607": {
+    "url": "https://example.org/A607",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "F-16 Goes Down Near Iran, Pilot Rescued by Drone Boat",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A608": {
+    "url": "https://example.org/A608",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "A Fight Over Money Is Pitting Europe’s Past Against Its Future",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A609": {
+    "url": "https://example.org/A609",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "German Defense Minister Warns U.S. Against Embracing Putin’s Vision for Europe",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A610": {
+    "url": "https://example.org/A610",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "The Tiny Ultra-Orthodox Party Set to Play Kingmaker in Israel",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A611": {
+    "url": "https://example.org/A611",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "‘Like the Walking Dead’: Life After Iran’s Bloody Crackdown",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A612": {
+    "url": "https://example.org/A612",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Eight New Things We Learned From the Jensen Huang Testimony Transcript",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A613": {
+    "url": "https://example.org/A613",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Jensen Huang’s Senate Reality Check Signals the Tech Reckoning Ahead",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A614": {
+    "url": "https://example.org/A614",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Low-Flying Aircraft Enters Cuban Airspace, Drops Leaflets in ‘Operation Meatstick’",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A615": {
+    "url": "https://example.org/A615",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Opinion | Congress Can Make a Deal on Tariffs",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A616": {
+    "url": "https://example.org/A616",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Opinion | The Spanish Right Wins, and Francisco Franco Is Still Dead",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A617": {
+    "url": "https://example.org/A617",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Opinion | Putin Needs an Endgame. Let’s Give Him One",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A618": {
+    "url": "https://example.org/A618",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Opinion | Canada’s Broken Healthcare System Isn’t Worth Envying",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A619": {
+    "url": "https://example.org/A619",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "World Economic Forum Selects Christine Lagarde as Next Chair",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A620": {
+    "url": "https://example.org/A620",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "Explosion at Russian Nuclear-Research Facility Kills Five",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  },
+  "A621": {
+    "url": "https://example.org/A621",
+    "source_id": "wsj_world",
+    "bias": "lean-right",
+    "original_title": "The Nvidia Scandal Is Emboldening China Hawks—and Testing Trump’s Truce",
+    "name": "WSJ World",
+    "wire": false,
+    "wire_agency": null
+  }
+}
