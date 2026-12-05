@@ -123,7 +123,7 @@ describe("assemble", () => {
     ]);
     expect(selections.preheader).toBe("Pre");
     expect(selections.not_covered_blurb).toBe("Held back a Balkan ruling.");
-    expect(report).toEqual({ shipped: 4, dropped: [], repaired: 1, blanked: 1, removed: 0 });
+    expect(report).toEqual({ shipped: 4, dropped: [], repaired: 1, blanked: 1, removed: 0, angles_dropped: 0 });
   });
   it("drops an unrepaired non-why failure and a repair not confirmed by the recheck", async () => {
     const { selections, report } = await (
@@ -147,6 +147,39 @@ describe("assemble", () => {
     )();
     expect(report.dropped).toEqual(["Deal signed"]);
     expect(selections.must_know).toHaveLength(2);
+  });
+  it("drops a failed angle by its article id and ships the rest of the story unchanged", async () => {
+    const { selections, report } = await (
+      await setup([
+        {
+          ...pass("Russia votes", ["A1", "A2"]),
+          pass: false,
+          reason: "reporting_varies: A2 says the opposite",
+          failed_fields: ["reporting_varies"],
+          failed_angles: ["A2"],
+        },
+        pass("Talks stall", ["A3"]),
+        pass("Deal signed", ["A5"]),
+        pass("Yen jumps", ["A4"]),
+      ])
+    )();
+    expect(selections.must_know[0]).toMatchObject({ headline: "Russia votes", summary: "S", why_it_matters: "W" });
+    expect(selections.must_know[0]?.reporting_varies).toBeUndefined();
+    expect(report).toMatchObject({ shipped: 4, dropped: [], angles_dropped: 1 });
+  });
+  it("a story failing both an angle and its summary is dropped as any summary failure is", async () => {
+    const { report } = await (
+      await setup([
+        {
+          ...fail("Russia votes", ["A1", "A2"]),
+          failed_fields: ["summary", "reporting_varies"],
+          failed_angles: ["A2"],
+        },
+        pass("Talks stall", ["A3"]),
+        pass("Deal signed", ["A5"]),
+      ])
+    )();
+    expect(report.dropped).toEqual(["Russia votes"]);
   });
   it("fills an empty preheader from the top headline, and refuses an empty digest", async () => {
     expect((await (await setup([pass("Russia votes", ["A1", "A2"])], [], null))()).selections.preheader).toBe(
@@ -252,6 +285,19 @@ describe("assemble: claims and articles that back nothing", () => {
     ]);
     expect(selections.must_know[0]?.sources.map((x) => x.article_id)).toEqual(["A1", "A2", "A3", "A4"]);
     expect(report.removed).toBe(0);
+  });
+  it("keeps the angles that pass beside one that fails, and keeps angle claims out of the shipped claims", async () => {
+    const { selections, report } = await (
+      await ledger({
+        pass: false,
+        failed_fields: ["reporting_varies"],
+        failed_angles: ["A2"],
+        claims: [...claims, { field: "reporting_varies", text: "the angle", supported_by: ["A1"] }],
+      })
+    )(false);
+    expect(selections.must_know[0]?.reporting_varies?.map((r) => r.angle)).toEqual(["from A1"]);
+    expect(selections.must_know[0]?.claims?.map((c) => c.field)).toEqual(["summary", "why_it_matters"]);
+    expect(report.angles_dropped).toBe(1);
   });
   it("switched on, removes an article read in full that backs nothing, and the angle taken from it", async () => {
     const { selections, report } = await (await ledger({ pass: true, claims }))(true);

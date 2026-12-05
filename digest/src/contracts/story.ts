@@ -1,4 +1,4 @@
-import type { Claim, CoherenceResult } from "./coherence.ts";
+import { ANGLE_FIELD, failsStory, storyFieldFailures, type Claim, type CoherenceResult } from "./coherence.ts";
 import type { Draft, DraftStory } from "./draft.ts";
 import { leaksInternalId } from "./leaks.ts";
 import type { StoryId } from "./plan.ts";
@@ -34,11 +34,11 @@ export function storyStates(draft: Draft, results: CoherenceResult[], resolution
       const held = { story_id: story.story_id, tier, story };
       const mine = results.filter((r) => r.story_id === story.story_id);
       if (!mine.length) return { state: "drafted", ...held };
-      const checked = mine.flatMap((r) => r.claims ?? []);
-      const fails = mine.filter((r) => !r.pass);
+      const checked = mine.flatMap((r) => r.claims ?? []).filter((c) => c.field !== ANGLE_FIELD);
+      const fails = mine.filter(failsStory);
       if (!fails.length) return { state: "checked", ...held, checked, blanked: false };
-      const flagged = new Set<string>(fails.flatMap((h) => h.failed_fields ?? []));
-      const repairable = fails.every((h) => (h.failed_fields ?? []).length > 0);
+      const flagged = new Set<string>(fails.flatMap(storyFieldFailures));
+      const repairable = fails.every((h) => storyFieldFailures(h).length > 0);
       const fix = confirmed.get(story.story_id);
       const patch = fix?.patched_fields ?? {};
       if (
@@ -48,7 +48,7 @@ export function storyStates(draft: Draft, results: CoherenceResult[], resolution
         Object.keys(patch).every((f) => flagged.has(f))
       )
         return { state: "repaired", ...held, story: { ...story, ...patch }, checked, rechecked: fix.claims ?? [] };
-      if (fails.every((h) => h.failed_fields?.length === 1 && h.failed_fields[0] === "why_it_matters"))
+      if (fails.every((h) => storyFieldFailures(h).join() === "why_it_matters"))
         return tier === "must_know"
           ? { state: "checked", ...held, story: { ...story, why_it_matters: "" }, checked, blanked: true }
           : { state: "checked", ...held, checked, blanked: false };

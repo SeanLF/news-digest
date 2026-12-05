@@ -18,3 +18,5 @@
 {"date":"2026-12-05T22:55:44Z","sha":"dbe58b9b","eval":"replay","config":"/app/data/replay-s3b-coherence.yaml","verdict":"fail","cost_usd":1.13,"calls":3}
 {"date":"2026-12-05T22:55:44Z","sha":"dbe58b9b","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.67,"calls":6}
 {"date":"2026-12-05T22:55:40Z","sha":"60df8fba+dirty","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.57,"calls":6}
+{"date":"2026-12-05T23:23:57Z","sha":"0c2c2d02","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.54,"calls":6}
+{"date":"2026-12-05T23:24:00Z","sha":"0c2c2d02+dirty","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.46,"calls":6}

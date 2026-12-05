@@ -32,6 +32,48 @@ describe("scorePlanted", () => {
       dropped: ["1:summary"],
       found: 0,
       foundOf: 0,
+      angleRecall: 0,
+      angles: 0,
+      cleanAngleFails: 0,
+      cleanAngles: 0,
+      missedAngles: [],
+      failedCleanAngles: [],
+    });
+  });
+  it("counts angle catches by the article id a failed reporting_varies names, on its own story only", () => {
+    const withAngles = {
+      ...key,
+      angle_positives: [
+        { idx: 0, article_id: "A7" },
+        { idx: 1, article_id: "A8" },
+      ],
+      clean_angles: [
+        { idx: 0, article_id: "A1" },
+        { idx: 2, article_id: "A7" },
+      ],
+    };
+    const report = {
+      results: [
+        {
+          headline: "A",
+          article_ids: ["A1"],
+          pass: false,
+          reason: "r",
+          failed_fields: ["reporting_varies" as const],
+          failed_angles: ["A7"],
+        },
+        { headline: "B", article_ids: ["A2"], pass: false, reason: "r", failed_angles: ["A8"] },
+        { headline: "C", article_ids: ["A3"], pass: true, reason: "ok" },
+      ],
+    };
+    expect(scorePlanted(report, draft, withAngles)).toMatchObject({
+      recall: 0,
+      falseDrops: 0,
+      angleRecall: 1,
+      angles: 2,
+      cleanAngleFails: 0,
+      cleanAngles: 2,
+      missedAngles: ["1:A8"],
     });
   });
   it("counts a found defect, a field the key once had clean that its sources do not support, as found, not dropped", () => {

@@ -9,6 +9,7 @@ import type { Draft } from "../contracts/draft.ts";
 import {
   applyRepairs,
   buildRepairRequests,
+  droppedAngles,
   resolveRepairs,
   RepairedSchema,
   type Resolution,
@@ -43,7 +44,9 @@ export function repairActivity(deps: RepairDeps) {
     const draft = await draftFrom(store, drafts);
     const reportText = await store.get(report);
     const input = `${JSON.stringify(draft)}\n${reportText}`;
-    const requests = buildRepairRequests(draft, CoherenceReportSchema.parse(JSON.parse(reportText)));
+    const parsedReport = CoherenceReportSchema.parse(JSON.parse(reportText));
+    const requests = buildRepairRequests(draft, parsedReport);
+    const dropped = droppedAngles(draft, parsedReport);
     const cited = requests.length
       ? await citedCorpus(store, runId, new Set(requests.flatMap((r) => r.article_ids)))
       : [];
@@ -63,7 +66,14 @@ export function repairActivity(deps: RepairDeps) {
     );
     if (reused) return reused;
     const write = (doc: ResolutionDoc) =>
-      storeOutput(store, runId, REPAIR_OUTPUT, JSON.stringify(doc, null, 2), key, force);
+      storeOutput(
+        store,
+        runId,
+        REPAIR_OUTPUT,
+        JSON.stringify(dropped.length ? { ...doc, dropped_angles: dropped } : doc, null, 2),
+        key,
+        force,
+      );
     if (!requests.length) return write({ input, results: [] });
     let applied: Resolution[] = [];
     try {
@@ -98,7 +108,10 @@ export function repairActivity(deps: RepairDeps) {
       for (const tier of ["must_know", "should_know"] as const)
         for (const s of draft[tier]) {
           const p = byId.get(s.story_id);
-          if (p) scoped[tier].push({ ...s, ...p });
+          if (p) {
+            const { reporting_varies: _, ...rest } = s;
+            scoped[tier].push({ ...rest, ...p });
+          }
         }
       const checked = await runChecker(deps, runId, JSON.stringify(scoped, null, 2), { stage: "repair_recheck" });
       return write({ input, results: resolveRepairs(applied, checked.report, scoped), recheck: checked.report });

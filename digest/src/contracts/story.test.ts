@@ -57,6 +57,36 @@ describe("storyStates", () => {
     expect(one?.state).toBe("dropped");
     expect(two).toMatchObject({ state: "repaired", story: { summary: "Fixed." }, rechecked: fixed.claims });
   });
+  it("an angle failure alone leaves the story checked, and keeps angle claims out of its checked claims", () => {
+    const angleOnly: CoherenceResult = {
+      ...result("S1", false, ["reporting_varies"]),
+      failed_angles: ["A2"],
+      claims: [
+        { field: "summary", text: "the vote", supported_by: ["A1"] },
+        { field: "reporting_varies", text: "the split", supported_by: [] },
+      ],
+    };
+    const [one] = storyStates(draft([story("S1", "Vote")]), [angleOnly], []);
+    expect(one).toMatchObject({ state: "checked", blanked: false, checked: [{ field: "summary" }] });
+  });
+  it("an angle failure beside a why_it_matters failure still only blanks why_it_matters", () => {
+    const both: CoherenceResult = {
+      ...result("S1", false, ["why_it_matters", "reporting_varies"]),
+      failed_angles: ["A2"],
+    };
+    expect(storyStates(draft([story("S1", "Vote")]), [both], [])[0]).toMatchObject({ state: "checked", blanked: true });
+  });
+  it("a confirmed summary repair applies when the same result also failed an angle", () => {
+    const fixed: Resolution = {
+      story_id: "S1",
+      article_ids: ["A1", "A2"],
+      status: "repaired",
+      recheck_pass: true,
+      patched_fields: { summary: "Fixed." },
+    };
+    const both: CoherenceResult = { ...result("S1", false, ["summary", "reporting_varies"]), failed_angles: ["A2"] };
+    expect(storyStates(draft([story("S1", "Vote")]), [both], [fixed])[0]?.state).toBe("repaired");
+  });
   it("blanks why_it_matters on a must_know story whose only failure is there; a brief is left as it is", () => {
     const why = [result("S1", false, ["why_it_matters"]), result("S2", false, ["why_it_matters"])];
     const [must, brief] = storyStates(draft([story("S1", "A")], [story("S2", "B")]), why, []);

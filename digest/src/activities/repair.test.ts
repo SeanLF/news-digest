@@ -5,6 +5,7 @@ import { join } from "node:path";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { articleIndexFor, freshDb } from "../store/test-db.ts";
+import type { Draft } from "../contracts/draft.ts";
 import type { ResolutionDoc } from "../contracts/repair.ts";
 import { repairActivity, REPAIR_OUTPUT } from "./repair.ts";
 import { describe, expect, it } from "vitest";
@@ -188,7 +189,22 @@ function model(opts: { patch?: unknown; recheckPass?: boolean; fail?: Error }): 
   return { q, calls, files };
 }
 
-async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
+const angleFail = {
+  story_id: "S1",
+  headline: "Deal signed",
+  article_ids: ["A5"],
+  pass: false,
+  reason: "summary: Friday absent; reporting_varies: A5 says Thursday",
+  failed_fields: ["summary", "reporting_varies"],
+  failed_angles: ["A5"],
+};
+const withAngle = { reporting_varies: [{ source: "BBC", angle: "Signed Thursday", bias: "center", article_id: "A5" }] };
+
+async function activitySetup(
+  m: { q: SdkQuery },
+  signal?: AbortSignal,
+  shape: { story?: Record<string, unknown>; result?: Record<string, unknown> } = {},
+) {
   const store = new ArtifactStore(await freshDb([300]));
   const csv =
     "article_id,source_id,title,published,summary\nA5,bbc,Deal,2026-09-18,Deal signed on Friday\nA6,bbc,Other,2026-09-18,o\n";
@@ -200,7 +216,7 @@ async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
     "draft_s00.json",
     JSON.stringify({
       plan: { index: 0, tier: "must_know", storyIds: ["A5"], contextIds: ["A5"] },
-      story: s("Deal signed", ["A5"]),
+      story: { ...s("Deal signed", ["A5"]), ...shape.story },
     }),
   );
   const report = await store.put(
@@ -208,7 +224,7 @@ async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
     "coherence_report.json",
     JSON.stringify({
       results: [
-        {
+        shape.result ?? {
           story_id: "S1",
           headline: "Deal signed",
           article_ids: ["A5"],
@@ -258,6 +274,28 @@ describe("repair activity", () => {
       expect(m.files[call]?.["articles_1.csv"]).not.toContain("A6");
       expect(JSON.parse(m.files[call]?.["article_fulltext.json"] ?? "{}")).toEqual({ A5: "Deal text" });
     }
+  });
+  it("repairs only the story's own fields beside a failed angle, rechecks without angles, and records the dropped angle", async () => {
+    const m = model({ patch: { results: [{ article_ids: ["A5"], summary: "Deal signed." }] } });
+    const { run, doc } = await activitySetup(m, undefined, { story: withAngle, result: angleFail });
+    await run();
+    const sent = m.files["repair"]?.["repair_requests.json"] ?? "{}";
+    expect((JSON.parse(sent) as { requests: RepairRequest[] }).requests[0]?.failed_fields).toEqual(["summary"]);
+    const rechecked = m.files["recheck"]?.["draft_selections.json"] ?? "{}";
+    expect((JSON.parse(rechecked) as Draft).must_know[0]?.reporting_varies).toBeUndefined();
+    const d = await doc();
+    expect(d.results[0]).toMatchObject({ status: "repaired", patched_fields: { summary: "Deal signed." } });
+    expect(d.dropped_angles).toEqual([{ story_id: "S1", article_ids: ["A5"] }]);
+  });
+  it("an angle failure alone calls no model and records the dropped angle", async () => {
+    const m = model({});
+    const { run, doc } = await activitySetup(m, undefined, {
+      story: withAngle,
+      result: { ...angleFail, reason: "reporting_varies: A5 says Thursday", failed_fields: ["reporting_varies"] },
+    });
+    await run();
+    expect(m.calls).toEqual([]);
+    expect(await doc()).toMatchObject({ results: [], dropped_angles: [{ story_id: "S1", article_ids: ["A5"] }] });
   });
   it("a failed recheck keeps nothing", async () => {
     const { run, doc } = await activitySetup(

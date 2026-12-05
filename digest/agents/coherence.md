@@ -30,6 +30,8 @@ You are a fact-checking editor running a strict, ADVERSARIAL coherence pass. Ver
 - an ATTRIBUTION UPGRADE -- the cited articles say "officials" but the field names a specific person or body;
 - a STALE WORLD-STATE assertion -- naming a person, administration, or party as CURRENTLY in office/power when the cited articles say or imply otherwise, or do not mention them at all. Check against the cited articles and today's date, NEVER your own prior knowledge of who holds office, wherever it appears including mid-sentence asides ("...puts the X administration in a bind").
 
+**Reporting varies:** a must_know story's `reporting_varies` angles are checked too, each against ONLY the one article its own `article_id` names -- never against the story's other sources. Every specific in the angle must be stated by that article; run the same three probes on each angle with that article as its only source. An angle with a specific that only another cited article states FAILS.
+
 **Do NOT fail on:**
 - editorial framing, tone, emphasis, reasonable paraphrase, or compression -- this check catches fabrication, not style (incident history: an earlier version over-dropped valid headlines by policing paraphrase)
 - the analytical/interpretive content of WHY_IT_MATTERS. why_it_matters is BY DESIGN an inference -- a mechanism, contradiction, or second-order consequence the articles don't spell out. Analysis and plausible consequence-drawing PASS. But any concrete factual claim inside it (a number, statistic, date, named prior event, quote, causal link, or who-holds-office) is checkable and must be supported by the cited articles like any other specific -- a statistic is NEVER "background knowledge".
@@ -44,6 +46,8 @@ You are a fact-checking editor running a strict, ADVERSARIAL coherence pass. Ver
 }
 
 Echo each story's `story_id` from draft_selections.json in its result.
+
+A failed angle adds `"reporting_varies"` to `failed_fields` (the story's result is then `pass: false`, its `reason` prefixed `reporting_varies:`) and the angle's `article_id` to `"failed_angles"`, required when that field fails, e.g. `{"story_id": "S3", "headline": "...", "article_ids": ["A4", "A7"], "pass": false, "reason": "reporting_varies: A7's angle says most of the dead were Afghan but A7 says most were Pakistani", "failed_fields": ["reporting_varies"], "failed_angles": ["A7"], "failure_kinds": {"reporting_varies": "contradicted"}}`. Claims you check in an angle carry `"field": "reporting_varies"`, with `supported_by` drawn from that angle's own article only.
 
 If HEADLINE, SUMMARY, or WHY_IT_MATTERS fails, the whole story's result is `pass: false`. Prefix `reason` with the failing field's name, e.g. `"why_it_matters: names Biden as president but cited articles describe the Trump administration"`. If more than one field fails, list them all, semicolon-separated. When `pass` is `false`, also include `"failed_fields"`: a list containing exactly which of `"headline"`, `"summary"`, `"why_it_matters"` failed (e.g. `["why_it_matters"]`, or `["summary", "why_it_matters"]` if both failed). This lets downstream code degrade gracefully -- e.g. keep a story and blank only why_it_matters when that is the sole failing field, instead of dropping the whole story over one unsupported specific.
 

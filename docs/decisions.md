@@ -157,3 +157,13 @@ recall on every rep in both arms, false drops 2 in treatment against 5 in contro
 378 (the clone predates the `input_key` migration). Story ids are internal ids: stripped and caught by the leak check.
 Open: REPAIR fixes several stories in one call and still matches its patches by article set inside that call; giving
 it the id changes its prompt and needs a REPAIR replay, which `stage-replay` cannot do yet.
+
+## 2026-12-05 — COHERENCE checks "how reporting varies" angles; a failed angle is dropped
+
+Sean: "should we add coherence/repair on the how reporting varies as well then?" Run 331 shipped a repaired summary
+next to an angle that still misquoted Deutsche Welle. COHERENCE now checks each must_know angle against only the article
+its `article_id` names (`failed_angles` on the result); assemble drops a failed angle (recorded as `dropped_angles` in
+`repair_resolution.json`), and the section goes when none is left. Angles never go to REPAIR, and an angle-only failure
+leaves the story passed. Gate (planted, REPS=3, both shapes): 8/8 recall on every rep in both arms, false drops 2 vs
+control's 3, the 2 planted angle defects caught on 6 of 6, clean angles failed 0 of 6; $5.00. Angle claims stay out of
+ATTRIBUTE's input and the sources box for now.

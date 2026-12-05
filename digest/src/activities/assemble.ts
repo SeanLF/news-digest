@@ -1,5 +1,5 @@
 import { ApplicationFailure } from "@temporalio/common";
-import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
+import { CoherenceReportSchema, failedAngles, type Claim } from "../contracts/coherence.ts";
 import { leaksInternalId, stripInternalIds } from "../contracts/leaks.ts";
 import {
   NOT_COVERED_BLURB_MAX_LEN,
@@ -36,6 +36,7 @@ export interface AssembleReport {
   repaired: number;
   blanked: number;
   removed: number;
+  angles_dropped: number;
 }
 export interface AssembleOptions {
   removeUnsupported?: boolean;
@@ -79,7 +80,7 @@ export async function assemble(
     for (const c of (JSON.parse(await store.get(clusters)) as { clusters: { story: string; article_ids: string[] }[] })
       .clusters)
       for (const a of c.article_ids) owner.set(a, c.story);
-  const out: AssembleReport = { shipped: 0, dropped: [], repaired: 0, blanked: 0, removed: 0 };
+  const out: AssembleReport = { shipped: 0, dropped: [], repaired: 0, blanked: 0, removed: 0, angles_dropped: 0 };
   const sel: Record<"must_know" | "should_know", Selections["must_know"]> = { must_know: [], should_know: [] };
   for (const held of storyStates(draft, results, resolution.results)) {
     const { tier } = held;
@@ -140,6 +141,19 @@ export async function assemble(
         ...c,
         supported_by: c.supported_by.filter((id) => remaining.has(id)),
       }));
+    const failed = failedAngles(results, held.story_id);
+    const misquoted = (item.reporting_varies ?? []).filter((e) => e.article_id && failed.has(e.article_id));
+    if (item.reporting_varies && misquoted.length) {
+      item.reporting_varies = item.reporting_varies.filter((e) => !misquoted.includes(e));
+      out.angles_dropped += misquoted.length;
+      log.info({
+        stage: "assemble",
+        runId,
+        headline: story.headline,
+        angles_dropped: misquoted.map((e) => e.article_id),
+        reason: "the angle's own article does not state it",
+      });
+    }
     if (item.reporting_varies) {
       const cited = remaining;
       const rv = item.reporting_varies

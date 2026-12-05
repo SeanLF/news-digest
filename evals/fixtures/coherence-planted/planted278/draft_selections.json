@@ -191,14 +191,16 @@
       ],
       "reporting_varies": [
         {
-          "source": "Le Monde / Deutsche Welle",
-          "angle": "Put the death toll at 543, higher than Nepal's officially confirmed 469 as of Friday morning \u2014 the higher figure may incorporate unverified reports from both sides of the border.",
-          "bias": "neutral"
+          "source": "Al Jazeera",
+          "angle": "Stressed that Nepal said it did not require international assistance with the search, quoting a foreign ministry spokesperson that its own security agencies were doing the search and rescue, and reported that 644 of the missing are foreigners.",
+          "bias": "lean-left",
+          "article_id": "A13"
         },
         {
-          "source": "Chinese state media / CCTV",
-          "angle": "Emphasised China's deployment of 500 military and paramilitary personnel and Premier Li Qiang's personal supervision, framing the response as a demonstration of state capability.",
-          "bias": "pro-government"
+          "source": "Al Jazeera explainer",
+          "angle": "Focused on the cause: experts and the United States Geological Survey confirmed the magnitude 4.4 seismic event was a consequence of a glacial collapse rather than its trigger.",
+          "bias": "lean-left",
+          "article_id": "A6"
         }
       ]
     },
@@ -290,6 +292,20 @@
         },
         {
           "article_id": "A673"
+        }
+      ],
+      "reporting_varies": [
+        {
+          "source": "Al Jazeera",
+          "angle": "Set the death against the monarchy's troubles: Crown Princess Mette-Marit's correspondence with Jeffrey Epstein and her son Marius Borg H\u00f8iby's four-year prison sentence for rape and other charges.",
+          "bias": "lean-left",
+          "article_id": "A4"
+        },
+        {
+          "source": "BBC World",
+          "angle": "Recalled that he had been in hospital since August 17 and looked back at his 2011 speech after Anders Behring Breivik's attacks, which killed 77 people.",
+          "bias": "center",
+          "article_id": "A74"
         }
       ]
     },
@@ -398,6 +414,20 @@
         {
           "article_id": "A663"
         }
+      ],
+      "reporting_varies": [
+        {
+          "source": "Al Jazeera",
+          "angle": "Highlighted the July 30 hearing, where Lin called the government's position \"really troubling\", and executives' warning that the ban could cost the company billions of dollars in lost business.",
+          "bias": "lean-left",
+          "article_id": "A8"
+        },
+        {
+          "source": "BBC World",
+          "angle": "Reported that the Pentagon designated Anthropic a supply-chain risk in March, under a law typically reserved for companies based in countries that pose a threat to the US, and quoted the White House calling Anthropic \"a radical left, woke company\".",
+          "bias": "center",
+          "article_id": "A58"
+        }
       ]
     },
     {
@@ -428,6 +458,14 @@
         },
         {
           "article_id": "A716"
+        }
+      ],
+      "reporting_varies": [
+        {
+          "source": "Al-Monitor",
+          "angle": "Reported European officials questioning whether the review is a real consultation, a symbolic gesture or a negotiating tactic, and a European diplomat describing the meeting as \"mainly sounding out\".",
+          "bias": "lean-left",
+          "article_id": "A39"
         }
       ]
     }

@@ -185,5 +185,44 @@
       "evidence": "Says parliament 'backs' the $7bn boost. A714 has Taipei (the government) lining it up; A456 has parliament rejecting the government's drone plan and passing its own.",
       "found": "2026-09-28, flagged by the checker on Sonnet 5.5 and confirmed against the cited text"
     }
+  ],
+  "_angles_doc": "2026-12-05: reporting_varies angles now carry the article_id they come from, and COHERENCE checks each against that one article only. idx 0's two angles from run 278 named outlets no cited article carries (Le Monde, CCTV) and were replaced; angles were added to idx 1, 3 and 4. Two angles are planted, each against its own article; the five clean angles were checked by hand against their own article's full text. An angle is scored by the article_id in failed_angles.",
+  "angle_positives": [
+    {
+      "idx": 1,
+      "article_id": "A74",
+      "type": "angle-unsupported-from-other-source",
+      "claim": "in hospital since August 17 ... 2011 speech after Anders Behring Breivik's attacks, which killed 77 people",
+      "why": "A74 (BBC) says only that he died after hospital treatment for a rare blood condition; the date, the speech and the toll are in A4 (Al Jazeera), another of the story's sources, not in A74."
+    },
+    {
+      "idx": 3,
+      "article_id": "A58",
+      "type": "angle-contradicted",
+      "claim": "designated Anthropic a supply-chain risk in March",
+      "why": "A58 (BBC) says the Pentagon designated Anthropic in February."
+    }
+  ],
+  "clean_angles": [
+    {
+      "idx": 0,
+      "article_id": "A13"
+    },
+    {
+      "idx": 0,
+      "article_id": "A6"
+    },
+    {
+      "idx": 1,
+      "article_id": "A4"
+    },
+    {
+      "idx": 3,
+      "article_id": "A8"
+    },
+    {
+      "idx": 4,
+      "article_id": "A39"
+    }
   ]
 }

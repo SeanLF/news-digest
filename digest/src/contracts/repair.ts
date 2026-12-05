@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Claim, CoherenceReport } from "./coherence.ts";
+import { failedAngles, failsStory, storyFieldFailures, type Claim, type CoherenceReport } from "./coherence.ts";
 import type { Draft } from "./draft.ts";
 import { leaksInternalId } from "./leaks.ts";
 import type { StoryId } from "./plan.ts";
@@ -23,9 +23,14 @@ export interface Resolution {
   guard?: string;
   claims?: Claim[];
 }
+export interface DroppedAngles {
+  story_id: StoryId;
+  article_ids: string[];
+}
 export interface ResolutionDoc {
   input: string;
   results: Resolution[];
+  dropped_angles?: DroppedAngles[];
   recheck?: CoherenceReport;
   fault?: string;
 }
@@ -40,7 +45,7 @@ const Patch = z.object({
 export const RepairedSchema = z.object({ results: z.array(Patch) });
 
 export function buildRepairRequests(draft: Draft, report: CoherenceReport): RepairRequest[] {
-  const failed = report.results.filter((r) => !r.pass);
+  const failed = report.results.filter(failsStory);
   const out: RepairRequest[] = [];
   for (const item of [...draft.must_know, ...draft.should_know]) {
     const matches = failed.filter((r) => r.story_id === item.story_id);
@@ -48,7 +53,7 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
     const fields = new Set<Field>();
     let usable = true;
     for (const m of matches) {
-      const f = m.failed_fields ?? [];
+      const f = storyFieldFailures(m);
       if (!f.length) usable = false;
       f.forEach((x) => fields.add(x));
     }
@@ -62,6 +67,18 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
     });
   }
   return out;
+}
+
+export function droppedAngles(draft: Draft, report: CoherenceReport): DroppedAngles[] {
+  return [...draft.must_know, ...draft.should_know].flatMap((item) => {
+    const failed = failedAngles(report.results, item.story_id);
+    const ids = [
+      ...new Set(
+        (item.reporting_varies ?? []).flatMap((e) => (e.article_id && failed.has(e.article_id) ? [e.article_id] : [])),
+      ),
+    ];
+    return ids.length ? [{ story_id: item.story_id, article_ids: ids }] : [];
+  });
 }
 
 export const repairKey = (ids: string[]) => [...new Set(ids)].toSorted().join(",");
