@@ -23,7 +23,7 @@ const REPLY_JSON = "**Reply with the JSON object and nothing else** -- no preamb
 export function buildInlineGrepBody(body: string, inputDir: string): string {
   if (!body.includes(STEP_1) || !body.includes(STEP_2) || !WRITE_STEP.test(body) || !body.includes(TOOLS_RULE))
     throw new Error("coherence body drifted: an instruction step is not where buildInlineGrepBody expects");
-  const step1 = `1. **Your input arrives in the next message, inline**: draft_selections.json, every articles_*.csv, and article_fulltext.json. The same files are also on disk under \`${inputDir}/\`.\n`;
+  const step1 = `1. **Your input arrives in the next message, inline**: draft_selections.json, articles_1.csv (the cited articles), and article_fulltext.json. The same files are also on disk under \`${inputDir}/\`.\n`;
   let out = body.slice(0, body.indexOf(STEP_1)) + step1 + body.slice(body.indexOf(STEP_2));
   const step3 =
     "3. **Rule: before you FAIL a field, use the Grep tool (or Read) on the on-disk files to confirm the specific is absent from, or contradicted by, the story's cited sources.** A FAIL with no tool call behind it is not allowed; a PASS needs none.\n   " +

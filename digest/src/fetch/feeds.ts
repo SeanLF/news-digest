@@ -55,6 +55,7 @@ export function isoUtc(value: string | undefined): string | null {
 const text = (v: unknown): string =>
   typeof v === "string" ? v : v && typeof v === "object" && "value" in v && typeof v.value === "string" ? v.value : "";
 const cap = (s: string, n: number) => Array.from(s).slice(0, n).join("");
+export const MAX_RAW_SUMMARY = 20_000;
 
 export function parseArticles(body: string): Fetched[] {
   const { format, feed } = parseFeed(body);
@@ -99,7 +100,13 @@ export function parseArticles(body: string): Fetched[] {
     }
     title = title.trim();
     if (!title || !url) continue;
-    out.push({ title, url, published: isoUtc(published), summary: cap(summary, 500), author: cap(author.trim(), 200) });
+    out.push({
+      title,
+      url,
+      published: isoUtc(published),
+      summary: cap(summary, MAX_RAW_SUMMARY),
+      author: cap(author.trim(), 200),
+    });
   }
   return out;
 }

@@ -18,7 +18,7 @@ You are a correction editor. A fact-checker flagged a specific claim in a story'
        A request may name more than one; repair every field it names, in ONE object per story.
      - `reason`: the fact-checker's specific objection -- it names the offending claim.
      - `fields`: the current `headline`, `summary`, and `why_it_matters`.
-   - ALL `articles_*.csv` files.
+   - `articles_1.csv` (the articles the stories under repair cite, and only those).
    - `article_fulltext.json` (if it exists -- skip if not found; full text for some cited articles, keyed by article_id).
 2. For each request, locate the offending span from `reason`, then apply the FIRST option that holds:
    - **(1) CORRECT** the specific from the cited sources: replace the wrong value with the one the story's own `article_ids` actually support (checking each article's CSV summary AND its full text). Prefer this whenever a cited source supports a correct version.

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { checkDraft, type CheckerShape } from "../activities/coherence.js";
+import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.js";
+import { checkDraft, DRAFT_OUTPUT, type CheckerShape, type Draft } from "../activities/coherence.js";
 import { agentsWith, overrideLabel, type Overrides } from "./agent-overrides.js";
 
 interface Config {
@@ -29,21 +30,17 @@ export default class CheckerProvider {
   }
   async callApi() {
     const dir = this.config.fixtureDir;
-    const corpus = readdirSync(dir)
-      .filter((n) => /^articles_\d+\.csv$/.test(n) || n === "article_fulltext.json")
-      .toSorted()
-      .map((n): [string, string] => [n, readFileSync(join(dir, n), "utf8")]);
+    const draftText = readFileSync(join(dir, DRAFT_OUTPUT), "utf8");
+    const corpus = citedFiles(
+      readdirSync(dir)
+        .filter(isCorpusFile)
+        .map((n): [string, string] => [n, readFileSync(join(dir, n), "utf8")]),
+      draftIds(JSON.parse(draftText) as Draft),
+    );
     const agentsDir = agentsWith(this.config.agentsDir, this.config.overrides);
     try {
       const t0 = Date.now();
-      const r = await checkDraft(
-        { agentsDir },
-        readFileSync(join(dir, "draft_selections.json"), "utf8"),
-        corpus,
-        this.config.today,
-        undefined,
-        this.config.shape,
-      );
+      const r = await checkDraft({ agentsDir }, draftText, corpus, this.config.today, undefined, this.config.shape);
       return {
         output: JSON.stringify(r.report),
         cost: r.costUsd,

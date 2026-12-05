@@ -71,14 +71,16 @@ describe("cluster activities", () => {
     );
     expect(prompt).toContain("article_id\ttitle\tsummary\nA1\ta b\t" + "x".repeat(300) + TRUNCATED);
   });
-  it("cuts a long summary at its last sentence end inside the cap, never mid-word", async () => {
+  it("cuts a long summary at a word boundary inside the cap, never mid-word, and marks the cut", async () => {
     const summary = `${"Lecornu prefers Article 49.3 for the budget. ".repeat(6)}The National Rally says it is ready not to block it`;
     const prompt = buildExtractPrompt(
       ["A1"],
       new Map([["A1", { article_id: "A1", title: "t", summary, source_id: "s" }]]),
     );
     const cut = prompt.split("\t").at(-1)!;
-    expect(cut).toBe(`${"Lecornu prefers Article 49.3 for the budget. ".repeat(6).trimEnd()}${TRUNCATED}`);
+    expect(cut).toBe(
+      `${"Lecornu prefers Article 49.3 for the budget. ".repeat(6)}The National Rally says it is${TRUNCATED}`,
+    );
   });
   it("extracts a batch through the runner with the items schema, scopes items to the batch, and persists usable tags", async () => {
     const { store, seen, acts } = await setup({

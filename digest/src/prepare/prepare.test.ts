@@ -1,3 +1,4 @@
+import { parseArticles } from "../fetch/feeds.js";
 import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.js";
 import { describe, expect, it } from "vitest";
 import { TfidfMatcher, tokenize } from "./dedup.js";
@@ -58,15 +59,16 @@ describe("prepareArticles", () => {
     expect(out.files[0]!.rows[0]![4]).toBe("Article URL: [link]");
   });
   it("scrubs before the cap, so a link straddling the cap leaves no partial URL", () => {
-    const summary = `${"x".repeat(MAX_SUMMARY_LENGTH - 10)} https://github.com/jemalloc/jemalloc/releases`;
+    const summary = `${"x ".repeat((MAX_SUMMARY_LENGTH - 4) / 2)}https://github.com/jemalloc/jemalloc/releases`;
     const out = prepareArticles(
       [src("hn")],
       new Map([["hn", [{ title: "T", url: "https://hn.test/1", published: "", summary }]]]),
       [],
     );
     const kept = out.files[0]!.rows[0]![4]!;
+    expect(kept.endsWith(TRUNCATED)).toBe(true);
     expect(kept.length).toBeLessThanOrEqual(MAX_SUMMARY_LENGTH + TRUNCATED.length);
-    expect(kept).not.toMatch(/http|github/);
+    expect(kept).not.toMatch(/http|github|\[li(?!nk\])/);
   });
   it("keeps a summary whole up to the cap, and an apostrophe survives the length check unescaped", () => {
     const summary = `<p>${"Le RN se dit prêt à ne pas bloquer le budget l'an prochain. ".repeat(10).trim()}</p>`;
@@ -203,27 +205,35 @@ describe("fitSummary", () => {
       "Even history’s greatest investor had lean years",
     );
   });
-  it("a source's own trailing ellipsis is a cut: back to the last full sentence, marked", () => {
-    expect(fitSummary("Aid was cut. The most vulnerable, these groups...", 1500)).toBe(`Aid was cut.${TRUNCATED}`);
-    expect(fitSummary("Aid was cut. The most vulnerable, these groups…", 1500)).toBe(`Aid was cut.${TRUNCATED}`);
-  });
-  it("over the cap, cuts at the last sentence end inside it and marks the cut", () => {
-    expect(fitSummary("One. Two is longer. Three never fits here", 22)).toBe(`One. Two is longer.${TRUNCATED}`);
-  });
-  it("with no sentence end to cut at, cuts at a word boundary, never mid-word", () => {
-    expect(fitSummary("Le Rassemblement national se dit prêt à ne pas bloquer", 41)).toBe(
-      `Le Rassemblement national se dit prêt à${TRUNCATED}`,
+  it("a source's own trailing ellipsis is a cut: the ellipsis becomes the marker and every whole word stays", () => {
+    expect(fitSummary("Exports slowed. Shipments rose 12% in November, beating forecasts of...", 1500)).toBe(
+      `Exports slowed. Shipments rose 12% in November, beating forecasts of${TRUNCATED}`,
     );
-    expect(fitSummary("Running for the National People’s Party, or NPP,...", 1500)).toBe(
+    expect(fitSummary("Running for the National People’s Party, or NPP,…", 1500)).toBe(
       `Running for the National People’s Party, or NPP,${TRUNCATED}`,
     );
   });
-  it("a decimal point is not a sentence end", () => {
-    expect(fitSummary("Russia has taken just over 0.3 per cent of Ukraine since...", 1500)).toBe(
-      `Russia has taken just over 0.3 per cent of Ukraine since${TRUNCATED}`,
+  it("over the cap, cuts at the last word boundary inside it, never mid-word, and marks the cut", () => {
+    expect(fitSummary("Le Rassemblement national se dit prêt à ne pas bloquer", 41)).toBe(
+      `Le Rassemblement national se dit prêt à${TRUNCATED}`,
     );
+    expect(fitSummary("The U.S. envoy said talks would go on", 20)).toBe(`The U.S. envoy said${TRUNCATED}`);
+  });
+  it("a summary that is only an ellipsis is empty, not a bare marker", () => {
+    expect(fitSummary("...", 1500)).toBe("");
   });
   it("counts characters, not UTF-16 units", () => {
     expect(fitSummary("😀😀 😀😀", 2)).toBe(`😀😀${TRUNCATED}`);
+  });
+});
+
+describe("fetch to prepare", () => {
+  it("a Guardian item longer than any old cap reaches the model whole, without Continue reading", () => {
+    const para =
+      "In the east of Kharkiv, 20 miles from the Russian border, the impact of the previous night’s bombing is all too evident. ";
+    const body = `<rss version="2.0"><channel><title>G</title><item><title>City of broken glass</title><link>https://g.test/k</link><description>${escapeHtml(`<p>${para.repeat(6)}</p> <a href="https://g.test/k">Continue reading...</a>`)}</description></item></channel></rss>`;
+    const fetched = parseArticles(body);
+    const out = prepareArticles([src("the_guardian")], new Map([["the_guardian", fetched]]), []);
+    expect(out.files[0]!.rows[0]![4]).toBe(escapeHtml(para.repeat(6).trim()));
   });
 });

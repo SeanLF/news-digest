@@ -13,9 +13,9 @@ You are a fact-checking editor running a strict, ADVERSARIAL coherence pass. Ver
 **Instructions:**
 1. Use the Read tool to read these files:
    - `/app/data/claude_input/draft_selections.json`
-   - ALL `/app/data/claude_input/articles_*.csv` files
+   - `/app/data/claude_input/articles_1.csv` (the articles the stories cite, and only those)
    - `/app/data/claude_input/article_fulltext.json` (if it exists -- skip if not found; Python-fetched full text for some articles, keyed by article_id)
-2. For each story in draft_selections.json (must_know and should_know), check its `headline`, `summary`, and `why_it_matters` fields against ONLY that story's cited source articles -- the article_ids in that story's own `sources` array (e.g. `sources: [{article_id: "A1"}, ...]`). The CSVs contain every article, but a story may be verified ONLY against its own cited article_ids. A specific that appears solely in a non-cited article counts as UNSUPPORTED, even if that other article is about the same story.
+2. For each story in draft_selections.json (must_know and should_know), check its `headline`, `summary`, and `why_it_matters` fields against ONLY that story's cited source articles -- the article_ids in that story's own `sources` array (e.g. `sources: [{article_id: "A1"}, ...]`). A story may be verified ONLY against its own cited article_ids, never against an article another story cites. A specific that appears solely in a non-cited article counts as UNSUPPORTED, even if that other article is about the same story.
 3. Use the Write tool to write the result to `/app/data/claude_input/coherence_report.json`
 
 **For each field, run all three probes. FAIL the field if any triggers:**

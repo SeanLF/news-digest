@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { coherenceReportJsonSchema } from "../contracts/coherence.js";
+import { citedFiles, draftIds, isCorpusFile } from "../activities/cited.js";
+import { DRAFT_OUTPUT, type Draft } from "../activities/coherence.js";
 import { assertNoUrls } from "../contracts/ids.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage } from "../runner/run-stage.js";
@@ -30,10 +32,14 @@ export function buildInvocation(argv: string[]): Invocation {
 }
 
 export function inlineCorpus(inputDir: string): string {
-  const names = readdirSync(inputDir)
-    .filter((n) => n === "draft_selections.json" || /^articles_\d+\.csv$/.test(n) || n === "article_fulltext.json")
-    .toSorted();
-  const corpus = names.map((n) => `## ${n}\n\n${readFileSync(join(inputDir, n), "utf8")}`).join("\n\n");
+  const read = (n: string): [string, string] => [n, readFileSync(join(inputDir, n), "utf8")];
+  const names = readdirSync(inputDir);
+  const draft = names.includes(DRAFT_OUTPUT) ? read(DRAFT_OUTPUT) : undefined;
+  const files = names.filter(isCorpusFile).map(read);
+  const cited = draft ? citedFiles(files, draftIds(JSON.parse(draft[1]) as Draft)) : files;
+  const corpus = [...(draft ? [draft] : []), ...cited.toSorted(([a], [b]) => a.localeCompare(b))]
+    .map(([n, t]) => `## ${n}\n\n${t}`)
+    .join("\n\n");
   assertNoUrls(corpus);
   return corpus;
 }
