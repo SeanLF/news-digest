@@ -88,7 +88,7 @@ export interface Activities extends LinkDecoder {
     fetched: FetchSummary[],
     force?: boolean,
     articleLimit?: number,
-  ): Promise<{ articles: Pointer[]; index: Pointer }>;
+  ): Promise<{ articles: Pointer[] }>;
   planBatches(runId: number, articles: Pointer[]): Promise<{ batches: ExtractBatch[] }>;
   extractBatch(runId: number, batch: ExtractBatch, force?: boolean): Promise<Pointer>;
   joinClusters(runId: number, tagBatches: (Pointer | null)[], force?: boolean): Promise<Pointer>;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { corpusJsonFor } from "../store/test-db.ts";
 import { fixtureFromRun, plantedCopy } from "./fixture.ts";
 import type { Plant } from "./plant.ts";
 
@@ -136,6 +137,26 @@ describe("fixtureFromRun", () => {
       "selections.json",
     ]);
     expect(src.artifacts["digest.html"]).toMatch(/^sha256:[0-9a-f]{64}$/);
+  });
+  it("cuts a run that holds only corpus.json to the same inputs the CSV run gives, naming corpus.json as its source", () => {
+    const corpus = corpusJsonFor({
+      A1: {
+        url: "https://x.test/a",
+        source_id: "bbc",
+        title: "T",
+        published: "2026-11-06",
+        summary: "See https://x.test/a now",
+      },
+    });
+    const { "articles_1.csv": _a, "articles_2.csv": _b, ...rest } = run;
+    const f = fixtureFromRun({ ...rest, "corpus.json": corpus });
+    expect(f["inputs/articles_1.csv"]).toBe(fixtureFromRun(run)["inputs/articles_1.csv"]);
+    expect(Object.keys(f).filter((k) => k.includes("articles_") || k.includes("corpus"))).toEqual([
+      "inputs/articles_1.csv",
+    ]);
+    const src = JSON.parse(f["source.json"]!) as { artifacts: Record<string, string> };
+    expect(Object.keys(src.artifacts)).toContain("corpus.json");
+    expect(Object.keys(src.artifacts)).not.toContain("articles_1.csv");
   });
   it("refuses a run missing a judge input rather than writing half a fixture", () => {
     const { "selections.json": _s, ...noSelections } = run;

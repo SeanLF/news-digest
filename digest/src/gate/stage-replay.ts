@@ -138,7 +138,7 @@ async function prepare(
   parseAgentSpec(readFileSync(join(deps.agentsDir, AGENT_FILE[mode]), "utf8"));
   if (from && mode !== "select") throw new Error(`a replay from ${from.stage} is a SELECT replay, not ${mode}`);
   if (from?.stage === "prepare") {
-    for (const name of (await store.names(run)).filter((n) => /^articles_\d+\.csv$/.test(n)))
+    for (const name of (await store.names(run)).filter((n) => /^(articles_\d+\.csv|article_index\.json)$/.test(n)))
       await store.quarantine(run, name);
     await prepareActivity({ store, dbUrl: from.dbUrl })(run, [], true);
   }

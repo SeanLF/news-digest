@@ -3,7 +3,7 @@ import { log } from "../log.ts";
 import type { Email } from "../mail/resend.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { openDb } from "../store/db.ts";
-import { freshDb, migratedDb } from "../store/test-db.ts";
+import { corpusJsonFor, freshDb, migratedDb } from "../store/test-db.ts";
 import { opsActivities } from "./ops.ts";
 
 const db = (): Promise<string> => freshDb([305]);
@@ -96,6 +96,44 @@ describe("ops activities", () => {
       unsupported: 1,
       names_unchecked: 0,
     });
+  });
+  it("checkRunHealth grounds a run that holds corpus.json and no articles_N.csv", async () => {
+    vi.spyOn(log, "info").mockImplementation(() => undefined);
+    vi.spyOn(log, "error").mockImplementation(() => undefined);
+    const warnSpy = vi.spyOn(log, "warn").mockImplementation(() => undefined);
+    const path = await db();
+    const store = new ArtifactStore(path);
+    await store.put(
+      305,
+      "selections.json",
+      JSON.stringify({
+        must_know: [{ ...story("Oleshky truce ends", ["A1"]), why_it_matters: "" }],
+        should_know: [],
+        preheader: "p",
+      }),
+    );
+    await store.put(
+      305,
+      "corpus.json",
+      corpusJsonFor({
+        A1: {
+          url: "https://example.org/1",
+          source_id: "kyiv_post",
+          title: "Oleshky truce ends",
+          published: "2026-11-18",
+          summary: "Ukraine evacuated 167 civilians from Oleshky.",
+        },
+      }),
+    );
+    await store.put(
+      305,
+      "digest.html",
+      `<article><h3>Oleshky truce ends</h3><p class="lede">Ukraine evacuated nearly 200 civilians from Oleshky.</p></article>`,
+    );
+    const ops = opsActivities({ dbUrl: path, env, maxAttempts: 3, track: vi.fn(), sourceNames: new Map() });
+    await ops.checkRunHealth(305, true);
+    const unsupported = [{ story: 0, field: "summary", specific: "200 civilians", kind: "number" }];
+    expect(warnSpy).toHaveBeenCalledWith({ stage: "grounding", runId: 305, checked: 4, unsupported });
   });
   it("checkRunHealth skips grounding without failing when a run has no shown page", async () => {
     vi.spyOn(log, "info").mockImplementation(() => undefined);

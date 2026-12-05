@@ -4,7 +4,7 @@ import type { StoryPlan } from "../contracts/plan.ts";
 import type { Selected } from "../contracts/selected.ts";
 import { writeFiles } from "../render/model/write.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { migratedDb } from "../store/test-db.ts";
+import { corpusJsonFor, migratedDb } from "../store/test-db.ts";
 import { citedCorpus, citedFiles, draftIds } from "./cited.ts";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -46,6 +46,29 @@ describe("cited articles", () => {
     expect(corpus).toContain("A9,bbc,Nine");
     expect(corpus).not.toContain("A2,bbc,Two");
     expect(corpus).not.toContain("two text");
+  });
+  it("a corpus.json in the files gives the same cited view as the stored CSVs, and the inline corpus never carries the corpus itself", () => {
+    const corpus = corpusJsonFor({
+      A1: {
+        url: "https://example.org/1",
+        source_id: "bbc",
+        title: "One",
+        published: "2026-12-05",
+        summary: "a, quoted",
+      },
+      A9: { url: "https://example.org/9", source_id: "bbc", title: "Nine", published: "2026-12-05", summary: "n" },
+    });
+    const viaCorpus: [string, string][] = [["corpus.json", corpus], files[2]!];
+    expect(Object.fromEntries(citedFiles(viaCorpus, draftIds(draft)))).toEqual(
+      Object.fromEntries(citedFiles(files, draftIds(draft))),
+    );
+    const dir = mkdtempSync(join(tmpdir(), "cited-"));
+    writeFileSync(join(dir, "corpus.json"), corpus);
+    expect(inlineCorpus(dir)).toContain("## articles_1.csv");
+    expect(inlineCorpus(dir)).not.toContain("example.org");
+    writeFileSync(join(dir, "draft_selections.json"), JSON.stringify(draft));
+    expect(inlineCorpus(dir)).toContain("A9,bbc,Nine");
+    expect(inlineCorpus(dir)).not.toContain("example.org");
   });
   it("citedCorpus shows the model only { text } for an entry that carries page facts", async () => {
     const store = new ArtifactStore(await migratedDb([{ id: 1, runAt: "2026-12-05 10:25:00" }]));

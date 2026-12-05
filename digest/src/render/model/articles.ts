@@ -1,5 +1,6 @@
 import { stringify } from "csv-stringify/sync";
-import { ARTICLE_HEADER, TRUNCATED, type Article } from "../../contracts/article.ts";
+import { z } from "zod";
+import { ARTICLE_HEADER, ArticleSchema, TRUNCATED, type Article } from "../../contracts/article.ts";
 
 export const MAX_TOKENS_PER_FILE = 10_000;
 
@@ -41,4 +42,15 @@ export function articleFiles(articles: readonly Article[]): Map<string, string> 
   }
   if (current.length) write(current);
   return files;
+}
+
+const CSV_NAME = /^articles_(\d+)\.csv$/;
+
+export function storedArticleCsvs(files: Readonly<Record<string, string>>): [string, string][] {
+  const corpus = files["corpus.json"];
+  if (corpus !== undefined) return [...articleFiles(z.array(ArticleSchema).parse(JSON.parse(corpus)))];
+  return Object.keys(files)
+    .filter((n) => CSV_NAME.test(n))
+    .toSorted((a, b) => Number(CSV_NAME.exec(a)![1]) - Number(CSV_NAME.exec(b)![1]))
+    .map((n): [string, string] => [n, files[n]!]);
 }

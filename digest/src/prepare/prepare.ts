@@ -55,7 +55,6 @@ export function indexRow(article: Article, source: Pick<Source, "name" | "bias" 
 
 export interface Prepared {
   articles: Article[];
-  index: Record<string, IndexEntry>;
   filtered: { title: string; source_id: string; matched: string; similarity: number }[];
   urlDuplicates: number;
 }
@@ -86,7 +85,6 @@ export function prepareArticles(
   const matcher = recentTitles.length ? new TfidfMatcher(recentTitles) : undefined;
   const seen = new Set<string>();
   const articles: Article[] = [];
-  const index: Record<string, IndexEntry> = {};
   const filtered: Prepared["filtered"] = [];
   let urlDuplicates = 0;
   for (const source of sources)
@@ -124,9 +122,8 @@ export function prepareArticles(
         ...(fit.cut ? { truncated: { summary: true as const } } : {}),
       };
       articles.push(article);
-      index[id] = indexRow(article, source);
     }
-  return { articles, index, filtered, urlDuplicates };
+  return { articles, filtered, urlDuplicates };
 }
 
 export const toCsv = (header: readonly string[], rows: string[][]): string =>

@@ -144,6 +144,9 @@ describe("stage replay", () => {
     expect(r.usage.calls).toBe(2);
     expect(Object.keys(selectSaw).filter((f) => f.startsWith("articles_"))).toEqual(["articles_1.csv"]);
     expect(selectSaw["articles_1.csv"]).toContain(full);
+    const names = await store.names(507);
+    expect(names.filter((n) => /^articles_|^article_index/.test(n))).toEqual([]);
+    expect(names).toContain("corpus.json");
     expect(selectSaw["clusters.json"]).toContain("Swedish vote");
     expect(selectSaw["clusters.json"]).not.toContain("A9");
   });

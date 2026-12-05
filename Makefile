@@ -158,7 +158,7 @@ judges: ## Two judge families on a gate fixture (FIXTURE=day-349, or e.g. day-30
 	  FORCE_CONTROL='$${FORCE_CONTROL:-}' EVAL_SHA=$(EVAL_SHA) CODEX_VERSION=$(CODEX_VERSION) sh scripts/judges.sh"; rc=$$?; \
 	rm -f digest/gate/$$run.yaml digest/gate/$$run.planted.yaml; exit $$rc
 
-FIXTURE_ARTIFACTS = ^(articles_[0-9]+\.csv|selections\.json|draft_selections\.json|article_fulltext\.json|digest\.html)$$
+FIXTURE_ARTIFACTS = ^(corpus\.json|articles_[0-9]+\.csv|selections\.json|draft_selections\.json|article_fulltext\.json|digest\.html)$$
 fixture: ## Export production run RUN=N as the judge fixture evals/fixtures/gate/day-N: its artifacts over bin/ops (read-only), URLs scrubbed from the inputs
 	@test -n "$(RUN)" || { echo "usage: make fixture RUN=349"; exit 2; }; raw=data/fixture-raw/$(RUN); mkdir -p $$raw && \
 	names=$$(bin/ops artifacts $(RUN) | jq -re '.rows[] | select(.status == "current") | .name' | grep -E '$(FIXTURE_ARTIFACTS)') && \

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { groundFiles, sourceNamesFrom } from "../gate/grounding-inputs.ts";
+import { storedArticleCsvs } from "../render/model/articles.ts";
 import { plantsFlagged } from "../gate/grounding.ts";
 import type { Plant } from "../gate/plant.ts";
 
@@ -12,9 +13,13 @@ export function groundFixture(dir: string, sourcesFile?: string) {
     {
       html: readFileSync(join(dir, "digest.html"), "utf8"),
       selections: read("selections.json"),
-      csvs: readdirSync(inputs)
-        .filter((n) => /^articles_\d+\.csv$/.test(n))
-        .map(read),
+      csvs: storedArticleCsvs(
+        Object.fromEntries(
+          readdirSync(inputs)
+            .filter((n) => n === "corpus.json" || /^articles_\d+\.csv$/.test(n))
+            .map((n) => [n, read(n)]),
+        ),
+      ).map(([, text]) => text),
       fulltext: existsSync(fulltext) ? readFileSync(fulltext, "utf8") : undefined,
     },
     sourcesFile && existsSync(sourcesFile) ? sourceNamesFrom(readFileSync(sourcesFile, "utf8")) : new Map(),

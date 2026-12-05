@@ -3,7 +3,7 @@ import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.ts";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { TfidfMatcher, tokenize } from "./dedup.ts";
-import { capAcrossSources, prepareArticles, MAX_SUMMARY_LENGTH } from "./prepare.ts";
+import { capAcrossSources, indexRow, prepareArticles, MAX_SUMMARY_LENGTH } from "./prepare.ts";
 import { ArticleSchema, TRUNCATED } from "../contracts/article.ts";
 import { articleFiles } from "../render/model/articles.ts";
 import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate } from "./text.ts";
@@ -141,22 +141,24 @@ const entries = (rows: Parameters<typeof f>[0][], authors: (string | null)[]) =>
     [src("a")],
     new Map([["a", rows.map((t, i) => ({ ...f(t, `https://a.test/${i}`), author: authors[i] ?? null }))]]),
     [],
-  ).index;
+  ).articles;
+const rows = (articles: ReturnType<typeof prepareArticles>["articles"]) =>
+  Object.fromEntries(articles.map((a) => [a.ninjs.altIds[0]!.value, indexRow(a, src("a"))]));
 
 describe("index author", () => {
   it("an entry has author when the stored row has a non-empty one, and none otherwise", () => {
-    const index = entries(["One", "Two", "Three", "Four"], ["Jane Doe", "", null, null]);
+    const index = rows(entries(["One", "Two", "Three", "Four"], ["Jane Doe", "", null, null]));
     expect(index["A1"]!.author).toBe("Jane Doe");
     for (const id of ["A2", "A3", "A4"]) expect("author" in index[id]!).toBe(false);
   });
   it("an index from rows without authors is byte-identical to one from rows that never had the field", () => {
-    const withNull = entries(["One", "Two"], [null, null]);
+    const withNull = rows(entries(["One", "Two"], [null, null]));
     const without = prepareArticles(
       [src("a")],
       new Map([["a", [f("One", "https://a.test/0"), f("Two", "https://a.test/1")]]]),
       [],
-    ).index;
-    expect(JSON.stringify(withNull)).toBe(JSON.stringify(without));
+    ).articles;
+    expect(JSON.stringify(withNull)).toBe(JSON.stringify(rows(without)));
   });
 });
 

@@ -17,7 +17,6 @@ import {
   type Fetched,
   type Source,
 } from "../prepare/prepare.ts";
-import { articleFiles } from "../render/model/articles.ts";
 import { ConflictError, type ArtifactStore, type Pointer } from "../store/artifacts.ts";
 import { openDb } from "../store/db.ts";
 import type { FetchSummary } from "./index.ts";
@@ -28,7 +27,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
     _fetched: FetchSummary[],
     force = false,
     articleLimit?: number,
-  ): Promise<{ articles: Pointer[]; index: Pointer }> => {
+  ): Promise<{ articles: Pointer[] }> => {
     const { store } = deps;
     const sourcesPtr = await store.find(runId, "sources.csv");
     if (!sourcesPtr)
@@ -53,7 +52,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
       log.info({
         stage: "prepare",
         runId,
-        articles: Object.keys(prepared.index).length,
+        articles: prepared.articles.length,
         deduped: prepared.filtered.length,
         urlDuplicates: prepared.urlDuplicates,
       });
@@ -70,9 +69,7 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
           throw e;
         }
       };
-      const articles: Pointer[] = [];
-      await write("corpus.json", JSON.stringify(prepared.articles, null, 2));
-      for (const [name, csv] of articleFiles(prepared.articles)) articles.push(await write(name, csv));
+      const corpus = await write("corpus.json", JSON.stringify(prepared.articles, null, 2));
       await db.tx(async (t) => {
         if ((await t.one("SELECT 1 FROM dedup_matches WHERE run_id=$1 LIMIT 1", [runId])) !== undefined) return;
         for (const d of prepared.filtered)
@@ -81,13 +78,12 @@ export function prepareActivity(deps: { store: ArtifactStore; dbUrl: string }) {
             [d.title, d.source_id, d.matched, d.similarity, DEDUP_SIMILARITY_THRESHOLD, runId],
           );
       }, `dedup ${runId}`);
-      const index = await write("article_index.json", JSON.stringify(prepared.index, null, 2));
       if (recent.length) await write("recent_rss_titles.csv", recentTitlesCsv(recent));
       const yesterday = await yesterdayHeadlines(db, at);
       if (yesterday.length) await write("yesterday_headlines.txt", yesterdayTxt(yesterday));
       const recentDigest = await recentDigestHeadlines(db, at);
       if (recentDigest.length) await write("recent_digest_headlines.txt", recentTxt(recentDigest));
-      return { articles, index };
+      return { articles: [corpus] };
     }
   };
 }

@@ -116,3 +116,11 @@ metadata (`mcp.tool`) lives on the contract, so `contracts/` may import `@orpc/c
 Sean: "drop mcp for now until orpc 2 is out". `/mcp`, its contract, the oRPC 2 betas and the MCP server packages are
 removed (the last tree with them is 40a4fc56). When oRPC 2 is stable, restore it from that commit on the stable
 release; the personalised issue (json-render) waits with it. Agents keep `llms.txt`, `llms-full.txt` and the Markdown pages.
+
+## 2026-12-05 — Step 9 contracted: prepare writes only corpus.json (supersedes "contract waits for a deploy")
+
+Sean: "why don't you finish step 9 now". Waiting for a deploy protected one case: a rollback in the middle of a run,
+then resuming that run on the old code. That case now costs a fresh start of the day's run instead of a resume. Prepare
+writes `corpus.json` only; `article_fulltext.json` stays full text's output. Tools that read stored runs (fixture
+export, grounding, stage replay, cited files) render the CSV the model saw from the corpus, and read the stored
+`articles_N.csv` of old runs and committed fixtures. `loadCorpus` keeps its legacy fallback for old runs.

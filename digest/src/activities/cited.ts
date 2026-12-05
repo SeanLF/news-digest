@@ -1,14 +1,15 @@
 import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
 import { ARTICLE_HEADER } from "../contracts/article.ts";
-import { articleRows } from "../render/model/articles.ts";
+import { articleRows, storedArticleCsvs } from "../render/model/articles.ts";
 import { modelFulltext } from "../render/model/write.ts";
 import type { ArtifactStore } from "../store/artifacts.ts";
 import { loadCorpus } from "../store/corpus.ts";
 
 const ARTICLES = /^articles_(\d+)\.csv$/;
 export const FULLTEXT = "article_fulltext.json";
-export const isCorpusFile = (name: string): boolean => ARTICLES.test(name) || name === FULLTEXT;
+const CORPUS = "corpus.json";
+export const isCorpusFile = (name: string): boolean => ARTICLES.test(name) || name === FULLTEXT || name === CORPUS;
 
 type Story = { sources: { article_id: string }[] };
 
@@ -16,11 +17,12 @@ export function draftIds(draft: { must_know: Story[]; should_know: Story[] }): S
   return new Set([...draft.must_know, ...draft.should_know].flatMap((s) => s.sources.map((x) => x.article_id)));
 }
 
+export function modelFiles(files: [string, string][]): [string, string][] {
+  return [...storedArticleCsvs(Object.fromEntries(files)), ...files.filter(([n]) => n === FULLTEXT)];
+}
+
 export function citedFiles(files: [string, string][], ids: Set<string>): [string, string][] {
-  const csvs = files
-    .filter(([n]) => ARTICLES.test(n))
-    .toSorted(([a], [b]) => Number(ARTICLES.exec(a)![1]) - Number(ARTICLES.exec(b)![1]));
-  const rows = csvs.flatMap(([, text]) =>
+  const rows = storedArticleCsvs(Object.fromEntries(files)).flatMap(([, text]) =>
     parse<Record<string, string>>(text, { columns: true, skip_empty_lines: true, relax_column_count: true }).filter(
       (r) => ids.has(r["article_id"] ?? ""),
     ),
