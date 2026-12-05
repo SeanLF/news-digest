@@ -24,6 +24,8 @@ The lead does this for every run in the wave, and a card is written only from wh
     none of the helpers a run moves (`digest/src/workflow` is replayed by Temporal);
   - the runs in a wave touch disjoint files (list them per run, compare);
   - every reader of a file, artifact or column a run removes is known (site, `bin/ops`, evals, fixtures, prod logs);
+  - every importer of every name a run moves is on the card: grep each name, not a sample (2a missed
+    `ResolutionDoc` in `attribute.ts`);
   - a change that looks like a refactor reaches no model's input (else it is a behaviour change, step 6).
 - **Decisions.** Names, file locations, mappings, what an error does, what done means: decided and written on the
   card. A decision only Sean can make (editorial, cost, anything reader-facing) waits for his yes before the wave.
@@ -118,8 +120,11 @@ Never: edit package.json or the lock, add comments in src, call a model, deploy,
 
 ## Lanes and conflict zones
 
-At most three runs at once, on disjoint files, each in `.claude/worktrees/<step>` with its own compose project
-(`COMPOSE_PROJECT_NAME=nd-<step>`). One run at a time in each of these:
+At most three runs at once, on disjoint files, each in `.claude/worktrees/<step>`, made by the lead with
+`git worktree add .claude/worktrees/<step> -b <step> main` and named on the card. Not the Agent tool's own worktree
+isolation: it is removed when a run stops with no change (a question), and the resumed run has nowhere to work.
+A run checks from its worktree with the main checkout's compose file and its own `src` mounted (the card gives the
+command), so it needs no `.env`. One run at a time in each of these:
 
 | Shared thing | Why |
 |---|---|
