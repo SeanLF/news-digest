@@ -138,3 +138,11 @@ summaries of run 378 (legacy data) lose half an entity the old pipeline's cut le
 drops from legacy fields, and the full-text object in two WRITE inputs is in numeric id order (same keys, same values).
 WRITE renders its full-text file from the corpus and no longer reads `article_fulltext.json`. `planBatches` loses the
 argument it ignored and prepare returns nothing; activity arguments are not part of Temporal's determinism check.
+
+## 2026-12-05 — mise tasks replace the Makefile
+
+Sean: "migrate to mise tasks off make", following seanfloyd.dev, third-cut and dispatch. `mise.toml` and `mise-tasks/`
+hold the 33 commands in groups (`ci`, `dev:`, `digest:`, `eval:`, `db:`, `web:`, `prod:`), tagged `spend` (calls a
+model), `prod` (touches production) and `dev` (needs the dev stack). `prod:deploy` and `prod:rollback` confirm and ask
+for Touch ID as seanfloyd.dev's do; `INFRA_DIR` defaults to `../seanfloyd-infra`. Older entries that name `make`
+targets mean the task of the same name.

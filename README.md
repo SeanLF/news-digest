@@ -33,7 +33,8 @@ The decisions behind this are in [the decision record](docs/2026-09-24-web-tier-
 
 ### Prerequisites
 
-- Docker (the Makefile assumes [OrbStack](https://orbstack.dev) for its local domains; plain ports work too)
+- Docker (the dev-stack tasks assume [OrbStack](https://orbstack.dev) for its local domains; plain ports work too)
+- [mise](https://mise.jdx.dev) (it runs the tasks in `mise.toml` and `mise-tasks/`; `mise install` gets Node)
 - A Claude subscription (Max or Pro), for the model calls
 - A [Resend](https://resend.com) account, for production only (free tier: unlimited broadcasts to 1,000 contacts)
 
@@ -51,16 +52,16 @@ else it sets itself, including a fake Resend.
 ### 2. Run the dev stack
 
 ```bash
-make dev-up         # Temporal and the workers, the site, a Postgres, and resend-fake
-make digest-start   # today's run; watch it at http://127.0.0.1:8233
-make dev-urls       # where the site, the caught mail and the Temporal UI answer
+mise run dev:up         # Temporal and the workers, the site, a Postgres, and resend-fake
+mise run digest:start   # today's run; watch it at http://127.0.0.1:8233
+mise run dev:urls       # where the site, the caught mail and the Temporal UI answer
 ```
 
-Mail in the dev stack goes to `resend-fake` and nowhere else, whatever `.env` says. `make help` lists the rest; [docs/operations.md](docs/operations.md) explains them.
+Mail in the dev stack goes to `resend-fake` and nowhere else, whatever `.env` says. `mise tasks` lists the rest; [docs/operations.md](docs/operations.md) explains them.
 
 ### 3. Schedule
 
-A Temporal schedule starts the run each day: `make digest-schedule` creates it on the dev stack. Its time is `DIGEST_RUN_AT` (HH:MM UTC), set in production by seanfloyd-infra's `news_digest_run_at`.
+A Temporal schedule starts the run each day: `mise run digest:schedule` creates it on the dev stack. Its time is `DIGEST_RUN_AT` (HH:MM UTC), set in production by seanfloyd-infra's `news_digest_run_at`.
 
 ## Sources
 
@@ -74,8 +75,8 @@ Roughly two dollars a day in API-equivalent cost (Sonnet to select, write and ch
 
 | Problem | Fix |
 |---------|-----|
-| A run fails or stalls | Open it in the Temporal UI (`make dev-urls`); in production, `bin/ops journal` and the runbook |
-| No mail in dev | It is in resend-fake (`make dev-urls`); nothing in the dev stack reaches Resend |
+| A run fails or stalls | Open it in the Temporal UI (`mise run dev:urls`); in production, `bin/ops journal` and the runbook |
+| No mail in dev | It is in resend-fake (`mise run dev:urls`); nothing in the dev stack reaches Resend |
 | The worker will not start | Check `CLAUDE_CODE_OAUTH_TOKEN` in `.env` and the worker's first log line (`docker compose logs digest-worker`) |
 
 ## Status

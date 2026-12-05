@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+#MISE description="Start today's (UTC) DigestWorkflow on the dev stack and wait for it (--limit 40: a cheap test run on 40 articles, one per source in turn; -- --force runs today again, published, never re-sent)"
+#MISE tags=["dev", "spend"]
+#USAGE flag "--date <date>" help="The run's date, YYYY-MM-DD; default today, UTC. Another day is refused unless it names the run to resume"
+#USAGE flag "--limit <n>" help="Cap the run at n articles, one per source in turn"
+#USAGE arg "[args]" var=#true help="Passed to src/cli/start.ts, after --: --force, or --resume 300"
+cd "$(dirname "$0")/../.."
+
+eval "args=(${usage_args:-})"
+$COMPOSE run --rm --no-deps digest-worker node src/cli/start.ts "${usage_date:-$(date -u +%Y-%m-%d)}" "${args[@]}" ${usage_limit:+--limit "$usage_limit"}

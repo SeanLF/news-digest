@@ -1,0 +1,209 @@
+# `mise tasks` lists every command (`--extended` shows tags: spend = calls a model, prod = touches production,
+# dev = needs the dev stack); `mise run <task> --help` shows a task's flags. Dev-stack tasks are in
+# docker-compose.yml's project, which COMPOSE picks: COMPOSE="docker compose -p mine" mise run dev:up.
+min_version = "2026.12.0"
+
+[tools]
+node = "26"
+"aqua:evilmartians/lefthook" = "latest"
+
+[env]
+INFRA_DIR = "{{env.INFRA_DIR | default(value=config_root ~ '/../seanfloyd-infra')}}"
+COMPOSE = "{{env.COMPOSE | default(value='docker compose')}}"
+# The services dev:up starts, and the ones it rebuilds: those built from the tree, digest-migrate included.
+# dev:import leaves resend-fake out of the rebuild: loading a database is no reason to restart the mail.
+DEV_SERVICES = "digest-worker python-worker digest-site resend-fake temporal"
+DEV_BUILD = "{{env.DEV_BUILD | default(value='digest-migrate digest-worker python-worker digest-site resend-fake')}}"
+# The eval runner, from evals/'s lock: in the dev image (in-container evals) and on the host (eval:band, eval:fulltext-fork).
+PROMPTFOO_IN = "/app/evals/node_modules/.bin/promptfoo"
+PROMPTFOO = "{{config_root}}/evals/node_modules/.bin/promptfoo"
+# What every eval container sees: the fixtures and experiment configs read-only, and the ledger
+# (evals/results/ledger.jsonl), which each eval task appends one line to: date, sha, config, verdict, cost.
+EVAL_MOUNTS = "-v {{config_root}}/evals/fixtures:/app/evals/fixtures:ro -v {{config_root}}/evals/experiments:/app/evals/experiments:ro -v {{config_root}}/evals/results:/app/evals/results"
+# The commit an eval ran on, marked when digest/ or evals/ had uncommitted changes.
+EVAL_SHA = "{{exec(command='printf %s \"$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- digest evals || echo +dirty)\"')}}"
+# The Codex CLI the judge runs, at the version of the @openai/codex-sdk it drives (bin/tests/test_codex_judge_pins.py).
+CODEX_VERSION = "0.169.1"
+
+# An agent's --yes skips a confirm; the first run step (not a depends, which --skip-deps drops) asks for Touch ID.
+[vars]
+touch_id = '[ "${CLAUDECODE:-}" != 1 ] && [ -z "${CODEX_THREAD_ID:-}" ] || { sudo -k && sudo -v < /dev/null && sudo -k; } || { echo "no Touch ID, not run" >&2; exit 1; }'
+
+# ---- CI
+
+[tasks.ci]
+description = "Run all checks (in Docker); --staged and --suite S narrow it, --push skips a tree that already passed"
+usage = '''
+flag "--staged" help="Only the suites the staged paths reach (the pre-commit hook)"
+flag "--push" help="A full run, skipped when this committed tree already passed one (the pre-push hook)"
+flag "--suite <suite>" help="One suite: ts, worker or scripts"
+'''
+run = 'bin/ci ${usage_staged:+--staged} ${usage_push:+--push} ${usage_suite:+--suite "$usage_suite"}'
+
+[tasks."ci:fix"]
+description = "Auto-fix style issues"
+run = "bin/ci --fix"
+
+# ---- Web
+
+[tasks."web:check"]
+description = "pa11y-ci and Lighthouse CI against the pages the site (digest-site) really serves (pre-deploy; --fast skips Lighthouse CI)"
+usage = 'flag "--fast" help="Skip Lighthouse CI"'
+run = "bin/web-check ${usage_fast:+--fast}"
+
+[tasks."web:check-injections"]
+description = "Render every stored issue in the dev stack's database and list each date whose site chrome failed to inject (exit 1 on any; read-only)"
+tags = ["dev"]
+run = '$COMPOSE run --rm --build --no-deps -e DIGEST_DATABASE_URL="postgres://digest_ro:digest_ro@digest-pg:5432/digest?sslmode=disable" digest-worker npm run --silent check-injections'
+
+# ---- Production
+
+[tasks."prod:deploy"]
+description = "Deploy HEAD's images (built by CI) with seanfloyd-infra's bin/deploy-digest (INFRA_DIR defaults to ../seanfloyd-infra; .env may set it)"
+tags = ["prod"]
+confirm = { message = "Deploy News Digest to production?", default = "no" }
+interactive = true
+run = [
+  "{{vars.touch_id}}",
+  '''
+if [ -f .env ]; then . ./.env; fi
+test -n "$INFRA_DIR" || { echo "INFRA_DIR is unset: set it in .env to the seanfloyd-infra checkout" >&2; exit 2; }
+test -x "$INFRA_DIR/bin/deploy-digest" || { echo "no executable $INFRA_DIR/bin/deploy-digest" >&2; exit 2; }
+exec "$INFRA_DIR/bin/deploy-digest" "$(git rev-parse HEAD)"
+''',
+]
+
+[tasks."prod:rollback"]
+description = "Roll production back to a retained version, with seanfloyd-infra's bin/deploy-digest --rollback"
+tags = ["prod"]
+usage = 'arg "<version>" help="A retained version (full SHA)"'
+confirm = { message = "Roll News Digest production back?", default = "no" }
+interactive = true
+run = [
+  "{{vars.touch_id}}",
+  '''
+if [ -f .env ]; then . ./.env; fi
+test -x "$INFRA_DIR/bin/deploy-digest" || { echo "no executable $INFRA_DIR/bin/deploy-digest" >&2; exit 2; }
+exec "$INFRA_DIR/bin/deploy-digest" --rollback "${usage_version?}"
+''',
+]
+
+[tasks."prod:ssh"]
+description = "SSH to production server"
+tags = ["prod"]
+interactive = true
+run = "bin/ssh"
+
+[tasks."prod:usage"]
+description = "Token usage breakdown (requires db:clone)"
+run = "bin/usage"
+
+[tasks."prod:usage-daily"]
+description = "Daily usage totals (requires db:clone)"
+run = "bin/usage daily"
+
+[tasks."prod:analytics"]
+description = "Run every stored analytics query (requires db:clone)"
+usage = 'flag "--runs <n>" default="30" help="The window the queries read, in runs"'
+run = 'bin/analytics run --all --runs "$usage_runs" --timing'
+
+[tasks."prod:analytics-list"]
+description = "List the stored analytics questions"
+run = "bin/analytics list"
+
+[tasks."prod:analytics-q"]
+description = "Run one analytics query (requires db:clone; names: mise run prod:analytics-list)"
+usage = '''
+arg "<q>" help="The query, e.g. funnel-per-run"
+flag "--runs <n>" default="30" help="The window the query reads, in runs"
+'''
+run = 'bin/analytics run "$usage_q" --runs "$usage_runs"'
+
+# ---- Database
+
+[tasks."db:clone"]
+description = "Clone production database locally (--live: a pg_dump over the wire instead of the newest verified backup)"
+tags = ["prod", "dev"]
+usage = 'flag "--live" help="Take a pg_dump over the wire"'
+run = "bin/db-clone ${usage_live:+--live}"
+
+[tasks."db:schema-types"]
+description = "Regenerate digest/src/store/schema.gen.ts, the product schema's row types, from the migrations on a fresh database in ci-pg (CI fails while it is stale)"
+run = 'docker compose run --rm --build -T -v "$PWD/digest/src/store:/app/digest/src/store" ci-ts sh scripts/schema-types.sh'
+
+[tasks."db:backfill-markdown"]
+description = "Fill each stored issue's Markdown from its HTML where the pipeline wrote none (the imported issues; a rerun is a no-op)"
+tags = ["dev"]
+run = "$COMPOSE run --rm --no-deps digest-worker node src/cli/backfill-markdown.ts"
+
+# ---- Dev stack (docker-compose.yml: Temporal and the worker, the TypeScript site and resend-fake, over one
+# product database, `digest` in digest-pg)
+
+[tasks."dev:down"]
+description = "Stop the dev stack; keeps its volumes (the product database, Temporal's history, resend-fake's mail and contacts)"
+tags = ["dev"]
+run = "$COMPOSE stop $DEV_SERVICES digest-pg"
+
+[tasks."dev:mail-clear"]
+description = "Empty resend-fake: caught mail and the dev audience's contacts, which otherwise survive restarts"
+tags = ["dev"]
+run = """$COMPOSE exec -T resend-fake node -e "fetch('http://127.0.0.1:8025/api/reset', { method: 'POST', headers: { 'x-resend-fake-reset': 'yes' } }).then(async (r) => { console.log(await r.text()); process.exit(r.ok ? 0 : 1); }, (e) => { console.error(String(e)); process.exit(1); })\""""
+
+# ---- A run on the dev stack. The issue is dated the UTC day a run starts, so a new run is today's: --date
+# defaults to it, and another day is refused unless it names the run to resume.
+
+[tasks."digest:approve"]
+description = "Send a held run now instead of at the hold's end (--date defaults to today, UTC; a resumed run's is the date it was started with)"
+tags = ["dev"]
+usage = 'flag "--date <date>" help="The run date, YYYY-MM-DD; default today, UTC"'
+run = '''$COMPOSE exec -T temporal temporal workflow signal --workflow-id "digest-${usage_date:-$(date -u +%Y-%m-%d)}" --name approve --input '{"decision":"approve"}''''
+
+[tasks."digest:reject"]
+description = "Stop a held run: nothing is published or sent (--date defaults to today, UTC)"
+tags = ["dev"]
+usage = 'flag "--date <date>" help="The run date, YYYY-MM-DD; default today, UTC"'
+run = '''$COMPOSE exec -T temporal temporal workflow signal --workflow-id "digest-${usage_date:-$(date -u +%Y-%m-%d)}" --name approve --input '{"decision":"reject"}''''
+
+[tasks."digest:retry"]
+description = "Run a parked run's failed stage again (the [Alert] ... parked mail names the workflow; it defaults to today's, UTC)"
+tags = ["dev"]
+usage = '''
+flag "--date <date>" help="Default today, UTC"
+flag "--workflow <id>" help="The workflow id; default digest-<date>"
+'''
+run = '''$COMPOSE exec -T temporal temporal workflow signal --workflow-id "${usage_workflow:-digest-${usage_date:-$(date -u +%Y-%m-%d)}}" --name retry --input '{"decision":"retry"}''''
+
+[tasks."digest:abort"]
+description = "End a parked run unsent (--workflow as for digest:retry)"
+tags = ["dev"]
+usage = '''
+flag "--date <date>" help="Default today, UTC"
+flag "--workflow <id>" help="The workflow id; default digest-<date>"
+'''
+run = '''$COMPOSE exec -T temporal temporal workflow signal --workflow-id "${usage_workflow:-digest-${usage_date:-$(date -u +%Y-%m-%d)}}" --name retry --input '{"decision":"abort"}''''
+
+[tasks."digest:schedule"]
+description = "Create or update the daily schedule (at DIGEST_RUN_AT) on the dev stack's Temporal"
+tags = ["dev"]
+run = "$COMPOSE run --rm --no-deps digest-worker node src/cli/schedule.ts"
+
+# ---- Evals that make model calls run in the worker image, as production calls do: the Claude Code binary the
+# SDK spawns refuses to run nested inside a Claude Code session, and the image is the pinned one.
+
+[tasks."eval:install"]
+description = "Install the eval runner (promptfoo) on the host from evals/'s own lock, when the lock is newer"
+sources = ["evals/package-lock.json"]
+outputs = ["evals/node_modules/.bin/promptfoo"]
+run = "cd evals && npm ci --no-audit --no-fund && touch node_modules/.bin/promptfoo"
+
+[tasks."eval:fulltext-fork"]
+description = "Fulltext fork: every extractor arm over a saved corpus via promptfoo, on the host"
+tags = ["spend"]
+depends = ["eval:install"]
+usage = 'arg "<dir>" help="The saved corpus, data/fulltext-fork-<stamp>"'
+run = 'cd digest && FULLTEXT_FORK_DIR="$MISE_PROJECT_ROOT/$usage_dir" $PROMPTFOO eval -c gate/fulltext.yaml -j 4 --no-cache -o "$MISE_PROJECT_ROOT/$usage_dir/results.json"'
+
+[tasks."eval:grounding"]
+description = "Check each number, date and name a gate fixture's digest shows against that story's own cited articles; prints the unsupported ones as JSON (advisory, no model calls)"
+usage = 'flag "--fixture <fixture>" default="day-349" help="day-349 or day-349/planted"'
+run = '$COMPOSE run --rm --build --no-deps -v "$PWD/evals/fixtures:/app/evals/fixtures:ro" digest-replay node src/cli/grounding.ts "/app/evals/fixtures/gate/$usage_fixture"'

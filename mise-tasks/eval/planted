@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="COHERENCE planted-defect band on the new runner via promptfoo, in the worker container (~$1/rep)"
+#MISE tags=["spend"]
+#USAGE flag "--reps <n>" default="3"
+#USAGE flag "--config <config>" default="gate/planted.yaml"
+cd "$(dirname "$0")/../.."
+
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+cfg=$usage_config
+$COMPOSE run --rm --build --no-deps $EVAL_MOUNTS digest-replay sh -c "$PROMPTFOO_IN eval -c $cfg --repeat $usage_reps -j 1 --no-cache -o ../data/planted-$stamp.json; s=\$?; \
+  node src/cli/ledger.ts --eval planted --config $cfg --sha $EVAL_SHA ../data/planted-$stamp.json; exit \$s"

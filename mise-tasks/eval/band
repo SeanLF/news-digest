@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+#MISE description="Same-day curation band of the TypeScript workflow via promptfoo, on a copy of the dev stack's database (the run and date are pinned in digest/gate/band.yaml; model calls, ~$2.50/rep)"
+#MISE tags=["dev", "spend"]
+#MISE depends=["eval:install"]
+#USAGE flag "--reps <n>" default="3"
+cd "$(dirname "$0")/../.."
+
+stamp=band_$(date -u +%Y%m%dT%H%M%SZ | tr 'A-Z' 'a-z')
+$COMPOSE up -d --wait digest-pg &&
+  $COMPOSE exec -T digest-pg psql -q -U postgres -v ON_ERROR_STOP=1 -c "ALTER DATABASE digest ALLOW_CONNECTIONS false" \
+    -c "SELECT count(pg_terminate_backend(pid)) FROM pg_stat_activity WHERE datname = 'digest'" -c "CREATE DATABASE $stamp TEMPLATE digest" > /dev/null
+made=$?
+$COMPOSE exec -T digest-pg psql -q -U postgres -c "ALTER DATABASE digest ALLOW_CONNECTIONS true"
+test $made = 0 &&
+  DIGEST_DB_NAME=$stamp BROADCAST_ENABLED=false $COMPOSE up -d --build --wait digest-worker python-worker &&
+  $COMPOSE exec -T digest-worker node src/cli/set-current.ts &&
+  (
+    cd digest && BAND_DB=postgres://postgres:digest@127.0.0.1:${DIGEST_PG_PORT:-5433}/$stamp TEMPORAL_ADDRESS=127.0.0.1:${TEMPORAL_PORT:-7233} $PROMPTFOO eval -c gate/band.yaml --repeat "$usage_reps" -j 1 --no-cache -o ../data/$stamp.json
+    s=$?
+    node src/cli/ledger.ts --eval band --config gate/band.yaml --sha $EVAL_SHA ../data/$stamp.json
+    exit $s
+  )
+status=$?
+# the worker goes back to the digest database, broadcast on
+$COMPOSE up -d --force-recreate digest-worker > /dev/null
+exit $status

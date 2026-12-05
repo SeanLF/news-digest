@@ -26,7 +26,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 # Started with its dependencies (the dev stack's database, its roles, resend-fake); an empty
-# database serves an empty archive, so `make dev-import` first gives the gate an issue to grade.
+# database serves an empty archive, so `mise run dev:import` first gives the gate an issue to grade.
 SERVICE = "digest-site"
 # 127.0.0.1, not localhost: localhost resolves to ::1 first and the published
 # port does not answer there, so the gate would time out against a healthy server.

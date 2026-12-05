@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Start the dev stack: pipeline on Temporal, site, resend-fake, one product database (keeps its data)"
+#MISE tags=["dev"]
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+# the worker's Claude Code login, shared by every project; a no-op once it exists
+docker volume create news-digest_claude-sessions > /dev/null
+$COMPOSE build $DEV_BUILD
+$COMPOSE up -d --wait $DEV_SERVICES
+# a versioned worker gets no runs until its build is current
+$COMPOSE exec -T digest-worker node src/cli/set-current.ts
+mise run dev:urls

@@ -58,7 +58,8 @@ def test_a_path_one_suite_owns_runs_only_that_suite(path, suites):
         "docker-compose.yml",
         "bin/ci",
         "lefthook.yml",
-        "Makefile",
+        "mise.toml",
+        "mise-tasks/dev/up",
         "bin/tests/Dockerfile",
         # Container definitions, which the routing tests below parse: under a narrow prefix too.
         "digest/Dockerfile.ci",

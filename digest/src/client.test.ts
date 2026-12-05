@@ -32,7 +32,7 @@ describe("startOptions", () => {
   });
 });
 
-describe("make digest-start's arguments", () => {
+describe("mise run digest:start's arguments", () => {
   const today = "2026-09-24";
   it("with no date, starts today (UTC)", () => {
     expect(parseStartArgs([], today)).toEqual({ date: today, opts: { force: false } });

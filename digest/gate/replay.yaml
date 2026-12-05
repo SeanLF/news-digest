@@ -1,4 +1,4 @@
-# A stage replay (make replay CONFIG=gate/replay.yaml): each provider is a variant of one stage, each
+# A stage replay (mise run eval:replay --config gate/replay.yaml): each provider is a variant of one stage, each
 # test a stored run; every call replays the stage on a scratch copy of digest_clone and replay-assert.ts
 # scores it against the run's own artifact. Write vars.rule BEFORE running: it is the decision.
 # Copy this file for an experiment (keep it beside its results, e.g. data/); paths below resolve from gate/.

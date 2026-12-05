@@ -54,9 +54,9 @@ services:
       dockerfile: digest/python/Dockerfile
       target: test
 
-  # ---- The dev stack (make dev-up): the pipeline on Temporal, the site and resend-fake over ONE product
+  # ---- The dev stack (mise run dev:up): the pipeline on Temporal, the site and resend-fake over ONE product
   # database, `digest` in digest-pg, as on the box: the worker writes it, the site reads it as digest_ro.
-  # A band gets its own copy (CREATE DATABASE ... TEMPLATE digest, make band); tests use ci-pg. Mail
+  # A band gets its own copy (CREATE DATABASE ... TEMPLATE digest, mise run eval:band); tests use ci-pg. Mail
   # goes to resend-fake and nowhere else: every dev-stack service names it as RESEND_BASE_URL with a dummy
   # key, and the client refuses real Resend without RESEND_LIVE=true (digest/src/resend/destination.ts).
   digest-pg:
@@ -65,7 +65,7 @@ services:
       - POSTGRES_PASSWORD=digest
       - POSTGRES_DB=digest
     volumes: [digest-pg:/var/lib/postgresql]
-    # For host-side tools (make band's promptfoo); in-network clients use digest-pg:5432.
+    # For host-side tools (mise run eval:band's promptfoo); in-network clients use digest-pg:5432.
     ports: ["127.0.0.1:${DIGEST_PG_PORT:-5433}:5432"]
     healthcheck:
       # Over TCP: on first boot the init server listens only on the socket, then restarts.
@@ -95,7 +95,7 @@ services:
 
   # The Resend API's stand-in: captures every email and broadcast, delivers nothing, shows them at
   # http://resend-fake.<project>.orb.local:8025 (digest/src/devmail/fake.ts). Its contacts (the dev audience)
-  # and caught mail are kept on a volume across restarts; make dev-mail-clear empties them.
+  # and caught mail are kept on a volume across restarts; mise run dev:mail-clear empties them.
   resend-fake:
     build: { context: ., dockerfile: digest/Dockerfile, target: worker }
     command: ["node", "src/devmail/main.ts"]
@@ -132,9 +132,9 @@ services:
       <<: *dev-mail
       TEMPORAL_ADDRESS: "temporal:7233"
       CLAUDE_CODE_OAUTH_TOKEN: "${CLAUDE_CODE_OAUTH_TOKEN:-}" # from the repo-root .env
-      DIGEST_DATABASE_URL: "postgres://postgres:digest@digest-pg:5432/${DIGEST_DB_NAME:-digest}?sslmode=disable" # make band points it at its copy
+      DIGEST_DATABASE_URL: "postgres://postgres:digest@digest-pg:5432/${DIGEST_DB_NAME:-digest}?sslmode=disable" # mise run eval:band points it at its copy
       # On: a dev run goes through the hold, its notification, approve or reject, and the send, all into
-      # resend-fake. make band turns it off: a curation band has no send.
+      # resend-fake. mise run eval:band turns it off: a curation band has no send.
       BROADCAST_ENABLED: "${BROADCAST_ENABLED:-true}"
       HOLD_ALWAYS_THROUGH: "${HOLD_ALWAYS_THROUGH:-}" # the cut-over hold, off unless set
       # The dev schedule's time; production's is seanfloyd-infra's news_digest_run_at.
@@ -162,7 +162,7 @@ services:
     environment:
       TEMPORAL_ADDRESS: "temporal:7233"
 
-  # The gate's judges (make judges). Codex needs its own sandbox (bubblewrap) to read the fixture
+  # The gate's judges (mise run eval:judges). Codex needs its own sandbox (bubblewrap) to read the fixture
   # read-only, and Docker's default seccomp profile blocks it; unconfined here keeps Codex's sandbox
   # on instead of running it with full access over untrusted publisher text. Local evals only.
   digest-judge:
@@ -173,7 +173,7 @@ services:
     restart: "no"
     profiles: ["judge"]
 
-  # make replay (digest/src/gate/replay-provider.ts): the worker without its 2g memory limit, which fits
+  # mise run eval:replay (digest/src/gate/replay-provider.ts): the worker without its 2g memory limit, which fits
   # about 6 Claude CLI processes (~245 MiB each); a replay is bounded by promptfoo's -j and the Docker VM.
   digest-replay:
     extends: { service: digest-worker }
@@ -185,7 +185,7 @@ services:
   # The web tier (digest/src/site). It
   # reads the dev stack's product database as digest_ro and runs no migrations, as in production
   # (docs/2026-09-23-web-tier-typescript-fork.md §8): an empty `digest` serves an empty archive, and
-  # `make dev-import` loads a copy of the prod clone. Answers at http://digest-site.<project>.orb.local:8080.
+  # `mise run dev:import` loads a copy of the prod clone. Answers at http://digest-site.<project>.orb.local:8080.
   digest-site:
     # The esbuild bundle and its assets only: no node_modules, no dist/cli.
     build: { context: ., dockerfile: digest/Dockerfile, target: site }
@@ -225,7 +225,7 @@ volumes:
   digest-pg:
   temporal-data:
   resend-fake-data:
-  # The Claude Code login the worker runs as: one volume, news-digest_claude-sessions (make dev-up creates
+  # The Claude Code login the worker runs as: one volume, news-digest_claude-sessions (mise run dev:up creates
   # it), shared by every compose project.
   claude-login:
     external: true

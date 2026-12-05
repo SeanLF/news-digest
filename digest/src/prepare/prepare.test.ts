@@ -213,7 +213,7 @@ describe("wire detection", () => {
   });
 });
 
-describe("capAcrossSources (make digest-start LIMIT=N)", () => {
+describe("capAcrossSources (mise run digest:start --limit N)", () => {
   const fetched = new Map([
     ["a", ["a1", "a2", "a3", "a4"]],
     ["b", ["b1"]],

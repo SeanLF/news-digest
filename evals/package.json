@@ -1,7 +1,7 @@
 {
   "name": "evals",
   "private": true,
-  "description": "The eval runner (promptfoo) for make band, planted, judges, replay and fulltext-fork. Its own lockfile: promptfoo's tree has advisories the deploy's osv-scanner would refuse, and none of it ships.",
+  "description": "The eval runner (promptfoo) for eval:band, eval:planted, eval:judges, eval:replay and eval:fulltext-fork. Its own lockfile: promptfoo's tree has advisories the deploy's osv-scanner would refuse, and none of it ships.",
   "dependencies": {
     "@anthropic-ai/claude-agent-sdk": "0.3.332",
     "@openai/codex-sdk": "0.169.1",

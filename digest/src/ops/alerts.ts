@@ -35,9 +35,10 @@ export type RetryDecision = "retry" | "abort";
 export const boxSignalCommand = (workflowId: string, decision: RetryDecision): string =>
   `bin/ssh "$T workflow signal -w ${workflowId} --name retry --input '{\\"decision\\":\\"${decision}\\"}'"`;
 export const devSignalCommand = (workflowId: string, decision: RetryDecision): string =>
-  `make digest-${decision} WORKFLOW=${workflowId}`;
+  `mise run digest:${decision} --workflow ${workflowId}`;
 
-const resumeHint = (runId: number | null) => `<code>make digest-start DATE=... ARGS="--resume ${runId ?? "N"}"</code>`;
+const resumeHint = (runId: number | null) =>
+  `<code>mise run digest:start --date ... -- --resume ${runId ?? "N"}</code>`;
 
 const FOOTER =
   '<p style="color: #777; font-size: 0.85em;">This is an automated alert from your News Digest system.</p>\n';

@@ -1,5 +1,5 @@
 #!/bin/sh
-# The in-container half of `make judges`, which writes the run's configs (gate/$RUN.yaml on the digest,
+# The in-container half of `mise run eval:judges`, which writes the run's configs (gate/$RUN.yaml on the digest,
 # gate/$RUN.planted.yaml on the control fixture's planted copy) and passes the rest as the variables below.
 # The negative control measures the judge, not the issue, so it runs once per judge version
 # (src/cli/control.ts): a judge with a passing control for its key in ../evals/results/controls.jsonl skips

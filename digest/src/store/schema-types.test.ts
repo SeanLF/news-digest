@@ -10,7 +10,7 @@ const run = (...args: string[]) =>
   spawnSync("sh", ["scripts/schema-types.sh", ...args], { cwd: ROOT, encoding: "utf8" });
 
 describe.skipIf(!ADMIN)("the generated row types", () => {
-  it("are what the migrations make (regenerate with `make schema-types`)", () => {
+  it("are what the migrations make (regenerate with `mise run db:schema-types`)", () => {
     const r = run("--verify");
     expect(r.status, `${r.stdout}${r.stderr}`).toBe(0);
   }, 60_000);

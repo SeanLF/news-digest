@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+#MISE description="Replay model stages of stored runs via promptfoo, each call on a copy of digest_clone (--config gate/replay.yaml or /app/data/x.yaml; model calls; mise run db:clone first)"
+#MISE tags=["dev", "spend"]
+#USAGE flag "--config <config>" default="gate/replay.yaml"
+#USAGE flag "--reps <n>" default="1"
+#USAGE flag "-j --jobs <n>" default="8"
+cd "$(dirname "$0")/../.."
+
+stamp=$(date -u +%Y%m%dT%H%M%SZ)-$$
+cfg=$usage_config
+$COMPOSE up -d --wait digest-pg &&
+  $COMPOSE run --rm --build --no-deps $EVAL_MOUNTS -e REPLAY_ADMIN_URL=postgres://postgres:digest@digest-pg:5432/postgres digest-replay \
+    sh -c "$PROMPTFOO_IN eval -c $cfg --repeat $usage_reps -j $usage_jobs --no-cache -o /app/data/replay-$stamp.json; s=\$?; \
+  node src/cli/ledger.ts --eval replay --config $cfg --sha $EVAL_SHA /app/data/replay-$stamp.json; exit \$s"

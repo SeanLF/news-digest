@@ -160,7 +160,7 @@ describe("alertEmail", () => {
     });
     expect(h.subject).toBe("[Alert] Digest not sent: no time left for the send (run 305)");
     expect(h.html).toContain("resume it on a fresh budget");
-    expect(h.html).toContain('ARGS="--resume 305"');
+    expect(h.html).toContain("-- --resume 305");
   });
   it("parked names the stage, escapes the error, and gives the retry and abort commands for the box and the dev stack", () => {
     const e = alertEmail({
@@ -178,7 +178,7 @@ describe("alertEmail", () => {
           `bin/ssh "$T workflow signal -w digest-2026-11-10 --name retry --input '{\\"decision\\":\\"${decision}\\"}'"`,
         ),
       );
-      expect(e.html).toContain(`make digest-${decision} WORKFLOW=digest-2026-11-10`);
+      expect(e.html).toContain(`mise run digest:${decision} --workflow digest-2026-11-10`);
     }
     expect(e.html).toContain("run deadline");
     expect(e.dropped).toBe("digest-2026-11-10 (run 360) parked at select: Activity task failed <- overloaded <529>");

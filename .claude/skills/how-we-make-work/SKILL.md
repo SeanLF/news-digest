@@ -83,7 +83,7 @@ The lead does this for every run in the wave, and a card is written only from wh
 ## 6. Verification
 
 - Refactor: the stage inputs stay byte-identical to the run-378 snapshots, and CI passes.
-- Behaviour change upstream of SELECT (fetch, prepare, cluster, recap, tags): `make replay` against a control,
+- Behaviour change upstream of SELECT (fetch, prepare, cluster, recap, tags): `mise run eval:replay` against a control,
   five reps an arm, rule written before the run (`evals/experiments/`). The lead runs every replay and quotes its
   cost first; a run never makes a model call.
 - A test that fails without the change. Tests instant (`--project unit`); `*.temporal.test.ts` only pre-push.

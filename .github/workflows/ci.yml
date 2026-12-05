@@ -1,5 +1,5 @@
 # The tests and the dependency scan on every push to main and on Dependabot's PRs, which never pass
-# through the Mac's hooks. Not a deploy gate: make deploy runs osv-scanner itself, and the pre-push
+# through the Mac's hooks. Not a deploy gate: mise run prod:deploy runs osv-scanner itself, and the pre-push
 # hook runs the same bin/ci. Each suite is its own job, in parallel; `check` is the one name to require.
 name: ci
 

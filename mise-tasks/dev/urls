@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+#MISE description="Where the dev stack answers (OrbStack domains)"
+#MISE tags=["dev"]
+cd "$(dirname "$0")/../.."
+
+p=$($COMPOSE config 2> /dev/null | sed -n 's/^name: //p')
+echo "site          http://digest-site.$p.orb.local:8080  (https://digest-site.$p.orb.local, as mailed links spell it)"
+echo "resend-fake   http://resend-fake.$p.orb.local:8025  (every email and broadcast; nothing is delivered)"
+echo "temporal UI   http://temporal.$p.orb.local:8233"

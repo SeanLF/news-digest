@@ -18,7 +18,7 @@ its last completed activity after the restart.
 
 The Python pipeline's own run-to-run SELECT overlap is 0.24-0.34 Jaccard. That makes 12 of 15 no evidence of drift.
 
-## Judges (`make judges FIXTURE=day-305/<side>`), pass rate per criterion
+## Judges (`mise run eval:judges --fixture day-305/<side>`), pass rate per criterion
 
 | criterion | prod / Claude | prod / Codex | TS / Claude | TS / Codex |
 |---|---|---|---|---|

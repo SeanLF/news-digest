@@ -170,7 +170,7 @@ describe.skipIf(!ADMIN)("the ops payloads on real Postgres", { timeout: 30_000 }
     expect(r.stdout).toMatch(/\b1\b/);
   });
 
-  it("the role file gives back the reads a restore without grants drops (make dev-import)", async () => {
+  it("the role file gives back the reads a restore without grants drops (mise run dev:import)", async () => {
     const url = await freshDatabase();
     const ro = asRole(url, "digest_ro", "ro");
     expect(psql(url, "REVOKE SELECT ON ALL TABLES IN SCHEMA public FROM digest_ro;").status).toBe(0);

@@ -58,7 +58,7 @@ Raw verdicts and reasons: `band.json`.
 
 ## Band on Opus 5.5 (2026-09-23)
 
-`make judges` run through promptfoo for the first time (ea79d32), 5 reps per family on this same
+`mise run eval:judges` run through promptfoo for the first time (ea79d32), 5 reps per family on this same
 fixture. Agreement output: `band-opus55-2026-09-23.json`.
 
 | criterion | Claude Opus 5.5 | Codex |

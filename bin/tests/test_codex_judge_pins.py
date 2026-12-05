@@ -1,7 +1,7 @@
-"""The Codex judge's three pins move together, or `make judges` loses a family.
+"""The Codex judge's three pins move together, or `mise run eval:judges` loses a family.
 
 promptfoo 0.126.0's openai:codex-sdk provider refuses any @openai/codex-sdk outside >=0.156.1 <0.170.0
-(the run errors on every Codex call), and the Makefile installs the Codex CLI that SDK drives. A bump of
+(the run errors on every Codex call), and mise.toml pins the Codex CLI that SDK drives. A bump of
 promptfoo fails the first test until its required range is read again; a bump of either Codex pin
 fails the second.
 """
@@ -18,8 +18,8 @@ def _evals_deps() -> dict[str, str]:
 
 
 def _codex_cli() -> str:
-    m = re.search(r"^CODEX_VERSION = (\S+)$", (ROOT / "Makefile").read_text(), re.M)
-    assert m, "the Makefile no longer pins CODEX_VERSION"
+    m = re.search(r'^CODEX_VERSION = "(\S+)"$', (ROOT / "mise.toml").read_text(), re.M)
+    assert m, "mise.toml no longer pins CODEX_VERSION"
     return m[1]
 
 

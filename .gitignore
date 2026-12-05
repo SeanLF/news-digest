@@ -36,7 +36,7 @@ evals/node_modules
 digest/bundle
 digest/sbom.cdx.json
 
-# make judges writes each run's fixture-specific configs here
+# mise run eval:judges writes each run's fixture-specific configs here
 digest/gate/judges.*.yaml
 digest/.cache/
 evals/experiments/*/node_modules

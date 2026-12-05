@@ -1,5 +1,5 @@
 # The fulltext extractor fork (docs/2026-09-23-fulltext-extractor-fork.md): every arm over the same saved
-# pages, scored against trafilatura. Run with `make fulltext-fork DIR=data/fulltext-fork-<stamp>`.
+# pages, scored against trafilatura. Run with `mise run eval:fulltext-fork data/fulltext-fork-<stamp>`.
 description: fulltext extractor fork
 prompts: ["{{key}}"]
 providers:

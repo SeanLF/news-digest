@@ -210,7 +210,7 @@ export function resendFake(opts: { now?: () => Date; stateFile?: string } = {}):
     return c.html(
       page(
         "resend-fake",
-        `<h1>resend-fake</h1><p>${messages.length} caught; nothing is delivered. Contacts: ${[...segments].map(([id, xs]) => `${htmlEscape(id)} ${xs.length}`).join(", ") || "none"}. ${opts.stateFile ? "Kept across restarts; <code>make dev-mail-clear</code> empties it." : "In memory."}</p><table><tr><th>at</th><th>kind</th><th>to</th><th>subject</th></tr>${rows}</table>`,
+        `<h1>resend-fake</h1><p>${messages.length} caught; nothing is delivered. Contacts: ${[...segments].map(([id, xs]) => `${htmlEscape(id)} ${xs.length}`).join(", ") || "none"}. ${opts.stateFile ? "Kept across restarts; <code>mise run dev:mail-clear</code> empties it." : "In memory."}</p><table><tr><th>at</th><th>kind</th><th>to</th><th>subject</th></tr>${rows}</table>`,
       ),
     );
   });

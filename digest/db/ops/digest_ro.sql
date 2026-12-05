@@ -13,7 +13,7 @@ ALTER ROLE digest_ro SET default_transaction_read_only = on;
 ALTER ROLE digest_ro SET statement_timeout = '60s';
 SELECT format('GRANT CONNECT ON DATABASE %I TO digest_ro', current_database())\gexec
 GRANT USAGE ON SCHEMA public TO digest_ro;
--- The tables already there, again: make dev-import restores a clone without grants (bin/db-clone,
+-- The tables already there, again: mise run dev:import restores a clone without grants (bin/db-clone,
 -- --no-acl) whose history already holds the grants migration.
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO digest_ro;
 GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO digest_ro;

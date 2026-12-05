@@ -1,5 +1,5 @@
 # Weekly update PRs; ci.yml runs the tests and osv-scanner on each. Merging one is not deploying it:
-# make deploy ships main when Sean runs it.
+# mise run prod:deploy ships main when Sean runs it.
 version: 2
 updates:
   - package-ecosystem: npm

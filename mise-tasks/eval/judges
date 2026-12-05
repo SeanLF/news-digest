@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+#MISE description="Two judge families on a gate fixture, plus the planted-defect control only for a judge with no passing control for its version in evals/results/controls.jsonl; a judge that fails the control fails the run (model calls, ~$5, ~$7 with the control)"
+#MISE tags=["spend"]
+#USAGE flag "--fixture <fixture>" default="day-349" help="A gate fixture: day-349, or e.g. day-305/python"
+#USAGE flag "--control-fixture <fixture>" default="day-345" help="The fixture whose planted copy is the control"
+#USAGE flag "--reps <n>" default="5" help="Reps on the digest"
+#USAGE flag "--planted-reps <n>" default="3" help="Reps on the planted-defect control"
+#USAGE flag "--providers <family>" help="One family (claude): a diagnostic, the gate needs both"
+#USAGE flag "--resume" help="After a run died (Codex quota): redo only its errored or missing judgements"
+#USAGE flag "--force-control" help="Run the control even for a judge with a passing one"
+cd "$(dirname "$0")/../.."
+
+CODEX_INSTALL="arch=\$(uname -m | sed 's/aarch64/arm64/;s/x86_64/x64/') && npm i --silent --prefix /tmp/cx @openai/codex@$CODEX_VERSION @openai/codex-linux-\$arch@npm:@openai/codex@$CODEX_VERSION-linux-\$arch && test -x /tmp/cx/node_modules/.bin/codex"
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
+fx=$usage_fixture
+cfx=$usage_control_fixture
+test -f evals/fixtures/gate/$fx/inputs/selections.json || {
+  echo "no fixture evals/fixtures/gate/$fx/{digest.html,inputs/}: mise run eval:fixture N"
+  exit 2
+}
+test -f evals/fixtures/gate/$cfx/planted/plants.json || {
+  echo "no control evals/fixtures/gate/$cfx/planted/: fixture.js plant on it"
+  exit 2
+}
+run=judges.$(echo $fx | tr / -).$stamp
+out=../data/judges-$(echo $fx | tr / -)-$stamp
+sed "s#fixtures/gate/day-300/#fixtures/gate/$fx/#g" digest/gate/judges.yaml > digest/gate/$run.yaml
+sed "s#fixtures/gate/day-300/#fixtures/gate/$cfx/planted/#g" digest/gate/judges.yaml > digest/gate/$run.planted.yaml
+$COMPOSE run --rm --build --no-deps $EVAL_MOUNTS -v "$PWD/digest/gate/$run.yaml:/app/digest/gate/$run.yaml:ro" -v "$PWD/digest/gate/$run.planted.yaml:/app/digest/gate/$run.planted.yaml:ro" -v "$HOME/.codex/auth.json:/run/codex-auth.json:ro" -e CODEX_HOME=/tmp/codex -e PROMPTFOO_EVAL_TIMEOUT_MS=1200000 digest-judge \
+  sh -c "mkdir -p /tmp/codex && cp /run/codex-auth.json /tmp/codex/auth.json && $CODEX_INSTALL || exit 2; \
+  RUN=$run OUT=$out FX=$fx CFX=$cfx REPS=$usage_reps PLANTED_REPS=$usage_planted_reps PROVIDERS='${usage_providers:-}' RESUME='${usage_resume:+1}' \
+  FORCE_CONTROL='${usage_force_control:+1}' EVAL_SHA=$EVAL_SHA CODEX_VERSION=$CODEX_VERSION sh scripts/judges.sh"
+rc=$?
+rm -f digest/gate/$run.yaml digest/gate/$run.planted.yaml
+exit $rc

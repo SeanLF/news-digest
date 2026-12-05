@@ -31,22 +31,25 @@ them to URL, source and bias afterwards. Stage prompts are `digest/agents/*.md`.
 
 ## Commands
 
-`make help` lists them all.
-- **CI**: `make ci` (`bin/ci`: the TypeScript, Python worker and `bin/` scripts suites, each in its
+`mise tasks` lists them all (`mise tasks --json` has their tags: `spend` calls a model, `prod` touches
+production, `dev` needs the dev stack); `mise run <task> --help` shows a task's flags. Tasks are in
+`mise.toml` and `mise-tasks/`.
+- **CI**: `mise run ci` (`bin/ci`: the TypeScript, Python worker and `bin/` scripts suites, each in its
   container, in parallel); the pre-commit hook runs `bin/ci --staged`.
-- **Dev stack**: `make dev-up` / `dev-down` / `dev-urls`; `make db-clone` then `make dev-import` loads prod;
-  `make digest-start` runs today; `make digest-approve` / `digest-reject` during a hold, `make digest-retry` / `digest-abort` for a parked run. Mail goes
+- **Dev stack**: `mise run dev:up` / `dev:down` / `dev:urls`; `mise run db:clone` then `mise run dev:import` loads prod;
+  `mise run digest:start` runs today; `mise run digest:approve` / `digest:reject` during a hold, `mise run digest:retry` / `digest:abort` for a parked run. Mail goes
   to resend-fake, never Resend (`docs/operations.md`, "The dev stack").
-- **Evals** (model calls, promptfoo in the worker image): `make band`, `make judges`, `make planted`,
-  `make fulltext-fork`.
+- **Evals** (model calls, promptfoo in the worker image): `mise run eval:band`, `eval:judges`, `eval:planted`,
+  `eval:replay`, `eval:fulltext-fork`.
 - **Schema**: migrations are dbmate files in `digest/db/migrations`, applied by the worker at start
-  (`node src/cli/migrate.ts`); after one, `make schema-types` regenerates the row types.
-- **Deploy**: `make deploy` runs seanfloyd-infra's `bin/deploy-digest` on HEAD, which Kamal-deploys the
+  (`node src/cli/migrate.ts`); after one, `mise run db:schema-types` regenerates the row types.
+- **Deploy**: `mise run prod:deploy` runs seanfloyd-infra's `bin/deploy-digest` on HEAD (Touch ID and a confirm
+  first; `INFRA_DIR` defaults to `../seanfloyd-infra`), which Kamal-deploys the
   images it builds on the Mac (osv-scanner first; refuses during a run and when the
-  schedule's next run is due within 25 min); `bin/deploy-digest --rollback <sha>` there rolls back.
+  schedule's next run is due within 25 min); `mise run prod:rollback <sha>` rolls back.
 - **Production reads**: `bin/ops run|usage|health|artifacts|journal` (read-only, over SSH);
-  `make db-clone` then `bin/psql`, `make usage`, `make analytics`.
-- **Server**: `make ssh`.
+  `mise run db:clone` then `bin/psql`, `mise run prod:usage`, `mise run prod:analytics`.
+- **Server**: `mise run prod:ssh`.
 
 ## Key paths
 
@@ -80,7 +83,7 @@ a patch or a new worker build (`digest/src/deployment.ts`, the runbook's "Strand
 - `docs/postmortems/` — incident narratives.
 - `docs/` (dated files) — the decision docs live files cite; history, stale by default. Older design
   docs, eval evidence and handoffs are at the `docs-archive-2026-11-04` tag (`git show <tag>:docs/...`).
-- `evals/fixtures/` — the inputs `make judges` and `make planted` read.
+- `evals/fixtures/` — the inputs `mise run eval:judges` and `mise run eval:planted` read.
 
 ## Persistent TODO
 

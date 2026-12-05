@@ -1,6 +1,6 @@
 # Planted-defect recall of the checker on planted278 (8 planted fabrications, 24 clean fields). The
 # bar is the old checker's band on the same fixture: recall 8/8 every rep, false drops 1-3. Run with
-# `make planted`.
+# `mise run eval:planted`.
 description: COHERENCE planted-defect band on the new runner
 prompts: ["planted278"]
 # Both sides of the spec's pre-registered checker fork (§2.2): inline+Grep, and the Read loop. The

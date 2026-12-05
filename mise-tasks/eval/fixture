@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="Export production run N as the judge fixture evals/fixtures/gate/day-N: its artifacts over bin/ops (read-only), URLs scrubbed from the inputs"
+#MISE tags=["prod"]
+#USAGE arg "<run>" help="The production run number, e.g. 349"
+cd "$(dirname "$0")/../.."
+
+run=$usage_run
+raw=data/fixture-raw/$run
+mkdir -p $raw &&
+  names=$(bin/ops artifacts $run | jq -re '.rows[] | select(.status == "current") | .name' | grep -E '^(corpus\.json|articles_[0-9]+\.csv|selections\.json|draft_selections\.json|article_fulltext\.json|digest\.html)$') &&
+  for n in $names; do bin/ops artifact $run $n > $raw/$n || exit 1; done && bin/ops run $run > $raw/run.json &&
+  $COMPOSE run --rm --build --no-deps -v "$PWD/evals/fixtures:/app/evals/fixtures" digest-replay \
+    node src/cli/fixture.ts export /app/data/fixture-raw/$run /app/evals/fixtures/gate/day-$run

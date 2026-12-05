@@ -10,13 +10,13 @@ Decisions live in [`docs/decisions.md`](decisions.md) and corrected mistakes in 
 ## Deploying
 
 ```bash
-make deploy                                   # HEAD, built on this Mac
+mise run prod:deploy                                   # HEAD, built on this Mac
 $INFRA_DIR/bin/deploy-digest <sha> --force    # inside the run window or during a run, loudly
 $INFRA_DIR/bin/deploy-digest --rollback <sha> # to a version the box still holds
 ```
 
 CI (`.github/workflows/ci.yml`) runs the tests and osv-scanner on every push to main and on
-Dependabot's PRs; the pre-commit hook runs the same tests locally. `make deploy`
+Dependabot's PRs; the pre-commit hook runs the same tests locally. `mise run prod:deploy`
 hands HEAD to seanfloyd-infra's `bin/deploy-digest` (design: seanfloyd-infra
 `docs/2026-09-25-news-digest-kamal-design.md`), which checks this checkout is clean, at that SHA and on
 origin/main, and runs osv-scanner on its lockfiles; builds the three images here with Kamal and pushes them to the box's
@@ -34,7 +34,7 @@ needs no registry. Container logs: `kamal app logs -c config/deploy/digest-worke
 
 The product database is `digest` in the box's Postgres (`news-digest-temporal-postgres`). Its schema
 is dbmate migrations in `digest/db/migrations`, named `YYYYMMDDHHMMSS_description.sql`; the worker
-applies them at start (`node src/cli/migrate.ts`), and `make schema-types` regenerates
+applies them at start (`node src/cli/migrate.ts`), and `mise run db:schema-types` regenerates
 `digest/src/store/schema.gen.ts` from them (CI fails while it is stale).
 
 ### Reading production
@@ -70,22 +70,22 @@ after the cut-over).
 
 ## The dev stack (pipeline, site, mail)
 
-One compose project, `docker-compose.yml`, driven by `make`: Temporal and the worker, the TypeScript
+One compose project, `docker-compose.yml`, driven by `mise` tasks (`mise tasks` lists them): Temporal and the worker, the TypeScript
 site, and `resend-fake`, over one product database (`digest` in `digest-pg`, on a volume). The worker
 writes it as `postgres`; the site reads it as `digest_ro` and runs no migrations, as on the box. Tests
 and harnesses use `ci-pg`, a scratch server whose data is on tmpfs; a band copies `digest` with
 `CREATE DATABASE ... TEMPLATE`.
 
 ```bash
-make dev-import                   # a copy of the prod clone (make db-clone first) becomes `digest`; starts the stack
-make dev-up                       # start or rebuild the stack; keeps its data
-make digest-start                 # today's run (UTC): sends at once if its pre-send checks pass, else holds 15 min
-make digest-start ARGS=--force    # today again: a new revision of the issue on the site, never a second send
-make digest-start DATE=2026-09-18 ARGS="--resume 300"   # resume a run; only a resume may name another day
-make digest-approve               # or digest-reject, while a flagged run holds (DATE defaults to today; a resume's is its DATE); unsignalled, it sends after 15 min
-make dev-mail-clear               # empty resend-fake: caught mail and the dev audience
-make dev-urls                     # where each part answers
-make dev-down                     # stop; keeps the volumes
+mise run dev:import                   # a copy of the prod clone (mise run db:clone first) becomes `digest`; starts the stack
+mise run dev:up                       # start or rebuild the stack; keeps its data
+mise run digest:start                 # today's run (UTC): sends at once if its pre-send checks pass, else holds 15 min
+mise run digest:start -- --force    # today again: a new revision of the issue on the site, never a second send
+mise run digest:start --date 2026-09-18 -- --resume 300 # resume a run; only a resume may name another day
+mise run digest:approve               # or digest:reject, while a flagged run holds (--date defaults to today; a resume's is its date); unsignalled, it sends after 15 min
+mise run dev:mail-clear               # empty resend-fake: caught mail and the dev audience
+mise run dev:urls                     # where each part answers
+mise run dev:down                     # stop; keeps the volumes
 ```
 
 A run's issue is dated the UTC day it starts (`runs.started_at`), whatever `DATE` says: `DATE` only
@@ -102,8 +102,8 @@ checkout):
   (`DEV_SITE_DOMAIN` overrides it). Also `http://127.0.0.1:8080`.
 - resend-fake: `http://resend-fake.<project>.orb.local:8025`, every email and broadcast caught, with
   `/api/messages` as JSON. Its contacts (the dev audience) and caught mail are kept on the
-  `resend-fake-data` volume, so a restart, `make dev-up` or `make dev-import` keeps them (`dev-import`
-  does not restart it at all); `make dev-mail-clear` empties them.
+  `resend-fake-data` volume, so a restart, `mise run dev:up` or `mise run dev:import` keeps them (`dev-import`
+  does not restart it at all); `mise run dev:mail-clear` empties them.
 - Temporal UI: `http://temporal.<project>.orb.local:8233`, also `127.0.0.1:8233`.
 
 **Mail never leaves the machine.** Every dev service gets `RESEND_BASE_URL=http://resend-fake:8025`
@@ -114,23 +114,22 @@ refuses to start. Production sets `RESEND_LIVE=true` and no base URL. Broadcasti
 (`BROADCAST_ENABLED`, default `true`), so a dev run goes through the pre-send checks, the hold and its
 notification when one fails, the approve or reject, and the broadcast, all into the fake. To hold a
 clean run too, as the first days after the cut-over do, start the worker with
-`HOLD_ALWAYS_THROUGH=$(date -u +%F) make dev-up`; unset, it is off. Subscribe and confirm on the dev site land
+`HOLD_ALWAYS_THROUGH=$(date -u +%F) mise run dev:up`; unset, it is off. Subscribe and confirm on the dev site land
 there too, and a confirmed reader is a recipient of the next dev broadcast. No maintained Resend
 fake covers broadcasts and segments (resend-box fakes `POST /emails` only), so `resend-fake` is ours
 (`digest/src/devmail/fake.ts`), held to the SDK calls the code makes by its tests.
 
 Several projects at once (worktrees): give each its own name and host ports, e.g.
 `COMPOSE="docker compose -p mine"` with `DIGEST_SITE_PORT`, `TEMPORAL_PORT`, `TEMPORAL_UI_PORT`,
-`DIGEST_PG_PORT` and `RESEND_FAKE_PORT` exported in the shell (`make band` reads the ports from the
-shell, not `.env`). The OrbStack names follow the project. `make band` recreates the worker on the
+`DIGEST_PG_PORT` and `RESEND_FAKE_PORT` exported in the shell (`mise run eval:band` reads the ports from the
+shell, not `.env`). The OrbStack names follow the project. `mise run eval:band` recreates the worker on the
 band's copy with broadcasting off, so do not run it while a dev run is in flight.
 
-To compare one stage across models, efforts or prompts without rerunning the pipeline, `make replay
-CONFIG=...` replays it from a stored run's own artifacts through promptfoo (`digest/gate/replay.yaml`
+To compare one stage across models, efforts or prompts without rerunning the pipeline, `mise run eval:replay--config ...` replays it from a stored run's own artifacts through promptfoo (`digest/gate/replay.yaml`
 is the template): each provider is a variant, each test a run, each call a scratch copy of
 `digest_clone`, and `replay-assert.ts` scores the replay against the run's own artifact and holds it to
-the experiment's rule (`vars.rule`, written before the run). A SELECT replay with `from: cluster` reclusters the stored articles first, and with `from: prepare` reruns prepare from the run's `articles` table too, for a change upstream of SELECT; `node src/cli/refetch-summaries.ts <run>` on a copy of the clone restores summaries the old 500-character fetch cut, from the live feeds. `make band` answers whether the issue
-changed, `make replay` which stage changed it
+the experiment's rule (`vars.rule`, written before the run). A SELECT replay with `from: cluster` reclusters the stored articles first, and with `from: prepare` reruns prepare from the run's `articles` table too, for a change upstream of SELECT; `node src/cli/refetch-summaries.ts <run>` on a copy of the clone restores summaries the old 500-character fetch cut, from the live feeds. `mise run eval:band` answers whether the issue
+changed, `mise run eval:replay` which stage changed it
 (docs/lessons/best-practices/a-change-upstream-of-select-is-an-editorial-change.md).
 
 ## Environment notes
