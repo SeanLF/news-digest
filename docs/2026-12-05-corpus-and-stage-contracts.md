@@ -20,7 +20,7 @@ In Sean's words where he gave them ("Sean"); the rest from `CLAUDE.md`, the code
 | F7 | Continue story threads across issues. | code |
 | F8 | Render web and email; hold 15 minutes for approve or reject when a pre-send check fails; send; archive. | code |
 | F9 | Store the schema.org `NewsArticle` data of the pages we fetch. | Sean |
-| F10 | Say machine-readably, on our own pages, what each issue is and that it is AI-written. | review (gaps 3, 5) |
+| F10 | Say machine-readably, on our own pages, what each thing is (the publication, an issue, a story, its sources, a thread, its open questions), where it came from, and that it is AI-written. | review (gaps 3, 5), Sean ("schema.org for what we already have") |
 
 ### Non-functional: how well, within what
 
@@ -35,11 +35,14 @@ In Sean's words where he gave them ("Sean"); the rest from `CLAUDE.md`, the code
 | N7 | Security | the model never sees a URL; fetches pass the SSRF guard; the site reads as `digest_ro` | `CLAUDE.md`, code |
 | N8 | Footprint | box CX23, 4 GB, containers capped at 2 GB; the Mac's load kept low | memory |
 | N9 | Compliance and politeness | robots.txt (RFC 9309); conditional requests (RFC 9110); one-click unsubscribe (RFC 2369, 8058); AI Act Art. 50 disclosure | review |
-| N10 | Email size | under Gmail's 102 KB clip (16 of 21 runs over, open) | memory |
+| N10 | Email size | under Gmail's 102 KB clip: 66-77 KB since f40cbdad (2026-11-10: MJML 6 alpha, Outlook markup off, minified); no check holds a run that goes back over | code |
 | N11 | Accessibility | WCAG 2.2 on the site (audit open) | memory |
 | N12 | Observability | every model call in `model_calls`; run-health alerts; healthchecks.io | code |
 | N13 | Reach | the site helps builder recognition (prod reach about zero) | memory |
 | N14 | Untrusted input | publisher text reaches the models: tools limited to Read and Grep, every output schema-checked, no URL in, no instruction from an article obeyed | code, review |
+
+Relaxed (Sean, 2026-12-05): the email need not be MJML; the site need not stay server-rendered string
+templates; TanStack and shadcn are acceptable.
 
 ## Systems
 
@@ -121,17 +124,95 @@ logic -> domain; data and UI as adapters), enforced by import rules in the linte
 `no-restricted-imports` per directory, or dependency-cruiser), so `contracts/` cannot import `store/`,
 `runner/` or `node:fs`.
 
-## UI spec
+## Lifecycles
+
+The things with a lifecycle, and what enforces each:
+
+| Thing | States and transitions | Enforced by | Gap |
+|---|---|---|---|
+| Run | running -> completed (sent, disabled, rejected, held-out, skipped) or failed; failed -> running (a resume); completed -> running only while readers have nothing of it | Postgres trigger `runs_transition` | no TypeScript type mirrors it: a transition table in the domain, and a test that it and the trigger agree on every pair |
+| Run attempt | running -> completed or failed | a CHECK | - |
+| The run's process | the stages in order; a failed pre-send check holds for approve, reject or a 15-minute timeout; a failed stage parks for retry or abort | Temporal (`digest.workflow.ts`, `signals.ts`), replay-checked | - |
+| Artifact | current -> quarantined or replaced; one current per run and name | a partial unique index | each stage decides reuse by hand (step 8b) |
+| Story, inside a run | planned (SELECT) -> drafted (WRITE, `draft_sNN`) -> checked: pass, or fail with fields -> repaired -> rechecked -> kept or dropped -> assembled -> published | nothing: implicit in artifacts | after WRITE a story has no id; COHERENCE and REPAIR results are matched back to stories by article ids plus a normalised headline (`resultMatches`, and ATTRIBUTE's `storyKey`). Carry the plan index through every output and hold a story as a union of its states (step 3b) |
+| Issue | revision 1, 2, ... append-only; visible once its row exists | the primary key; rows never updated | - |
+| Send | claimed -> draft -> queued -> sending -> sent or failed; a claim given up is deleted | conditional UPDATEs in `activities/broadcast.ts` (claim token, `status = 'claimed'`) | the order lives in code only: a trigger like the runs one, or a test over every transition |
+| Thread | active <-> dormant (more than 3 sent runs with no published update); merged (final) | derived in the `thread_state` view, never stored | - |
+| Thread question | open -> resolved by its first published resolution | derived in `thread_question_state` | - |
+
+Three kinds of enforcement already: the database holds what readers depend on (runs, issues), views
+derive what can be computed (threads, questions), and Temporal runs the process. The story is the one
+lifecycle with no home, and it is the one the checking stages depend on. The shape for it is a
+discriminated union per state with pure transition functions in the domain; no state-machine library.
+
+## UI
 
 Two UIs, one rule: a UI is a pure render of a contract, and its constraints are tests.
 
 | | Reader UI | Model UI |
 |---|---|---|
 | Contract in | `SelectionsSchema` + the article index (and threads) | the stage's `Input` view of the corpus |
-| Render | `render/web.ts`, `render/email.ts` (MJML), `site/pages/*` | the prompt (`agents/*.md`, frontmatter Zod-checked) + rendered files (CSV/JSON) |
+| Render | `render/web.ts`, `render/email.ts` (MJML 6.0.0-alpha.1), `site/pages/*` | the prompt (`agents/*.md`, frontmatter Zod-checked) + rendered files (CSV/JSON) |
 | Spec | `docs/design-system.md`: tokens, type, components, email constraints, chrome, accessibility | the prompt; the input-file shapes are this doc's step 3 |
 | Constraints as tests today | render snapshots, pre-send checks, `bin/cssdiff` | output schemas, `assertNoUrls` |
-| Constraints missing | email under 102 KB (N10) as a pre-send check; WCAG 2.2 (the design system says 2.1) checked with axe-core on rendered fixtures (N11); the AI-written notice in the email (N9) | no unmarked cut; same text for WRITE and COHERENCE (step 4) |
+| Constraints missing | email under 102 KB (N10) as a pre-send check (f40cbdad got under it; nothing holds a run that goes back over); WCAG 2.2 (the design system says 2.1) checked with axe-core on rendered fixtures (N11); the AI-written notice in the email (N9) | no unmarked cut; same text for WRITE and COHERENCE (step 4) |
+
+### The reader UI's stack
+
+Today: 6,407 lines of string templates, HTML and CSS (`render/`, `site/`, `templates/`, tests excluded),
+served by Hono, with four inline scripts on the issue page (theme without a flash, the toggle, the story
+rail, hiding a translation proxy's bar). The email is MJML 6.0.0-alpha.1, npm's `experimental` tag, chosen
+in f40cbdad to drop Outlook markup and get under Gmail's clip; a test fails on any MJML bump.
+
+In order of what it pays:
+
+1. **Components typed by the contract.** React (TSX) components whose props are slices of
+   `SelectionsSchema` and the thread and source views: the compiler checks every field a component reads.
+   React because one component model reaches every reader surface: the web (server render), the email
+   (React Email), social images (Satori), and shadcn.
+2. **The email on React Email** (step 10). It replaces an alpha in the send path with a stable library,
+   and the email shares components and tokens with the web. Gate: the evidence f40cbdad used, runs
+   344-353 and 378 re-rendered under the clip with margin, and screenshots at 400 and 700 px, light and
+   forced dark, that match.
+3. **The web pages rendered on the server from the same components**, on the existing Hono routes, with
+   no client runtime. A reading page gains nothing from hydration, and less script makes N11 easier.
+4. **TanStack Start, shadcn and oRPC when the first feature needs client state** (step 11). Candidates: an
+   operator page for holds (approve or reject from a phone; it reopens the 2026-09 ops-access decision,
+   which chose SSH because the site cannot trust a client IP, so it needs a real sign-in), search as you
+   type, following a thread. Start brings typed routes and loaders, a per-route `head()` for Open Graph and
+   JSON-LD, and server functions; every mode in its selective-SSR guide ends in client rendering or
+   hydration, so a Playwright check keeps the issue page readable with JavaScript off. shadcn gives the
+   interactive pieces focus and ARIA handling (N11); its CLI copies components into the tree, so they are
+   our code to maintain. oRPC, contract-first with Zod, for every endpoint a client or an agent calls
+   (subscribe, feedback, search, `/sources`, the issue as Markdown), with an OpenAPI document generated
+   from it.
+5. **One token source.** With Tailwind v4 (its `@theme` takes CSS variables) on the web and the same values
+   in the email, `design/tokens.css` feeds both. Whether React Email's Tailwind support covers v4 is part
+   of the step 10 spike.
+
+Whose pain: step 10 is Sean's (an alpha in the send path); readers' clipping is already fixed. Steps 3
+and 4 solve no measured reader pain. They serve maintainability (strings to typed components) and reach
+(the site is what a visitor judges). Without a feature that needs client state, step 4 is a toy.
+
+## schema.org for what we already hold
+
+Every row is data the database or the catalogue already has; the site writes none of it as JSON-LD
+today (Open Graph only). One pure mapper per page, from the contract to a schema-dts type.
+
+| What | Held in | schema.org | Properties | Page |
+|---|---|---|---|---|
+| The publication | site config | `NewsMediaOrganization`, `WebSite` | `name`, `url`, `logo`; the Trust Project policies as pages it links: `publishingPrinciples` (how an issue is made), `verificationFactCheckingPolicy` (COHERENCE and REPAIR), `correctionsPolicy` (revisions), `noBylinesPolicy` (AI-written), `diversityPolicy` (source balance and its gaps), `ownershipFundingInfo` | every page, as `publisher` |
+| An issue | `issues`, `runs` | `PublicationIssue` in a `Periodical`; the page a `CollectionPage` | `datePublished` (revision 1), `dateModified` (the latest), `issueNumber`, `hasPart` (its stories), `correction` (`CorrectionComment`) for a revision readers could have seen | `/issues/:date` |
+| A story | the selections; `story_sources` | `NewsArticle` | `headline`, `abstract`, `datePublished`, `author` and `publisher` (the publication), `digitalSourceType` `TrainedAlgorithmicMediaDigitalSource` (on `CreativeWork` since schema.org took IPTC's vocabulary), `isBasedOn` (its source articles), `about` (Media Topics, later) | the issue page |
+| A source article | `articles`, `story_sources`; page data from step 7 | `NewsArticle` | `url`, `headline`, `datePublished`, `publisher` (the source), `author` (`by`), `genre` | inside `isBasedOn` |
+| A source | `sources.json` | `NewsMediaOrganization` | `name`, `url`, `areaServed`, `knowsLanguage`; the bias rating has no schema.org property and stays ours | `/sources`, an `ItemList` |
+| A thread | `thread_state`, `thread_updates` | a `CollectionPage` whose `mainEntity` is an `ItemList` of `NewsArticle` updates | `dateCreated`, `dateModified`, `creativeWorkStatus` (active, dormant); merged is the existing redirect | `/threads/:id` |
+| A thread question | `thread_question_state` | `Question` | `text`, `dateCreated`, `answerCount`; once resolved, `acceptedAnswer` (`Answer`: `text`, `dateCreated`) | the thread page |
+| The archive, search | `issues`, `story_sources` | `CollectionPage` + `ItemList`; `SearchResultsPage` | - | `/`, `/search` |
+| A run's provenance | `runs`, `model_calls`, `prompts` | none fits; W3C PROV-O names it (Activity, Entity, Agent, `used`, `wasGeneratedBy`) | model, prompt versions, cost, sources read | a "how this issue was made" block, if built |
+
+The publication row is where the transparency Sean wants to lead with becomes machine-readable: the
+policies are the Trust Project's indicators, and each points at a page that says what we do.
 
 ## Generated, not written
 
@@ -146,7 +227,10 @@ else maintains, or from the code itself so it cannot drift.
 | Layer and module graph, and its rules | the imports | dependency-cruiser (rules fail CI; `--output-type mermaid` draws the graph) | step 2 |
 | Typed config | one Zod schema of the env | `z.object(...).parse(process.env)` replaces the hand checks in `ops/env.ts`; `z.toJSONSchema` lists the variables for `docs/operations.md` | step 5 |
 | Context and container diagrams | Mermaid in this doc | GitHub renders it; LikeC4 only if the diagrams outgrow one file | here |
-| Design tokens | `design/tokens.css` | DTCG format + Style Dictionary would generate CSS and email inline values; one consumer pair today, so not worth it yet | later |
+| schema.org types for our JSON-LD | schema.org | schema-dts 2.1 (types only, no runtime) under one pure mapper per page | step 8 |
+| Design tokens | `design/tokens.css` | Tailwind v4's `@theme` reads it for the web, and the email takes the same values; Style Dictionary only if a third consumer appears | step 10 |
+| Interactive components | shadcn | its CLI copies them in; ours to maintain after | step 11 |
+| The site's API description | the oRPC contract | OpenAPI, generated | step 11 |
 
 ## Shapes and paradigms
 
@@ -155,11 +239,12 @@ else maintains, or from the code itself so it cannot drift.
 | Domain-driven design, strategic | the domains above as bounded contexts, one language per context (a "story" is not a "cluster"), anti-corruption adapters at every outside system | - |
 | Domain-driven design, tactical | value objects (`ArticleId` is already branded); the few things with identity over time: Run, Thread, Issue | aggregates and repositories around a data pipeline; a stage is a function, not an object |
 | Functional core, imperative shell | views, rules and renders as pure functions over immutable, schema-checked values; activities as the shell | - |
-| Declarative | schemas (Zod, ninjs), policy as data, SQL, MJML, prompts | the workflow, which Temporal runs as deterministic code |
+| Declarative | schemas (Zod, ninjs), policy as data, SQL, templates (MJML today, JSX next), prompts | the workflow, which Temporal runs as deterministic code |
 | Object-oriented | adapters with state: `ArtifactStore`, the clients | domain rules |
 | Logic programming, rules engines (Datalog, OPA, CEL) | nothing yet: the deterministic rules are a handful of predicates, and the judgement rules need a model | - |
 | Behaviour-driven | each F requirement gets scenario-named vitest tests ("given a source-cut summary, the story never mentions the source"), traced to its F id | Gherkin tooling (`@amiceli/vitest-cucumber` exists): a second language for one reader |
 | Property-based | the cross-seam invariants (step 4) | - |
+| State machines | lifecycles as discriminated unions with pure transitions; the database enforces what readers depend on, views derive what can be computed, Temporal runs the process | XState: a second model of state Temporal already holds, and not replay-checked; it fits client UI state if the site grows any |
 | A build system | the run as a graph of stages whose outputs are keyed by a hash of their inputs (input artifacts, prompt, model, effort), like Make or Nix: reuse only on a matching key | - |
 
 The last row is a gap. Each stage decides reuse by hand, thirteen times, three ways: COHERENCE, REPAIR and
@@ -170,14 +255,19 @@ thirteen and makes resume correct by construction.
 
 ## Considered and not adopted
 
-- **json-render** (`@json-render/core` 0.23, React peer): a catalog of Zod-typed components that a model
-  fills in. It fits when a model generates UI. Here the models generate content (`SelectionsSchema`), the
-  layout is fixed, the email must be MJML tables, and the site is server-rendered HTML with no React.
-  The shape it teaches, a UI that is a pure render of a typed contract, is the rule in the UI spec above,
-  and needs no library.
-- **oRPC and shadcn:** no client calls a server here (the site renders on the server from the database),
-  and shadcn is a React and Tailwind component set; the design system is our own CSS tokens.
-- **oRPC contracts, schema-dts, ODCS, Anthropic Citations:** see Adopt.
+- **json-render** (0.23): a catalog of Zod-typed components that a model fills in, with renderers for
+  shadcn, React Email, Satori images and MCP Apps. It pays when a model chooses the layout. Here the
+  layout is fixed and the models choose content, so `SelectionsSchema` is already the spec, and React
+  components whose props are slices of it reach the same renderers with no JSON tree in between. Revisit
+  if a model ever composes layout (a personalised issue).
+- **TanStack Start now:** no feature needs client state yet; see the UI stack, step 4.
+- **`LiveBlogPosting` for threads:** it describes real-time coverage of an event; a thread is dated daily
+  updates.
+- **`FAQPage` and `QAPage` markup for thread questions:** Google's rich results for those are for other
+  kinds of page (government and health FAQs; forums where users answer). The questions are marked up as
+  `Question` for meaning, not for a rich result.
+- **OpenLineage for run provenance:** a lineage service for many pipelines; PROV-O's names are enough.
+- **ODCS, Anthropic Citations:** see Adopt.
 
 ## Contract inventory (as of 47df6dc0)
 
@@ -215,9 +305,9 @@ data (HTML escaping, `[truncated]`, CSV).
 | Properties | fast-check 4 + `@fast-check/vitest` | The cross-seam properties above; arbitraries by hand (Zod bridges are stale) | N5 |
 | Topics (later) | IPTC Media Topics | A controlled vocabulary for cluster keywords and interest priorities; an editorial change | F3 |
 
-Skip: oRPC (the seams are Temporal activities, already typed calls), schema-dts (types only, and the
-parse is in Python), data-contract standards such as ODCS (for many teams, not one box), Anthropic
-Citations (Messages API only, against N3).
+Skip: oRPC between stages (the seams are Temporal activities, already typed calls; for the site see the
+UI stack), data-contract standards such as ODCS (for many teams, not one box), Anthropic Citations
+(Messages API only, against N3). schema-dts moved to Generated, now that the site writes JSON-LD.
 
 ## Gaps the requirements pass found
 
@@ -232,10 +322,15 @@ Citations (Messages API only, against N3).
    `digitalSourceType`, schema.org on our pages).
 4. **Unsubscribe (N9).** `broadcast.ts` sets no `List-Unsubscribe` / `List-Unsubscribe-Post` (RFC 2369,
    RFC 8058); confirm Resend's broadcasts add both, from the raw headers of a received issue.
-5. **Our own pages (F10, N13).** Issue pages carry Open Graph only; the same mapping that reads schema.org can
-   write it (`NewsArticle` / `CollectionPage` JSON-LD) at no model cost.
+5. **Our own pages (F10, N13).** Pages carry Open Graph only; "schema.org for what we already hold" maps
+   every table the site reads, at no model cost.
 6. **Old runs.** Resume, the judge fixtures and the gate read the four legacy artifacts; the corpus loader
    must read them for as long as one can be resumed.
+7. **Story identity (F5).** After WRITE a story has no id; checking and repair match results back by
+   article ids and a normalised headline.
+8. **Send order (F8).** The send's states move only through conditional UPDATEs in one file; the database
+   would accept any order.
+9. **An alpha in the send path (N6, N10).** The email renders with MJML 6.0.0-alpha.1.
 
 ## Plan
 
@@ -249,13 +344,19 @@ activities, so the workflow's command sequence does not change.
 | 1 | test | Snapshot what SELECT, WRITE, COHERENCE and REPAIR receive on run 378 (trimmed fixtures) | N5 |
 | 2 | refactor | Domain: `contracts/article.ts` (ninjs profile); data: `loadCorpus(store, runId)` from the four legacy artifacts; ninjs types generated from IPTC's schema, ajv test; dependency-cruiser with the layer rules | N6 |
 | 3 | refactor | Per stage, one commit each, snapshot unchanged: `view` and `check` into the domain, `render` into the model UI, the activity left as the thin shell; then the six CSV parsers go | N6 |
-| 4 | test | fast-check properties: cited ids resolve to an article and a URL; same text for WRITE and COHERENCE; no URL, no unmarked cut | F4 N7 |
+| 3b | behaviour | The story's plan index carried through WRITE, COHERENCE, REPAIR and ATTRIBUTE outputs; results matched by id, `resultMatches` and `storyKey` go; a story held as a union of its states; COHERENCE and REPAIR replayed | F5 N6 |
+| 4 | test | fast-check properties: cited ids resolve to an article and a URL; same text for WRITE and COHERENCE; no URL, no unmarked cut; the run transition table and the `runs_transition` trigger agree on every pair; every send transition | F4 F8 N7 |
 | 5 | behaviour | Policy as data: SELECT caps as a code rule (count past overruns first), env as one Zod schema; a run-health alarm for talk about the sources | F3 F4 N6 |
 | 6 | behaviour | Presentation out of data: unescaped text, `truncated` as a field, the marker in render; cuts through `Intl.Segmenter`; NFC at prepare | F4 N6 |
 | 7 | behaviour | prepare writes `corpus.json`; the Python worker adds `by`, `genres`, `infoSources`, `isAccessibleForFree` from schema.org; robots.txt honoured | F6 F9 N9 |
-| 8 | behaviour | Site writes schema.org JSON-LD; conditional feed requests; unsubscribe and disclosure checks; email size as a pre-send check; axe-core on rendered fixtures | F10 N9 N10 N11 N13 |
+| 8 | behaviour | The site writes the schema.org mapping (schema-dts, one mapper per page), with `dateModified` and `correction` from revisions and the policy pages the publication links; conditional feed requests; unsubscribe and disclosure checks; email size as a pre-send check; axe-core on rendered fixtures | F10 N9 N10 N11 N13 |
 | 8b | behaviour (resume only) | One input-keyed reuse in the activity shell replaces the thirteen hand checks; a resume after an upstream change reruns what it must | N4 N5 |
 | 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
+| 10 | spike, then behaviour | React components typed by contract slices; the email on React Email, adopted only if runs 344-353 and 378 stay under the clip with margin and the screenshots match; then the web pages server-rendered from the same components on Hono | N6 N10 N11 |
+| 11 | only with a feature that needs it | TanStack Start, shadcn, oRPC; the issue page readable with JavaScript off; page weight measured against today | N11 N13 |
+
+Step 10 needs step 6 first: a component takes contract values, not escaped HTML. Steps 8, 10 and 11 are
+independent of the corpus work and can go in any order after it.
 
 Not in scope: the Messages API (N3); Media Topics until steps 1-7 land; changing what SELECT reads beyond
 what step 0 already measures.
@@ -267,4 +368,7 @@ what step 0 already measures.
 - W3C Web Annotation selectors: https://www.w3.org/TR/wpub-ann/
 - EU AI Act Article 50: https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50 ; FAQ:
   https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
+- schema.org `digitalSourceType` (on `CreativeWork`, IPTC values): https://schema.org/digitalSourceType ;
+  Trust Project properties: https://schema.org/NewsMediaOrganization
+- TanStack Start selective SSR: https://tanstack.com/start/latest/docs/framework/react/guide/selective-ssr
 - IETF AIPREF: https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/ ; https://www.ietf.org/archive/id/draft-ietf-aipref-vocab-08.html
