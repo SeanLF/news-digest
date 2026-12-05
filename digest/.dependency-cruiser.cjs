@@ -1,0 +1,44 @@
+const TEST = "\\.test\\.ts$";
+
+module.exports = {
+  forbidden: [
+    {
+      name: "contracts-are-pure",
+      severity: "error",
+      from: { path: "^src/contracts/", pathNot: TEST },
+      to: { pathNot: ["^src/contracts/", "^node_modules/zod/"] },
+    },
+    {
+      name: "workflow-imports-only-what-temporal-may-replay",
+      severity: "error",
+      from: { path: "^src/workflow/", pathNot: [TEST, "^src/workflow/deploy-variant\\.ts$", "\\.test-workflow\\.ts$"] },
+      to: {
+        pathNot: [
+          "^src/workflow/",
+          "^src/store/artifacts\\.ts$",
+          "^src/activities/index\\.ts$",
+          "^src/ops/(alerts|cutover-hold)\\.ts$",
+          "^node_modules/@temporalio/(workflow|common)/",
+        ],
+      },
+    },
+    {
+      name: "nothing-in-production-imports-cli-or-gate",
+      severity: "error",
+      from: { path: "^src/", pathNot: ["^src/(cli|gate)/", TEST] },
+      to: { path: "^src/(cli|gate)/", pathNot: "^src/gate/grounding(-inputs)?\\.ts$" },
+    },
+    {
+      name: "site-does-not-import-activities",
+      severity: "error",
+      from: { path: "^src/site/" },
+      to: { path: "^src/activities/" },
+    },
+  ],
+  options: {
+    doNotFollow: { path: "node_modules" },
+    tsConfig: { fileName: "tsconfig.json" },
+    tsPreCompilationDeps: true,
+    exclude: { path: "^src/.*/fixtures/" },
+  },
+};

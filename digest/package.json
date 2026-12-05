@@ -9,7 +9,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "oxlint --type-aware src && node src/cli/comment-lint.ts src templates ../design",
+    "lint": "oxlint --type-aware src && node src/cli/comment-lint.ts src templates ../design && depcruise src --config .dependency-cruiser.cjs --output-type err",
     "test": "vitest run",
     "bundle:site": "esbuild src/site/main.ts --bundle --platform=node --format=esm --target=node26 --external:pg-native --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --outfile=bundle/dist/site/main.js --metafile=bundle/meta.json --log-level=warning",
     "sbom:site": "node dist/cli/site-sbom.js package-lock.json bundle/meta.json bundle/site.cdx.json",
