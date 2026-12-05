@@ -21,6 +21,7 @@ In Sean's words where he gave them ("Sean"); the rest from `CLAUDE.md`, the code
 | F8 | Render web and email; hold 15 minutes for approve or reject when a pre-send check fails; send; archive. | code |
 | F9 | Store the schema.org `NewsArticle` data of the pages we fetch. | Sean |
 | F10 | Say machine-readably, on our own pages, what each thing is (the publication, an issue, a story, its sources, a thread, its open questions), where it came from, and that it is AI-written. | review (gaps 3, 5), Sean ("schema.org for what we already have") |
+| F11 | Lay out an issue per reader with a model, from the stories the run already checked. | Sean |
 
 ### Non-functional: how well, within what
 
@@ -170,16 +171,18 @@ In order of what it pays:
    `SelectionsSchema` and the thread and source views: the compiler checks every field a component reads.
    React because one component model reaches every reader surface: the web (server render), the email
    (React Email), social images (Satori), and shadcn.
-2. **The email on React Email** (step 10). It replaces an alpha in the send path with a stable library,
+2. **The email on React Email** (Resend's own library, `resend/react-email`; step 10). It replaces an alpha in the send path with a stable library,
    and the email shares components and tokens with the web. Gate: the evidence f40cbdad used, runs
    344-353 and 378 re-rendered under the clip with margin, and screenshots at 400 and 700 px, light and
    forced dark, that match.
 3. **The web pages rendered on the server from the same components**, on the existing Hono routes, with
    no client runtime. A reading page gains nothing from hydration, and less script makes N11 easier.
 4. **TanStack Start, shadcn and oRPC when the first feature needs client state** (step 11). Candidates: an
-   operator page for holds (approve or reject from a phone; it reopens the 2026-09 ops-access decision,
-   which chose SSH because the site cannot trust a client IP, so it needs a real sign-in), search as you
-   type, following a thread. Start brings typed routes and loaders, a per-route `head()` for Open Graph and
+   operator page (Sean is unsure he wants one), search as you type, following a thread, the personalised
+   issue below. An operator page stays off the public site: the site sits behind kamal-proxy and never
+   sees a client IP, so it cannot tell a tailnet request from any other. The tailnet already reaches the
+   box through `tailscale serve` (the Temporal UI, 127.0.0.1:8233), which sends a signal such as approve
+   to a workflow; check that before writing any operator page. Start brings typed routes and loaders, a per-route `head()` for Open Graph and
    JSON-LD, and server functions; every mode in its selective-SSR guide ends in client rendering or
    hydration, so a Playwright check keeps the issue page readable with JavaScript off. shadcn gives the
    interactive pieces focus and ARIA handling (N11); its CLI copies components into the tree, so they are
@@ -189,6 +192,24 @@ In order of what it pays:
 5. **One token source.** With Tailwind v4 (its `@theme` takes CSS variables) on the web and the same values
    in the email, `design/tokens.css` feeds both. Whether React Email's Tailwind support covers v4 is part
    of the step 10 spike.
+
+### A personalised issue
+
+Sean wants a model to lay out an issue per reader. json-render is built for exactly that, and the shape
+fits our trust boundary:
+
+- **The catalog** is our components with Zod-typed props; `catalog.prompt()` writes the system prompt
+  that tells a model what it may place. Any model that returns JSON can fill it: Claude through the Agent
+  SDK as a stage like the others (N3), or ChatGPT, or any other.
+- **Candidates, not free props.** The model arranges stories the run already wrote and checked (order,
+  grouping, emphasis, what to leave out for this reader); it never writes text, so F4 and F5 hold. This is
+  json-render's own candidate design (`experimental_composeSpec`: "it does not choose arbitrary prop
+  values"); the spec is validated against the catalog before it is rendered.
+- **Renderers:** `@json-render/react-email` for the email, `@json-render/shadcn` or `react` for the web,
+  `@json-render/mcp` to serve the issue as an MCP App, so a reader can open it inside Claude or ChatGPT.
+- **Costs and seams:** one small model call per reader per day (Haiku scale); the send changes from one
+  Resend broadcast to one email per reader (Resend's batch send); a reader's interests become stored data
+  (a privacy decision, N7); the fixed issue stays the default and the fallback when a layout fails its check.
 
 Whose pain: step 10 is Sean's (an alpha in the send path); readers' clipping is already fixed. Steps 3
 and 4 solve no measured reader pain. They serve maintainability (strings to typed components) and reach
@@ -244,7 +265,7 @@ else maintains, or from the code itself so it cannot drift.
 | Logic programming, rules engines (Datalog, OPA, CEL) | nothing yet: the deterministic rules are a handful of predicates, and the judgement rules need a model | - |
 | Behaviour-driven | each F requirement gets scenario-named vitest tests ("given a source-cut summary, the story never mentions the source"), traced to its F id | Gherkin tooling (`@amiceli/vitest-cucumber` exists): a second language for one reader |
 | Property-based | the cross-seam invariants (step 4) | - |
-| State machines | lifecycles as discriminated unions with pure transitions; the database enforces what readers depend on, views derive what can be computed, Temporal runs the process | XState: a second model of state Temporal already holds, and not replay-checked; it fits client UI state if the site grows any |
+| State machines | lifecycles as discriminated unions with pure transitions; the database enforces what readers depend on, views derive what can be computed, Temporal runs the process | XState in place of Temporal: XState is an in-memory statechart library; Temporal is durable execution (state, timers and retries that survive a crash or a deploy, the history, replay). XState would need all of that built around it. Inside a workflow it would be a second model of the same state. It fits client UI state if the site grows any |
 | A build system | the run as a graph of stages whose outputs are keyed by a hash of their inputs (input artifacts, prompt, model, effort), like Make or Nix: reuse only on a matching key | - |
 
 The last row is a gap. Each stage decides reuse by hand, thirteen times, three ways: COHERENCE, REPAIR and
@@ -255,11 +276,8 @@ thirteen and makes resume correct by construction.
 
 ## Considered and not adopted
 
-- **json-render** (0.23): a catalog of Zod-typed components that a model fills in, with renderers for
-  shadcn, React Email, Satori images and MCP Apps. It pays when a model chooses the layout. Here the
-  layout is fixed and the models choose content, so `SelectionsSchema` is already the spec, and React
-  components whose props are slices of it reach the same renderers with no JSON tree in between. Revisit
-  if a model ever composes layout (a personalised issue).
+- **json-render for the fixed issue:** its layout is not data, so `SelectionsSchema` is already its spec;
+  json-render enters with the personalised issue (step 12), where a model does choose the layout.
 - **TanStack Start now:** no feature needs client state yet; see the UI stack, step 4.
 - **`LiveBlogPosting` for threads:** it describes real-time coverage of an event; a thread is dated daily
   updates.
@@ -354,6 +372,7 @@ activities, so the workflow's command sequence does not change.
 | 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
 | 10 | spike, then behaviour | React components typed by contract slices; the email on React Email, adopted only if runs 344-353 and 378 stay under the clip with margin and the screenshots match; then the web pages server-rendered from the same components on Hono | N6 N10 N11 |
 | 11 | only with a feature that needs it | TanStack Start, shadcn, oRPC; the issue page readable with JavaScript off; page weight measured against today | N11 N13 |
+| 12 | spike | The personalised issue: a json-render catalog of the step 10 components; one layout stage choosing among the run's checked stories; the fixed issue as fallback; first for Sean's own address, then per-reader sends | F11 |
 
 Step 10 needs step 6 first: a component takes contract values, not escaped HTML. Steps 8, 10 and 11 are
 independent of the corpus work and can go in any order after it.
@@ -370,5 +389,6 @@ what step 0 already measures.
   https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act
 - schema.org `digitalSourceType` (on `CreativeWork`, IPTC values): https://schema.org/digitalSourceType ;
   Trust Project properties: https://schema.org/NewsMediaOrganization
+- json-render: https://json-render.dev ; React Email: https://github.com/resend/react-email
 - TanStack Start selective SSR: https://tanstack.com/start/latest/docs/framework/react/guide/selective-ssr
 - IETF AIPREF: https://datatracker.ietf.org/doc/draft-ietf-aipref-attach/ ; https://www.ietf.org/archive/id/draft-ietf-aipref-vocab-08.html
