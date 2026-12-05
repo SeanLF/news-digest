@@ -171,9 +171,12 @@ function renderer(p: Palette) {
   return { defaults, txt, link, section, sectionHeader, separator, story, brief };
 }
 
+export const UNSUBSCRIBE_PLACEHOLDER = "{{{RESEND_UNSUBSCRIBE_URL}}}";
+export const AI_DISCLOSURE_LABEL = "AI-WRITTEN";
+
 export async function renderEmail(
   { selections, now, issueNo, env, assets }: RenderInput,
-  unsubscribeUrl = "{{{RESEND_UNSUBSCRIBE_URL}}}",
+  unsubscribeUrl = UNSUBSCRIBE_PLACEHOLDER,
 ): Promise<string> {
   const p = palette(assets.tokens);
   const { defaults, txt, link, section, sectionHeader, separator, story, brief } = renderer(p);
@@ -226,7 +229,7 @@ export async function renderEmail(
   body.push(
     section(
       txt(
-        `<span style="font-family:${MONO};color:${p.accentInk};font-weight:600;font-size:12px;letter-spacing:1px;">AI-WRITTEN</span>` +
+        `<span style="font-family:${MONO};color:${p.accentInk};font-weight:600;font-size:12px;letter-spacing:1px;">${AI_DISCLOSURE_LABEL}</span>` +
           "&#160;&#160;Written by Claude, an assistant that can make mistakes - verify anything important against the linked sources. " +
           `Political leanings from <a href="${archive}/sources" style="color:${p.accentInk};">independent media assessors</a>.`,
         { size: 12, font: SANS },

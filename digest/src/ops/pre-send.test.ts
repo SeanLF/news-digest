@@ -3,7 +3,9 @@ import type { Selections } from "../contracts/selections.ts";
 import { leakedIds } from "../contracts/leaks.ts";
 import { openDb } from "../store/db.ts";
 import { freshDb } from "../store/test-db.ts";
-import { preSendFailures, readPreSend, type PreSendInput } from "./pre-send.ts";
+import { readFileSync } from "node:fs";
+import { loadAssets, renderEmail, type Selections as RenderSelections } from "../render/render.ts";
+import { EMAIL_SIZE_LIMIT, preSendFailures, readPreSend, type PreSendInput } from "./pre-send.ts";
 
 const story = (headline: string, ids: string[], over: Record<string, unknown> = {}) => ({
   headline,
@@ -31,6 +33,7 @@ const input = (over: Partial<PreSendInput> = {}): PreSendInput => {
     threadContext: {},
     threadAuditFailures: 0,
     healthViolations: [],
+    email: null,
     ...over,
   };
 };
@@ -140,6 +143,55 @@ describe("preSendFailures", () => {
   });
 });
 
+const withSize = (bytes: number) => "{{{RESEND_UNSUBSCRIBE_URL}}} AI-WRITTEN".padEnd(bytes, "x");
+
+describe("the email checks", () => {
+  const REPO = new URL("../../../", import.meta.url).pathname;
+  const renderFixture = async () =>
+    renderEmail({
+      selections: JSON.parse(
+        readFileSync(new URL("../render/fixtures/edge_selections.json", import.meta.url), "utf8"),
+      ) as RenderSelections,
+      now: new Date("2026-09-18T10:42:40Z"),
+      issueNo: 277,
+      env: {
+        digestName: "Digest",
+        digestDomain: "news.example",
+        archiveUrl: "https://news.example",
+        authorName: "Sean",
+        authorUrl: "https://author.example/",
+      },
+      assets: loadAssets({ templates: `${REPO}digest/templates`, design: `${REPO}design` }),
+    });
+
+  it("passes a really rendered email", async () => {
+    expect(preSendFailures(input({ email: await renderFixture() }))).toEqual([]);
+  });
+  it("checks nothing when there is no email", () => {
+    expect(preSendFailures(input({ email: null }))).toEqual([]);
+  });
+  it("fires the size check at 92,161 bytes and not at 92,160", () => {
+    expect(EMAIL_SIZE_LIMIT).toBe(92_160);
+    expect(preSendFailures(input({ email: withSize(92_160) }))).toEqual([]);
+    expect(preSendFailures(input({ email: withSize(92_161) }))).toEqual([
+      "EMAIL_SIZE: 92161 bytes, over the 92160-byte limit (Gmail clips at 102 KB)",
+    ]);
+  });
+  it("counts bytes, not characters", () => {
+    expect(codes(input({ email: withSize(46_100).replace(/x/g, "\u00e9") }))).toEqual(["EMAIL_SIZE"]);
+  });
+  it("fires when the unsubscribe link is missing", () => {
+    expect(preSendFailures(input({ email: "AI-WRITTEN" }))).toEqual([
+      "NO_UNSUBSCRIBE: the email has no unsubscribe link",
+    ]);
+  });
+  it("fires when the AI disclosure is missing", () => {
+    expect(preSendFailures(input({ email: "{{{RESEND_UNSUBSCRIBE_URL}}}" }))).toEqual([
+      "NO_AI_DISCLOSURE: the email has no AI-written disclosure",
+    ]);
+  });
+});
+
 describe("readPreSend", () => {
   it("reads the run's current artifacts and its run health", async () => {
     const db = openDb(await freshDb([7]));
@@ -153,10 +205,19 @@ describe("readPreSend", () => {
     await put("draft_selections.json", { must_know: s.must_know, should_know: s.should_know, preheader: "" });
     await put("thread_health.json", { link: "ok", audit_failures: 1 });
     await put("thread_context.json", {});
+    await db.run(
+      "INSERT INTO artifacts (run_id, name, content, sha256, status, stage, kind) VALUES (7, 'email.html', $1, repeat('0', 64), 'current', 'x', 'output')",
+      ["<p>no links</p>"],
+    );
     const got = await readPreSend(db, 7, { threadsEnabled: true });
     expect(got.selections).toEqual(s);
     expect(got.threadAuditFailures).toBe(1);
-    expect(preSendFailures(got).map((f) => f.split(":")[0])).toEqual(["THREAD_AUDIT_FAILED"]);
+    expect(got.email).toBe("<p>no links</p>");
+    expect(preSendFailures(got).map((f) => f.split(":")[0])).toEqual([
+      "THREAD_AUDIT_FAILED",
+      "NO_UNSUBSCRIBE",
+      "NO_AI_DISCLOSURE",
+    ]);
   });
   it("a run with no assembled selections cannot be judged: it throws, and the workflow holds", async () => {
     const db = openDb(await freshDb([8]));

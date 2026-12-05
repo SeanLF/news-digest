@@ -1,5 +1,7 @@
 import { leakedIds } from "../contracts/leaks.ts";
+import { SELECT_CAPS } from "../contracts/selected.ts";
 import { SelectionsSchema, type Selections } from "../contracts/selections.ts";
+import { AI_DISCLOSURE_LABEL, UNSUBSCRIBE_PLACEHOLDER } from "../render/email.ts";
 import type { RowOf, Sql } from "../store/db.ts";
 import { getRunHealth, violations } from "./run-health.ts";
 
@@ -8,7 +10,11 @@ export const PRE_SEND_RULES: readonly string[] = [
   "STORIES_DROPPED_AT_WRITE",
   "REPAIR_SPEC_ERROR",
 ];
-export const STORY_COUNT_RANGES = { must_know: [1, 6], should_know: [3, 14] } as const;
+export const STORY_COUNT_RANGES = {
+  must_know: [1, SELECT_CAPS.must_know],
+  should_know: [3, SELECT_CAPS.should_know],
+} as const;
+export const EMAIL_SIZE_LIMIT = 92_160;
 
 type DraftStory = { headline: string; sources: { article_id: string }[] };
 export interface PreSendInput {
@@ -17,6 +23,7 @@ export interface PreSendInput {
   threadContext: Record<string, { delta?: unknown }> | null;
   threadAuditFailures: number | null;
   healthViolations: string[];
+  email: string | null;
 }
 
 const TIERS = ["must_know", "should_know"] as const;
@@ -87,6 +94,13 @@ export function preSendFailures(i: PreSendInput): string[] {
     out.push(
       `THREAD_AUDIT_FAILED: ${i.threadAuditFailures} thread update(s) shipped facts their audit could not check (it fails open)`,
     );
+  if (i.email !== null) {
+    const bytes = Buffer.byteLength(i.email, "utf8");
+    if (bytes > EMAIL_SIZE_LIMIT)
+      out.push(`EMAIL_SIZE: ${bytes} bytes, over the ${EMAIL_SIZE_LIMIT}-byte limit (Gmail clips at 102 KB)`);
+    if (!i.email.includes(UNSUBSCRIBE_PLACEHOLDER)) out.push("NO_UNSUBSCRIBE: the email has no unsubscribe link");
+    if (!i.email.includes(AI_DISCLOSURE_LABEL)) out.push("NO_AI_DISCLOSURE: the email has no AI-written disclosure");
+  }
   out.push(...i.healthViolations.filter((v) => PRE_SEND_RULES.includes(v.split(":")[0]!)));
   return out;
 }
@@ -97,6 +111,14 @@ const artifact = async (db: Sql, runId: number, name: string): Promise<unknown> 
     [runId, name],
   );
   return row ? (JSON.parse(row.content) as unknown) : null;
+};
+
+const rawArtifact = async (db: Sql, runId: number, name: string): Promise<string | null> => {
+  const row = await db.one<Pick<RowOf<"artifacts">, "content">>(
+    "SELECT content FROM artifacts WHERE run_id=$1 AND name=$2 AND status='current'",
+    [runId, name],
+  );
+  return row ? row.content : null;
 };
 
 export async function readPreSend(
@@ -122,5 +144,6 @@ export async function readPreSend(
     threadContext,
     threadAuditFailures: typeof auditFailures === "number" ? auditFailures : null,
     healthViolations: violations(health),
+    email: await rawArtifact(db, runId, "email.html"),
   };
 }
