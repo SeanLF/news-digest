@@ -34,6 +34,25 @@ export interface IndexEntry {
   wire_agency: string | null;
   author?: string;
 }
+export function indexRow(article: Article, source: Pick<Source, "name" | "bias" | "perspective">): IndexEntry {
+  const { ninjs } = article;
+  const summary = ninjs.descriptions?.[0]?.value ?? "";
+  const wire = source.perspective === "wire_service";
+  return {
+    url: ninjs.uri,
+    source_id: article.sourceId,
+    bias: source.bias,
+    original_title: ninjs.headlines[0]!.value,
+    name: source.name,
+    wire,
+    wire_agency:
+      wireAgency(ninjs.by) ??
+      wireFromDateline(article.truncated?.summary ? summary + TRUNCATED : summary) ??
+      (wire ? wireAgency(source.name) : null),
+    ...(ninjs.by ? { author: ninjs.by } : {}),
+  };
+}
+
 export interface Prepared {
   articles: Article[];
   index: Record<string, IndexEntry>;
@@ -91,21 +110,7 @@ export function prepareArticles(
         }
       }
       const id = `A${articles.length + 1}`;
-      const wire = source.perspective === "wire_service";
-      index[id] = {
-        url,
-        source_id: source.id,
-        bias: source.bias,
-        original_title: title,
-        name: source.name,
-        wire,
-        wire_agency:
-          wireAgency(a.author) ??
-          wireFromDateline(fit.cut ? summary + TRUNCATED : summary) ??
-          (wire ? wireAgency(source.name) : null),
-        ...(a.author ? { author: a.author } : {}),
-      };
-      articles.push({
+      const article: Article = {
         id: parseArticleId(id),
         sourceId: source.id,
         ninjs: {
@@ -117,7 +122,9 @@ export function prepareArticles(
           ...(a.published ? { firstCreated: a.published } : {}),
         },
         ...(fit.cut ? { truncated: { summary: true as const } } : {}),
-      });
+      };
+      articles.push(article);
+      index[id] = indexRow(article, source);
     }
   return { articles, index, filtered, urlDuplicates };
 }

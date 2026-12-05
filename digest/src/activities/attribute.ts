@@ -11,6 +11,7 @@ import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { reusable, storeOutput } from "../store/reuse.ts";
 import type { UsageRow } from "../store/usage.ts";
 import { MODEL_FANOUT_LIMIT } from "../workflow/bounded.ts";
@@ -119,12 +120,13 @@ export function attributeActivity(deps: AttributeDeps) {
         jobs.push({ key: storyKey(story.sources, story.headline), headline: story.headline, ids: [...ids], claims });
     }
     const input = JSON.stringify(jobs);
-    const ftPtr = await store.find(runId, "article_fulltext.json");
-    const fulltext = ftPtr ? (JSON.parse(await store.get(ftPtr)) as Record<string, { text?: string }>) : {};
+    const bodies = new Map<string, string>(
+      (await loadCorpus(store, runId)).flatMap((a) => (a.ninjs.bodies?.[0] ? [[a.id, a.ninjs.bodies[0].value]] : [])),
+    );
     const rows = new Map((await loadArticles(store, runId)).map((a) => [a.article_id, a]));
     const textOf = (id: string): string => {
       const feed = `${rows.get(id)?.title ?? ""}\n${rows.get(id)?.summary ?? ""}`;
-      const full = Object.hasOwn(fulltext, id) ? fulltext[id]?.text : undefined;
+      const full = bodies.get(id);
       return scrubUrls(full ? `${feed}\n\n${full}` : feed);
     };
     const when = (id: string) => Date.parse(rows.get(id)?.published ?? "");

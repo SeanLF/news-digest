@@ -1,6 +1,7 @@
 import { log } from "../log.ts";
-import { resolveArticleIds, type Selections } from "../render/render.ts";
+import type { Selections } from "../render/render.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { DECODED_LINKS, type GnewsDecode, type GnewsPlan } from "./index.ts";
 
 export const GNEWS_HEALTH = "gnews_health.json";
@@ -9,10 +10,13 @@ const CANARY_MIN_ATTEMPTS = 3;
 
 export const isGnewsUrl = (url: string): boolean => url.includes("news.google.com") && url.includes("/articles/");
 
-export function survivingLinks(selections: Selections, index: Record<string, unknown>): string[] {
-  const resolved = resolveArticleIds(selections, index);
-  const urls = [...resolved.must_know, ...resolved.should_know].flatMap((s) => s.sources.map((src) => src.url ?? ""));
-  return [...new Set(urls.filter(isGnewsUrl))];
+export function survivingLinks(selections: Selections, urls: Record<string, string>): string[] {
+  const shown = [...selections.must_know, ...selections.should_know].flatMap((s) =>
+    s.sources.flatMap((src) =>
+      src.article_id ? [Object.hasOwn(urls, src.article_id) ? urls[src.article_id]! : ""] : [src.url ?? ""],
+    ),
+  );
+  return [...new Set(shown.filter(isGnewsUrl))];
 }
 
 export function gnewsActivities(deps: { store: ArtifactStore; enabled: boolean }) {
@@ -28,9 +32,8 @@ export function gnewsActivities(deps: { store: ArtifactStore; enabled: boolean }
         await store.quarantine(runId, GNEWS_HEALTH);
       }
       if (!deps.enabled) return { urls: [], skip: "disabled" };
-      const indexPtr = await store.find(runId, "article_index.json");
-      const index = indexPtr ? (JSON.parse(await store.get(indexPtr)) as Record<string, unknown>) : {};
-      const urls = survivingLinks(JSON.parse(await store.get(selections)) as Selections, index);
+      const uris = Object.fromEntries((await loadCorpus(store, runId)).map((a) => [a.id, a.ninjs.uri]));
+      const urls = survivingLinks(JSON.parse(await store.get(selections)) as Selections, uris);
       return urls.length ? { urls } : { urls, skip: "no_candidates" };
     },
     async storeGnews(runId: number, result: GnewsDecode, force = false): Promise<Pointer> {

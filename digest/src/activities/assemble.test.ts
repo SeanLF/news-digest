@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { log } from "../log.ts";
 import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { corpusJsonFor, freshDb } from "../store/test-db.ts";
 import { assemble, clusterFor } from "./assemble.ts";
 
 const story = (h: string, ids: string[], extra: Record<string, unknown> = {}) => ({
@@ -13,6 +13,13 @@ const story = (h: string, ids: string[], extra: Record<string, unknown> = {}) =>
 });
 async function setup(results: unknown[], resolution: unknown[] = [], preheader: string | null = "Pre") {
   const store = new ArtifactStore(await freshDb([300]));
+  await store.put(
+    300,
+    "corpus.json",
+    corpusJsonFor(
+      Object.fromEntries(["A1", "A2", "A3", "A4", "A5", "A9"].map((id) => [id, { url: `https://example.org/${id}` }])),
+    ),
+  );
   await store.put(
     300,
     "clusters.json",
@@ -168,6 +175,13 @@ async function ledger(
   a2Words = 160,
 ) {
   const store = new ArtifactStore(await freshDb([300]));
+  await store.put(
+    300,
+    "corpus.json",
+    corpusJsonFor(
+      Object.fromEntries(["A1", "A2", "A3", "A4", "A5", "A9"].map((id) => [id, { url: `https://example.org/${id}` }])),
+    ),
+  );
   await store.put(300, "clusters.json", JSON.stringify({ clusters: [] }));
   await store.put(
     300,

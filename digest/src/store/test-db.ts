@@ -26,3 +26,21 @@ export function articleIndexFor(csv: string): string {
   );
   return JSON.stringify(Object.fromEntries(entries));
 }
+
+export function corpusJsonFor(
+  entries: Record<string, { url: string; source_id?: string; title?: string; summary?: string; published?: string }>,
+): string {
+  return JSON.stringify(
+    Object.entries(entries).map(([id, e]) => ({
+      id,
+      sourceId: e.source_id ?? "src",
+      ninjs: {
+        uri: e.url,
+        altIds: [{ role: "digest-article-id", value: id }],
+        headlines: [{ role: "main", value: e.title ?? `Title ${id}` }],
+        ...(e.summary ? { descriptions: [{ role: "summary", value: e.summary }] } : {}),
+        ...(e.published ? { firstCreated: e.published } : {}),
+      },
+    })),
+  );
+}

@@ -59,7 +59,7 @@ describe("recap activity", () => {
   });
   it("with no digest in the week before the run, writes a recap that says so, without a model call", async () => {
     const store = new ArtifactStore(await freshDb([300]));
-    await store.put(300, "article_index.json", "{}");
+    await store.put(300, "corpus.json", "[]");
     const calls: { n: number; prompt?: string; options?: Options } = { n: 0 };
     const recap = recapActivity({ store, agentsDir: AGENTS, query: fakeQuery("unused", calls) });
     const p = await recap(300);

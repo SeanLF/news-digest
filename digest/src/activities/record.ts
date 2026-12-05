@@ -1,7 +1,8 @@
 import { ApplicationFailure } from "@temporalio/common";
-import { resolveArticleIds, type Selections } from "../render/render.ts";
+import type { Selections } from "../render/render.ts";
 import { webArchiveHtml } from "../render/web-archive.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { hasCorpus, loadCorpus } from "../store/corpus.ts";
 import { openDb, type RowOf } from "../store/db.ts";
 import { MARKDOWN_OUTPUT } from "./render.ts";
 import type { Track } from "../telemetry.ts";
@@ -15,17 +16,28 @@ export interface ShownRow {
   cluster_id: string | null;
 }
 
-export function shownHeadlines(selections: Selections, index: Record<string, unknown>): ShownRow[] {
-  const resolved = resolveArticleIds(selections, index);
+type Shown = { source_id?: unknown; original_title?: unknown };
+
+export function shownHeadlines(selections: Selections, index: Record<string, Shown>): ShownRow[] {
   return (["must_know", "should_know"] as const).flatMap((tier) =>
-    resolved[tier].flatMap((item) =>
-      item.sources.map((src) => ({
-        headline: item.headline ?? "",
-        tier,
-        source_id: src.source_id ?? null,
-        source_title: src.original_title ?? null,
-        cluster_id: item.cluster_id ?? null,
-      })),
+    selections[tier].flatMap((item) =>
+      item.sources.flatMap((src) => {
+        const found: Shown | undefined = src.article_id
+          ? Object.hasOwn(index, src.article_id)
+            ? index[src.article_id]
+            : undefined
+          : src;
+        if (!found) return [];
+        return [
+          {
+            headline: item.headline ?? "",
+            tier,
+            source_id: typeof found.source_id === "string" ? found.source_id : null,
+            source_title: typeof found.original_title === "string" ? found.original_title : null,
+            cluster_id: item.cluster_id ?? null,
+          },
+        ];
+      }),
     ),
   );
 }
@@ -65,16 +77,18 @@ export function recordActivities(deps: RecordDeps) {
     },
 
     recordShownHeadlines: async (runId: number, selections: Pointer): Promise<{ rows: number }> => {
-      const indexPtr = await store.find(runId, "article_index.json");
-      if (!indexPtr)
+      if (!(await hasCorpus(store, runId)))
         throw ApplicationFailure.nonRetryable(
-          `run ${runId} has no article_index.json to resolve its shown headlines`,
+          `run ${runId} has no corpus to resolve its shown headlines`,
           "MissingInput",
         );
-      const rows = shownHeadlines(
-        await selectionsOf(selections),
-        JSON.parse(await store.get(indexPtr)) as Record<string, unknown>,
+      const index = Object.fromEntries(
+        (await loadCorpus(store, runId)).map((a) => [
+          a.id,
+          { source_id: a.sourceId, original_title: a.ninjs.headlines[0]!.value },
+        ]),
       );
+      const rows = shownHeadlines(await selectionsOf(selections), index);
       await db().tx(async (t) => {
         await t.run("DELETE FROM story_sources WHERE run_id=$1", [runId]);
         for (const r of rows)

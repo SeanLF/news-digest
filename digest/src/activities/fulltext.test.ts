@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { corpusJsonFor, freshDb } from "../store/test-db.ts";
 import {
   candidateIds,
   FULLTEXT_HEALTH,
@@ -16,14 +16,14 @@ const selected = {
 const index = {
   A1: { url: "https://a.com/1" },
   A2: { url: "https://b.com/2" },
-  A3: {},
+  A3: { url: "" },
   A5: { url: "https://c.com/5" },
 };
 
 async function setup(enabled = true) {
   const store = new ArtifactStore(await freshDb([300]));
   const sel = await store.put(300, "selected.json", JSON.stringify(selected));
-  await store.put(300, "article_index.json", JSON.stringify(index));
+  await store.put(300, "corpus.json", corpusJsonFor(index));
   return { store, sel, acts: fulltextActivities({ store, perStory: 3, enabled }) };
 }
 
@@ -244,8 +244,8 @@ describe("a source whose pages we do not fetch", () => {
     const store = new ArtifactStore(await freshDb([300]));
     await store.put(
       300,
-      "article_index.json",
-      JSON.stringify({
+      "corpus.json",
+      corpusJsonFor({
         A1: { url: "https://www.lemonde.fr/1", source_id: "le_monde" },
         A2: { url: "https://b.com/2", source_id: "bbc" },
         A3: { url: "https://c.com/3", source_id: "dw" },

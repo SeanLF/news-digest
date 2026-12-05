@@ -30,11 +30,21 @@ function withPage(a: Article, page: Fulltext[string] | undefined): Article {
   });
 }
 
-export async function loadCorpus(store: ArtifactStore, runId: number): Promise<Article[]> {
+export async function hasCorpus(store: ArtifactStore, runId: number): Promise<boolean> {
   const names = await store.names(runId);
-  const fulltext = names.includes("article_fulltext.json")
-    ? (JSON.parse(await store.content(runId, "article_fulltext.json")) as Fulltext)
-    : {};
+  return names.includes("corpus.json") || names.includes("article_index.json");
+}
+
+export async function loadCorpus(
+  store: ArtifactStore,
+  runId: number,
+  opts: { fulltext?: boolean } = {},
+): Promise<Article[]> {
+  const names = await store.names(runId);
+  const fulltext =
+    (opts.fulltext ?? true) && names.includes("article_fulltext.json")
+      ? (JSON.parse(await store.content(runId, "article_fulltext.json")) as Fulltext)
+      : {};
   if (names.includes("corpus.json"))
     return z
       .array(ArticleSchema)

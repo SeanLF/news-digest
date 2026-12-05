@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadAssets } from "../render/render.ts";
 import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
 import { openDb } from "../store/db.ts";
-import { freshDb } from "../store/test-db.ts";
+import { corpusJsonFor, freshDb } from "../store/test-db.ts";
 import { EMAIL_OUTPUT, MARKDOWN_OUTPUT, RENDER_CONTEXT, renderActivity, WEB_OUTPUT } from "./render.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
@@ -41,23 +41,16 @@ async function setup() {
   );
   await store.put(
     300,
-    "article_index.json",
-    JSON.stringify({
-      A1: {
-        name: "Reuters",
-        url: "https://news.google.com/rss/articles/X",
-        bias: "center",
-        source_id: "reuters",
-        original_title: "Russia votes",
-      },
-      A2: {
-        name: "BBC",
-        url: "https://www.bbc.co.uk/news/yen",
-        bias: "center",
-        source_id: "bbc",
-        original_title: "Yen falls",
-      },
+    "corpus.json",
+    corpusJsonFor({
+      A1: { url: "https://news.google.com/rss/articles/X", source_id: "reuters", title: "Russia votes" },
+      A2: { url: "https://www.bbc.co.uk/news/yen", source_id: "bbc", title: "Yen falls" },
     }),
+  );
+  await store.put(
+    300,
+    "sources.csv",
+    "id,name,bias,factuality,perspective\nreuters,Reuters,center,high,wire_service\nbbc,BBC,center,high,international\n",
   );
   let clock = new Date("2026-09-18T10:42:40Z");
   const activity = renderActivity({ store, dbUrl, assets, env, now: () => clock });
@@ -65,6 +58,13 @@ async function setup() {
 }
 
 describe("render activity", () => {
+  it("fails without retry, naming the source, when an article's source is not in the run's sources.csv", async () => {
+    const { store, selections, activity } = await setup();
+    await store.replace(300, "sources.csv", "id,name,bias,factuality,perspective\nbbc,BBC,center,high,international\n");
+    await expect(
+      activity(300, selections, stub(300, "thread_context.json"), stub(300, "gnews_links.json")),
+    ).rejects.toThrow(/source reuters/);
+  });
   it("renders the web issue and the email into the store, with no thread context or decoded links when those stages have not run", async () => {
     const { store, selections, activity } = await setup();
     const out = await activity(300, selections, stub(300, "thread_context.json"), stub(300, "gnews_links.json"));

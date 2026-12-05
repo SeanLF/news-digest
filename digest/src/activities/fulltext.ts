@@ -1,5 +1,7 @@
 import { scrubUrls } from "../contracts/ids.ts";
+import type { Article } from "../contracts/article.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import type { FulltextFetch, FulltextPlan, FulltextTask } from "./index.ts";
 
 export const FULLTEXT_OUTPUT = "article_fulltext.json";
@@ -48,8 +50,10 @@ export function fulltextActivities(deps: {
   notFetched?: ReadonlySet<string>;
 }) {
   const { store } = deps;
-  const refused = (index: Record<string, { source_id?: unknown } | undefined>) => (id: string) =>
-    deps.notFetched?.has(String(index[id]?.source_id)) ?? false;
+  const refused = (articles: Map<string, Article>) => (id: string) =>
+    deps.notFetched?.has(String(articles.get(id)?.sourceId)) ?? false;
+  const articlesOf = async (runId: number) =>
+    new Map<string, Article>((await loadCorpus(store, runId)).map((a) => [a.id, a]));
   return {
     async planFulltext(runId: number, selected: Pointer, force = false): Promise<FulltextPlan> {
       const existing = await store.find(runId, FULLTEXT_OUTPUT);
@@ -62,14 +66,11 @@ export function fulltextActivities(deps: {
         if (await store.find(runId, FULLTEXT_TOPUP_HEALTH)) await store.quarantine(runId, FULLTEXT_TOPUP_HEALTH);
       }
       if (!deps.enabled) return { tasks: [], skip: "disabled" };
-      const indexPtr = await store.find(runId, "article_index.json");
-      const index = indexPtr
-        ? (JSON.parse(await store.get(indexPtr)) as Record<string, { url?: unknown; source_id?: unknown } | undefined>)
-        : {};
-      const tasks = candidateIds(JSON.parse(await store.get(selected)), deps.perStory, refused(index)).flatMap(
+      const articles = await articlesOf(runId);
+      const tasks = candidateIds(JSON.parse(await store.get(selected)), deps.perStory, refused(articles)).flatMap(
         (id): FulltextTask[] => {
-          const url = index[id]?.url;
-          return typeof url === "string" && url ? [[id, url]] : [];
+          const url = articles.get(id)?.ninjs.uri;
+          return url ? [[id, url]] : [];
         },
       );
       return tasks.length ? { tasks } : { tasks, skip: "no_candidates" };
@@ -86,20 +87,17 @@ export function fulltextActivities(deps: {
       const have = text
         ? new Set(Object.keys(JSON.parse(await store.get(text)) as Record<string, unknown>))
         : new Set<string>();
-      const indexPtr = await store.find(runId, "article_index.json");
-      const index = indexPtr
-        ? (JSON.parse(await store.get(indexPtr)) as Record<string, { url?: unknown; source_id?: unknown } | undefined>)
-        : {};
+      const articles = await articlesOf(runId);
       const cited = new Set<string>();
       for (const d of drafts)
         for (const s of (JSON.parse(await store.get(d)) as { story: { sources: { article_id: string }[] } }).story
           .sources)
           cited.add(s.article_id);
       const tasks = [...cited]
-        .filter((id) => !have.has(id) && !refused(index)(id))
+        .filter((id) => !have.has(id) && !refused(articles)(id))
         .flatMap((id): FulltextTask[] => {
-          const url = index[id]?.url;
-          return typeof url === "string" && url ? [[id, url]] : [];
+          const url = articles.get(id)?.ninjs.uri;
+          return url ? [[id, url]] : [];
         });
       return tasks.length ? { tasks } : { tasks, skip: "no_candidates" };
     },

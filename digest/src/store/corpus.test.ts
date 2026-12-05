@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { parse } from "csv-parse/sync";
 import { describe, expect, it } from "vitest";
+import { indexRow, type Source } from "../prepare/prepare.ts";
 import { articleFiles } from "../render/model/articles.ts";
 import { ArtifactStore } from "./artifacts.ts";
 import { loadCorpus } from "./corpus.ts";
@@ -138,5 +140,21 @@ describe("loadCorpus on run 378", () => {
     const stored = readdirSync(RUN_378).filter((n) => /^articles_\d+\.csv$/.test(n));
     expect([...files.keys()].toSorted()).toEqual(stored.toSorted());
     for (const [name, csv] of files) expect(csv).toBe(readFileSync(join(RUN_378, name), "utf8"));
+  });
+  it("derives every row of the stored article_index.json from the articles and the run's sources.csv", async () => {
+    const store = await legacy();
+    const stored = JSON.parse(await store.content(378, "article_index.json")) as Record<string, unknown>;
+    const catalogue = new Map(
+      parse<Source>(await store.content(378, "sources.csv"), { columns: true, skip_empty_lines: true }).map((s) => [
+        s.id,
+        s,
+      ]),
+    );
+    const derived = Object.fromEntries(
+      (await loadCorpus(store, 378, { fulltext: false })).map((a) => [a.id, indexRow(a, catalogue.get(a.sourceId)!)]),
+    );
+    expect(Object.keys(derived)).toEqual(Object.keys(stored));
+    expect(Object.keys(derived).length).toBeGreaterThan(100);
+    expect(derived).toEqual(stored);
   });
 });

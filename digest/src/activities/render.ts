@@ -1,4 +1,7 @@
+import { ApplicationFailure } from "@temporalio/common";
+import { parse } from "csv-parse/sync";
 import { log } from "../log.ts";
+import { indexRow, type IndexEntry, type Source } from "../prepare/prepare.ts";
 import {
   applyDecodedLinks,
   attachThreads,
@@ -13,8 +16,8 @@ import {
   type ThreadContext,
 } from "../render/render.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { openDb } from "../store/db.ts";
-import { FULLTEXT_OUTPUT } from "./fulltext.ts";
 import { DECODED_LINKS, THREAD_CONTEXT } from "./index.ts";
 
 export const WEB_OUTPUT = "digest.html";
@@ -52,15 +55,26 @@ export function renderActivity(deps: RenderDeps) {
     gnews: Pointer,
   ): Promise<{ html: Pointer; email: Pointer }> => {
     let selections = JSON.parse(await store.get(selectionsPtr)) as Selections;
-    const index = await store.find(runId, "article_index.json");
-    const fulltextPtr = await store.find(runId, FULLTEXT_OUTPUT);
-    const fulltext = fulltextPtr ? (JSON.parse(await store.get(fulltextPtr)) as Record<string, { text?: string }>) : {};
-    if (index)
-      selections = resolveArticleIds(
-        selections,
-        JSON.parse(await store.get(index)) as Record<string, unknown>,
-        fulltext,
-      );
+    const sourcesPtr = await store.find(runId, "sources.csv");
+    if (!sourcesPtr)
+      throw ApplicationFailure.nonRetryable(`run ${runId} has no sources.csv; fetch has not run`, "MissingInput");
+    const catalogue = new Map(
+      parse<Source>(await store.get(sourcesPtr), { columns: true, skip_empty_lines: true }).map((s) => [s.id, s]),
+    );
+    const index: Record<string, IndexEntry> = {};
+    for (const a of await loadCorpus(store, runId, { fulltext: false })) {
+      const source = catalogue.get(a.sourceId);
+      if (!source)
+        throw ApplicationFailure.nonRetryable(
+          `run ${runId}: article ${a.id} is from source ${a.sourceId}, which is not in the run's sources.csv`,
+          "MissingInput",
+        );
+      index[a.id] = indexRow(a, source);
+    }
+    const fulltext: Record<string, { text: string }> = {};
+    for (const a of await loadCorpus(store, runId))
+      if (a.ninjs.bodies?.[0]) fulltext[a.id] = { text: a.ninjs.bodies[0].value };
+    selections = resolveArticleIds(selections, index, fulltext);
     const links = (await optional(gnews, DECODED_LINKS)) as Record<string, string> | undefined;
     if (links) selections = applyDecodedLinks(selections, links);
     const contexts = (await optional(threads, THREAD_CONTEXT)) as Record<string, ThreadContext> | undefined;

@@ -10,6 +10,7 @@ import {
 } from "../contracts/selections.ts";
 import { log } from "../log.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { claimKey, storyKey, type AttributionDoc } from "./attribute.ts";
 import { draftFrom } from "./coherence.ts";
 import { preheaderLine, truncateOnWordBoundary } from "./preheader.ts";
@@ -71,10 +72,11 @@ export async function assemble(
   );
   const patches = new Map(confirmed.map((r) => [r.article_ids.toSorted().join(","), r.patched_fields]));
   const recheckClaims = new Map(confirmed.map((r) => [r.article_ids.toSorted().join(","), r.claims]));
-  const ftPtr = await store.find(runId, "article_fulltext.json");
-  const fulltext = ftPtr ? (JSON.parse(await store.get(ftPtr)) as Record<string, { text?: string }>) : {};
+  const bodies = new Map<string, string>(
+    (await loadCorpus(store, runId)).flatMap((a) => (a.ninjs.bodies?.[0] ? [[a.id, a.ninjs.bodies[0].value]] : [])),
+  );
   const read = (id: string): Read => {
-    const t = Object.hasOwn(fulltext, id) ? fulltext[id]?.text : undefined;
+    const t = bodies.get(id);
     return !t
       ? "summary"
       : t.endsWith(TRUNCATED)

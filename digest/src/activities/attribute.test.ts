@@ -3,7 +3,7 @@ import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
-import { articleIndexFor, freshDb } from "../store/test-db.ts";
+import { articleIndexFor, corpusJsonFor, freshDb } from "../store/test-db.ts";
 import { attributeActivity, quoteFound, type AttributionDoc } from "./attribute.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
@@ -36,12 +36,42 @@ function replying(...replies: Record<string, Verdict[]>[]) {
   return { q, prompts, options };
 }
 
-async function setup(claims: unknown[], resolution: unknown[] = []) {
+async function setup(claims: unknown[], resolution: unknown[] = [], corpusOnly = false) {
   const store = new ArtifactStore(await freshDb([300]));
   const csv =
     "article_id,source_id,title,published,summary\nA1,bbc,Pope in Paris,2026-09-26T19:48:00+00:00,An estimated 700&#x27;000 gathered\nA2,f24,Mass in Paris,2026-09-26T20:28:00+00:00,Pope Leo XIV celebrates Mass in front of 800000 people\nA3,aj,Olive tree,2026-09-26T10:00:00+00:00,Mamdani plants a tree\n";
-  await store.put(300, "articles_1.csv", csv);
-  await store.put(300, "article_index.json", articleIndexFor(csv));
+  if (corpusOnly)
+    await store.put(
+      300,
+      "corpus.json",
+      corpusJsonFor({
+        A1: {
+          url: "https://example.org/A1",
+          source_id: "bbc",
+          title: "Pope in Paris",
+          summary: "An estimated 700&#x27;000 gathered",
+          published: "2026-09-26T19:48:00+00:00",
+        },
+        A2: {
+          url: "https://example.org/A2",
+          source_id: "f24",
+          title: "Mass in Paris",
+          summary: "Pope Leo XIV celebrates Mass in front of 800000 people",
+          published: "2026-09-26T20:28:00+00:00",
+        },
+        A3: {
+          url: "https://example.org/A3",
+          source_id: "aj",
+          title: "Olive tree",
+          summary: "Mamdani plants a tree",
+          published: "2026-09-26T10:00:00+00:00",
+        },
+      }),
+    );
+  else {
+    await store.put(300, "articles_1.csv", csv);
+    await store.put(300, "article_index.json", articleIndexFor(csv));
+  }
   await store.put(
     300,
     "article_fulltext.json",
@@ -125,6 +155,14 @@ describe("attribute activity", () => {
     );
     expect(prompts[0]).toContain("### A3\nOlive tree\nMamdani plants a tree");
     expect(options[0]?.tools).toEqual([]);
+  });
+  it("reads the feed text and the full text of a run that has only corpus.json", async () => {
+    const { store, drafts, report, repair } = await setup(CLAIMS, [], true);
+    const { q, prompts } = replying({});
+    await attributeActivity({ store, agentsDir: AGENTS, query: q })(300, drafts, report, repair);
+    expect(prompts[0]).toContain(
+      "### A2\nMass in Paris\nPope Leo XIV celebrates Mass in front of 800000 people\n\nPope Leo XIV celebrated Mass",
+    );
   });
   it("shows an article's own feed title and summary beside its full text, so a bot wall stored as the text still carries what the article is about", async () => {
     const { store, drafts, report, repair } = await setup(CLAIMS);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { openDb } from "../store/db.ts";
-import { migratedDb } from "../store/test-db.ts";
+import { corpusJsonFor, migratedDb } from "../store/test-db.ts";
 import { recordActivities, shownHeadlines } from "./record.ts";
 import { runActivities } from "./run.ts";
 
@@ -31,7 +31,15 @@ async function setup(selections: unknown = SELECTIONS) {
   const url = await migratedDb([{ id: 300, runAt: "2026-09-18 10:25:40" }]);
   const store = new ArtifactStore(url);
   const sel = await store.put(300, "selections.json", JSON.stringify(selections, null, 2));
-  await store.put(300, "article_index.json", JSON.stringify(INDEX));
+  await store.put(
+    300,
+    "corpus.json",
+    corpusJsonFor(
+      Object.fromEntries(
+        Object.entries(INDEX).map(([id, e]) => [id, { url: e.url, source_id: e.source_id, title: e.original_title }]),
+      ),
+    ),
+  );
   const clusters = await store.put(
     300,
     "clusters.json",
@@ -163,9 +171,7 @@ describe("record activities", () => {
     const url = await migratedDb([{ id: 301, runAt: "2026-09-19 10:25:40" }]);
     const store = new ArtifactStore(url);
     const sel = await store.put(301, "selections.json", JSON.stringify(SELECTIONS));
-    await expect(recordActivities({ store, dbUrl: url }).recordShownHeadlines(301, sel)).rejects.toThrow(
-      /article_index.json/,
-    );
+    await expect(recordActivities({ store, dbUrl: url }).recordShownHeadlines(301, sel)).rejects.toThrow(/no corpus/);
     expect(await openDb(url).one("SELECT COUNT(*) AS n FROM story_sources")).toEqual({ n: 0 });
   });
   it("marks a running run failed with its error, keeping its rows, and its attempt failed", async () => {

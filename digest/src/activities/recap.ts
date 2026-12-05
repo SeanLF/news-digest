@@ -8,6 +8,7 @@ import { stageInputKey } from "../runner/input-key.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
+import { hasCorpus } from "../store/corpus.ts";
 import { reusable, storeOutput } from "../store/reuse.ts";
 
 export const RECAP_INPUT = "recent_rss_titles.csv";
@@ -34,7 +35,7 @@ export function recapActivity(deps: RecapDeps): (runId: number, force?: boolean)
   return async (runId, force = false) => {
     const { store } = deps;
     const input = await store.find(runId, RECAP_INPUT);
-    if (!input && (await store.find(runId, "article_index.json"))) {
+    if (!input && (await hasCorpus(store, runId))) {
       const reusedEmpty = await reusable(store, runId, RECAP_OUTPUT, NO_RECENT_KEY, validRecap, force);
       return reusedEmpty ?? (await storeOutput(store, runId, RECAP_OUTPUT, NO_RECENT_DIGEST, NO_RECENT_KEY, force));
     }

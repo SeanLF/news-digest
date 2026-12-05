@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { log } from "../log.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
-import { freshDb } from "../store/test-db.ts";
+import { corpusJsonFor, freshDb } from "../store/test-db.ts";
 import { GNEWS_HEALTH, gnewsActivities, isGnewsUrl, survivingLinks } from "./gnews.ts";
 import { DECODED_LINKS } from "./index.ts";
 
@@ -33,7 +33,7 @@ const selections = {
 async function setup(enabled = true) {
   const store = new ArtifactStore(await freshDb([300]));
   const sel = await store.put(300, "selections.json", JSON.stringify(selections));
-  await store.put(300, "article_index.json", JSON.stringify(index));
+  await store.put(300, "corpus.json", corpusJsonFor(index));
   return { store, sel, acts: gnewsActivities({ store, enabled }) };
 }
 function warned() {
@@ -52,7 +52,9 @@ describe("gnews", () => {
     expect(isGnewsUrl("")).toBe(false);
   });
   it("takes only the links the rendered issue shows: resolved, deduped, in reading order", async () => {
-    expect(survivingLinks(selections, index)).toEqual([GN("R1"), GN("R3"), GN("R6"), GN("N4")]);
+    expect(survivingLinks(selections, Object.fromEntries(Object.entries(index).map(([id, e]) => [id, e.url])))).toEqual(
+      [GN("R1"), GN("R3"), GN("R6"), GN("N4")],
+    );
   });
   it("plans the surviving links of the run's selections", async () => {
     const { sel, acts } = await setup();
