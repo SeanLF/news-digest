@@ -41,3 +41,24 @@ from a checked line below.
 ## Open: Sean's calls
 
 None blocks 2a. Deploying 8ef4853a (the summary fix, step 0 passed) waits for Sean.
+
+## Running TypeScript on Node 26 directly (Sean, 2026-12-05: "node runs ts now")
+
+Stage A, no runtime change: syntax Node can strip (`erasableSyntaxOnly`, `verbatimModuleSyntax`; 7 parameter
+properties rewritten, 1c412e8e) and `.ts` import specifiers with `rewriteRelativeImportExtensions` (822
+specifiers, all with a `.ts` beside them; no dynamic, side-effect or mocked imports). The build still emits `dist/`.
+
+Stage B, the runtime changes: the worker runs `node src/...ts`, and `dist/` goes. Checked consumers of `dist/`:
+
+| Where | What | Count |
+|---|---|---|
+| `digest/Dockerfile` | worker `CMD`s (`dist/worker.js`, `dist/cli/migrate.js`), `npm run build` | 4 |
+| seanfloyd-infra `bin/deploy-digest` | `node dist/cli/{deploy-guard,set-current,pollers,schedule}.js` in the new image | 5 |
+| `Makefile`, `docker-compose.yml`, `digest/scripts/judges.sh`, `package.json` scripts | `node dist/cli/*.js` | 20 |
+| promptfoo configs (`digest/gate/*.yaml`, `evals/experiments/*`) | `file://.../dist/gate/*.js` providers and asserts | 26 |
+| `src/gate/control-cache.ts` | hashes three `dist/` files as the judge code's identity | 3 |
+| `src/ops/broadcast-state.ts`, `bin/tests/test_worker_images.py`, recorded workflow histories | command strings | 9 |
+
+Not affected: the site, which esbuild bundles from `src/` (it needs no `tsc`). Temporal bundles the workflow from
+`.ts` in its tests already. Stage B and the infra script land together and deploy together; until Sean asks for a
+deploy, both sit on main unshipped, and `bin/deploy-digest` must not run between the two commits.
