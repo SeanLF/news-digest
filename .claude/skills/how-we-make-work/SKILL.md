@@ -6,8 +6,8 @@ description: Use before splitting a plan into runs, writing a run brief for a su
 # How we make work
 
 Work comes from a plan's step table (now `docs/2026-12-05-corpus-and-stage-contracts.md`, "Plan") and from
-`.claude/tasks/todo.md`. A decision goes in `docs/decisions.md`, a corrected mistake in `docs/mistakes.md`, a lesson in
-`docs/lessons/`. Adapted from Third Cut's skill of the same name (2026-12-05): no GitHub issues or project board, no
+`.claude/tasks/todo.md`. A decision goes in `docs/decisions.md`, a corrected mistake in `docs/mistakes.md`;
+`docs/lessons/` is closed. Adapted from Third Cut's skill of the same name (2026-12-05): no GitHub issues or project board, no
 worktrunk hooks; the pre-commit hook (`bin/ci --staged` and the review gate) is the gate.
 
 The lead (Opus, in the main session) decides; a run executes. A run never meets a decision: if it does, the

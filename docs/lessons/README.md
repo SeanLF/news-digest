@@ -1,5 +1,8 @@
 # Solutions
 
+Closed 2026-12-05 (Sean: lessons stop in favour of decisions and mistakes). These files stay because code and docs
+cite them; write no new one here. A new lesson is an entry in `docs/decisions.md` or a row in `docs/mistakes.md`.
+
 Reusable lessons from running news-digest in production. One lesson per file.
 
 This directory replaces the flat `.claude/learnings.md`, which was untracked

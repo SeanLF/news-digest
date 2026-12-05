@@ -4,7 +4,7 @@ Command reference and environment notes for running news-digest: the TypeScript 
 Temporal, the Python full-text worker, one Postgres (see `CLAUDE.md` for the map). Operating the box
 (units, memory, backups, stranded runs) is in `docs/2026-09-23-temporal-cutover-runbook.md`.
 
-Reusable *lessons* live in [`docs/lessons/`](lessons/); incident narratives live in
+Decisions live in [`docs/decisions.md`](decisions.md) and corrected mistakes in [`docs/mistakes.md`](mistakes.md) ([`docs/lessons/`](lessons/) is closed history); incident narratives live in
 [`docs/postmortems/`](postmortems/). This file is the how-to.
 
 ## Deploying

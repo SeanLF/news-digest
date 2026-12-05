@@ -70,8 +70,8 @@ a patch or a new worker build (`digest/src/deployment.ts`, the runbook's "Strand
 
 ## Working Docs
 
-- `docs/lessons/` — reusable lessons, one per file, named for the lesson. Write one when closing an
-  incident or landing a non-obvious fix, as its own commit. Convention in `docs/lessons/README.md`.
+- `docs/lessons/` — closed 2026-12-05: read-only history that code and docs still cite. A new lesson is a
+  `docs/decisions.md` entry (what we now do) or a `docs/mistakes.md` row (what went wrong).
 - `docs/decisions.md` — a decision no test can express is a dated, append-only entry here; a changed
   decision is a new entry that supersedes the old one.
 - `docs/mistakes.md` — every agent mistake the user or a reviewer corrects is a row here; its second

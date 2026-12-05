@@ -124,3 +124,8 @@ then resuming that run on the old code. That case now costs a fresh start of the
 writes `corpus.json` only; `article_fulltext.json` stays full text's output. Tools that read stored runs (fixture
 export, grounding, stage replay, cited files) render the CSV the model saw from the corpus, and read the stored
 `articles_N.csv` of old runs and committed fixtures. `loadCorpus` keeps its legacy fallback for old runs.
+
+## 2026-12-05 — Lessons are closed; decisions and mistakes carry them
+
+Sean: "lessons can probably be stopped in favour of decisions/mistakes". `docs/lessons/` stays as read-only history
+(code and docs cite its files); a new lesson is a decision entry or a mistakes row.
