@@ -186,8 +186,7 @@ In order of what it pays:
    JSON-LD, and server functions; every mode in its selective-SSR guide ends in client rendering or
    hydration, so a Playwright check keeps the issue page readable with JavaScript off. shadcn gives the
    interactive pieces focus and ARIA handling (N11); its CLI copies components into the tree, so they are
-   our code to maintain. oRPC only once one of our own clients calls our own procedures (see "oRPC and
-   the site's routes").
+   our code to maintain. oRPC's typed client calls the procedures step 12 already defined.
 5. **One token source.** With Tailwind v4 (its `@theme` takes CSS variables) on the web and the same values
    in the email, `design/tokens.css` feeds both. Whether React Email's Tailwind support covers v4 is part
    of the step 10 spike.
@@ -225,10 +224,14 @@ data; a page, a feed or an image is not one, and wrapping them would add a layer
 So:
 
 - **Documents stay Hono routes**, their params checked with Zod (`@hono/zod-validator`).
-- **The procedures are the MCP tools** (step 12), whose Zod schemas the MCP SDK takes directly.
-- **oRPC earns its place when one of our own clients calls our own procedures**: a TanStack Start app
-  (step 11) with client search or following a thread, where its typed client and TanStack Query
-  integration replace hand-written fetches. Until then it has no caller.
+- **The procedures are oRPC from their first one, the MCP tools of step 12.** One router, written once
+  with Zod, serves every caller that comes: MCP tools (`@orpc/mcp`), an HTTP route with a generated
+  OpenAPI document, and later a typed client with TanStack Query (step 11), with no second definition
+  of any procedure. oRPC is mostly type inference, not a generation step; what compounds is that each new
+  caller costs an adapter, not a rewrite.
+- **`@orpc/mcp` is a beta** (2.0.0-beta.44, on oRPC 2; oRPC 1.17 is stable). The MCP surface is a trial and
+  not the send path, so a pinned beta with a canary test is acceptable there; if it does not hold, the MCP
+  SDK takes the same Zod schemas and the procedures do not change.
 
 ## schema.org for what we already hold
 
@@ -266,7 +269,7 @@ else maintains, or from the code itself so it cannot drift.
 | schema.org types for our JSON-LD | schema.org | schema-dts 2.1 (types only, no runtime) under one pure mapper per page | step 8 |
 | Design tokens | `design/tokens.css` | Tailwind v4's `@theme` reads it for the web, and the email takes the same values; Style Dictionary only if a third consumer appears | step 10 |
 | Interactive components | shadcn | its CLI copies them in; ours to maintain after | step 11 |
-| MCP tool inputs and outputs | Zod | the MCP SDK takes the schemas as they are | step 12 |
+| The site's procedures: MCP tools, HTTP and OpenAPI, the typed client | one oRPC router over Zod | `@orpc/mcp` (beta, pinned, canary), oRPC's OpenAPI generator, `@orpc/tanstack-query` | steps 12, 11 |
 
 ## Shapes and paradigms
 
@@ -386,8 +389,8 @@ activities, so the workflow's command sequence does not change.
 | 8b | behaviour (resume only) | One input-keyed reuse in the activity shell replaces the thirteen hand checks; a resume after an upstream change reruns what it must | N4 N5 |
 | 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
 | 10 | spike, then behaviour | React components typed by contract slices; the email on React Email, adopted only if runs 344-353 and 378 stay under the clip with margin and the screenshots match; then the web pages server-rendered from the same components on Hono | N6 N10 N11 |
-| 11 | only with a feature that needs it | TanStack Start, shadcn, and oRPC for its client's calls; the issue page readable with JavaScript off; page weight measured against today | N11 N13 |
-| 12 | spike, then a decision | A read-only remote MCP server on the site: issue, thread and search tools; a json-render catalog of the step 10 components served as an MCP App; specs carry story ids only; tried from Sean's own Claude and ChatGPT | F11 N14 |
+| 11 | only with a feature that needs it | TanStack Start, shadcn, and oRPC's typed client over step 12's router; the issue page readable with JavaScript off; page weight measured against today | N11 N13 |
+| 12 | spike, then a decision | A read-only remote MCP server on the site: issue, thread and search tools as an oRPC router served through `@orpc/mcp`; a json-render catalog of the step 10 components served as an MCP App; specs carry story ids only; tried from Sean's own Claude and ChatGPT | F11 N14 |
 
 Step 10 needs step 6 first: a component takes contract values, not escaped HTML. Steps 8, 10 and 11 are
 independent of the corpus work and can go in any order after it.
