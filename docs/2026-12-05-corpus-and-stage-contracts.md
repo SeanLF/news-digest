@@ -39,8 +39,40 @@ In Sean's words where he gave them ("Sean"); the rest from `CLAUDE.md`, the code
 | N11 | Accessibility | WCAG 2.2 on the site (audit open) | memory |
 | N12 | Observability | every model call in `model_calls`; run-health alerts; healthchecks.io | code |
 | N13 | Reach | the site helps builder recognition (prod reach about zero) | memory |
+| N14 | Untrusted input | publisher text reaches the models: tools limited to Read and Grep, every output schema-checked, no URL in, no instruction from an article obeyed | code, review |
 
-## The map
+## Systems
+
+Context: who and what the system talks to. The arrows are the seams; each names its contract.
+
+```mermaid
+flowchart LR
+  pubs["Publishers<br/>(feeds, article pages)"] -- "RSS/Atom/JSON Feed; HTML + schema.org JSON-LD" --> box
+  box["news-digest<br/>(one Hetzner box)"] -- "Agent SDK: prompt + rendered input -> Zod-checked JSON" --> anthropic["Anthropic API"]
+  box -- "Resend broadcast: email.html" --> resend["Resend"] --> readers["Readers<br/>(Gmail, iCloud)"]
+  readers -- "HTTPS: issue pages, feeds, /sources" --> box
+  box -- "Google News links -> publisher URLs" --> gnews["Google News"]
+  box -- "pings" --> hc["healthchecks.io"]
+  box -- "model-call traces, privacy mode" --> ph["PostHog"]
+  sean["Sean (operator)"] -- "approve/reject a hold; bin/ops over SSH; make deploy" --> box
+```
+
+Containers on the box, and the seam each pair shares:
+
+```mermaid
+flowchart LR
+  proxy["kamal-proxy"] --> site["site (Hono)"]
+  site -- "SQL as digest_ro" --> pg[("Postgres: digest + Temporal")]
+  temporal["Temporal server"] -- "task queues" --> worker["TS worker<br/>workflow + activities"]
+  temporal -- "python queue: ids+URLs -> text" --> py["Python worker<br/>(trafilatura)"]
+  worker -- "artifacts, tables (dbmate migrations)" --> pg
+  temporal --> pg
+```
+
+The dev stack is the same containers under docker compose, with resend-fake in place of Resend and the
+Claude plan's login in place of the API key (N3).
+
+## Domains
 
 | Domain | Owns | Data today |
 |---|---|---|
@@ -59,13 +91,24 @@ Both of run 378's defects came through it.
 
 ## Layers
 
-| Layer | Holds | Lives today | Should hold no |
+Inside the worker, the layers a change should respect:
+
+| Layer | Holds | Lives today | Must not hold |
 |---|---|---|---|
-| Domain | the concepts and their rules, pure: Article, Corpus, Story, Selection, ids, dedup, wire detection, cluster join, `checkSelected`, `checkBranch`, `buildRepairRequests`, leaks | `contracts/`, `cluster/`, `prepare/` in part; many rules inside `activities/` | I/O, clock, formats, model calls |
-| Data | persistence and formats: artifacts, tables, migrations, the catalogue, CSV/JSON (de)serialisation | `store/`, `db/`, `catalogue/`; parsing scattered through `activities/` | rules |
-| Logic | the use cases: one stage turns its inputs into a checked output; the workflow sequences the stages | `activities/`, `runner/`, `workflow/` | parsing, presentation |
-| UI | what a reader sees (web, email, site) and what a model sees (the prompt and its rendered input files) | `render/`, `templates/`, `design/`, `site/pages`, `agents/*.md`; model input rendered inside activities and prepare | rules, storage |
-| Wiring | construction and configuration | `activities/real.ts`, `worker.ts`, `deployment.ts`, `ops/env.ts`, `site/main.ts`, Docker, Kamal, tofu | logic |
+| Domain | concepts and pure rules: Article, Corpus, Story, Selection, ids, dedup, wire detection, cluster join, `checkSelected`, `checkBranch`, `buildRepairRequests`, leaks | `contracts/`, `cluster/`, part of `prepare/`; many rules inside `activities/` | I/O, clock, formats, model calls |
+| Policy | editorial and operational choices held as data: tier caps, interest priorities, source ratings (`sources.json`), feature flags and thresholds (env) | prompts (caps, priorities), `sources.json`, env read ad hoc (`ops/env.ts` checks by hand, no schema) | logic |
+| Data | persistence and formats: artifacts, tables, migrations, (de)serialisation | `store/`, `db/`; parsing scattered through `activities/` | rules |
+| Application | one stage's use case: inputs to a checked output | `activities/`, `runner/` | parsing, presentation |
+| Process | the order of stages, holds, retries, deadlines; deterministic, replayed | `workflow/` | I/O, clock |
+| Integration | one adapter per outside system, translating its shapes to ours: feeds and pages (`fetch/`, Python worker), Anthropic (`runner/`), Resend (`resend/`), Google News (`gnews`), PostHog, healthchecks | mostly separate already | domain rules |
+| UI | for readers (web, email, site) and for models (the prompt and its rendered input) | `render/`, `templates/`, `design/`, `site/pages`, `agents/*.md`; model input rendered inside activities and prepare | rules, storage |
+| Wiring | construction and configuration | `activities/real.ts`, `worker.ts`, `deployment.ts`, `site/main.ts`; Docker, Kamal, tofu (seanfloyd-infra) | logic |
+
+Beside them, two planes that watch rather than do: **quality** (pre-send checks, run-health invariants,
+the judges, `make band` and `planted`) and **operations** (`model_calls`, logs, alerts, `bin/ops`). And one
+boundary that crosses every layer: **trust** (N14). Publisher text is untrusted from fetch to render; it is
+stripped and link-scrubbed at prepare, reaches models that hold only Read and Grep, and comes back only
+through a schema.
 
 The mixing is in `activities/`. `write.ts` (275 lines) does 22 store or file calls, 8 CSV parses or
 stringifies, a model call and two rule checks; `threads.ts` (618 lines) has 11 CSV calls; `prepare`
@@ -77,6 +120,33 @@ activities are the shell. The target per stage is a thin activity: load (data) -
 logic -> domain; data and UI as adapters), enforced by import rules in the linter (`oxlint`'s
 `no-restricted-imports` per directory, or dependency-cruiser), so `contracts/` cannot import `store/`,
 `runner/` or `node:fs`.
+
+## UI spec
+
+Two UIs, one rule: a UI is a pure render of a contract, and its constraints are tests.
+
+| | Reader UI | Model UI |
+|---|---|---|
+| Contract in | `SelectionsSchema` + the article index (and threads) | the stage's `Input` view of the corpus |
+| Render | `render/web.ts`, `render/email.ts` (MJML), `site/pages/*` | the prompt (`agents/*.md`, frontmatter Zod-checked) + rendered files (CSV/JSON) |
+| Spec | `docs/design-system.md`: tokens, type, components, email constraints, chrome, accessibility | the prompt; the input-file shapes are this doc's step 3 |
+| Constraints as tests today | render snapshots, pre-send checks, `bin/cssdiff` | output schemas, `assertNoUrls` |
+| Constraints missing | email under 102 KB (N10) as a pre-send check; WCAG 2.2 (the design system says 2.1) checked with axe-core on rendered fixtures (N11); the AI-written notice in the email (N9) | no unmarked cut; same text for WRITE and COHERENCE (step 4) |
+
+## Generated, not written
+
+Our code should be the views, the rules and the renders; the rest is generated from a schema someone
+else maintains, or from the code itself so it cannot drift.
+
+| Thing | From | With | Status |
+|---|---|---|---|
+| Postgres row types | the live schema | kysely-codegen (`make schema-types`) | in use |
+| Model output formats | Zod | `z.toJSONSchema` | in use |
+| ninjs profile types | IPTC's JSON Schema 2020-12 | json-schema-to-typescript at build, `Pick` our fields; ajv validates in a test | step 2 |
+| Layer and module graph, and its rules | the imports | dependency-cruiser (rules fail CI; `--output-type mermaid` draws the graph) | step 2 |
+| Typed config | one Zod schema of the env | `z.object(...).parse(process.env)` replaces the hand checks in `ops/env.ts`; `z.toJSONSchema` lists the variables for `docs/operations.md` | step 5 |
+| Context and container diagrams | Mermaid in this doc | GitHub renders it; LikeC4 only if the diagrams outgrow one file | here |
+| Design tokens | `design/tokens.css` | DTCG format + Style Dictionary would generate CSS and email inline values; one consumer pair today, so not worth it yet | later |
 
 ## Contract inventory (as of 47df6dc0)
 
@@ -146,13 +216,13 @@ activities, so the workflow's command sequence does not change.
 |---|---|---|---|
 | 0 | behaviour | Replay SELECT on run 378 for 841d35e8..b5d57952, then deploy or not | F4 N5 |
 | 1 | test | Snapshot what SELECT, WRITE, COHERENCE and REPAIR receive on run 378 (trimmed fixtures) | N5 |
-| 2 | refactor | Domain: `contracts/article.ts` (ninjs profile); data: `loadCorpus(store, runId)` from the four legacy artifacts; ninjs schema test; the import rules for `contracts/` | N6 |
+| 2 | refactor | Domain: `contracts/article.ts` (ninjs profile); data: `loadCorpus(store, runId)` from the four legacy artifacts; ninjs types generated from IPTC's schema, ajv test; dependency-cruiser with the layer rules | N6 |
 | 3 | refactor | Per stage, one commit each, snapshot unchanged: `view` and `check` into the domain, `render` into the model UI, the activity left as the thin shell; then the six CSV parsers go | N6 |
 | 4 | test | fast-check properties: cited ids resolve to an article and a URL; same text for WRITE and COHERENCE; no URL, no unmarked cut | F4 N7 |
-| 5 | behaviour | SELECT caps as a code rule (count past overruns first); a run-health alarm for talk about the sources | F3 F4 |
+| 5 | behaviour | Policy as data: SELECT caps as a code rule (count past overruns first), env as one Zod schema; a run-health alarm for talk about the sources | F3 F4 N6 |
 | 6 | behaviour | Presentation out of data: unescaped text, `truncated` as a field, the marker in render; cuts through `Intl.Segmenter`; NFC at prepare | F4 N6 |
 | 7 | behaviour | prepare writes `corpus.json`; the Python worker adds `by`, `genres`, `infoSources`, `isAccessibleForFree` from schema.org; robots.txt honoured | F6 F9 N9 |
-| 8 | behaviour | Site writes schema.org JSON-LD; conditional feed requests; unsubscribe and disclosure checks | F10 N9 N13 |
+| 8 | behaviour | Site writes schema.org JSON-LD; conditional feed requests; unsubscribe and disclosure checks; email size as a pre-send check; axe-core on rendered fixtures | F10 N9 N10 N11 N13 |
 | 9 | contract | Stop writing the legacy artifacts once no reader and no resumable run needs them | N6 |
 
 Not in scope: the Messages API (N3); Media Topics until steps 1-7 land; changing what SELECT reads beyond
