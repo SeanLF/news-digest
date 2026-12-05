@@ -88,3 +88,11 @@ which the site does not have and which is Sean's to write; `correction` waits fo
 - **Step 12 is on the official MCP SDK.** `@orpc/mcp` exists only as oRPC 2.0 betas. `/mcp` serves five read-only tools
   through `@modelcontextprotocol/sdk` 1.32.2. The json-render catalog (an MCP App) waits for Sean's trial from his own
   Claude and ChatGPT, which needs a deploy.
+
+## 2026-12-05 — The production worker runs a bundle (supersedes part of "Node 26 runs the TypeScript")
+
+Sean, 2026-12-05: "do the idiomatic ts ecosystem move. keep react email". react-email 6 declares its preview CLI's
+tools (esbuild, socket.io, babel) as runtime dependencies, and the worker image refuses a dev tool in its production
+install. The worker image now runs `dist/worker/main.js`, an esbuild bundle that inlines dev dependencies, tree-shaken,
+with a prebuilt Temporal `workflowBundle` (Temporal's recommended production path). Development, tests and the CLIs
+the deploy runs in the image still run `src/*.ts` directly; a dependency-cruiser rule keeps those CLIs off react.
