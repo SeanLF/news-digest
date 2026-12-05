@@ -73,3 +73,18 @@ which the site does not have and which is Sean's to write; `correction` waits fo
   gives 1.5 times the bytes of the alpha on runs 341-353 and 378 (74-85 KB against 49-56 KB in the harness), which on
   production's 66-76 KB emails means 100-115 KB, past Gmail's clip. The alpha stays until step 10's spike says
   otherwise.
+
+## 2026-12-05 — Steps 10-12: React Email kept, web half and step 11 deferred, MCP on the official SDK
+
+- **The email on React Email (Sean, 2026-12-05: "keep react-email").** The spike (`evals/experiments/2026-12-05-react-email/`)
+  passed its gate: 0.87-0.88 of the alpha's bytes, identical text and links, matching screenshots on desktop and phone.
+  Components are `createElement` calls in `.ts`, since Node 26 does not transform JSX. Cost accepted: about 72 MB in
+  `node_modules`, mostly react-email's preview tool, which the worker never imports. Preact was weighed and refused:
+  React Email's components need React, so the tables would be written by hand.
+- **The web half of step 10 is deferred.** The web issue page renders from `digest/templates/` through `render/web.ts`.
+  Moving it onto the email's components changes nothing a reader sees, and the components are email tables. Revisit
+  when a page needs a component the email already has.
+- **Step 11 is not started.** The plan allows it "only with a feature that needs it"; none does.
+- **Step 12 is on the official MCP SDK.** `@orpc/mcp` exists only as oRPC 2.0 betas. `/mcp` serves five read-only tools
+  through `@modelcontextprotocol/sdk` 1.32.2. The json-render catalog (an MCP App) waits for Sean's trial from his own
+  Claude and ChatGPT, which needs a deploy.
