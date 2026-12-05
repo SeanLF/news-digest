@@ -1,16 +1,14 @@
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { log } from "../log.ts";
 import { makeToken } from "./subscribe.ts";
-import { fakeData, testApp, testConfig } from "./testing.ts";
+import { fakeData, renderedIssue, testApp, testConfig } from "./testing.ts";
 import type { SiteData } from "./data.ts";
 
 const get = (app: ReturnType<typeof testApp>, path: string, headers: Record<string, string> = {}, method = "GET") =>
   app.request(path, { method, headers });
 
-const TEMPLATE = readFileSync(new URL("../../templates/digest-template.html", import.meta.url), "utf8");
-const ISSUE_HTML = TEMPLATE.replace("{{STYLES}}", "body{}").replaceAll(/\{\{[A-Z_]+\}\}/g, "");
+const ISSUE_HTML = renderedIssue();
 
 const STORED_MD = "## Must Know\n\n### A headline\n\nA summary.";
 const withIssue = (over: Partial<SiteData> = {}) =>
@@ -135,16 +133,11 @@ const legacyPage = async (html: string) => {
   return { errors, page: await res.text() };
 };
 
-const RAIL_HTML = TEMPLATE.replace("{{STYLES}}", "body{}")
-  .replace(
-    "{{MUST_KNOW}}",
-    '<article class="first" id="one">\n<h3 class="head">Iran &amp; US talk<a class="anchor" href="#one" aria-label="Copy link: Iran"></a></h3>\n<p class="lede">x</p>\n</article>\n<article id="two">\n<h3 class="head">Troops sent</h3>\n</article>',
-  )
-  .replace(
-    "{{SHOULD_KNOW}}",
-    '<article class="brief" id="three">\n<h3>Pope <em>visits</em> Metz<a class="anchor" href="#three"></a></h3>\n</article>',
-  )
-  .replaceAll(/\{\{[A-Z_]+\}\}/g, "");
+const story = (headline: string) => ({ headline, summary: "x", why_it_matters: "y", sources: [] });
+const RAIL_HTML = renderedIssue({
+  must_know: [story("Iran & US talk"), story("Troops sent")],
+  should_know: [story("Pope visits Metz")],
+});
 
 describe("the story rail", () => {
   it("lists every story in order, must-know then should-know, each a link to its article with the headline as its text", async () => {
@@ -157,9 +150,9 @@ describe("the story rail", () => {
       ...rail.matchAll(/<li class="(mk|sk)"><a href="#([^"]+)"><span class="rail-tip">([^<]*)<\/span><\/a><\/li>/g),
     ].map((m) => [m[1], m[2], m[3]]);
     expect(links).toEqual([
-      ["mk", "one", "Iran &amp; US talk"],
-      ["mk", "two", "Troops sent"],
-      ["sk", "three", "Pope visits Metz"],
+      ["mk", "iran-us-talk", "Iran &amp; US talk"],
+      ["mk", "troops-sent", "Troops sent"],
+      ["sk", "pope-visits-metz", "Pope visits Metz"],
     ]);
     const csp = res.headers.get("content-security-policy") ?? "";
     for (const x of inlineBlocks(html))

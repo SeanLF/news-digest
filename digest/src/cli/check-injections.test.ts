@@ -1,11 +1,9 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadAssets } from "../site/assets.ts";
-import { testConfig } from "../site/testing.ts";
+import { renderedIssue, testConfig } from "../site/testing.ts";
 import { checkInjections } from "./check-injections.ts";
 
-const TEMPLATE = readFileSync(new URL("../../templates/digest-template.html", import.meta.url), "utf8");
-const GOOD = TEMPLATE.replace("{{STYLES}}", "body{}").replaceAll(/\{\{[A-Z_]+\}\}/g, "");
+const GOOD = renderedIssue();
 const cfg = testConfig();
 const ctx = { cfg, assets: loadAssets(cfg.designDir) };
 const stored = (html: string) => ({ html, preheader: "", markdown: null });

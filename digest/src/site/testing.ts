@@ -3,6 +3,7 @@ import { siteApp, type SiteDeps } from "./app.ts";
 import { loadAssets } from "./assets.ts";
 import { type SiteConfig, siteConfig } from "./config.ts";
 import type { SiteData } from "./data.ts";
+import { renderWeb, type Selections } from "../render/render.ts";
 import { loadCatalogue } from "./sources.ts";
 
 const firstOf = (...paths: string[]): string => paths.find((p) => existsSync(p)) ?? paths[0]!;
@@ -56,3 +57,21 @@ export function fakeData(over: Partial<SiteData> = {}): SiteData {
     ...over,
   };
 }
+
+export const renderedIssue = (
+  selections: Selections = { must_know: [], should_know: [] },
+  env: { authorName: string } = { authorName: "Sean" },
+): string =>
+  renderWeb({
+    selections,
+    now: new Date("2026-09-01T10:00:00Z"),
+    issueNo: 1,
+    env: {
+      digestName: "News Digest",
+      digestDomain: "digest.example",
+      archiveUrl: "https://digest.example",
+      authorUrl: "https://author.example/",
+      ...env,
+    },
+    assets: { styles: "body{}", tokens: "" },
+  });

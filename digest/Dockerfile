@@ -57,7 +57,7 @@ CMD ["node", "dist/site/main.js"]
 FROM base AS app
 COPY --from=build /app/digest ./
 COPY --from=prod-deps /app/digest/node_modules ./node_modules
-# The feed catalogue fetch reads. The render's template and stylesheet came with digest/ above
+# The feed catalogue fetch reads. The render's stylesheet came with digest/ above
 # (digest/templates); the design tokens the email's colours come from live outside it.
 COPY digest/catalogue/sources.json /app/sources.json
 COPY design/tokens.css /app/design/tokens.css

@@ -55,7 +55,7 @@ describe("reading the lead from a rendered issue", () => {
     expect(issue.lead).toMatchObject({
       headline: "Houthis encircle Taiz as UAE agrees to rejoin the fight",
       thread: { id: 1039, day: 6 },
-      why: "Riyadh now needs the UAE&#39;s money &amp; its allies&#39; &lt;patience&gt;.",
+      why: "Riyadh now needs the UAE&#x27;s money &amp; its allies&#x27; &lt;patience&gt;.",
     });
     expect(issue.lead!.varies.map((v) => v.outlet)).toEqual([
       "Al Jazeera",

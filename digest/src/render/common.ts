@@ -53,7 +53,6 @@ export interface RenderEnv {
   authorUrl: string;
 }
 export interface RenderAssets {
-  template: string;
   styles: string;
   tokens: string;
 }
@@ -77,7 +76,6 @@ export function envFrom(env: NodeJS.ProcessEnv): RenderEnv {
 const read = (p: string) => readFileSync(p, "utf8");
 export function loadAssets(dirs: { templates: string; design: string }): RenderAssets {
   return {
-    template: read(`${dirs.templates}/digest-template.html`),
     styles: read(`${dirs.templates}/digest.css`),
     tokens: read(`${dirs.design}/tokens.css`),
   };

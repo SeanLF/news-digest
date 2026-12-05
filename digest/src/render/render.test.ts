@@ -153,14 +153,9 @@ describe("resolution", () => {
 describe("the web issue", () => {
   it("fills placeholders literally: editorial text carrying $& and $1 survives", () => {
     const html = renderWeb(input(edge()));
-    expect(html).toContain("Because $1 &amp; $&amp; and $&#39; matter");
+    expect(html).toContain("Because $1 &amp; $&amp; and $&#x27; matter");
     expect(html).toContain('<a href="https://author.example/privacy">Privacy</a>');
-    expect(html).not.toMatch(/\{\{[A-Z_]+\}\}/);
-  });
-  it("refuses to ship an unfilled placeholder", () => {
-    expect(() =>
-      renderWeb({ ...input(edge()), assets: { ...assets, template: `${assets.template}{{UNKNOWN_SLOT}}` } }),
-    ).toThrow(/Unfilled placeholder in rendered digest: \{\{UNKNOWN_SLOT\}\}/);
+    expect(html).toContain("it quotes {{DATE}} literally");
   });
 });
 
@@ -168,6 +163,7 @@ const text = (s: string) =>
   s
     .replaceAll(/<[^>]+>/g, " ")
     .replaceAll("&nbsp;", " ")
+    .replaceAll("&#x27;", "&#39;")
     .replaceAll(/\s+/g, " ");
 const sourceCounts = (t: string) => [...t.matchAll(/(\d+) reports? · (\d+) outlets?/gi)].map((m) => `${m[1]}/${m[2]}`);
 describe("email and web show the same issue", () => {
@@ -197,9 +193,9 @@ describe("email and web show the same issue", () => {
     expect(sourceCounts(web).length).toBeGreaterThan(0);
     expect(sourceCounts(email)).toEqual(sourceCounts(web));
   });
-  it("diverges where editorial text quotes a placeholder", async () => {
+  it("shows editorial text that quotes a placeholder literally, as the email does", async () => {
     const sel = edge();
-    expect(text(renderWeb(input(sel)))).toContain("it quotes Friday, September 18, 2026 literally");
+    expect(text(renderWeb(input(sel)))).toContain("it quotes {{DATE}} literally");
     expect(text(await renderEmail(input(sel)))).toContain("it quotes {{DATE}} literally");
   });
 });
@@ -401,7 +397,7 @@ describe("what each report backs", () => {
     expect(web).toContain(
       `Reuters<span class="via"> · wire</span></span>${backs("five men questioned; arrests near the base")}`,
     );
-    expect(web).toContain(`Guardian</span>${backs("Streeting&#39;s partial picture; arrests near the base")}`);
+    expect(web).toContain(`Guardian</span>${backs("Streeting&#x27;s partial picture; arrests near the base")}`);
   });
   it("links each article by its own headline, one or several alike, the outlet's name trimmed off the end", () => {
     const sel = withClaims();
@@ -432,7 +428,7 @@ describe("what each report backs", () => {
         ]),
       ),
     );
-    expect(web).toContain(">Why is Yemen&#39;s Taiz &amp; Aden important?</a>");
+    expect(web).toContain(">Why is Yemen&#x27;s Taiz &amp; Aden important?</a>");
   });
   it("names an untitled article whose link has no parseable host by its outlet, and still renders", () => {
     const web = renderWeb(input(story([{ name: "FT", url: "http://a b/x", bias: "center" }])));

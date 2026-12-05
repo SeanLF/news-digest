@@ -71,7 +71,7 @@ describe("render activity", () => {
     expect(out.html.name).toBe(WEB_OUTPUT);
     expect(out.email.name).toBe(EMAIL_OUTPUT);
     const web = await store.get(out.html);
-    expect(web).toContain("No. 3<br>Filed 10:42 UTC");
+    expect(web).toContain("No. 3<br/>Filed 10:42 UTC");
     expect(web).toContain('<a href="https://news.google.com/rss/articles/X">Russia votes');
     expect(web).not.toContain("Ongoing");
     expect(await store.get(out.email)).toContain("View in browser");
