@@ -1,6 +1,7 @@
 import { fontFace } from "../assets.ts";
 import { ogImageUrl } from "../config.ts";
 import { log } from "../../log.ts";
+import { issueJsonLd, jsonLdScript } from "../jsonld.ts";
 import { hiddenPointer, markdownLinkTag } from "../markdown.ts";
 import { escapeHtml } from "../text.ts";
 import {
@@ -86,7 +87,7 @@ function inject(html: string, needle: string, replacement: string, missed: strin
 export function renderIssue(
   ctx: PageCtx,
   date: string,
-  stored: { html: string; preheader: string },
+  stored: { html: string; preheader: string; firstPublished?: string | null; lastPublished?: string | null },
   mdAbs: string,
 ): { html: string; missed: string[] } {
   const missed: string[] = [];
@@ -106,7 +107,15 @@ export function renderIssue(
   ${og}
   ${markdownLinkTag(`/issues/${date}.md`)}
   <script>${proxyTranslateHideScript}</script>
-  <script>${NO_FLASH_JS}</script>`;
+  <script>${NO_FLASH_JS}</script>
+  ${jsonLdScript(
+    issueJsonLd(cfg, {
+      date,
+      preheader: stored.preheader,
+      firstPublished: stored.firstPublished ?? null,
+      lastPublished: stored.lastPublished ?? null,
+    }),
+  )}`;
   const legacy = !stored.html.includes(NEEDLES.paper);
   const rail = legacy ? "" : storyRail(stored.html);
   const navCss = legacy ? `${digestNavCss}\n${LEGACY_NAV_CSS}` : rail ? `${digestNavCss}\n${railCss}` : digestNavCss;
@@ -135,7 +144,7 @@ export function renderIssue(
 export function issuePage(
   ctx: PageCtx,
   date: string,
-  stored: { html: string; preheader: string },
+  stored: { html: string; preheader: string; firstPublished?: string | null; lastPublished?: string | null },
   mdAbs: string,
 ): string {
   const { html, missed } = renderIssue(ctx, date, stored, mdAbs);

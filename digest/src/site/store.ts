@@ -140,8 +140,16 @@ export function siteStore(db: Sql): SiteData {
     },
 
     async issue(date) {
-      return db.one<Pick<RowOf<"issues">, "html" | "preheader" | "markdown">>(
-        "SELECT html, preheader, markdown FROM issues WHERE issue_date::text = $1 ORDER BY revision DESC LIMIT 1",
+      return db.one<
+        Pick<RowOf<"issues">, "html" | "preheader" | "markdown"> & {
+          firstPublished: string | null;
+          lastPublished: string | null;
+        }
+      >(
+        `SELECT html, preheader, markdown,
+                to_char((SELECT min(f.published_at) FROM issues f WHERE f.issue_date = i.issue_date) AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "firstPublished",
+                to_char(i.published_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"') AS "lastPublished"
+           FROM issues i WHERE i.issue_date::text = $1 ORDER BY i.revision DESC LIMIT 1`,
         [date],
       );
     },

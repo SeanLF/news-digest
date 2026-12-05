@@ -54,10 +54,23 @@ describe("the site's reads", () => {
       newestDate: "2026-09-01",
       totalStories: 4,
     });
-    expect(await store().issue("2026-08-31")).toEqual({
+    const served = await store().issue("2026-08-31");
+    expect(served).toMatchObject({
       html: "<main>three, revised</main>",
       preheader: "Pre three revised",
       markdown: null,
+    });
+    expect(served?.firstPublished).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+    expect(served?.lastPublished).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+    await db.exec(
+      "UPDATE issues SET published_at = '2026-08-31T09:00:00Z' WHERE issue_date = '2026-08-31' AND revision = 1",
+    );
+    await db.exec(
+      "UPDATE issues SET published_at = '2026-08-31T11:30:00Z' WHERE issue_date = '2026-08-31' AND revision = 2",
+    );
+    expect(await store().issue("2026-08-31")).toMatchObject({
+      firstPublished: "2026-08-31T09:00:00Z",
+      lastPublished: "2026-08-31T11:30:00Z",
     });
     await db.exec("UPDATE issues SET markdown = 'three, as Markdown' WHERE issue_date = '2026-08-31' AND revision = 2");
     expect((await store().issue("2026-08-31"))?.markdown).toBe("three, as Markdown");

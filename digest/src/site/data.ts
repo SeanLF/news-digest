@@ -55,7 +55,16 @@ export interface StatsData {
 export interface SiteData {
   indexMeta(): Promise<IndexMeta>;
   archive(q: { before?: string | undefined; year?: number | undefined; limit: number }): Promise<IssueRowData[]>;
-  issue(date: string): Promise<{ html: string; preheader: string; markdown: string | null } | undefined>;
+  issue(date: string): Promise<
+    | {
+        html: string;
+        preheader: string;
+        markdown: string | null;
+        firstPublished?: string | null;
+        lastPublished?: string | null;
+      }
+    | undefined
+  >;
   latestIssueDate(): Promise<string | undefined>;
   feed(limit: number): Promise<{ date: string; preheader: string }[]>;
   search(query: string, limit: number): Promise<SearchHit[]>;

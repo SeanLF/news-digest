@@ -21,8 +21,11 @@ const withIssue = (over: Partial<SiteData> = {}) =>
     ...over,
   });
 
+const LD_JSON = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+const parse = (text: string): unknown => JSON.parse(text);
+const ldJson = (html: string): unknown[] => [...html.matchAll(LD_JSON)].map((m) => parse(m[1]!));
 const inlineBlocks = (html: string) =>
-  [...html.matchAll(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1\s*>/gi)].map((m) => ({
+  [...html.replaceAll(LD_JSON, "").matchAll(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1\s*>/gi)].map((m) => ({
     kind: m[1]!.toLowerCase(),
     attrs: m[2]!,
     body: m[3]!,
@@ -167,6 +170,28 @@ describe("the story rail", () => {
     expect(one).not.toContain('class="rail"');
     const { page } = await legacyPage(LEGACY);
     expect(page).not.toContain('class="rail"');
+  });
+});
+
+describe("structured data", () => {
+  it("puts exactly one parseable application/ld+json script in an issue page's head, marked AI-generated", async () => {
+    const html = await (await get(testApp(withIssue()), "/issues/2026-09-01")).text();
+    const head = html.slice(0, html.indexOf("</head>"));
+    expect(head.match(/application\/ld\+json/g)).toHaveLength(1);
+    expect(ldJson(head)).toEqual([
+      expect.objectContaining({
+        "@type": "NewsArticle",
+        description: "A day's news",
+        url: "https://digest.example/issues/2026-09-01",
+        digitalSourceType: "https://schema.org/TrainedAlgorithmicMediaDigitalSource",
+      }),
+    ]);
+  });
+  it("puts exactly one parseable application/ld+json script in the home page's head", async () => {
+    const html = await (await get(testApp(withIssue()), "/")).text();
+    const head = html.slice(0, html.indexOf("</head>"));
+    expect(head.match(/application\/ld\+json/g)).toHaveLength(1);
+    expect(ldJson(head)).toEqual([expect.objectContaining({ "@type": "WebSite", name: "News Digest" })]);
   });
 });
 

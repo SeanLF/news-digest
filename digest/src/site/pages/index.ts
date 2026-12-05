@@ -1,5 +1,6 @@
 import { type ArchivePage, rowsHtml } from "../archive.ts";
 import { subscriptionsEnabled } from "../config.ts";
+import { jsonLdScript, siteJsonLd } from "../jsonld.ts";
 import type { IndexMeta } from "../data.ts";
 import { escapeHtml, formatDayMonthYear, thousands } from "../text.ts";
 import { indexCss, indexJs } from "./blobs.ts";
@@ -82,7 +83,7 @@ export function indexPage(
     escapeHtml(ctx.cfg.digestName),
     "Daily briefing on geopolitics, tech, and privacy. All sides. No fluff.",
     indexCss,
-    `\n<link rel="alternate" type="text/markdown" href="/index.md">`,
+    `\n<link rel="alternate" type="text/markdown" href="/index.md">\n${jsonLdScript(siteJsonLd(ctx.cfg))}`,
   );
   const inner = `<header class="masthead">
       <h1 class="brand">${brand(ctx)}</h1>
