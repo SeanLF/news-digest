@@ -29,8 +29,11 @@ The lead does this for every run in the wave, and a card is written only from wh
   - a change that looks like a refactor reaches no model's input (else it is a behaviour change, step 6).
 - **Decisions.** Names, file locations, mappings, what an error does, what done means: decided and written on the
   card. A decision only Sean can make (editorial, cost, anything reader-facing) waits for his yes before the wave.
-- **Tools.** The lead adds every dependency (`npm install`, never a hand edit of `package.json` or the lock, and reads
-  the lock diff) and tries each new tool once on this repo before a card names it.
+- **Tools.** The lead adds every dependency with the Mac's own npm in `digest/` (mise's Node 26:
+  `npm install -D -E <pkg> --before=<three days ago>`), never a hand edit of `package.json` or the lock, and reads the
+  lock diff. Never npm in a container with `digest/` mounted: it writes Linux binaries into the Mac's `node_modules`
+  (2026-12-05). After a lock change, rebuild the CI image (`docker compose build ci-ts`) before trusting a red test.
+  The lead tries each new tool once on this repo before a card names it.
 - **Guardrails.** Every rule a run must keep is a check that fails, not prose on the card: oxlint, the comment
   lint, dependency-cruiser's layer rules, a test. A convention the run would otherwise have to judge (where a file
   goes, how a stage is shaped, what a name looks like) becomes a check in pre-flight, or the card names it with an
