@@ -276,6 +276,7 @@ export async function renderEmail(
     '<mjml support-outlook-classic="false"><mj-head>' +
     `<mj-attributes><mj-all font-family="${SERIF}" />` +
     `<mj-text ${textDefaults} /></mj-attributes>` +
+    `<mj-title>${esc(`${env.digestName || "News Digest"} – ${d.long}`)}</mj-title>` +
     `<mj-preview>${esc(selections.preheader ?? "")}</mj-preview>` +
     "<mj-style>body { -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }</mj-style>" +
     "</mj-head>" +
