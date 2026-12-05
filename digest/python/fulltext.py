@@ -33,12 +33,13 @@ import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from urllib.parse import urljoin, urlparse, urlsplit
+from urllib.parse import unquote_plus, urljoin, urlparse, urlsplit
 
 import certifi
 import settings
 import trafilatura
 import urllib3
+from protego import Protego
 from trafilatura.utils import detect_encoding
 from urllib3.connection import HTTPConnection, HTTPSConnection
 from urllib3.connectionpool import HTTPConnectionPool, HTTPSConnectionPool
@@ -238,12 +239,10 @@ class _GuardedHTTPSPool(HTTPSConnectionPool):
     ConnectionCls = _GuardedHTTPSConnection
 
 
-def _download(url: str, *, allow: frozenset[tuple[str, int]] = frozenset()) -> bytes | None:
-    """GET `url`, following at most _MAX_REDIRECTS redirects, each hop checked as the first was.
-
-    Returns the decoded body of a 200, None for any other status or a body under the minimum size,
-    and raises FetchRefused for a hop off the public internet or over a limit.
-    """
+def _guarded(url: str, allow: frozenset[tuple[str, int]]) -> tuple[int, bytes]:
+    """GET `url` under one guard (the wall-clock limit, the address policy on every hop), following at
+    most _MAX_REDIRECTS redirects. Returns the final status and, for a 2xx, the decoded body.
+    Raises FetchRefused for a hop off the public internet or over a limit."""
     guard = _Guard(allow, _PER_FETCH_WALL_S)
     try:
         return _follow(url, guard)
@@ -257,7 +256,17 @@ def _download(url: str, *, allow: frozenset[tuple[str, int]] = frozenset()) -> b
         guard.cancel()
 
 
-def _follow(url: str, guard: _Guard) -> bytes | None:
+def _download(url: str, *, allow: frozenset[tuple[str, int]] = frozenset()) -> bytes | None:
+    """GET `url`, following at most _MAX_REDIRECTS redirects, each hop checked as the first was.
+
+    Returns the decoded body of a 200, None for any other status or a body under the minimum size,
+    and raises FetchRefused for a hop off the public internet or over a limit.
+    """
+    status, data = _guarded(url, allow)
+    return data if status == 200 and len(data) >= _MIN_FILE_SIZE else None
+
+
+def _follow(url: str, guard: _Guard) -> tuple[int, bytes]:
     timeout = urllib3.Timeout(connect=_PER_FETCH_TIMEOUT_S, read=_PER_FETCH_TIMEOUT_S)
     for hop in range(_MAX_REDIRECTS + 1):
         guard.remaining()
@@ -292,24 +301,87 @@ def _follow(url: str, guard: _Guard) -> bytes | None:
                 if response.status in _REDIRECTS:
                     location = response.headers.get("Location")
                     if not location:
-                        return None
+                        return response.status, b""
                     url = urljoin(url, location)
                     continue
-                if response.status != 200:
-                    return None
+                if not 200 <= response.status < 300:
+                    return response.status, b""
                 data = bytearray()
                 for chunk in response.stream(2**17, decode_content=True):
                     data.extend(chunk)
                     if len(data) > _MAX_FILE_SIZE:
                         raise FetchRefused(f"body over {_MAX_FILE_SIZE} bytes")
+                status = response.status
             finally:
                 response.release_conn()
         finally:
             pool.close()
         # A cut socket can end a close-delimited body cleanly; what was read is not the article.
         guard.remaining()
-        return bytes(data) if len(data) >= _MIN_FILE_SIZE else None
+        return status, bytes(data)
     raise FetchRefused(f"more than {_MAX_REDIRECTS} redirects")
+
+
+_TRACKING_PARAMS = frozenset(
+    {"traffic_source", "fbclid", "gclid", "ocid", "cmpid", "at_medium", "at_campaign", "mc_cid", "mc_eid"}
+)
+
+
+def strip_tracking(url: str) -> str:
+    """`url` without its tracking query parameters (the named ones and every utm_*); every other
+    parameter stays, in order and as written, and so does the fragment."""
+    parts = urlsplit(url)
+    if not parts.query:
+        return url
+    kept = []
+    for pair in parts.query.split("&"):
+        name = unquote_plus(pair.partition("=")[0]).lower()
+        if name not in _TRACKING_PARAMS and not name.startswith("utm_"):
+            kept.append(pair)
+    return parts._replace(query="&".join(kept)).geturl()
+
+
+_ROBOTS_MAX_BYTES = 500 * 1024  # RFC 9309's minimum a crawler must parse
+_ROBOTS_LOCK = threading.Lock()
+
+
+class _RobotsEntry:
+    def __init__(self) -> None:
+        self.lock = threading.Lock()
+        self.source: Protego | bool | None = None
+
+
+_ROBOTS: dict[tuple[str, str], _RobotsEntry] = {}
+
+
+def _fetch_robots(url: str, allow: frozenset[tuple[str, int]] = frozenset()) -> tuple[int, bytes]:
+    """GET `url` (a robots.txt) through the same guard as an article, with no minimum body size.
+    Returns the final status and the body of a 2xx."""
+    return _guarded(url, allow)
+
+
+def _robots_source(scheme: str, netloc: str, allow: frozenset[tuple[str, int]]) -> Protego | bool:
+    """RFC 9309 section 2.3.1: 2xx is parsed, 4xx means no rules, anything else (5xx, a network
+    error, a refused hop) means disallowed."""
+    try:
+        status, body = _fetch_robots(f"{scheme}://{netloc}/robots.txt", allow)
+    except Exception:
+        return False
+    if 200 <= status < 300:
+        return Protego.parse(body[:_ROBOTS_MAX_BYTES].decode("utf-8", errors="replace"))
+    return 400 <= status < 500
+
+
+def _robots_allowed(url: str, allow: frozenset[tuple[str, int]] = frozenset()) -> bool:
+    parts = urlsplit(url)
+    key = (parts.scheme, parts.netloc)
+    with _ROBOTS_LOCK:
+        entry = _ROBOTS.setdefault(key, _RobotsEntry())
+    with entry.lock:
+        if entry.source is None:
+            entry.source = _robots_source(parts.scheme, parts.netloc, allow)
+    source = entry.source
+    return source if isinstance(source, bool) else source.can_fetch(url, _HEADERS["User-Agent"])
 
 
 def _decode(data: bytes) -> str:
@@ -345,7 +417,11 @@ def _fetch_one(
 ) -> tuple[str, str | None]:
     """Fetch + extract one article. Returns (article_id, text) on success, (article_id, None) on
     any failure -- never raises, so one bad article can't take down the batch."""
+    url = strip_tracking(url)
     try:
+        if not _robots_allowed(url, allow):
+            logger.info("fulltext: robots.txt disallows %s", _domain(url))
+            return article_id, None
         body = _download(url, allow=allow)
     except FetchRefused as e:
         logger.info("fulltext: fetch refused for %s (%s): %s", article_id, _domain(url), e)

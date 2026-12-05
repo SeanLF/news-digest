@@ -240,7 +240,7 @@ class TestTheIsolatedWorkerStillDoesTheJob:
             results, _outcome = _collect({"A1": f"{base}/a"}, exempt=False)
 
         assert results == {}
-        assert any("fetch refused for A1" in r.getMessage() for r in caplog.records)
+        assert any("robots.txt disallows 127.0.0.1" in r.getMessage() for r in caplog.records)
 
     def test_worker_log_lines_reach_the_parents_logger(self, caplog):
         """The child logs to its own stderr; those lines must end up in the run's log (stdout AND
@@ -306,8 +306,8 @@ class TestTheIsolatedWorkerStillDoesTheJob:
 
     def test_a_fetch_failure_leaks_no_url_end_to_end(self, caplog):
         """The same invariant across the real process boundary, on the path a run actually takes."""
-        with caplog.at_level("DEBUG"):
-            assert _collect({"A1": "http://127.0.0.1:9/never-served/secret-path/story"})[0] == {}
+        with _serving({}) as base, caplog.at_level("DEBUG"):  # every URL 404s
+            assert _collect({"A1": f"{base}/never-served/secret-path/story"})[0] == {}
 
         assert any("A1" in r.getMessage() for r in caplog.records)
         for record in caplog.records:
