@@ -20,6 +20,7 @@ const healthy = (over: Partial<RunHealth> = {}): RunHealth => ({
   linker_ok: true,
   blanked_why: 0,
   must_know_shipped: 5,
+  source_talk: 0,
   fulltext_outcome: "completed",
   fulltext_tasks: 40,
   fulltext_extracted: 31,
@@ -45,6 +46,7 @@ describe("violations", () => {
     ["DEGRADED_CLUSTERING", { batches_lost: 1 }],
     ["STORIES_DROPPED_AT_WRITE", { stories_dropped_at_write: 1 }],
     ["BLANKED_WHY_IT_MATTERS", { blanked_why: 2 }],
+    ["SOURCE_TALK", { source_talk: 1 }],
     ["FULLTEXT_TOTAL_LOSS", { fulltext_extracted: 0 }],
     ["FULLTEXT_TOPUP_TOTAL_LOSS", { fulltext_topup_extracted: 0 }],
     ["REPAIR_SPEC_ERROR", { repair_outcome: "spec_error" }],
@@ -109,7 +111,7 @@ describe("violations", () => {
     expect(violations(h as unknown as RunHealth)).toEqual([
       "MALFORMED_HEALTH: run health is missing ['batches_lost', 'threads_available']; invariants NOT evaluated",
     ]);
-    expect(REQUIRED_KEYS.size).toBe(17);
+    expect(REQUIRED_KEYS.size).toBe(18);
   });
 });
 
@@ -227,6 +229,7 @@ describe("getRunHealth", () => {
       fulltext_topup_outcome: "unavailable",
       blanked_why: 2,
       must_know_shipped: 3,
+      source_talk: 0,
       dropped_continuations: 1,
       linker_ok: false,
       repair_outcome: "spec_error",
@@ -234,6 +237,32 @@ describe("getRunHealth", () => {
       stories_dropped_at_write: 1,
       stale_figures: 1,
     });
+  });
+  it("counts shipped fields that talk about the source text, and is null without selections", async () => {
+    const db = await runs();
+    expect((await getRunHealth(db, 10, opts)).source_talk).toBeNull();
+    await artifact(
+      db,
+      "selections.json",
+      JSON.stringify({
+        must_know: [{ headline: "h", summary: "its summary is cut off.", why_it_matters: "w" }],
+        should_know: [{ headline: "h2", summary: "s" }],
+      }),
+    );
+    const h = await getRunHealth(db, 10, opts);
+    expect(h.source_talk).toBe(1);
+    expect(codes(h)).toContain("SOURCE_TALK");
+  });
+  it("source talk does not fire on a clean selections.json", async () => {
+    const db = await runs();
+    await artifact(
+      db,
+      "selections.json",
+      JSON.stringify({ must_know: [{ headline: "h", summary: "s", why_it_matters: "w" }], should_know: [] }),
+    );
+    const h = await getRunHealth(db, 10, opts);
+    expect(h.source_talk).toBe(0);
+    expect(codes(h)).not.toContain("SOURCE_TALK");
   });
   it("a malformed artifact reads as cannot-judge instead of blanking every invariant", async () => {
     const db = await runs();
@@ -247,6 +276,7 @@ describe("getRunHealth", () => {
       linker_ok: null,
       blanked_why: null,
       must_know_shipped: null,
+      source_talk: null,
       artifacts: 3,
     });
   });

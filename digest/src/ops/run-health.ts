@@ -1,5 +1,6 @@
 import type { Sql } from "../store/db.ts";
 import { COHERENCE_FIELDS, FAILURE_KINDS } from "../contracts/coherence.ts";
+import { talksAboutSource } from "../contracts/source-talk.ts";
 
 export interface RunHealth {
   run_id: number;
@@ -21,6 +22,7 @@ export interface RunHealth {
   fulltext_outcome: string | null;
   blanked_why: number | null;
   must_know_shipped: number | null;
+  source_talk: number | null;
   dropped_continuations: number | null;
   linker_ok: boolean | null;
   repair_outcome: string | null;
@@ -61,6 +63,12 @@ const RULES: Rule[] = [
       `${py(h.blanked_why)} of ${py(h.must_know_shipped)} must_know stories` +
       (h.must_know_shipped ? ` (${fixed0((100 * (h.blanked_why ?? 0)) / h.must_know_shipped)}%)` : "") +
       " went out with no why_it_matters",
+  ],
+  [
+    "SOURCE_TALK",
+    (h) => (h.source_talk ?? 0) >= 1,
+    (h) =>
+      `${py(h.source_talk)} shipped field(s) talk about the source text (cut off, gives no detail) instead of the news`,
   ],
   [
     "FULLTEXT_TOTAL_LOSS",
@@ -108,6 +116,7 @@ export const REQUIRED_KEYS: ReadonlySet<string> = new Set([
   "linker_ok",
   "blanked_why",
   "must_know_shipped",
+  "source_talk",
 ]);
 
 export function violations(health: RunHealth): string[] {
@@ -270,6 +279,17 @@ export async function getRunHealth(
         ? null
         : mustKnow.filter((s) => (textOf(s, "why_it_matters") ?? "").replace(/^ +| +$/g, "") === "").length,
     must_know_shipped: mustKnow === null ? null : mustKnow.length,
+    source_talk:
+      mustKnow === null
+        ? null
+        : [
+            ...mustKnow,
+            ...(isObj(selections) && Array.isArray(selections["should_know"]) ? selections["should_know"] : []),
+          ].reduce(
+            (n: number, s) =>
+              n + ["headline", "summary", "why_it_matters"].filter((k) => talksAboutSource(textOf(s, k) ?? "")).length,
+            0,
+          ),
     dropped_continuations:
       stories === null
         ? null
