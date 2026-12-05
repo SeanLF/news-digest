@@ -17,7 +17,7 @@ export const SOURCES_HEADER = ["id", "name", "bias", "factuality", "perspective"
 export const FETCH_TIMEOUT_MS = 15_000;
 export const FEED_MAX_BYTES = 5 * 2 ** 20;
 export const FEED_USER_AGENT = "Mozilla/5.0";
-const getFeed = (url: string, userAgent: string): Promise<BoundedResponse> =>
+export const getFeed = (url: string, userAgent: string): Promise<BoundedResponse> =>
   fetchBounded(url, {
     timeoutMs: FETCH_TIMEOUT_MS,
     maxBytes: FEED_MAX_BYTES,

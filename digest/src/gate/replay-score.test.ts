@@ -8,6 +8,8 @@ const claim = (s: string[], d: string[]) => ({
   differs: d.map((article_id) => ({ article_id })),
 });
 
+const pick = (cluster_index: number, ...article_ids: string[]) => ({ cluster_index, article_ids });
+
 describe("replay scores against the run's own artifact", () => {
   it("cluster: pairs kept from the reference, and pairs it lacks (lumping)", () => {
     const ref = { clusters: [{ article_ids: ["A1", "A2", "A3"] }, { article_ids: ["A4"] }] };
@@ -16,10 +18,17 @@ describe("replay scores against the run's own artifact", () => {
     expect(scoreCluster(ref, ref).keeps).toBe(1);
   });
 
-  it("select: must-know and pick agreement by cluster index", () => {
-    const ref = { must_know: [{ cluster_index: 0 }, { cluster_index: 1 }], should_know: [{ cluster_index: 2 }] };
-    const out = { must_know: [{ cluster_index: 0 }], should_know: [{ cluster_index: 1 }, { cluster_index: 3 }] };
-    expect(scoreSelect(out, ref)).toEqual({ mustAgree: 0.5, pickedAgree: 0.5, must: 1, picked: 3 });
+  it("select: agreement by cluster index, and by shared articles for a replay that reclustered", () => {
+    const ref = { must_know: [pick(0, "A1", "A2"), pick(1, "A5")], should_know: [pick(2, "A7")] };
+    const out = { must_know: [pick(4, "A2", "A3")], should_know: [pick(1, "A9"), pick(3, "A7")] };
+    expect(scoreSelect(out, ref)).toEqual({
+      mustAgree: 0,
+      pickedAgree: 0.2,
+      mustKept: 0.5,
+      pickedKept: 2 / 3,
+      must: 1,
+      picked: 3,
+    });
   });
 
   it("coherence: a miss is a story the reference failed and the replay passed", () => {

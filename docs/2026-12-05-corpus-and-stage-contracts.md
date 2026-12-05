@@ -376,7 +376,7 @@ activities, so the workflow's command sequence does not change.
 
 | Step | Kind | What | R |
 |---|---|---|---|
-| 0 | behaviour | Replay SELECT on run 378 for 841d35e8..b5d57952, then deploy or not | F4 N5 |
+| 0 | behaviour | Replay SELECT on run 378 for 841d35e8..b5d57952, then deploy or not. Done 2026-12-05: within the control's spread (`evals/experiments/2026-12-05-summaries-select/`) | F4 N5 |
 | 1 | test | Snapshot what SELECT, WRITE, COHERENCE and REPAIR receive on run 378 (trimmed fixtures) | N5 |
 | 2 | refactor | Domain: `contracts/article.ts` (ninjs profile); data: `loadCorpus(store, runId)` from the four legacy artifacts; ninjs types generated from IPTC's schema, ajv test; dependency-cruiser with the layer rules | N6 |
 | 3 | refactor | Per stage, one commit each, snapshot unchanged: `view` and `check` into the domain, `render` into the model UI, the activity left as the thin shell; then the six CSV parsers go | N6 |

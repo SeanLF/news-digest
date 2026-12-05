@@ -1,11 +1,12 @@
 import { initMessage } from "../runner/fake-init.js";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.js";
 import { ArtifactStore } from "../store/artifacts.js";
+import { openDb } from "../store/db.js";
 import { freshDb } from "../store/test-db.js";
 import { PROD_POLICY, replay } from "./stage-replay.js";
 
@@ -100,6 +101,54 @@ describe("stage replay", () => {
     expect(r.artifact).toBeNull();
     expect(r.failure?.error).toMatch(/error_max_structured_output_retries/);
     expect(r.failure?.prodOnFailure).toMatch(/parks for an operator/);
+  });
+
+  it("a SELECT replay from prepare rebuilds the articles from the run's table and reclusters before SELECT reads them", async () => {
+    const dbUrl = await freshDb([507]);
+    const store = new ArtifactStore(dbUrl);
+    await store.put(507, "sources.csv", "id,name,bias,factuality,perspective\nbbc,BBC,center,high,national\n");
+    await store.put(507, "recap.txt", "recap");
+    await store.put(
+      507,
+      "articles_1.csv",
+      "article_id,source_id,title,published,summary\nA1,bbc,Vote,2026-09-18,Cou\n",
+    );
+    await store.put(507, "articles_2.csv", "article_id,source_id,title,published,summary\nA9,bbc,Stale,2026-09-18,s\n");
+    await store.put(507, "clusters.json", '{"clusters":[{"story":"old","article_ids":["A9"]}]}');
+    const full = "The count ends tonight and the opposition leads in every district reported so far.";
+    await openDb(dbUrl).run(
+      "INSERT INTO articles (run_id, source_id, title, url, published_raw, summary) VALUES (507, 'bbc', 'Vote', 'https://bbc.co.uk/a', '2026-09-18', $1)",
+      [full],
+    );
+    const selectSaw: Record<string, string> = {};
+    const q: SdkQuery = (({ options }: { options?: Options }) =>
+      (async function* () {
+        yield initMessage(options);
+        const extract = JSON.stringify(options?.outputFormat ?? {}).includes("primary_event");
+        if (!extract && options?.cwd)
+          for (const f of readdirSync(options.cwd)) selectSaw[f] = readFileSync(join(options.cwd, f), "utf8");
+        yield {
+          type: "result",
+          subtype: "success",
+          result: "",
+          structured_output: extract
+            ? { items: [{ article_id: "A1", entities: ["Sweden"], keywords: ["vote"], primary_event: "Swedish vote" }] }
+            : { must_know: [{ cluster_index: 0, article_ids: ["A1"] }], should_know: [] },
+          total_cost_usd: 0.01,
+          usage: {},
+          duration_ms: 1,
+          is_error: false,
+          num_turns: 1,
+          session_id: "s",
+        } as unknown as SDKMessage;
+      })()) as unknown as SdkQuery;
+    const r = await replay("select", store, 507, AGENTS, { query: q, from: { stage: "prepare", dbUrl } });
+    expect(r.failure).toBeUndefined();
+    expect(r.usage.calls).toBe(2);
+    expect(Object.keys(selectSaw).filter((f) => f.startsWith("articles_"))).toEqual(["articles_1.csv"]);
+    expect(selectSaw["articles_1.csv"]).toContain(full);
+    expect(selectSaw["clusters.json"]).toContain("Swedish vote");
+    expect(selectSaw["clusters.json"]).not.toContain("A9");
   });
 
   it("a hung model call ends at the timeout instead of hanging the replay", async () => {

@@ -129,7 +129,7 @@ To compare one stage across models, efforts or prompts without rerunning the pip
 CONFIG=...` replays it from a stored run's own artifacts through promptfoo (`digest/gate/replay.yaml`
 is the template): each provider is a variant, each test a run, each call a scratch copy of
 `digest_clone`, and `replay-assert.ts` scores the replay against the run's own artifact and holds it to
-the experiment's rule (`vars.rule`, written before the run). `make band` answers whether the issue
+the experiment's rule (`vars.rule`, written before the run). A SELECT replay with `from: cluster` reclusters the stored articles first, and with `from: prepare` reruns prepare from the run's `articles` table too, for a change upstream of SELECT; `node dist/cli/refetch-summaries.js <run>` on a copy of the clone restores summaries the old 500-character fetch cut, from the live feeds. `make band` answers whether the issue
 changed, `make replay` which stage changed it
 (docs/lessons/best-practices/a-change-upstream-of-select-is-an-editorial-change.md).
 

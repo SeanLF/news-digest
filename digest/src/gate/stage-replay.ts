@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { attributeActivity } from "../activities/attribute.js";
 import { clusterActivities, loadArticles } from "../activities/cluster.js";
+import { prepareActivity } from "../activities/prepare.js";
+import type { ExtractBatch } from "../activities/index.js";
 import { coherenceActivity, draftFrom } from "../activities/coherence.js";
 import { REQUIRED as SELECT_INPUTS, selectActivity } from "../activities/select.js";
 import { CoherenceReportSchema } from "../contracts/coherence.js";
@@ -51,6 +53,8 @@ async function need(store: ArtifactStore, run: number, name: string): Promise<Po
   return p;
 }
 
+export type From = { stage: "prepare"; dbUrl: string } | { stage: "cluster" };
+
 export interface Replayed {
   artifact: unknown;
   usage: Usage;
@@ -62,7 +66,7 @@ export async function replay(
   store: ArtifactStore,
   run: number,
   agentsDir: string,
-  test: { query?: SdkQuery; timeoutMs?: number } = {},
+  test: { query?: SdkQuery; timeoutMs?: number; from?: From } = {},
 ): Promise<Replayed> {
   const usage: Usage = { calls: 0, costUsd: 0, tokens: {}, models: [], efforts: [], lostBatches: [] };
   const onUsage = (r: UsageRow) => {
@@ -82,7 +86,7 @@ export async function replay(
     signal: () => whole ?? AbortSignal.timeout(timeoutMs),
     ...(test.query ? { query: test.query } : {}),
   };
-  const stage = await prepare(mode, deps, store, run, usage);
+  const stage = await prepare(mode, deps, store, run, usage, test.from);
   let out: Pointer;
   try {
     out = await stage();
@@ -90,6 +94,21 @@ export async function replay(
     return { artifact: null, usage, failure: { error: String(e), prodOnFailure: onFailure } };
   }
   return { artifact: JSON.parse(await store.get(out)), usage };
+}
+
+async function recluster(
+  c: ReturnType<typeof clusterActivities>,
+  batches: ExtractBatch[],
+  run: number,
+  usage: Usage,
+): Promise<Pointer> {
+  const settled = await mapBounded(batches, MODEL_FANOUT_LIMIT, (b) => c.extractBatch(run, b, true));
+  const tags = settled.map((r, i) => {
+    if (r.status === "fulfilled") return r.value;
+    usage.lostBatches.push(`b${batches[i]!.index}: ${String(r.reason)} (in a run: ${PROD_POLICY.cluster.onFailure})`);
+    return null;
+  });
+  return c.joinClusters(run, tags, true);
 }
 
 type Deps = {
@@ -113,27 +132,31 @@ async function prepare(
   store: ArtifactStore,
   run: number,
   usage: Usage,
+  from?: From,
 ): Promise<() => Promise<Pointer>> {
   parseAgentSpec(readFileSync(join(deps.agentsDir, AGENT_FILE[mode]), "utf8"));
+  if (from && mode !== "select") throw new Error(`a replay from ${from.stage} is a SELECT replay, not ${mode}`);
+  if (from?.stage === "prepare") {
+    for (const name of (await store.names(run)).filter((n) => /^articles_\d+\.csv$/.test(n)))
+      await store.quarantine(run, name);
+    await prepareActivity({ store, dbUrl: from.dbUrl })(run, [], true);
+  }
   if ((await loadArticles(store, run)).length === 0) throw new Error(`run ${run} has no articles`);
   if (mode === "cluster") {
     const c = clusterActivities(deps);
     const { batches } = await c.planBatches(run);
-    return async () => {
-      const settled = await mapBounded(batches, MODEL_FANOUT_LIMIT, (b) => c.extractBatch(run, b, true));
-      const tags = settled.map((r, i) => {
-        if (r.status === "fulfilled") return r.value;
-        usage.lostBatches.push(
-          `b${batches[i]!.index}: ${String(r.reason)} (in a run: ${PROD_POLICY.cluster.onFailure})`,
-        );
-        return null;
-      });
-      return c.joinClusters(run, tags, true);
-    };
+    return () => recluster(c, batches, run, usage);
   }
   if (mode === "select") {
     for (const name of SELECT_INPUTS) await need(store, run, name);
-    const [clusters, recap] = [await need(store, run, "clusters.json"), await need(store, run, "recap.txt")];
+    const recap = await need(store, run, "recap.txt");
+    if (from) {
+      const c = clusterActivities(deps);
+      const { batches } = await c.planBatches(run);
+      return async () =>
+        selectActivity(deps)(run, await recluster(c, batches, run, usage), recap, undefined, { force: true });
+    }
+    const clusters = await need(store, run, "clusters.json");
     JSON.parse(await store.get(clusters));
     return () => selectActivity(deps)(run, clusters, recap, undefined, { force: true });
   }

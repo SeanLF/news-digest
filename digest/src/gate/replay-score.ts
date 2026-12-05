@@ -4,9 +4,13 @@ type Scores = Record<string, number>;
 interface Clusters {
   clusters: { article_ids: string[] }[];
 }
+interface Pick {
+  cluster_index: number;
+  article_ids: string[];
+}
 interface Selected {
-  must_know: { cluster_index: number }[];
-  should_know: { cluster_index: number }[];
+  must_know: Pick[];
+  should_know: Pick[];
 }
 interface Report {
   results: { article_ids: string[]; pass: boolean; headline: string }[];
@@ -42,12 +46,20 @@ export function scoreCluster(out: Clusters, ref: Clusters): Scores {
   };
 }
 
+const kept = (refs: Pick[], outs: Pick[]): number => {
+  const ids = new Set(outs.flatMap((p) => p.article_ids));
+  return refs.length ? refs.filter((p) => p.article_ids.some((a) => ids.has(a))).length / refs.length : 1;
+};
+
 export function scoreSelect(out: Selected, ref: Selected): Scores {
   const must = (s: Selected) => new Set(s.must_know.map((x) => x.cluster_index));
   const all = (s: Selected) => new Set([...s.must_know, ...s.should_know].map((x) => x.cluster_index));
+  const picks = (s: Selected) => [...s.must_know, ...s.should_know];
   return {
     mustAgree: jaccard(must(out), must(ref)),
     pickedAgree: jaccard(all(out), all(ref)),
+    mustKept: kept(ref.must_know, out.must_know),
+    pickedKept: kept(picks(ref), picks(out)),
     must: out.must_know.length,
     picked: all(out).size,
   };

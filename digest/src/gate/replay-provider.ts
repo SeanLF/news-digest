@@ -10,6 +10,7 @@ interface Config {
   overrides?: Overrides;
   template?: string;
   agentsDir?: string;
+  from?: "prepare" | "cluster";
 }
 export const OUTPUT: Record<Mode, string> = {
   cluster: "clusters.json",
@@ -29,7 +30,10 @@ async function admin(url: string, sql: string): Promise<void> {
 }
 
 export default class ReplayProvider {
-  private readonly config: Required<Pick<Config, "mode" | "template" | "agentsDir">> & { overrides: Overrides };
+  private readonly config: Required<Pick<Config, "mode" | "template" | "agentsDir">> & {
+    overrides: Overrides;
+    from?: "prepare" | "cluster";
+  };
   constructor(options: { config?: Partial<Config> } = {}) {
     const c = options.config ?? {};
     if (!c.mode || !MODES.includes(c.mode))
@@ -39,10 +43,11 @@ export default class ReplayProvider {
       overrides: c.overrides ?? {},
       template: c.template ?? "digest_clone",
       agentsDir: c.agentsDir ?? new URL("../../agents/", import.meta.url).pathname,
+      ...(c.from ? { from: c.from } : {}),
     };
   }
   id(): string {
-    return `replay:${this.config.mode}${overrideLabel(this.config.overrides)}`;
+    return `replay:${this.config.from ? `${this.config.from}+` : ""}${this.config.mode}${overrideLabel(this.config.overrides)}`;
   }
   async callApi(_prompt: string, context: { vars: { run: number | string } }) {
     const adminUrl = process.env["REPLAY_ADMIN_URL"];
@@ -59,7 +64,14 @@ export default class ReplayProvider {
       if (!refPtr) throw new Error(`run ${run} has no ${OUTPUT[mode]} to compare against`);
       const reference: unknown = JSON.parse(await store.get(refPtr));
       const t0 = Date.now();
-      const r = await replay(mode, store, run, agents);
+      const from = this.config.from;
+      const r = await replay(
+        mode,
+        store,
+        run,
+        agents,
+        from ? { from: from === "prepare" ? { stage: from, dbUrl: url } : { stage: from } } : {},
+      );
       return {
         output: JSON.stringify({ mode, run, artifact: r.artifact, failure: r.failure, reference }),
         cost: r.usage.costUsd,

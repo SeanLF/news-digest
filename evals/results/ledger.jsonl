@@ -14,3 +14,4 @@
 {"date":"2026-11-18T19:47:51Z","sha":"546ec4d4","eval":"judges","config":"gate/judges.yaml:day-355","verdict":"fail","cost_usd":3.11,"calls":2,"note":"data/judges-day-355-20261118T194125Z-report.json"}
 {"date":"2026-11-18T19:47:59Z","sha":"546ec4d4","eval":"judges","config":"gate/judges.yaml:day-361","verdict":"fail","cost_usd":2.82,"calls":2,"note":"data/judges-day-361-20261118T194143Z-report.json"}
 {"date":"2026-11-18T19:47:46Z","sha":"546ec4d4","eval":"judges","config":"gate/judges.yaml:day-354","verdict":"fail","cost_usd":3.15,"calls":2,"note":"data/judges-day-354-20261118T194122Z-report.json"}
+{"date":"2026-12-05T18:50:31Z","sha":"8c3e6c19+dirty","eval":"replay","config":"/app/evals/experiments/2026-12-05-summaries-select/replay.yaml","verdict":"pass","cost_usd":3.03,"calls":10}
