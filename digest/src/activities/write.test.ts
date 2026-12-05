@@ -4,10 +4,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import type { SdkQuery } from "../runner/run-stage.ts";
+import { checkBranch } from "../contracts/draft.ts";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { freshDb } from "../store/test-db.ts";
 import type { StoryPlan } from "./index.ts";
-import { checkBranch, draftName, planStories, resolveClusterIndex, writeActivities } from "./write.ts";
+import { draftName, planStories, resolveClusterIndex, writeActivities } from "./write.ts";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
 const clusters = {

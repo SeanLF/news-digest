@@ -4,20 +4,19 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
 import { parse } from "csv-parse/sync";
-import { stringify } from "csv-stringify/sync";
 import { z } from "zod";
-import { BranchDraftSchema, type DraftStory } from "../contracts/draft.ts";
-import { assertNoUrls, scrubUrls } from "../contracts/ids.ts";
+import { BranchDraftSchema, checkBranch } from "../contracts/draft.ts";
+import type { StoryPlan } from "../contracts/plan.ts";
 import { SelectedSchema } from "../contracts/selected.ts";
 import { log } from "../log.ts";
+import { inputMessage } from "../render/model/message.ts";
+import { type BudgetLine, WRITE_SHARED, writeFiles } from "../render/model/write.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import type { ArtifactStore, Pointer } from "../store/artifacts.ts";
-import type { StoryPlan } from "./index.ts";
 import { recordOperatorNote } from "./operator-note.ts";
 
 export const WRITE_BRANCH_BUDGET_USD = 1.0;
-const SHARED = ["recap.txt", "weekly_recap.txt", "recent_digest_headlines.txt"];
 export const draftName = (index: number) => `draft_s${String(index).padStart(2, "0")}.json`;
 
 export function resolveClusterIndex(clusters: { article_ids: string[] }[], storyIds: string[]): number | undefined {
@@ -65,27 +64,6 @@ export function planStories(
   return { plans, dropped };
 }
 
-export function checkBranch(
-  draft: z.infer<typeof BranchDraftSchema>,
-  plan: StoryPlan,
-): { story?: DraftStory; problems: string[]; set_aside?: number } {
-  const stories = [...(draft.must_know ?? []), ...(draft.should_know ?? [])];
-  if (stories.length === 0) return { problems: ["expected a story, found none"] };
-  const chosen = new Set(plan.storyIds);
-  const overlap = (s: DraftStory) => s.sources.filter((x) => chosen.has(x.article_id)).length;
-  const best = stories.reduce((a, b) => (overlap(b) > overlap(a) ? b : a));
-  const story = { ...best };
-  const problems: string[] = [];
-  for (const f of ["headline", "summary"] as const) if (!story[f].trim()) problems.push(`missing ${f}`);
-  if (plan.tier === "must_know" && !story.why_it_matters?.trim()) problems.push("missing why_it_matters");
-  if (story.sources.length === 0) problems.push("no sources");
-  const allowed = new Set(plan.contextIds);
-  const stray = story.sources.map((s) => s.article_id).filter((a) => !allowed.has(a));
-  if (stray.length) problems.push(`cites ids outside its evidence: ${stray.slice(0, 5).join(",")}`);
-  if (plan.tier === "should_know") delete story.why_it_matters;
-  return { story, problems, ...(stories.length > 1 ? { set_aside: stories.length - 1 } : {}) };
-}
-
 export interface WriteDeps {
   signal?: () => AbortSignal | undefined;
   store: ArtifactStore;
@@ -98,7 +76,6 @@ export interface WriteDeps {
 
 export const WRITE_BRANCHES = "write_branches.json";
 export const ISSUE_BUDGET = "issue_budget.json";
-type BudgetLine = { index: number; tier: string; cluster?: number; story: string };
 
 async function runArticles(
   store: ArtifactStore,
@@ -166,58 +143,29 @@ export function writeActivities(deps: WriteDeps) {
         await store.quarantine(runId, name);
       }
       const sel = SelectedSchema.parse(JSON.parse(await store.get(selected)));
-      const pick = {
-        article_ids: plan.storyIds,
-        ...(plan.clusterIndex !== undefined ? { cluster_index: plan.clusterIndex } : {}),
-      };
-      const one = {
-        must_know: plan.tier === "must_know" ? [pick] : [],
-        should_know: plan.tier === "should_know" ? [pick] : [],
-        ...(sel.not_covered_blurb ? { not_covered_blurb: sel.not_covered_blurb } : {}),
-      };
       const { header, rows } = await runArticles(store, runId);
-      const keep = new Set(plan.contextIds);
+      const ft = await store.find(runId, "article_fulltext.json");
+      const shared = new Map<string, string>();
+      for (const f of WRITE_SHARED) {
+        const p = await store.find(runId, f);
+        if (p) shared.set(f, await store.get(p));
+      }
+      const budget = await store.find(runId, ISSUE_BUDGET);
+      const files = writeFiles({
+        selected: sel,
+        plan,
+        header,
+        rows,
+        ...(ft ? { fulltext: JSON.parse(await store.get(ft)) as Record<string, unknown> } : {}),
+        shared,
+        ...(budget ? { budget: JSON.parse(await store.get(budget)) as BudgetLine[] } : {}),
+      });
       const dir = mkdtempSync(join(tmpdir(), `write-${runId}-s${plan.index}-`));
       try {
-        const put = (file: string, text: string) => {
-          const clean = scrubUrls(text);
-          assertNoUrls(clean);
-          writeFileSync(join(dir, file), clean);
-        };
-        put("selected.json", JSON.stringify(one, null, 2));
-        put(
-          "articles_1.csv",
-          stringify(
-            rows.filter((r) => keep.has(r["article_id"] ?? "")),
-            { header: true, columns: header },
-          ),
-        );
-        const ft = await store.find(runId, "article_fulltext.json");
-        if (ft) {
-          const all = JSON.parse(await store.get(ft)) as Record<string, unknown>;
-          put(
-            "article_fulltext.json",
-            JSON.stringify(Object.fromEntries(Object.entries(all).filter(([k]) => keep.has(k))), null, 2),
-          );
-        }
-        for (const f of SHARED) {
-          const p = await store.find(runId, f);
-          if (p) put(f, await store.get(p));
-        }
-        const budget = await store.find(runId, ISSUE_BUDGET);
-        if (budget) {
-          const others = (JSON.parse(await store.get(budget)) as BudgetLine[]).filter(
-            (b) =>
-              b.index !== plan.index &&
-              b.story &&
-              !/^cluster \d+$/.test(b.story) &&
-              (b.cluster === undefined || b.cluster !== plan.clusterIndex),
-          );
-          if (others.length) put("issue_budget.txt", others.map((b) => `${b.tier} | ${b.story}\n`).join(""));
-        }
+        for (const [file, text] of files) writeFileSync(join(dir, file), text);
         const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "write.md"), "utf8"));
         await recordOperatorNote(store, runId, "write", note);
-        const message = `The input directory is ${dir}. Begin.${note ? `\n\nOperator note for this attempt: ${note}` : ""}`;
+        const message = inputMessage(dir, note);
         const written = (structured: unknown) => {
           const parsed = BranchDraftSchema.safeParse(structured);
           if (!parsed.success) throw new Error(`write s${plan.index}: output does not match the schema`);

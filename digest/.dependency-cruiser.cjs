@@ -32,7 +32,7 @@ module.exports = {
       name: "model-input-render-is-pure",
       severity: "error",
       from: { path: "^src/render/model/", pathNot: TEST },
-      to: { pathNot: ["^src/render/model/", "^src/contracts/", "^node_modules/zod/"] },
+      to: { pathNot: ["^src/render/model/", "^src/contracts/", "^node_modules/zod/", "^(node_modules/)?csv-stringify/"] },
     },
     {
       name: "site-does-not-import-activities",
