@@ -51,7 +51,7 @@ This file is context for WORDING ONLY. SELECT has already decided what runs toda
 
 **Anti-overstatement (apply to every headline and summary -- the factual reporting):** Before finalizing each summary, check it against the source articles for these specific failure modes:
 - NO ADDED PRECISION: never state a number, date, day-of-week, place, magnitude, or qualifier MORE specific than the article supports. If a source says "hundreds", do not write a number; if a ban is "in Paris", do not write "France banned"; do not add "first"/"largest"/"Thursday" unless an article says exactly that.
-- NO COMPLETING CUT-OFF TEXT: an article summary may end mid-sentence or mid-number; never complete a truncated fact ("...nearly 50" -> "50,000") -- omit it.
+- CUT-OFF SOURCES: a summary or full text that ends in `[truncated]` stops there. Use only what comes before the marker; never complete or guess what follows. Write about the news only: never mention the source text itself, its length, that it is cut off, or what it leaves out.
 - NO UNSUPPORTED ATTRIBUTION: do not attribute a claim to an outlet or person ("according to the WSJ") unless an article names that attribution.
 - NO ASSERTED CAUSATION: if articles only mention two things together, do not assert one caused the other ("contributed to", "led to", "fueled") unless an article states the causal link.
 - NO STRONGER QUANTIFIER: never use a quantifier (most, majority, all, nearly all, widespread) stronger than the source's. If sources say "some", "several", or "~5%", do not write "most". This applies to headlines too, where the strongest quantifier is the most tempting -- a headline "50% tariffs on most goods" over sources that say "some goods" is a fabrication.

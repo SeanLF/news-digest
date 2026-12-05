@@ -9,6 +9,7 @@ import { runStage, type OnUsage, type SdkQuery, type UsageRecord } from "../runn
 import type { ArtifactStore, Pointer } from "../store/artifacts.js";
 import type { StoryPlan } from "./index.js";
 import type { DraftStory } from "./write.js";
+import { citedCorpus, draftIds } from "./cited.js";
 import { recordOperatorNote } from "./operator-note.js";
 
 export const COHERENCE_OUTPUT = "coherence_report.json";
@@ -124,11 +125,7 @@ export async function runChecker(
   call: { stage: string; note?: string; accept?: (report: CoherenceReport) => void },
 ) {
   const { store } = deps;
-  const corpus: [string, string][] = [];
-  for (const n of (await store.names(runId))
-    .filter((x) => /^articles_\d+\.csv$/.test(x) || x === "article_fulltext.json")
-    .toSorted())
-    corpus.push([n, await store.content(runId, n)]);
+  const corpus = await citedCorpus(store, runId, draftIds(JSON.parse(draftText) as Draft));
   return checkDraft(deps, draftText, corpus, await store.runDate(runId), call.note, "read-loop", runId, {
     record: { onUsage: deps.onUsage, stage: call.stage, runId },
     ...(call.accept ? { accept: call.accept } : {}),

@@ -1,11 +1,20 @@
 import { stringify } from "csv-stringify/sync";
 import { TfidfMatcher } from "./dedup.js";
 import { scrubUrls } from "../contracts/ids.js";
-import { canonicalUrl, escapeHtml, estimateTokens, isSafeUrl, stripHtml, truncate } from "./text.js";
+import {
+  canonicalUrl,
+  dropReadMore,
+  escapeHtml,
+  estimateTokens,
+  fitSummary,
+  isSafeUrl,
+  stripHtml,
+  truncate,
+} from "./text.js";
 import { wireAgency, wireFromDateline } from "./wire.js";
 
 export const MAX_TITLE_LENGTH = 500;
-export const MAX_SUMMARY_LENGTH = 200;
+export const MAX_SUMMARY_LENGTH = 1500;
 export const MAX_TOKENS_PER_FILE = 10_000;
 export const DEDUP_SIMILARITY_THRESHOLD = 0.8;
 export const ARTICLE_HEADER = ["article_id", "source_id", "title", "published", "summary"] as const;
@@ -80,7 +89,7 @@ export function prepareArticles(
       }
       seen.add(canonical);
       const title = truncate(escapeHtml(scrub(stripHtml(a.title ?? ""))), MAX_TITLE_LENGTH);
-      const summary = truncate(escapeHtml(scrub(stripHtml(a.summary ?? ""))), MAX_SUMMARY_LENGTH);
+      const summary = escapeHtml(fitSummary(dropReadMore(scrub(stripHtml(a.summary ?? ""))), MAX_SUMMARY_LENGTH));
       if (matcher && title) {
         const m = matcher.findMostSimilar(title);
         if (m.score >= DEDUP_SIMILARITY_THRESHOLD) {

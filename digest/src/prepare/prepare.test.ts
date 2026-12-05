@@ -1,8 +1,8 @@
 import { wireAgency, wireFromDateline, wireFromFullText } from "./wire.js";
 import { describe, expect, it } from "vitest";
 import { TfidfMatcher, tokenize } from "./dedup.js";
-import { capAcrossSources, prepareArticles, toCsv, ARTICLE_HEADER } from "./prepare.js";
-import { canonicalUrl, escapeHtml, stripHtml, truncate } from "./text.js";
+import { capAcrossSources, prepareArticles, toCsv, ARTICLE_HEADER, MAX_SUMMARY_LENGTH } from "./prepare.js";
+import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate, TRUNCATED } from "./text.js";
 
 describe("prepare text helpers", () => {
   it("strips tags, decodes entities, collapses whitespace; escapes as Python's html.escape", () => {
@@ -57,16 +57,45 @@ describe("prepareArticles", () => {
     );
     expect(out.files[0]!.rows[0]![4]).toBe("Article URL: [link]");
   });
-  it("scrubs before the cap, so a link straddling the 200-character cap leaves no partial URL", () => {
-    const summary = `${"x".repeat(190)} https://github.com/jemalloc/jemalloc/releases`;
+  it("scrubs before the cap, so a link straddling the cap leaves no partial URL", () => {
+    const summary = `${"x".repeat(MAX_SUMMARY_LENGTH - 10)} https://github.com/jemalloc/jemalloc/releases`;
     const out = prepareArticles(
       [src("hn")],
       new Map([["hn", [{ title: "T", url: "https://hn.test/1", published: "", summary }]]]),
       [],
     );
     const kept = out.files[0]!.rows[0]![4]!;
-    expect(kept.length).toBeLessThanOrEqual(200);
+    expect(kept.length).toBeLessThanOrEqual(MAX_SUMMARY_LENGTH + TRUNCATED.length);
     expect(kept).not.toMatch(/http|github/);
+  });
+  it("keeps a summary whole up to the cap, and an apostrophe survives the length check unescaped", () => {
+    const summary = `<p>${"Le RN se dit prêt à ne pas bloquer le budget l'an prochain. ".repeat(10).trim()}</p>`;
+    const out = prepareArticles(
+      [src("le_monde")],
+      new Map([["le_monde", [{ title: "T", url: "https://lm.test/1", published: "", summary }]]]),
+      [],
+    );
+    expect(out.files[0]!.rows[0]![4]).toBe(escapeHtml(stripHtml(summary)));
+  });
+  it("drops the Guardian's trailing Continue reading link text", () => {
+    const out = prepareArticles(
+      [src("the_guardian")],
+      new Map([
+        [
+          "the_guardian",
+          [
+            {
+              title: "T",
+              url: "https://g.test/1",
+              published: "",
+              summary: "<p>Kharkiv clears up.</p> <a>Continue reading...</a>",
+            },
+          ],
+        ],
+      ]),
+      [],
+    );
+    expect(out.files[0]!.rows[0]![4]).toBe("Kharkiv clears up.");
   });
   it("numbers survivors in source order, drops unsafe and repeated URLs and recent titles", () => {
     const out = prepareArticles(
@@ -165,5 +194,36 @@ describe("capAcrossSources (make digest-start LIMIT=N)", () => {
   it("leaves everything when there is no limit or it is above the total", () => {
     expect(capAcrossSources(fetched, undefined)).toBe(fetched);
     expect([...capAcrossSources(fetched, 50)]).toEqual([...fetched]);
+  });
+});
+
+describe("fitSummary", () => {
+  it("leaves a summary at or under the cap alone, final punctuation or not", () => {
+    expect(fitSummary("Even history’s greatest investor had lean years", 100)).toBe(
+      "Even history’s greatest investor had lean years",
+    );
+  });
+  it("a source's own trailing ellipsis is a cut: back to the last full sentence, marked", () => {
+    expect(fitSummary("Aid was cut. The most vulnerable, these groups...", 1500)).toBe(`Aid was cut.${TRUNCATED}`);
+    expect(fitSummary("Aid was cut. The most vulnerable, these groups…", 1500)).toBe(`Aid was cut.${TRUNCATED}`);
+  });
+  it("over the cap, cuts at the last sentence end inside it and marks the cut", () => {
+    expect(fitSummary("One. Two is longer. Three never fits here", 22)).toBe(`One. Two is longer.${TRUNCATED}`);
+  });
+  it("with no sentence end to cut at, cuts at a word boundary, never mid-word", () => {
+    expect(fitSummary("Le Rassemblement national se dit prêt à ne pas bloquer", 41)).toBe(
+      `Le Rassemblement national se dit prêt à${TRUNCATED}`,
+    );
+    expect(fitSummary("Running for the National People’s Party, or NPP,...", 1500)).toBe(
+      `Running for the National People’s Party, or NPP,${TRUNCATED}`,
+    );
+  });
+  it("a decimal point is not a sentence end", () => {
+    expect(fitSummary("Russia has taken just over 0.3 per cent of Ukraine since...", 1500)).toBe(
+      `Russia has taken just over 0.3 per cent of Ukraine since${TRUNCATED}`,
+    );
+  });
+  it("counts characters, not UTF-16 units", () => {
+    expect(fitSummary("😀😀 😀😀", 2)).toBe(`😀😀${TRUNCATED}`);
   });
 });

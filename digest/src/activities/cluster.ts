@@ -15,6 +15,7 @@ import {
   type Tag,
 } from "../cluster/tags.js";
 import { assertNoUrls, scrubUrls } from "../contracts/ids.js";
+import { fitSummary } from "../prepare/text.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type SdkQuery } from "../runner/run-stage.js";
 import type { ArtifactStore, Pointer } from "../store/artifacts.js";
@@ -79,7 +80,7 @@ export function buildExtractPrompt(batch: string[], arts: Map<string, Article>):
   const rows = ["article_id\ttitle\tsummary"];
   for (const aid of batch) {
     const a = arts.get(aid);
-    if (a) rows.push(`${aid}\t${clean(a.title)}\t${clean(a.summary).slice(0, SUMMARY_CAP)}`);
+    if (a) rows.push(`${aid}\t${clean(a.title)}\t${fitSummary(clean(a.summary), SUMMARY_CAP)}`);
   }
   return "Extract clustering metadata for these articles:\n\n" + rows.join("\n");
 }

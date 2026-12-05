@@ -151,6 +151,30 @@ describe("coherence activity", () => {
     expect(await act(300, drafts, ft)).toEqual(p);
     expect(seen.n).toBe(1);
   });
+  it("hands the checker only the articles the draft cites, across every articles file and the full text", async () => {
+    const report = {
+      results: [
+        { headline: "Talks resume", article_ids: ["A1"], pass: true, reason: "ok" },
+        { headline: "Yen jumps", article_ids: ["A2"], pass: true, reason: "ok" },
+      ],
+    };
+    const { store, seen, act, drafts } = await setup(report);
+    await store.put(
+      300,
+      "articles_2.csv",
+      "article_id,source_id,title,published,summary\nA3,bbc,Uncited,2026-09-18,u\n",
+    );
+    await store.put(300, "article_fulltext.json", JSON.stringify({ A2: "Yen text", A3: "Uncited text" }));
+    await act(300, drafts, ft);
+    expect(Object.keys(seen.files ?? {}).toSorted()).toEqual([
+      "article_fulltext.json",
+      "articles_1.csv",
+      "draft_selections.json",
+    ]);
+    expect(seen.files?.["articles_1.csv"]).toMatch(/^article_id,source_id,title,published,summary\nA1,.*\nA2,/);
+    expect(seen.files?.["articles_1.csv"]).not.toContain("A3");
+    expect(JSON.parse(seen.files?.["article_fulltext.json"] ?? "{}")).toEqual({ A2: "Yen text" });
+  });
   it("a matching stored draft survives a missing report and is not quarantined", async () => {
     const report = {
       results: [

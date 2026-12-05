@@ -5,6 +5,7 @@ import type { SdkQuery } from "../runner/run-stage.js";
 import { ArtifactStore } from "../store/artifacts.js";
 import type { UsageRow } from "../store/usage.js";
 import { freshDb } from "../store/test-db.js";
+import { TRUNCATED } from "../prepare/text.js";
 import { buildExtractPrompt, clusterActivities, planBatches, type Article } from "./cluster.js";
 
 const AGENTS = new URL("../../agents/", import.meta.url).pathname;
@@ -68,7 +69,16 @@ describe("cluster activities", () => {
       ["A1"],
       new Map([["A1", { article_id: "A1", title: "a\tb", summary: "x".repeat(400), source_id: "s" }]]),
     );
-    expect(prompt).toContain("article_id\ttitle\tsummary\nA1\ta b\t" + "x".repeat(300));
+    expect(prompt).toContain("article_id\ttitle\tsummary\nA1\ta b\t" + "x".repeat(300) + TRUNCATED);
+  });
+  it("cuts a long summary at its last sentence end inside the cap, never mid-word", async () => {
+    const summary = `${"Lecornu prefers Article 49.3 for the budget. ".repeat(6)}The National Rally says it is ready not to block it`;
+    const prompt = buildExtractPrompt(
+      ["A1"],
+      new Map([["A1", { article_id: "A1", title: "t", summary, source_id: "s" }]]),
+    );
+    const cut = prompt.split("\t").at(-1)!;
+    expect(cut).toBe(`${"Lecornu prefers Article 49.3 for the budget. ".repeat(6).trimEnd()}${TRUNCATED}`);
   });
   it("extracts a batch through the runner with the items schema, scopes items to the batch, and persists usable tags", async () => {
     const { store, seen, acts } = await setup({

@@ -11,6 +11,7 @@ import { itemIds, normHeadline, resultMatches } from "../contracts/match.js";
 import { parseAgentSpec } from "../runner/prompt.js";
 import { runStage, type SdkQuery } from "../runner/run-stage.js";
 import type { Pointer } from "../store/artifacts.js";
+import { citedCorpus } from "./cited.js";
 import { draftFrom, runChecker, type CoherenceDeps, type Draft } from "./coherence.js";
 
 export const REPAIR_OUTPUT = "repair_resolution.json";
@@ -154,10 +155,7 @@ export function repairActivity(deps: RepairDeps) {
       let repaired: z.infer<typeof RepairedSchema>;
       try {
         const files: [string, string][] = [["repair_requests.json", JSON.stringify({ requests }, null, 2)]];
-        for (const n of (await store.names(runId)).filter(
-          (x) => /^articles_\d+\.csv$/.test(x) || x === "article_fulltext.json",
-        ))
-          files.push([n, await store.content(runId, n)]);
+        files.push(...(await citedCorpus(store, runId, new Set(requests.flatMap((r) => r.article_ids)))));
         for (const [n, raw] of files) {
           const text = scrubUrls(raw);
           assertNoUrls(text);

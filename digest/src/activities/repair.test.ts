@@ -1,5 +1,7 @@
 import { initMessage } from "../runner/fake-init.js";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { SdkQuery } from "../runner/run-stage.js";
 import { ArtifactStore } from "../store/artifacts.js";
 import { freshDb } from "../store/test-db.js";
@@ -133,11 +135,20 @@ const ok = (structured: unknown) =>
     session_id: "s",
   }) as unknown as SDKMessage;
 
-function model(opts: { patch?: unknown; recheckPass?: boolean; fail?: Error }): { q: SdkQuery; calls: string[] } {
+function model(opts: { patch?: unknown; recheckPass?: boolean; fail?: Error }): {
+  q: SdkQuery;
+  calls: string[];
+  files: Record<string, Record<string, string>>;
+} {
   const calls: string[] = [];
+  const files: Record<string, Record<string, string>> = {};
   const q = (({ options }: { prompt: string; options?: Options }) => {
     const isRepair = JSON.stringify(options?.systemPrompt ?? "").includes("correction editor");
     calls.push(isRepair ? "repair" : "recheck");
+    if (options?.cwd)
+      files[isRepair ? "repair" : "recheck"] = Object.fromEntries(
+        readdirSync(options.cwd).map((f) => [f, readFileSync(join(options.cwd!, f), "utf8")]),
+      );
     return (function* () {
       yield initMessage(options);
       if (opts.fail) throw opts.fail;
@@ -148,7 +159,7 @@ function model(opts: { patch?: unknown; recheckPass?: boolean; fail?: Error }): 
           });
     })();
   }) as unknown as SdkQuery;
-  return { q, calls };
+  return { q, calls, files };
 }
 
 async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
@@ -156,8 +167,9 @@ async function activitySetup(m: { q: SdkQuery }, signal?: AbortSignal) {
   await store.put(
     300,
     "articles_1.csv",
-    "article_id,source_id,title,published,summary\nA5,bbc,Deal,2026-09-18,Deal signed on Friday\n",
+    "article_id,source_id,title,published,summary\nA5,bbc,Deal,2026-09-18,Deal signed on Friday\nA6,bbc,Other,2026-09-18,o\n",
   );
+  await store.put(300, "article_fulltext.json", JSON.stringify({ A5: "Deal text", A6: "Other text" }));
   const d0 = await store.put(
     300,
     "draft_s00.json",
@@ -208,6 +220,18 @@ describe("repair activity", () => {
       recheck_pass: true,
       patched_fields: { summary: "Deal signed." },
     });
+  });
+  it("repair and its recheck see only the cited articles", async () => {
+    const m = model({
+      patch: { results: [{ article_ids: ["A5"], summary: "Deal signed.", action: "deleted_unsupported" }] },
+    });
+    const { run } = await activitySetup(m);
+    await run();
+    for (const call of ["repair", "recheck"]) {
+      expect(m.files[call]?.["articles_1.csv"]).toContain("A5,bbc,Deal");
+      expect(m.files[call]?.["articles_1.csv"]).not.toContain("A6");
+      expect(JSON.parse(m.files[call]?.["article_fulltext.json"] ?? "{}")).toEqual({ A5: "Deal text" });
+    }
   });
   it("a failed recheck keeps nothing", async () => {
     const { run, doc } = await activitySetup(
