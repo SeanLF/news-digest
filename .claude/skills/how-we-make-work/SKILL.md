@@ -29,6 +29,13 @@ The lead does this for every run in the wave, and a card is written only from wh
   card. A decision only Sean can make (editorial, cost, anything reader-facing) waits for his yes before the wave.
 - **Tools.** The lead adds every dependency (`npm install`, never a hand edit of `package.json` or the lock, and reads
   the lock diff) and tries each new tool once on this repo before a card names it.
+- **Guardrails.** Every rule a run must keep is a check that fails, not prose on the card: oxlint, the comment
+  lint, dependency-cruiser's layer rules, a test. A convention the run would otherwise have to judge (where a file
+  goes, how a stage is shaped, what a name looks like) becomes a check in pre-flight, or the card names it with an
+  exemplar. A run's repeated mistake becomes a check in the same change (`docs/mistakes.md`).
+- **Idiom.** Each card names one exemplar file already written the way the new code should be ("shape it like
+  `digest/src/activities/cited.ts` and its test"). The lead picks the exemplar and checks it is still current; a
+  run does not survey the repo for style.
 - **Oracle.** Each card's check exists and fails today where it should (a snapshot test, a failing test, a grep that
   must come back empty). No oracle, no delegation: the lead does that run.
 
@@ -92,6 +99,8 @@ A card is the whole brief; the run has nothing else.
 Goal: <one sentence>
 Facts (checked in pre-flight): <assumption — how checked — result>
 Decided: <names, paths, mappings, error behaviour>
+Shape it like: <exemplar file and its test>
+Guardrails that will fail you: <the checks, by command>
 Files you may touch: <list>          Files you may not: everything else
 Check, until it passes: <exact command>
 Done: the check passes, the diff is under <N> lines, one commit, message <shape>
