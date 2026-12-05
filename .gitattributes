@@ -2,3 +2,6 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.md text eol=lf
+evals/fixtures/** linguist-generated
+digest/src/gate/fixtures/** linguist-generated
+digest/src/render/fixtures/** linguist-generated
