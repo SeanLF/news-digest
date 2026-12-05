@@ -13,7 +13,8 @@ spec), `docs/2026-09-23-temporal-cutover-runbook.md` (operating the Temporal sid
 
 **Architecture** (one box, one Postgres; infra in seanfloyd-infra `tofu/news-digest-temporal.tf`):
 - `digest/` — the TypeScript worker (`DigestWorkflow` and its activities) and the site (Hono), one
-  Dockerfile with `worker`, `site` and `dev` targets. Node 26, npm.
+  Dockerfile with `worker`, `site` and `dev` targets. Node 26 runs `src/*.ts` directly (tsc only typechecks;
+  the site is an esbuild bundle), npm.
 - `digest/python/` — the Python worker: full-text extraction (trafilatura) only, on the `python` task
   queue. A run goes on without full text if it is down.
 - Postgres database `digest` — the worker writes it; the site and `bin/ops` read it as `digest_ro`.
@@ -38,7 +39,7 @@ them to URL, source and bias afterwards. Stage prompts are `digest/agents/*.md`.
 - **Evals** (model calls, promptfoo in the worker image): `make band`, `make judges`, `make planted`,
   `make fulltext-fork`.
 - **Schema**: migrations are dbmate files in `digest/db/migrations`, applied by the worker at start
-  (`node dist/cli/migrate.js`); after one, `make schema-types` regenerates the row types.
+  (`node src/cli/migrate.ts`); after one, `make schema-types` regenerates the row types.
 - **Deploy**: `make deploy` runs seanfloyd-infra's `bin/deploy-digest` on HEAD, which Kamal-deploys the
   images it builds on the Mac (osv-scanner first; refuses during a run and when the
   schedule's next run is due within 25 min); `bin/deploy-digest --rollback <sha>` there rolls back.

@@ -28,6 +28,8 @@ The lead does this for every run in the wave, and a card is written only from wh
     `ResolutionDoc` in `attribute.ts`);
   - no test reads source as text in the shape a run changes: `git grep 'readFileSync(new URL(".*\.ts"'` lists
     them (A2 missed `control-cache.test.ts`, which parsed import specifiers);
+  - no code tests its own file name or extension at run time (`argv[1]`, `import.meta.url` endings): a run that
+    renames or re-extensions files breaks them silently (stage B: the worker would have exited 0 without polling);
   - a change that looks like a refactor reaches no model's input (else it is a behaviour change, step 6).
 - **Decisions.** Names, file locations, mappings, what an error does, what done means: decided and written on the
   card. A decision only Sean can make (editorial, cost, anything reader-facing) waits for his yes before the wave.
