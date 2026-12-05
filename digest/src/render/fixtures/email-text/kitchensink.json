@@ -1,0 +1,20 @@
+{
+ "text": "Kitchen-sink render test: full L/C/R bias bar, threads, reporting-varies, briefs, single-source, no-source. View in browser · 文A Translate Sean's Daily Digest No. 277 Filed 10:42 UTC ■ Friday, September 18, 2026 / 1 min read / 5 must-know · 3 should-know AI-WRITTEN Written by Claude, an assistant that can make mistakes - verify anything important against the linked sources. Political leanings from independent media assessors. 01 Must Know Full-spectrum bias bar: left, centre, and right outlets covering one story Sourced across the political spectrum to exercise the three-colour bias bar with proportional segments and a multi-row web source table. Why it matters Exercises the why-it-matters block alongside a full left/centre/right bias bar. 7 reports · 7 outlets | Sources and coverage → Ongoing thread with a day counter and a left/right-only bar (no centre segment) Ongoing · day 13 Day 13: the delta text replaces the base summary, so a returning reader sees what changed today rather than a generic re-describe of the story. Why it matters Checks the Ongoing eyebrow, the delta-over-summary swap, and a two-colour bar with no centre. 2 reports · 2 outlets | Sources and coverage → Single-source must-know with no why-it-matters block Exactly one source, to check the singular 'source' wording, a single-segment bar, and a story that omits the why block. 1 report · 1 outlet | Sources and coverage → An intentionally very long headline that runs well past a single line to verify text-wrap balancing and the tight leading on multi-line serif display headings in both email and web Ongoing · day 2 Quiet-day thread: the eyebrow shows but the base summary is kept because there is no delta today. 2 reports · 2 outlets | Sources and coverage → Story whose sources all fail the article-path guard, so no source line renders Every source URL is a bare domain, so the outlet collector drops them and the source block is omitted entirely, with no dangling bias bar. Why it matters Confirms the zero-usable-source path renders cleanly. 02 Should Know Should-know brief with a mixed left/centre/right bias bar Briefs are compact: smaller heading, summary, and the same stacked source line. This one spans the full spectrum. 3 reports · 3 outlets | Sources and coverage → Second brief, single centre source A one-source brief to check spacing between consecutive briefs and the singular source wording. 1 report · 1 outlet | Sources and coverage → A third brief with a longer headline to check how briefs wrap and how the source line sits beneath a two-line compact heading Longer heading, two sources, left and centre. 2 reports · 2 outlets | Sources and coverage → Past digests · Sources · Privacy · Unsubscribe Reply to this email with feedback. Not covered today: Also today but not covered here: routine market moves, a minor cabinet reshuffle, and three sports finals. Made by Sean Generated at 10:42 UTC",
+ "hrefs": [
+  "https://news.example/issues/2026-09-18",
+  "https://news.example/issues/2026-09-18/translate",
+  "https://news.example/sources",
+  "https://news.example/issues/2026-09-18#full-spectrum-bias-bar-left-centre-and-right-outlets-coverin",
+  "https://news.example/issues/2026-09-18#ongoing-thread-with-a-day-counter-and-a-left-right-only-bar",
+  "https://news.example/issues/2026-09-18#single-source-must-know-with-no-why-it-matters-block",
+  "https://news.example/issues/2026-09-18#an-intentionally-very-long-headline-that-runs-well-past-a-si",
+  "https://news.example/issues/2026-09-18#should-know-brief-with-a-mixed-left-centre-right-bias-bar",
+  "https://news.example/issues/2026-09-18#second-brief-single-centre-source",
+  "https://news.example/issues/2026-09-18#a-third-brief-with-a-longer-headline-to-check-how-briefs-wra",
+  "https://news.example",
+  "https://news.example/sources",
+  "https://author.example/privacy",
+  "{{{RESEND_UNSUBSCRIBE_URL}}}",
+  "https://author.example/"
+ ]
+}
