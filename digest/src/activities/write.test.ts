@@ -59,6 +59,12 @@ describe("planning", () => {
 const plan: StoryPlan = { index: 0, tier: "must_know", storyIds: ["A1"], contextIds: ["A1", "A2"], clusterIndex: 0 };
 const story = { headline: "H", summary: "S", why_it_matters: "W", sources: [{ article_id: "A1" }] };
 
+const angle = (article_id?: string) => ({
+  source: "X",
+  angle: "says y",
+  bias: "b",
+  ...(article_id ? { article_id } : {}),
+});
 describe("checkBranch", () => {
   it("accepts one story with its tier's fields and in-evidence citations", async () => {
     expect(checkBranch({ must_know: [story] }, plan)).toEqual({ story, problems: [] });
@@ -76,6 +82,13 @@ describe("checkBranch", () => {
     expect(checkBranch({ must_know: [other, story] }, plan)).toEqual({ story, problems: [], set_aside: 1 });
     expect(checkBranch({ must_know: [other, { ...other, headline: "Third" }] }, plan).story?.headline).toBe(
       "Other event",
+    );
+  });
+  it("drops an angle whose article the story does not cite, before any check sees it", async () => {
+    const written = { ...story, reporting_varies: [angle("A1"), angle("A2"), angle()] };
+    expect(checkBranch({ must_know: [written] }, plan).story?.reporting_varies).toEqual([angle("A1")]);
+    expect(checkBranch({ must_know: [{ ...story, reporting_varies: [angle("A2")] }] }, plan).story).not.toHaveProperty(
+      "reporting_varies",
     );
   });
   it("fails on no story, no sources, or a citation outside the evidence", async () => {

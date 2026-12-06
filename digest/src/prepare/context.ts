@@ -25,7 +25,7 @@ export function yesterdayHeadlines(db: Sql, when: string): Promise<{ headline: s
   return db.all(
     `SELECT headline, tier FROM story_sources
      WHERE run_id = (SELECT id FROM runs WHERE id IN (SELECT run_id FROM sent_runs) AND started_at < ${at} ORDER BY started_at DESC LIMIT 1)
-       AND tier IN ('must_know', 'should_know') ORDER BY tier COLLATE "C", headline COLLATE "C"`,
+       AND tier IN ('must_know', 'should_know') GROUP BY headline, tier ORDER BY tier COLLATE "C", headline COLLATE "C"`,
     [when],
   );
 }

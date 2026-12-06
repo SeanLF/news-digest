@@ -36,5 +36,11 @@ export function checkBranch(
   const stray = story.sources.map((s) => s.article_id).filter((a) => !allowed.has(a));
   if (stray.length) problems.push(`cites ids outside its evidence: ${stray.slice(0, 5).join(",")}`);
   if (plan.tier === "should_know") delete story.why_it_matters;
+  if (story.reporting_varies) {
+    const cited = new Set(story.sources.map((s) => s.article_id));
+    const kept = story.reporting_varies.filter((e) => e.article_id !== undefined && cited.has(e.article_id));
+    if (kept.length) story.reporting_varies = kept;
+    else delete story.reporting_varies;
+  }
   return { story, problems, ...(stories.length > 1 ? { set_aside: stories.length - 1 } : {}) };
 }
