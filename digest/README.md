@@ -18,7 +18,7 @@ the Agent SDK for model stages, Temporal for sequencing, signals and the run bud
 ## Commands
 
 ```
-cd digest && npm install && npm test && npm run typecheck && npm run lint   # bin/ci runs these in the ci-ts container
+cd digest && pnpm install && pnpm test && pnpm run typecheck && pnpm run lint   # bin/ci runs these in the ci-ts container
 mise run dev:up                            # the dev stack: Temporal (UI :8233) + the worker, the site, resend-fake, digest-pg
 mise run digest:start                      # start today's DigestWorkflow (UTC); it sends at once, or holds 15 min if a pre-send check fails
 mise run digest:approve                    # or digest:reject, during a hold; the send lands in resend-fake, never Resend
@@ -26,7 +26,7 @@ mise run digest:retry                      # or digest:abort, for a run parked a
 mise run digest:schedule                   # create or update the daily schedule
 mise run dev:down                          # stop; keeps the volumes (docs/operations.md, "The dev stack")
 bash scripts/check-api-names.sh        # every library name used is declared in the installed types
-docker run --rm -v "$PWD":/src ghcr.io/google/osv-scanner:v2.6.0 scan source --lockfile /src/package-lock.json   # the library gate CI runs
+docker run --rm -v "$PWD":/src ghcr.io/google/osv-scanner:v2.6.0 scan source --lockfile /src/pnpm-lock.yaml   # the library gate CI runs
 ```
 
 ## Footprint, local, stubs (2026-09-22, one workflow just completed)

@@ -9,3 +9,4 @@ allowBuilds:
 overrides:
   cross-spawn@7.0.6: 7.1.2
   ws@~8.21.0: 8.23.1
+  "@hono/node-server": 2.1.11

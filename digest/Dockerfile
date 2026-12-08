@@ -21,7 +21,7 @@ COPY digest/package.json digest/pnpm-lock.yaml digest/pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --store-dir /pnpm/store \
  && for d in esbuild @esbuild oxlint @oxlint oxlint-tsgolint @oxlint-tsgolint typescript vitest; do \
-      if [ -e "node_modules/$d" ] || ls node_modules/.pnpm | grep -q "^$(echo "$d" | tr / +)@"; then \
+      if [ -e "node_modules/$d" ] || ls node_modules/.pnpm | grep -q "^$(echo "$d" | tr / +)[@+]"; then \
         echo "dev tool $d in the production install" >&2; exit 1; fi; done
 # Temporal's core-bridge ships one native prebuilt per OS/arch in a single package (no per-platform
 # optional packages to filter) plus its Rust sources; this keeps the one its own loader picks for this

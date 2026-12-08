@@ -7,8 +7,5 @@
     "@openai/codex-sdk": "0.169.1",
     "promptfoo": "0.127.0"
   },
-  "overrides": {
-    "@hono/node-server": "2.1.11"
-  },
   "packageManager": "pnpm@12.27.0"
 }
