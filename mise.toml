@@ -55,7 +55,7 @@ run = "bin/web-check ${usage_fast:+--fast}"
 [tasks."web:check-injections"]
 description = "Render every stored issue in the dev stack's database and list each date whose site chrome failed to inject (exit 1 on any; read-only)"
 tags = ["dev"]
-run = '$COMPOSE run --rm --build --no-deps -e DIGEST_DATABASE_URL="postgres://digest_ro:digest_ro@digest-pg:5432/digest?sslmode=disable" digest-worker node src/cli/check-injections.ts'
+run = '$COMPOSE run --rm --build --no-deps -e DIGEST_DATABASE_URL="postgres://digest_ro:digest_ro@digest-pg:5432/digest?sslmode=disable" digest-replay node src/cli/check-injections.ts'
 
 # ---- Production
 
