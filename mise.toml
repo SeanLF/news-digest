@@ -60,7 +60,7 @@ run = '$COMPOSE run --rm --build --no-deps -e DIGEST_DATABASE_URL="postgres://di
 # ---- Production
 
 [tasks."prod:deploy"]
-description = "Deploy HEAD's images (built by CI) with seanfloyd-infra's bin/deploy-digest (INFRA_DIR defaults to ../seanfloyd-infra; .env may set it)"
+description = "Build HEAD's three images on this Mac and deploy them with seanfloyd-infra's bin/deploy-digest (INFRA_DIR defaults to ../seanfloyd-infra; .env may set it)"
 tags = ["prod"]
 confirm = { message = "Deploy News Digest to production?", default = "no" }
 interactive = true
