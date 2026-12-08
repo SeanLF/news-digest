@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "evals/fixtures/gate/day-361/digest.html"
+        ],
+        "createdAt": "2026-12-08T19:02:37.621Z",
+        "reason": "Claude: eval gate fixture, a captured past issue (news text quoting its sources) that eval:judges reads as input; not UI copy, and editing it would change the fixture"
+      },
+      {
+        "rule": "marketing-buzzword",
+        "value": "*",
+        "files": [
+          "evals/fixtures/gate/day-361/planted/digest.html"
+        ],
+        "createdAt": "2026-12-08T19:02:37.638Z",
+        "reason": "Claude: eval gate fixture, a captured past issue (news text quoting its sources) that eval:judges reads as input; not UI copy, and editing it would change the fixture"
+      }
+    ]
+  }
+}
