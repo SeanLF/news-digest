@@ -400,12 +400,12 @@ export async function renderEmail(
       h("title", null, `${env.digestName || "News Digest"} – ${d.long}`),
       h("style", null, MEDIA),
       h("style", { media: "screen and (min-width:480px)" }, MEDIA_MOZ),
-      h("style", null, "body{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}"),
+      h("style", null, "body{margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}"),
     ),
     h(Preview, { useTitleTag: false, children: selections.preheader ?? "" }),
     h(
       Body,
-      { lang: "und", dir: "auto", style: { margin: 0, background: p.bg, fontFamily: SERIF } },
+      { lang: "und", dir: "auto", style: { margin: 0, padding: 0, background: p.bg, fontFamily: SERIF } },
       h(Container, { style: { width: "100%", maxWidth: "660px", margin: "0 auto" } }, ...body),
     ),
   );

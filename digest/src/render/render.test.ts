@@ -226,6 +226,11 @@ describe("small text", () => {
     expect(head).toMatch(/body\{[^}]*-webkit-text-size-adjust:100%/);
     expect(head).toMatch(/body\{[^}]*-ms-text-size-adjust:100%/);
   });
+  it("zeroes the body's margin and padding in the head, as the MJML email did, so iPhone Mail adds no side inset of its own", async () => {
+    const head = /<head>[\s\S]*<\/head>/.exec(await renderEmail(input(edge())))?.[0] ?? "";
+    expect(head).toMatch(/body\{[^}]*margin:0/);
+    expect(head).toMatch(/body\{[^}]*padding:0/);
+  });
   it("keeps each part of the email dateline on one line", async () => {
     const email = await renderEmail(input(edge()));
     for (const part of ["Friday, September 18, 2026", "min read", "must-know"]) {
