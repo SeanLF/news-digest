@@ -33,7 +33,7 @@ updates:
       interval: weekly
     cooldown:
       default-days: 3
-    # promptfoo 0.126.0's codex-sdk provider accepts >=0.156.1 <0.170.0 (bin/tests/test_codex_judge_pins.py);
+    # promptfoo 0.127.0 is built and tested against codex-sdk ^0.169.1, so >=0.169.1 <0.170.0 (bin/tests/test_codex_judge_pins.py);
     # the pin moves with promptfoo, by hand.
     ignore:
       - dependency-name: "@openai/codex-sdk"

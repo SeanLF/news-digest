@@ -249,7 +249,7 @@ describe("the email's size", () => {
   it("runs the react-email the spike measured, so a bump fails here and the email is re-checked for size and against screenshots before the pin moves", () => {
     expect(
       JSON.parse(readFileSync(new URL("../../node_modules/react-email/package.json", import.meta.url), "utf8")),
-    ).toMatchObject({ version: "6.11.18" });
+    ).toMatchObject({ version: "6.11.19" });
   });
 });
 
