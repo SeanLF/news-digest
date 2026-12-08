@@ -45,7 +45,7 @@ jobs:
       # A Dependabot PR's token is read-only, so it cannot upload to Code Scanning.
       upload-sarif: ${{ github.event_name != 'pull_request' }}
       scan-args: |-
-        --lockfile=digest/package-lock.json
+        --lockfile=digest/pnpm-lock.yaml
         --lockfile=digest/python/uv.lock
 
   check:

@@ -7,37 +7,44 @@ FROM node:26-slim AS base
 RUN useradd -u 1001 -m appuser
 WORKDIR /app/digest
 
-# Production dependencies only. `npm prune --omit=dev` left dev tools' platform binaries in the worker
-# image, and their Go libraries failed the SBOM audit. A clean `npm ci --omit=dev` still installs the
-# optional platform binaries of the dev-only linters (npm installs them whatever --omit says), so they
-# are removed by name, and the build fails if a dev tool is still there.
-FROM base AS prod-deps
-COPY digest/package.json digest/package-lock.json ./
-RUN npm ci --omit=dev \
- && rm -rf node_modules/@oxlint node_modules/@oxlint-tsgolint \
+# pnpm only in the stages that install; the site and worker images carry none. Its store is a build
+# cache mount, so no layer keeps it.
+FROM base AS pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12.27.0@sha256:2515234560bfc2bd1e938a659df1fcf4f34a526cbfae285a5cb70b836aa0f5fb /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
+
+# Production dependencies only: pnpm's --prod installs no dev dependency and none of their platform
+# binaries (npm's --omit=dev installed the linters' Go binaries, which failed the SBOM audit), and the
+# build fails if a dev tool is there all the same.
+FROM pnpm AS prod-deps
+COPY digest/package.json digest/pnpm-lock.yaml digest/pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    pnpm install --frozen-lockfile --prod --store-dir /pnpm/store \
  && for d in esbuild @esbuild oxlint @oxlint oxlint-tsgolint @oxlint-tsgolint typescript vitest; do \
-      if [ -e "node_modules/$d" ]; then echo "dev tool $d in the production install" >&2; exit 1; fi; done
+      if [ -e "node_modules/$d" ] || ls node_modules/.pnpm | grep -q "^$(echo "$d" | tr / +)@"; then \
+        echo "dev tool $d in the production install" >&2; exit 1; fi; done
 # Temporal's core-bridge ships one native prebuilt per OS/arch in a single package (no per-platform
 # optional packages to filter) plus its Rust sources; this keeps the one its own loader picks for this
-# platform, and the require fails the build if that is not the one kept.
-RUN cd node_modules/@temporalio/core-bridge \
+# platform, and the require fails the build if that is not the one kept. Under pnpm it sits beside
+# @temporalio/worker, which depends on it, not at the top of node_modules.
+RUN cd "$(dirname "$(node -p "require.resolve('@temporalio/core-bridge/package.json', { paths: [require.resolve('@temporalio/worker')] })")")" \
  && keep="$(node -p "require('./common').getPrebuiltTargetName()")" \
  && find releases -mindepth 1 -maxdepth 1 ! -name "$keep" -exec rm -rf {} + \
  && rm -rf sdk-core src bridge-macros Cargo.toml Cargo.lock \
- && node -e "require('@temporalio/core-bridge').native"
+ && node -e "require('.').native"
 
-FROM base AS build
-COPY digest/package.json digest/package-lock.json ./
-RUN npm ci
+FROM pnpm AS build
+COPY digest/package.json digest/pnpm-lock.yaml digest/pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store
 COPY digest/ ./
-# esbuild for the site, the site's SBOM from the lockfile and the bundle's
+# esbuild for the site, the site's SBOM from pnpm's and the bundle's
 # metafile (an image with no node_modules gives a scanner nothing to read), the worker's bundle (react
 # and react-email are inlined and tree-shaken; the dependencies stay external) and Temporal's prebuilt
 # workflow bundle, then drop the dev toolchain; the worker takes its node_modules from prod-deps.
-RUN npm run bundle:site && npm run sbom:site && npm run bundle:worker && rm -rf node_modules
+RUN pnpm run bundle:site && pnpm run sbom:site && pnpm run bundle:worker && rm -rf node_modules
 
 # The web tier: the bundle, its assets and the two files it reads, and no node_modules. It needs node
-# and nothing else (no shell, npm or apt), so it runs on distroless's Node, which is the same Debian and
+# and nothing else (no shell, package manager or apt), so it runs on distroless's Node, which is the same Debian and
 # Node major as `base`, as distroless's own non-root user (the site writes nothing, and reaches Postgres
 # over the network). `node` is put on PATH so `docker exec <site> node ...` works as before.
 FROM gcr.io/distroless/nodejs26-debian13:nonroot AS site
@@ -78,13 +85,16 @@ CMD ["node", "dist/worker/main.js"]
 # (Node and the Bun-built Claude CLI carry their own).
 FROM app AS dev
 USER root
+COPY --from=ghcr.io/pnpm/pnpm:12.27.0@sha256:2515234560bfc2bd1e938a659df1fcf4f34a526cbfae285a5cb70b836aa0f5fb /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 # Dev-stack CLIs run from src/ and some render emails, so this image carries every dependency, react included.
-RUN npm ci --no-audit --no-fund
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
 # The eval runner (mise run eval:band/planted/judges/replay), from evals/'s own lockfile: promptfoo's tree has
 # advisories the deploy's osv-scanner would refuse, so it stays out of digest/'s lock and the worker image.
-COPY evals/package.json evals/package-lock.json /app/evals/
-RUN cd /app/evals && npm ci --no-audit --no-fund && chown -R appuser /app/evals
+COPY evals/package.json evals/pnpm-lock.yaml evals/pnpm-workspace.yaml /app/evals/
+RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
+    cd /app/evals && pnpm install --frozen-lockfile --store-dir /pnpm/store && chown -R appuser /app/evals
 USER appuser
 
 FROM app AS worker

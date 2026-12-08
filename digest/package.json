@@ -11,9 +11,9 @@
     "lint": "oxlint --type-aware src && node src/cli/comment-lint.ts src templates ../design && depcruise src --config .dependency-cruiser.cjs --output-type err",
     "test": "vitest run",
     "bundle:site": "esbuild src/site/main.ts --bundle --platform=node --format=esm --target=node26 --external:pg-native --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\" --outfile=bundle/dist/site/main.js --metafile=bundle/meta.json --log-level=warning",
-    "sbom:site": "node src/cli/site-sbom.ts package-lock.json bundle/meta.json bundle/site.cdx.json",
+    "sbom:site": "pnpm sbom --sbom-format cyclonedx --out bundle/pnpm.cdx.json && node src/cli/site-sbom.ts bundle/pnpm.cdx.json bundle/meta.json bundle/site.cdx.json",
     "check-injections": "node src/cli/check-injections.ts",
-    "sbom": "npx --yes @cyclonedx/cyclonedx-npm --output-format JSON --output-file sbom.cdx.json",
+    "sbom": "pnpm sbom --sbom-format cyclonedx --out sbom.cdx.json",
     "format": "oxfmt src",
     "format:check": "oxfmt --check src",
     "bundle:worker": "node scripts/bundle-worker.ts"
@@ -84,24 +84,5 @@
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
-  "optionalDependencies": {
-    "@dbmate/darwin-arm64": "2.38.2",
-    "@dbmate/linux-arm64": "2.38.2",
-    "@dbmate/linux-x64": "2.38.2",
-    "@oxc-parser/binding-darwin-arm64": "0.161.0",
-    "@oxc-parser/binding-linux-arm64-gnu": "0.161.0",
-    "@oxc-parser/binding-linux-x64-gnu": "0.161.0",
-    "@oxfmt/binding-darwin-arm64": "0.81.0",
-    "@oxfmt/binding-linux-arm64-gnu": "0.81.0",
-    "@oxfmt/binding-linux-x64-gnu": "0.81.0",
-    "@oxlint-tsgolint/darwin-arm64": "7.0.2009",
-    "@oxlint-tsgolint/linux-arm64": "7.0.2009",
-    "@oxlint-tsgolint/linux-x64": "7.0.2009",
-    "@oxlint/binding-darwin-arm64": "1.96.0",
-    "@oxlint/binding-linux-arm64-gnu": "1.96.0",
-    "@oxlint/binding-linux-x64-gnu": "1.96.0",
-    "lightningcss-darwin-arm64": "1.33.0",
-    "lightningcss-linux-arm64-gnu": "1.33.0",
-    "lightningcss-linux-x64-gnu": "1.33.0"
-  }
+  "packageManager": "pnpm@12.27.0"
 }

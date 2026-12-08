@@ -34,7 +34,7 @@ TS, WORKER, SCRIPTS = ci.TS, ci.WORKER, ci.SCRIPTS
     ("path", "suites"),
     [
         ("bin/tests/test_ops.py", {SCRIPTS}),
-        ("digest/package-lock.json", {TS}),
+        ("digest/pnpm-lock.yaml", {TS}),
         ("digest/db/ops/digest_ro.sql", {TS, SCRIPTS}),
         ("digest/src/workflow/digest.ts", {TS}),
         ("digest/package.json", {TS}),
@@ -103,8 +103,8 @@ def test_the_commit_hook_runs_the_unit_tests_and_a_full_run_runs_every_project()
     and a full run (pre-push, GitHub CI) runs them."""
     staged = " ".join(ci.suite_commands(False, staged=True)[TS])
     full = " ".join(ci.suite_commands(False)[TS])
-    assert "npm test -- --project unit" in staged
-    assert "npm test;" in full and "--project" not in full
+    assert "pnpm test --project unit" in staged
+    assert "pnpm test;" in full and "--project" not in full
 
 
 def _files_under(rel: str) -> list[str]:
@@ -226,9 +226,9 @@ def test_staged_source_files_run_only_the_unit_tests_related_to_them():
 )
 def test_a_staged_file_outside_src_runs_every_unit_test(other):
     cmd = ci.ts_cmd(False, staged=True, paths=["digest/src/site/feed.ts", other])
-    assert "npm test -- --project unit" in cmd and "related" not in cmd
+    assert "pnpm test --project unit" in cmd and "related" not in cmd
 
 
 def test_a_staged_workflow_source_runs_every_unit_test_so_the_histories_replay():
     cmd = ci.ts_cmd(False, staged=True, paths=["digest/src/workflow/digest.workflow.ts"])
-    assert "npm test -- --project unit" in cmd and "related" not in cmd
+    assert "pnpm test --project unit" in cmd and "related" not in cmd

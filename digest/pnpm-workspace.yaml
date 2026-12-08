@@ -1,0 +1,11 @@
+saveExact: true
+minimumReleaseAge: 4320
+supportedArchitectures:
+  resolve: [darwin-arm64, linux-arm64, linux-x64]
+  fetch: [current]
+  required: [darwin-arm64, linux-arm64, linux-x64]
+allowBuilds:
+  "@swc/core": false
+  esbuild: false
+  fsevents: false
+  protobufjs: false

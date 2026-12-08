@@ -25,7 +25,7 @@ ALL_SUITES = frozenset({TS, WORKER, SCRIPTS})
 # everything. First match wins, so the shared paths sit above the prefixes that would claim them.
 # test_ci_scope.py holds this table to the COPY lists that define each container.
 _SCOPE: tuple[tuple[str, frozenset[str]], ...] = (
-    ("digest/package-lock.json", frozenset({TS})),
+    ("digest/pnpm-lock.yaml", frozenset({TS})),
     ("digest/python/pyproject.toml", frozenset({WORKER, TS, SCRIPTS})),
     # The ci-ts image COPYs all of digest/, python/ included; ci-scripts runs ruff over it.
     ("digest/python/", frozenset({WORKER, TS, SCRIPTS})),
@@ -114,18 +114,18 @@ def unit_tests(paths: list[str] | None) -> str:
     from its path to replay the recorded histories."""
     ts = [p for p in paths or [] if p.startswith("digest/src/") and not p.startswith("digest/src/workflow/")]
     if not paths or len(ts) != len(paths):
-        return "npm test -- --project unit"
+        return "pnpm test --project unit"
     rel = " ".join(shlex.quote(p.removeprefix("digest/")) for p in ts)
-    return f"npx vitest related --run --project unit --passWithNoTests {rel}"
+    return f"pnpm exec vitest related --run --project unit --passWithNoTests {rel}"
 
 
 def ts_cmd(fix_mode: bool, staged: bool = False, paths: list[str] | None = None) -> str:
     """Format, typecheck and lint (about 1 s together), then vitest; every step runs, so one failure
     hides no other. A tsgolint killed for memory shows only "Error running tsgolint"."""
-    fmt = "npm run format; f=$?" if fix_mode else "npm run format:check; f=$?"
-    test = unit_tests(paths) if staged else "npm test"
+    fmt = "pnpm run format; f=$?" if fix_mode else "pnpm run format:check; f=$?"
+    test = unit_tests(paths) if staged else "pnpm test"
     return (
-        f"{fmt}; npm run typecheck; t=$?; npm run lint; l=$?; {test}; v=$?; "
+        f"{fmt}; pnpm run typecheck; t=$?; pnpm run lint; l=$?; {test}; v=$?; "
         "[ $f -eq 0 ] && [ $t -eq 0 ] && [ $l -eq 0 ] && [ $v -eq 0 ]"
     )
 

@@ -2,9 +2,11 @@ FROM node:26-slim
 # Temporal's test server is a cached download at test time; slim images ship no CA bundle. psql runs
 # bin/ops's payloads against ci-pg (src/ops/ops-payloads.test.ts); they need 16+ for \bind.
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates postgresql-client && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/pnpm/pnpm:12.27.0@sha256:2515234560bfc2bd1e938a659df1fcf4f34a526cbfae285a5cb70b836aa0f5fb /opt/pnpm /opt/pnpm
+RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 WORKDIR /app/digest
-COPY digest/package.json digest/package-lock.json ./
-RUN npm ci
+COPY digest/package.json digest/pnpm-lock.yaml digest/pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 # The render's and the site's tests read the design tokens, which live outside digest/.
 COPY design/tokens.css /app/design/tokens.css
 COPY digest/ ./

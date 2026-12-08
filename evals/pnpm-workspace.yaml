@@ -1,0 +1,11 @@
+saveExact: true
+minimumReleaseAge: 4320
+supportedArchitectures:
+  resolve: [darwin-arm64, linux-arm64, linux-x64]
+  fetch: [current]
+  required: [darwin-arm64, linux-arm64, linux-x64]
+allowBuilds:
+  esbuild: false
+overrides:
+  cross-spawn@7.0.6: 7.1.2
+  ws@~8.21.0: 8.23.1

@@ -167,3 +167,9 @@ its `article_id` names (`failed_angles` on the result); assemble drops a failed 
 leaves the story passed. Gate (planted, REPS=3, both shapes): 8/8 recall on every rep in both arms, false drops 2 vs
 control's 3, the 2 planted angle defects caught on 6 of 6, clean angles failed 0 of 6; $5.00. Angle claims stay out of
 ATTRIBUTE's input and the sources box for now.
+- 2026-12-08: The JavaScript projects (`digest/`, `evals/`, `web-check/`) use pnpm, pinned in `mise.toml` and each
+`packageManager`, each with its own `pnpm-lock.yaml`. Each `pnpm-workspace.yaml` holds what npm needed by hand:
+`minimumReleaseAge: 4320` is the three-day cooldown (supersedes 2026-10-27's manual `--before` cutoff; Dependabot keeps
+`cooldown: 3`), `saveExact` the exact pins, `supportedArchitectures` the macOS and Linux binaries the 18
+`optionalDependencies` pins kept in npm's lock, and `allowBuilds` the install scripts npm also never ran. A security fix
+inside the cooldown goes in `minimumReleaseAgeExclude` by exact version.

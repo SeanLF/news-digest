@@ -6,6 +6,7 @@ min_version = "2026.12.0"
 [tools]
 node = "26"
 "aqua:evilmartians/lefthook" = "latest"
+pnpm = "12.27.0"
 
 [env]
 INFRA_DIR = "{{env.INFRA_DIR | default(value=config_root ~ '/../seanfloyd-infra')}}"
@@ -54,7 +55,7 @@ run = "bin/web-check ${usage_fast:+--fast}"
 [tasks."web:check-injections"]
 description = "Render every stored issue in the dev stack's database and list each date whose site chrome failed to inject (exit 1 on any; read-only)"
 tags = ["dev"]
-run = '$COMPOSE run --rm --build --no-deps -e DIGEST_DATABASE_URL="postgres://digest_ro:digest_ro@digest-pg:5432/digest?sslmode=disable" digest-worker npm run --silent check-injections'
+run = '$COMPOSE run --rm --build --no-deps -e DIGEST_DATABASE_URL="postgres://digest_ro:digest_ro@digest-pg:5432/digest?sslmode=disable" digest-worker node src/cli/check-injections.ts'
 
 # ---- Production
 
@@ -192,9 +193,9 @@ run = "$COMPOSE run --rm --no-deps digest-worker node src/cli/schedule.ts"
 
 [tasks."eval:install"]
 description = "Install the eval runner (promptfoo) on the host from evals/'s own lock, when the lock is newer"
-sources = ["evals/package-lock.json"]
+sources = ["evals/pnpm-lock.yaml"]
 outputs = ["evals/node_modules/.bin/promptfoo"]
-run = "cd evals && npm ci --no-audit --no-fund && touch node_modules/.bin/promptfoo"
+run = "cd evals && pnpm install --frozen-lockfile && touch node_modules/.bin/promptfoo"
 
 [tasks."eval:fulltext-fork"]
 description = "Fulltext fork: every extractor arm over a saved corpus via promptfoo, on the host"

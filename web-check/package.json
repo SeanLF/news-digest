@@ -5,5 +5,6 @@
   "dependencies": {
     "@lhci/cli": "0.16.1",
     "pa11y-ci": "5.0.0"
-  }
+  },
+  "packageManager": "pnpm@12.27.0"
 }

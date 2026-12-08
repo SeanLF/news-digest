@@ -13,5 +13,5 @@ db=schema_types_$$_$(date +%s)
 url=$(printf '%s' "$admin" | sed -E "s#/[^/?]+(\?|\$)#/$db\1#")
 psql -q "$admin" -c "CREATE DATABASE $db"
 trap 'psql -q "$admin" -c "DROP DATABASE IF EXISTS $db" >/dev/null' EXIT
-npx dbmate --url "$url" --migrations-dir db/migrations --no-dump-schema up >/dev/null
-npx kysely-codegen --config-file .kysely-codegenrc.json --url "$url" --log-level error "$@"
+pnpm exec dbmate --url "$url" --migrations-dir db/migrations --no-dump-schema up >/dev/null
+pnpm exec kysely-codegen --config-file .kysely-codegenrc.json --url "$url" --log-level error "$@"

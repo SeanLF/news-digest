@@ -15,7 +15,7 @@ spec), `docs/2026-09-23-temporal-cutover-runbook.md` (operating the Temporal sid
 - `digest/` — the TypeScript worker (`DigestWorkflow` and its activities) and the site (Hono), one
   Dockerfile with `worker`, `site` and `dev` targets. Node 26 runs `src/*.ts` directly in development, tests
   and CLIs (tsc only typechecks); production's site and worker run esbuild bundles (`bundle:site`, `bundle:worker`,
-  which inlines dev dependencies such as react-email), npm.
+  which inlines dev dependencies such as react-email), pnpm.
 - `digest/python/` — the Python worker: full-text extraction (trafilatura) only, on the `python` task
   queue. A run goes on without full text if it is down.
 - Postgres database `digest` — the worker writes it; the site and `bin/ops` read it as `digest_ro`.
@@ -95,6 +95,6 @@ Check `.claude/tasks/todo.md` for tasks that persist across sessions (not tracke
 - Don't skip deduplication
 - Don't hardcode paths or emails
 - Don't fabricate details not in the RSS summary or fetched article text
-- Don't write comments in `digest/src`, `digest/templates` or `design/` (`npm run lint` fails on them): a rule
+- Don't write comments in `digest/src`, `digest/templates` or `design/` (`pnpm run lint` fails on them): a rule
   goes in a test, type or schema, a test's reason in its name, and history in git. Directives and
   generated banners are the exception. Prompts (`digest/agents/*.md`) are not code.

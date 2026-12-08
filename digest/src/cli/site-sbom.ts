@@ -1,32 +1,30 @@
 import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
 
-interface LockEntry {
-  version?: string;
-  resolved?: string;
-  integrity?: string;
-  license?: string;
-}
-interface Lock {
-  name?: string;
-  version?: string;
-  packages: Record<string, LockEntry>;
-}
-interface Metafile {
-  inputs: Record<string, unknown>;
-}
 interface Component {
-  type: "library";
-  "bom-ref": string;
+  type: string;
+  "bom-ref"?: string;
   group?: string;
   name: string;
   version: string;
   purl: string;
-  licenses?: { license: { id: string } }[] | { expression: string }[];
-  hashes?: { alg: "SHA-512"; content: string }[];
+}
+interface PnpmBom {
+  bomFormat: "CycloneDX";
+  specVersion: string;
+  components: Component[];
+}
+interface Metafile {
+  inputs: Record<string, unknown>;
+}
+interface Package {
+  name: string;
+  version: string;
 }
 export interface Bom {
   bomFormat: "CycloneDX";
-  specVersion: "1.6";
+  specVersion: string;
   version: 1;
   metadata: { component: { type: "application"; name: string; version: string } };
   components: Component[];
@@ -34,52 +32,56 @@ export interface Bom {
 
 const PACKAGE_DIR = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//;
 
-function component(dir: string, entry: LockEntry): Component {
-  const full = dir.slice(dir.lastIndexOf("node_modules/") + "node_modules/".length);
-  const [group, name] = full.startsWith("@")
-    ? [full.slice(0, full.indexOf("/")), full.slice(full.indexOf("/") + 1)]
-    : [undefined, full];
-  const version = entry.version!;
-  const purl = `pkg:npm/${group ? `${encodeURIComponent(group)}/` : ""}${name}@${version}`;
-  const c: Component = { type: "library", "bom-ref": purl, ...(group ? { group } : {}), name, version, purl };
-  if (entry.license)
-    c.licenses = /[\s()]/.test(entry.license) ? [{ expression: entry.license }] : [{ license: { id: entry.license } }];
-  if (entry.integrity?.startsWith("sha512-"))
-    c.hashes = [{ alg: "SHA-512", content: Buffer.from(entry.integrity.slice(7), "base64").toString("hex") }];
-  return c;
-}
+const purlOf = ({ name, version }: Package) => {
+  const slash = name.startsWith("@") ? name.indexOf("/") : -1;
+  return slash > 0
+    ? `pkg:npm/${encodeURIComponent(name.slice(0, slash))}/${name.slice(slash + 1)}@${version}`
+    : `pkg:npm/${name}@${version}`;
+};
 
-export function siteSbom(lock: Lock, meta: Metafile, name = "digest-site"): Bom {
+export function siteSbom(pnpmBom: PnpmBom, meta: Metafile, packageOf: (dir: string) => Package, app: Package): Bom {
   const dirs = new Set<string>();
   for (const input of Object.keys(meta.inputs)) {
     const m = PACKAGE_DIR.exec(input);
     if (m) dirs.add(m[1]!);
   }
   if (dirs.size === 0) throw new Error("site-sbom: the metafile names no packages; refusing to write an empty SBOM");
-  const components = [...dirs].map((dir) => {
-    const entry = lock.packages[dir];
-    if (!entry?.version) throw new Error(`site-sbom: the bundle contains ${dir}, which the lockfile does not list`);
-    return component(dir, entry);
+  const byPurl = new Map(pnpmBom.components.map((c) => [c.purl, c]));
+  const purls = new Set([...dirs].map((dir) => purlOf(packageOf(dir))));
+  const components = [...purls].map((purl) => {
+    const c = byPurl.get(purl);
+    if (!c)
+      throw new Error(
+        `site-sbom: the bundle contains ${decodeURIComponent(purl.slice(8))}, which pnpm's SBOM does not list`,
+      );
+    return c;
   });
   components.sort((a, b) => (a.purl < b.purl ? -1 : 1));
   return {
     bomFormat: "CycloneDX",
-    specVersion: "1.6",
+    specVersion: pnpmBom.specVersion,
     version: 1,
-    metadata: { component: { type: "application", name, version: lock.version ?? "0.0.0" } },
+    metadata: { component: { type: "application", name: app.name, version: app.version } },
     components,
   };
 }
 
+const PackageJson = z.object({ name: z.string().min(1), version: z.string().min(1) });
+
+const readPackage = (dir: string): Package =>
+  PackageJson.parse(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")));
+
 if (import.meta.main) {
-  const [lockPath, metaPath, out] = process.argv.slice(2);
-  if (!lockPath || !metaPath || !out) {
-    console.error("usage: site-sbom <package-lock.json> <metafile.json> <out.cdx.json>");
+  const [bomPath, metaPath, out] = process.argv.slice(2);
+  if (!bomPath || !metaPath || !out) {
+    console.error("usage: site-sbom <pnpm-sbom.cdx.json> <metafile.json> <out.cdx.json>");
     process.exit(2);
   }
   const bom = siteSbom(
-    JSON.parse(readFileSync(lockPath, "utf8")) as Lock,
+    JSON.parse(readFileSync(bomPath, "utf8")) as PnpmBom,
     JSON.parse(readFileSync(metaPath, "utf8")) as Metafile,
+    readPackage,
+    { ...readPackage("."), name: "digest-site" },
   );
   writeFileSync(out, `${JSON.stringify(bom, null, 1)}\n`);
   console.log(`site-sbom: ${bom.components.length} packages into ${out}`);

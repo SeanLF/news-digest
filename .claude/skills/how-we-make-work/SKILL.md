@@ -23,7 +23,7 @@ Load `delegating-runs` first.
 - Readers of a removed file or column: site, `bin/ops`, evals, fixtures, prod logs.
 - Find tests that read source as text: `git grep 'readFileSync(new URL(".*\.ts"'`.
 - Find code that checks its own file name (`argv[1]`, `import.meta.url`). A rename breaks it silently.
-- The lead adds dependencies with the Mac's npm in `digest/`: `npm install -D -E <pkg> --before=<3 days ago>`. Never run npm in a container that mounts `digest/`.
+- The lead adds dependencies with the Mac's pnpm in `digest/`, `evals/` or `web-check/`: `pnpm add [-D] <pkg>`. Never run pnpm in a container that mounts `digest/`.
 - After a lock change, run `docker compose build ci-ts`.
 - Exemplar: `digest/src/activities/cited.ts` and its test.
 
@@ -31,7 +31,7 @@ Load `delegating-runs` first.
 
 - Refactor: stage inputs match the run-378 snapshots, and CI passes.
 - Behaviour change before SELECT: `mise run eval:replay` against a control, five reps per arm, rule written first. Only the lead runs replays and quotes the cost first.
-- While you build: `npx vitest related --run --project unit <files>` in Docker. `*.temporal.test.ts` runs only pre-push.
+- While you build: `pnpm exec vitest related --run --project unit <files>` in Docker. `*.temporal.test.ts` runs only pre-push.
 - Never `docker compose down` the dev stack. Never deploy.
 
 ## Landing
