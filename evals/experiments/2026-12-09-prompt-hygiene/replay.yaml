@@ -1,0 +1,18 @@
+# #73/#74 prompt fixes against the prompts before them (8bf3d019, copied to agents-control/), run 378.
+# Run: mise run eval:replay --config ../evals/experiments/2026-12-09-prompt-hygiene/replay.yaml --reps 5
+description: Prompt fixes (#73, #74) against the prior prompts, run 378
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-control, config: { mode: select, agentsDir: ../evals/experiments/2026-12-09-prompt-hygiene/agents-control } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-new, config: { mode: select } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: cluster-control, config: { mode: cluster, agentsDir: ../evals/experiments/2026-12-09-prompt-hygiene/agents-control } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: cluster-new, config: { mode: cluster } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: attribute-control, config: { mode: attribute, agentsDir: ../evals/experiments/2026-12-09-prompt-hygiene/agents-control } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: attribute-new, config: { mode: attribute } }
+tests:
+  - vars:
+      run: 378
+      rule: { failed: { max: 0 } }
+    assert:
+      - type: javascript
+        value: file://../../../digest/src/gate/replay-assert.ts
