@@ -12,6 +12,7 @@ export interface RepairRequest {
   article_ids: string[];
   failed_fields: Field[];
   reason: string;
+  failure_kinds: Partial<Record<Field, "contradicted" | "unsupported">>;
   fields: Record<Field, string>;
 }
 export interface Resolution {
@@ -36,7 +37,7 @@ export interface ResolutionDoc {
 }
 
 const Patch = z.object({
-  article_ids: z.array(z.string()),
+  story_id: z.string(),
   action: z.string().optional(),
   headline: z.string().optional(),
   summary: z.string().optional(),
@@ -51,11 +52,16 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
     const matches = failed.filter((r) => r.story_id === item.story_id);
     if (!matches.length) continue;
     const fields = new Set<Field>();
+    const failure_kinds: Partial<Record<Field, "contradicted" | "unsupported">> = {};
     let usable = true;
     for (const m of matches) {
       const f = storyFieldFailures(m);
       if (!f.length) usable = false;
-      f.forEach((x) => fields.add(x));
+      for (const x of f) {
+        fields.add(x);
+        const kind = m.failure_kinds?.[x];
+        if (kind && (kind === "contradicted" || failure_kinds[x] !== "contradicted")) failure_kinds[x] = kind;
+      }
     }
     if (!usable || !fields.size) continue;
     out.push({
@@ -63,6 +69,7 @@ export function buildRepairRequests(draft: Draft, report: CoherenceReport): Repa
       article_ids: [...new Set(item.sources.map((s) => s.article_id))].toSorted(),
       failed_fields: [...fields].toSorted(),
       reason: matches.map((m) => m.reason).join("; "),
+      failure_kinds,
       fields: { headline: item.headline, summary: item.summary, why_it_matters: item.why_it_matters ?? "" },
     });
   }
@@ -81,19 +88,17 @@ export function droppedAngles(draft: Draft, report: CoherenceReport): DroppedAng
   });
 }
 
-export const repairKey = (ids: string[]) => [...new Set(ids)].toSorted().join(",");
-
 export function applyRepairs(requests: RepairRequest[], repaired: z.infer<typeof RepairedSchema>): Resolution[] {
   const merged = new Map<string, Partial<Record<Field, string>>>();
   for (const r of repaired.results) {
-    if (!r.article_ids.length) continue;
-    const m = merged.get(repairKey(r.article_ids)) ?? {};
+    if (!r.story_id) continue;
+    const m = merged.get(r.story_id) ?? {};
     for (const f of FIELDS) if (r[f] !== undefined) m[f] = r[f];
-    merged.set(repairKey(r.article_ids), m);
+    merged.set(r.story_id, m);
   }
   return requests.map((req) => {
     const base = { story_id: req.story_id, article_ids: req.article_ids, recheck_pass: false, patched_fields: {} };
-    const patch = merged.get(repairKey(req.article_ids));
+    const patch = merged.get(req.story_id);
     if (!patch) return { ...base, status: "guard_failed", guard: "missing from repaired output" };
     const present = FIELDS.filter((f) => patch[f] !== undefined);
     if (present.join() !== [...req.failed_fields].toSorted((a, b) => FIELDS.indexOf(a) - FIELDS.indexOf(b)).join())

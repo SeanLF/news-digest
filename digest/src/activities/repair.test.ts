@@ -12,6 +12,7 @@ import { describe, expect, it } from "vitest";
 import type { StoryId } from "../contracts/plan.ts";
 import type { RepairRequest } from "../contracts/repair.ts";
 import { applyRepairs, buildRepairRequests, resolveRepairs } from "../contracts/repair.ts";
+import { repairFiles } from "../render/model/repair.ts";
 
 const s = (h: string, ids: string[], story_id: StoryId = "S1") => ({
   story_id,
@@ -25,6 +26,16 @@ const draft = {
   should_know: [s("Yen jumps", ["A4"], "S3")],
   preheader: "",
 };
+
+const kindsMatch = (failure_kinds: Record<string, "contradicted" | "unsupported">) => ({
+  story_id: "S1",
+  headline: "Talks resume",
+  article_ids: ["A1"],
+  pass: false,
+  reason: "summary: absent",
+  failed_fields: ["summary" as const],
+  failure_kinds,
+});
 
 describe("repair", () => {
   it("requests only stories whose every matching failure names repairable fields", async () => {
@@ -49,6 +60,7 @@ describe("repair", () => {
         article_ids: ["A1"],
         failed_fields: ["summary"],
         reason: "summary: 58% absent",
+        failure_kinds: {},
         fields: { headline: "Talks resume", summary: "S", why_it_matters: "W" },
       },
     ]);
@@ -58,17 +70,18 @@ describe("repair", () => {
     article_ids: ["A1"],
     failed_fields: ["summary"],
     reason: "r",
+    failure_kinds: { summary: "unsupported" },
     fields: { headline: "H", summary: "S", why_it_matters: "W" },
   };
   it("patches only exactly the flagged fields, non-empty and free of ids; merges a split story", async () => {
-    expect(applyRepairs([req], { results: [{ article_ids: ["A1"], summary: "Fixed." }] })[0]).toMatchObject({
+    expect(applyRepairs([req], { results: [{ story_id: "S1", summary: "Fixed." }] })[0]).toMatchObject({
       status: "recheck_failed",
       patched_fields: { summary: "Fixed." },
     });
-    expect(
-      applyRepairs([req], { results: [{ article_ids: ["A1"], summary: "Fixed.", headline: "New" }] })[0]?.status,
-    ).toBe("guard_failed");
-    expect(applyRepairs([req], { results: [{ article_ids: ["A1"], summary: "See (A7)." }] })[0]?.guard).toMatch(
+    expect(applyRepairs([req], { results: [{ story_id: "S1", summary: "Fixed.", headline: "New" }] })[0]?.status).toBe(
+      "guard_failed",
+    );
+    expect(applyRepairs([req], { results: [{ story_id: "S1", summary: "See (A7)." }] })[0]?.guard).toMatch(
       /internal id/,
     );
     expect(applyRepairs([req], { results: [] })[0]?.guard).toBe("missing from repaired output");
@@ -76,14 +89,51 @@ describe("repair", () => {
     expect(
       applyRepairs([two], {
         results: [
-          { article_ids: ["A1"], headline: "H2" },
-          { article_ids: ["A1"], summary: "S2" },
+          { story_id: "S1", headline: "H2" },
+          { story_id: "S1", summary: "S2" },
         ],
       })[0]?.status,
     ).toBe("recheck_failed");
   });
+  it("carries failure_kinds for the failed fields, contradicted winning any disagreement", async () => {
+    expect(buildRepairRequests(draft, { results: [kindsMatch({ summary: "unsupported" })] })[0]?.failure_kinds).toEqual(
+      {
+        summary: "unsupported",
+      },
+    );
+    expect(
+      buildRepairRequests(draft, {
+        results: [
+          kindsMatch({ summary: "unsupported" }),
+          kindsMatch({ headline: "contradicted", summary: "contradicted" }),
+        ],
+      })[0]?.failure_kinds,
+    ).toEqual({ summary: "contradicted" });
+    expect(buildRepairRequests(draft, { results: [kindsMatch({})] })[0]?.failure_kinds).toEqual({});
+  });
+  it("matches each patch to its own story when two stories cite the same articles", async () => {
+    const other: RepairRequest = { ...req, story_id: "S2" };
+    const applied = applyRepairs([req, other], {
+      results: [
+        { story_id: "S2", summary: "Two." },
+        { story_id: "S1", summary: "One." },
+      ],
+    });
+    expect(applied.map((a) => [a.story_id, a.patched_fields])).toEqual([
+      ["S1", { summary: "One." }],
+      ["S2", { summary: "Two." }],
+    ]);
+    expect(applyRepairs([req, other], { results: [{ story_id: "S2", summary: "Two." }] })[0]?.guard).toBe(
+      "missing from repaired output",
+    );
+  });
+  it("sends story_id and failure_kinds in repair_requests.json", async () => {
+    const files = repairFiles([req], []);
+    expect(files[0]?.[0]).toBe("repair_requests.json");
+    expect(JSON.parse(files[0]![1] ?? "{}")).toEqual({ requests: [req] });
+  });
   it("keeps a patch only on a passed recheck; a contradictory or missing verdict confirms nothing", async () => {
-    const applied = applyRepairs([req], { results: [{ article_ids: ["A1"], summary: "Fixed." }] });
+    const applied = applyRepairs([req], { results: [{ story_id: "S1", summary: "Fixed." }] });
     const scoped = { must_know: [{ ...s("H", ["A1"]), summary: "Fixed." }], should_know: [], preheader: "" };
     expect(
       resolveRepairs(
@@ -126,7 +176,7 @@ describe("repair", () => {
     ).toBe("recheck_failed");
   });
   it("carries the recheck's claims on a confirmed repair, which replace the first check's", async () => {
-    const applied = applyRepairs([req], { results: [{ article_ids: ["A1"], summary: "Fixed." }] });
+    const applied = applyRepairs([req], { results: [{ story_id: "S1", summary: "Fixed." }] });
     const scoped = { must_know: [{ ...s("H", ["A1"]), summary: "Fixed." }], should_know: [], preheader: "" };
     const claims = [{ field: "summary" as const, text: "the fix", supported_by: ["A1"] }];
     expect(
@@ -197,6 +247,7 @@ const angleFail = {
   reason: "summary: Friday absent; reporting_varies: A5 says Thursday",
   failed_fields: ["summary", "reporting_varies"],
   failed_angles: ["A5"],
+  failure_kinds: { summary: "unsupported" },
 };
 const withAngle = { reporting_varies: [{ source: "BBC", angle: "Signed Thursday", bias: "center", article_id: "A5" }] };
 
@@ -252,7 +303,7 @@ async function activitySetup(
 describe("repair activity", () => {
   it("repairs, rechecks, and records a repaired verdict", async () => {
     const m = model({
-      patch: { results: [{ article_ids: ["A5"], summary: "Deal signed.", action: "deleted_unsupported" }] },
+      patch: { results: [{ story_id: "S1", summary: "Deal signed.", action: "deleted_unsupported" }] },
     });
     const { run, doc } = await activitySetup(m);
     await run();
@@ -265,7 +316,7 @@ describe("repair activity", () => {
   });
   it("repair and its recheck see only the cited articles", async () => {
     const m = model({
-      patch: { results: [{ article_ids: ["A5"], summary: "Deal signed.", action: "deleted_unsupported" }] },
+      patch: { results: [{ story_id: "S1", summary: "Deal signed.", action: "deleted_unsupported" }] },
     });
     const { run } = await activitySetup(m);
     await run();
@@ -276,11 +327,15 @@ describe("repair activity", () => {
     }
   });
   it("repairs only the story's own fields beside a failed angle, rechecks without angles, and records the dropped angle", async () => {
-    const m = model({ patch: { results: [{ article_ids: ["A5"], summary: "Deal signed." }] } });
+    const m = model({ patch: { results: [{ story_id: "S1", summary: "Deal signed." }] } });
     const { run, doc } = await activitySetup(m, undefined, { story: withAngle, result: angleFail });
     await run();
     const sent = m.files["repair"]?.["repair_requests.json"] ?? "{}";
-    expect((JSON.parse(sent) as { requests: RepairRequest[] }).requests[0]?.failed_fields).toEqual(["summary"]);
+    expect((JSON.parse(sent) as { requests: RepairRequest[] }).requests[0]).toMatchObject({
+      story_id: "S1",
+      failed_fields: ["summary"],
+      failure_kinds: { summary: "unsupported" },
+    });
     const rechecked = m.files["recheck"]?.["draft_selections.json"] ?? "{}";
     expect((JSON.parse(rechecked) as Draft).must_know[0]?.reporting_varies).toBeUndefined();
     const d = await doc();
@@ -299,7 +354,7 @@ describe("repair activity", () => {
   });
   it("a failed recheck keeps nothing", async () => {
     const { run, doc } = await activitySetup(
-      model({ patch: { results: [{ article_ids: ["A5"], summary: "Deal signed." }] }, recheckPass: false }),
+      model({ patch: { results: [{ story_id: "S1", summary: "Deal signed." }] }, recheckPass: false }),
     );
     await run();
     expect((await doc()).results[0]?.status).toBe("recheck_failed");
@@ -321,7 +376,7 @@ describe("repair activity", () => {
   it("a cached fault is rerun rather than reused", async () => {
     const first = await activitySetup(model({ fail: new Error("529 overloaded") }));
     await first.run();
-    const m2 = model({ patch: { results: [{ article_ids: ["A5"], summary: "Deal signed." }] } });
+    const m2 = model({ patch: { results: [{ story_id: "S1", summary: "Deal signed." }] } });
     const drafts = [(await first.store.find(300, "draft_s00.json"))!];
     const report = (await first.store.find(300, "coherence_report.json"))!;
     await repairActivity({ store: first.store, agentsDir: AGENTS, query: m2.q, maxAttempts: 3 })(300, drafts, report);
@@ -332,7 +387,7 @@ describe("repair activity", () => {
 });
 
 describe("repair reuse", () => {
-  const patch = { results: [{ article_ids: ["A5"], summary: "Deal signed." }] };
+  const patch = { results: [{ story_id: "S1", summary: "Deal signed." }] };
   it("the same draft and report reuse the stored resolution without calling the model", async () => {
     const m = model({ patch });
     const { store, run } = await activitySetup(m);

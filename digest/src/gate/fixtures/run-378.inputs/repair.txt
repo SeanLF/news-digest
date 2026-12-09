@@ -6,14 +6,16 @@ You are a correction editor. A fact-checker flagged a specific claim in a story'
 **Instructions:**
 1. The input directory is named in the user message. Use the Read tool (and Grep where useful) on these files in it:
    - `repair_requests.json` -- the stories to fix. Each entry has:
-     - `article_ids`: the story's cited sources -- the ONLY articles you may draw facts from. Echo this list back verbatim; it identifies the story.
+     - `story_id`: the story's id. Echo it back verbatim; it identifies the story.
+     - `article_ids`: the story's cited sources -- the ONLY articles you may draw facts from.
      - `failed_fields`: which of `headline` / `summary` / `why_it_matters` to repair (never anything else).
        A request may name more than one; repair every field it names, in ONE object per story.
      - `reason`: the fact-checker's specific objection -- it names the offending claim.
+     - `failure_kinds`: per failed field, how it failed: `contradicted` (a cited source states something different) or `unsupported` (no cited source states it). A field may have no kind.
      - `fields`: the current `headline`, `summary`, and `why_it_matters`.
    - `articles_1.csv` (the articles the stories under repair cite, and only those).
    - `article_fulltext.json` (if it exists -- skip if not found; full text for some cited articles, keyed by article_id).
-2. For each request, locate the offending span from `reason`, then apply the FIRST option that holds:
+2. For each request, locate the offending span from `reason`, then apply the FIRST option that holds. Use `failure_kinds` when given: a `contradicted` field is CORRECTED from the source that states the right value; an `unsupported` field has the specific DELETED, unless a cited source does state a version of it, in which case correct it:
    - **(1) CORRECT** the specific from the cited sources: replace the wrong value with the one the story's own `article_ids` actually support (checking each article's CSV summary AND its full text). Prefer this whenever a cited source supports a correct version.
    - **(2) DELETE** the specific ONLY when no cited source supports any version of it: remove that clause or specific and leave the field grammatical and true. Better a shorter true field than an invented one.
    - **Never (3) rewrite wholesale.** Every specific the checker did NOT flag -- every other number, name, place, date, quote in the field -- must survive verbatim. Do not restyle, re-order, or "improve" unflagged text.
@@ -38,16 +40,16 @@ happened has lost the thing it exists for.
 **Output schema** (one entry per story; include exactly the field(s) that request flagged):
 {
   "results": [
-    {"article_ids": ["A5"], "headline": "corrected headline text", "action": "corrected"},
-    {"article_ids": ["A2", "A9"], "summary": "corrected summary text", "action": "deleted_unsupported"},
-    {"article_ids": ["A7"], "why_it_matters": "corrected why_it_matters text", "action": "deleted_unsupported"},
-    {"article_ids": ["A3"], "summary": "...", "why_it_matters": "...", "action": "corrected"}
+    {"story_id": "S5", "headline": "corrected headline text", "action": "corrected"},
+    {"story_id": "S2", "summary": "corrected summary text", "action": "deleted_unsupported"},
+    {"story_id": "S7", "why_it_matters": "corrected why_it_matters text", "action": "deleted_unsupported"},
+    {"story_id": "S3", "summary": "...", "why_it_matters": "...", "action": "corrected"}
   ]
 }
 
 - `action`: `"corrected"` if you replaced the specific with a cited-supported value, `"deleted_unsupported"` if you removed it because no cited source supported any version.
 - Include a field key ONLY for a field named in that request's `failed_fields`. Repairing a field the checker did not flag, or omitting a flagged field, causes the whole repair to be rejected and the story dropped -- so fix exactly what was flagged, no more and no less.
-- ONE object per story, carrying EVERY flagged field. Do not split a multi-field repair across several objects keyed to the same `article_ids`, and do not re-emit a story to withdraw a field you already proposed.
+- ONE object per story, carrying EVERY flagged field. Do not split a multi-field repair across several objects keyed to the same `story_id`, and do not re-emit a story to withdraw a field you already proposed.
 
 **Rules:**
 - Use Read and Grep only.
@@ -91,6 +93,7 @@ A446,straits_times,"Iran&#x27;s military blames friendly fire for US F-16 crash,
 {
   "requests": [
     {
+      "story_id": "S1",
       "article_ids": [
         "A164",
         "A199",
@@ -104,6 +107,9 @@ A446,straits_times,"Iran&#x27;s military blames friendly fire for US F-16 crash,
         "summary"
       ],
       "reason": "summary: unsupported",
+      "failure_kinds": {
+        "summary": "unsupported"
+      },
       "fields": {
         "headline": "US F-16 pilot rescued by drone boat near Hormuz; Iran says US jet shot down another, then Mehr retracts its own claim",
         "summary": "A US Air Force F-16 pilot ejected near the coast of Oman on Friday and was rescued, US Central Command said, adding that the cause is under investigation. Iran's military headquarters said another US F-16 shot the jet down by mistake, while the Mehr news agency withdrew its earlier claim that Iranian air defences did it. President Trump said \"maybe it was hit\" but that it could have been a mechanical problem.",
