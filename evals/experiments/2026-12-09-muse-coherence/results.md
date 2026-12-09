@@ -35,3 +35,18 @@ Both pass all three rules, and drop fewer clean fields than Claude's band (1-3).
 Limits: one fixture, and recall sits at the ceiling, so this band can show that a variant breaks
 recall but cannot rank variants that keep it. It measures nothing about Claude's cost, which comes
 from its tool turns: a variant screened here for cost still needs a Claude run to show the saving.
+
+## Wider band: the 11 gate days (rule written before any run)
+
+The gate fixtures (`evals/fixtures/gate/day-N/planted`) carry each day's real draft with 3 plants from
+`plantDefects` (a doubled number or an appended "Geneva"), 33 planted fields in all. The key is built
+from `plants.json` at scoring time: each plant's `{storyIndex, field}` is a hard positive (storyIndex
+counts must_know, as the scorer's index does); every field of a story with no plant is a clean field,
+which, as on planted278, is an upper bound on false drops (production COHERENCE passed them).
+
+Step 1, baseline: production prompt, ember-max, 11 days x 5 reps. It sets the band: pooled recall and
+pooled false drops per rep, and their spread across reps.
+
+Step 2, screening: a variant beats the baseline only if its pooled recall is no lower and its pooled
+false drops per rep fall below the baseline's lowest rep. Anything else is no better. Survivors go to a
+Claude run before any prompt change.
