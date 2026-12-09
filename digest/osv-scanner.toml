@@ -1,9 +1,5 @@
 # bin/deploy-digest refuses on any finding; each ignore names why it cannot reach production and expires.
 [[IgnoredVulns]]
-id = "GHSA-qxr8-q827-836c"
-ignoreUntil = 2026-12-10
-reason = "glob 13.0.7, fixed only in the 14 major (14.0.6); mjml 6.0.0-alpha.1's CLIs (mjml-cli, js-beautify's cli.js) are the only code that loads it, and the worker calls mjml's library API, which does not"
-[[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
 ignoreUntil = 2026-12-10
 reason = "minimatch 10.2.6, fixed only in the 11 major; reached through mjml-cli and js-beautify's cli.js (editorconfig), neither of which the worker's render loads"
@@ -11,3 +7,11 @@ reason = "minimatch 10.2.6, fixed only in the 11 major; reached through mjml-cli
 id = "GHSA-c859-jr93-m5j4"
 ignoreUntil = 2026-12-10
 reason = "minimatch 10.2.6, fixed only in the 11 major (11.0.8); the same path as GHSA-g3hv-75wg-m249: reached through mjml-cli and js-beautify's cli.js (editorconfig), neither of which the worker's render loads"
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+ignoreUntil = 2027-01-09
+reason = "glob 10.5.0, a devDependency only: @opentelemetry/auto-instrumentations-node (dev:trace) -> resource-detector-gcp -> gcp-metadata -> gaxios -> rimraf 5; the build stage deletes its node_modules and the worker image takes prod-deps', and the site image has none"
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-01-09
+reason = "glob 10.5.0, a devDependency only: @opentelemetry/auto-instrumentations-node (dev:trace) -> resource-detector-gcp -> gcp-metadata -> gaxios -> rimraf 5; the build stage deletes its node_modules and the worker image takes prod-deps', and the site image has none"
