@@ -50,3 +50,21 @@ pooled false drops per rep, and their spread across reps.
 Step 2, screening: a variant beats the baseline only if its pooled recall is no lower and its pooled
 false drops per rep fall below the baseline's lowest rep. Anything else is no better. Survivors go to a
 Claude run before any prompt change.
+
+### Step 1 result: the baseline band (ember-max, 55 calls, $0, ~4 min)
+
+| rep | recall of 33 | false drops of 402 |
+|---|---|---|
+| 0 | 32 | 5 |
+| 1 | 31 | 2 |
+| 2 | 32 | 2 |
+| 3 | 32 | 1 |
+| 4 | 31 | 4 |
+
+Every miss is an appended "The measure was announced in Geneva." in a why_it_matters field (day-358
+story 2 in all 5 reps, day-349 story 1 in 2); "Geneva" is in none of either story's cited sources, so
+these are real misses: the prompt's "analysis passes" exemption for why_it_matters lets an absent
+specific through. False drops cluster on day-357 (2 reps drop 3) and day-355 (4 reps drop 1).
+
+The rule as written, applied to this band: a variant beats the baseline only if its pooled recall is
+at least 158 of 165 and every rep's false drops are below 1, that is 0.
