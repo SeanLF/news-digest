@@ -167,6 +167,14 @@ def record_pass(root: Path = ROOT, started: Path | None = None) -> None:
         stamp.touch()
 
 
+def push_refusal(root: Path = ROOT) -> str | None:
+    """Why the push gate will not run here, or None. The suites build from the worktree, so a
+    worktree that differs from HEAD would test something other than the commits being pushed."""
+    if tree_stamp(root) is None:
+        return "bin/ci --push: the worktree differs from HEAD (edits or untracked files); commit or stash them, then push"
+    return None
+
+
 def selected_suites(args: list[str]) -> frozenset[str]:
     if "--suite" not in args:
         return ALL_SUITES
@@ -199,6 +207,9 @@ def run_in_docker() -> int:
     args = sys.argv[1:]
     fix_mode = "--fix" in args
 
+    if "--push" in args and (refusal := push_refusal()):
+        print(f"{RED}{refusal}{RESET}")
+        return 1
     if "--push" in args and already_passed():
         print(f"{GREEN}CI: this tree already passed; skipping{RESET}")
         return 0

@@ -85,3 +85,17 @@ def test_a_pass_is_recorded_only_for_the_tree_the_run_started_on(repo):
     assert not ci.already_passed(repo)
     git(repo, "checkout", "-q", "HEAD~1")
     assert not ci.already_passed(repo)
+
+
+def test_the_push_gate_refuses_a_worktree_that_differs_from_head(repo):
+    (repo / "a.txt").write_text("edited, not committed\n")
+    assert "commit or stash" in ci.push_refusal(repo)
+
+
+def test_the_push_gate_refuses_an_untracked_file_the_suites_would_copy(repo):
+    (repo / "new.txt").write_text("x\n")
+    assert ci.push_refusal(repo) is not None
+
+
+def test_the_push_gate_runs_on_a_clean_worktree(repo):
+    assert ci.push_refusal(repo) is None
