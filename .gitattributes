@@ -2,6 +2,13 @@
 *.sh text eol=lf
 *.py text eol=lf
 *.md text eol=lf
-evals/fixtures/** linguist-generated
-digest/src/gate/fixtures/** linguist-generated
-digest/src/render/fixtures/** linguist-generated
+*.ts text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+bin/** text eol=lf
+mise-tasks/** text eol=lf
+**/fixtures/** linguist-generated
+*.gen.* linguist-generated
+pnpm-lock.yaml linguist-generated
+package-lock.json linguist-generated
+uv.lock linguist-generated
