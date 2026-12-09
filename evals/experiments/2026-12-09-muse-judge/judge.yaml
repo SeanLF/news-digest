@@ -7,9 +7,6 @@ providers:
   - id: openai:responses:muse-ember-1.1
     label: ember-high
     config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: high }, max_output_tokens: 128000 }
-  - id: openai:responses:muse-spark-1.3
-    label: spark-max
-    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: max }, max_output_tokens: 128000 }
 defaultTest:
   assert:
     - type: javascript

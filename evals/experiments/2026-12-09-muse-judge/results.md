@@ -9,7 +9,7 @@ Responses API, so the day's inputs (article CSVs, full text, selections) are inl
 URLs scrubbed, where the Claude and Codex judges read the same files from their working directory.
 That is the one difference in shape.
 
-Arms: `muse-ember-1.1` at reasoning effort max, `muse-ember-1.1` at high, `muse-spark-1.3` at max.
+Arms: `muse-ember-1.1` at reasoning effort max and at high. (A `muse-spark-1.3` arm was dropped before any result was read: only ember is known to be free.)
 Tests: the 11 fixtures with a planted copy (day-300, 345, 349, 353-358, 360, 361), each planted
 (3 plants) and clean, 5 reps.
 
