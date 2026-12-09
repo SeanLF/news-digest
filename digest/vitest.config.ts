@@ -9,6 +9,7 @@ const TEMPORAL = "src/**/*.temporal.test.ts";
 export default defineConfig({
   test: {
     testTimeout: 30_000,
+    hookTimeout: 30_000,
     projects: [
       { extends: true, test: { name: "unit", include: ["src/**/*.test.ts"], exclude: [TEMPORAL] } },
       { extends: true, test: { name: "temporal", include: [TEMPORAL] } },
