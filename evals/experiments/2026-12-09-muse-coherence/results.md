@@ -68,3 +68,21 @@ specific through. False drops cluster on day-357 (2 reps drop 3) and day-355 (4 
 
 The rule as written, applied to this band: a variant beats the baseline only if its pooled recall is
 at least 158 of 165 and every rep's false drops are below 1, that is 0.
+
+### Step 2 result: no variant beats the baseline (165 calls, $0, ~6 min)
+
+Each variant is one sentence added to the production prompt (`prompt.ts`, `vWim`, `vEvidence`):
+v-wim says a sentence that only reports where, when or by whom is a fact even in why_it_matters;
+v-evidence asks a FAIL to name and quote its evidence and says paraphrase never fails; v-both is both.
+
+| arm | pooled recall of 165 | false drops per rep | mean |
+|---|---|---|---|
+| baseline | 158 | 5, 2, 2, 1, 4 | 2.8 |
+| v-wim | 160 | 4, 2, 1, 7, 7 | 4.2 |
+| v-evidence | 160 | 4, 5, 3, 5, 4 | 4.2 |
+| v-both | 159 | 1, 2, 4, 3, 4 | 2.8 |
+
+The rule needs every rep at 0 false drops: none qualifies, and nothing changes. The day-358 Geneva
+miss survives every variant (5 of 5 reps each), so v-wim's sentence did not reach it; day-349's miss
+went away in all three, within the baseline's own 2-of-5 noise. Telling the model to quote its
+evidence raised false drops rather than lowering them.

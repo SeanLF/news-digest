@@ -14,7 +14,25 @@ function replaceExact(body: string, oldText: string, newText: string): string {
   return body.replace(oldText, newText);
 }
 
-export default function inlineCoherencePrompt({ vars }: { vars: { draft: string; today?: string } }): string {
+type Vars = { vars: { draft: string; today?: string } };
+
+const WIM_OLD = 'a statistic is NEVER "background knowledge".';
+const WIM_NEW = `${WIM_OLD} A sentence that only reports a fact -- where, when, or by whom something was said, announced or done -- is a factual claim, never analysis, even inside why_it_matters.`;
+const EVIDENCE_ANCHOR = "- The only pass-when-unsure case:";
+const EVIDENCE_NEW = `- Before you FAIL a field, name in its reason the specific and the cited article_ids you checked, and quote the cited sentence that contradicts it, or say it is absent from all of them. A paraphrase or compression of a cited sentence is not a failure.\n${EVIDENCE_ANCHOR}`;
+
+const wim = (b: string) => replaceExact(b, WIM_OLD, WIM_NEW);
+const evidence = (b: string) => replaceExact(b, EVIDENCE_ANCHOR, EVIDENCE_NEW);
+
+export const vWim = (c: Vars) => build(c, wim);
+export const vEvidence = (c: Vars) => build(c, evidence);
+export const vBoth = (c: Vars) => build(c, (b) => evidence(wim(b)));
+
+export default function inlineCoherencePrompt(c: Vars): string {
+  return build(c, (b) => b);
+}
+
+function build({ vars }: Vars, patch: (body: string) => string): string {
   const fixtureDir = dirname(vars.draft);
   const draftText = draftWithStoryIds(readFileSync(vars.draft, "utf8"));
   const corpus = citedFiles(
@@ -26,7 +44,7 @@ export default function inlineCoherencePrompt({ vars }: { vars: { draft: string;
   const spec = parseAgentSpec(
     readFileSync(fileURLToPath(new URL("../../../digest/agents/coherence.md", import.meta.url)), "utf8"),
   );
-  let body = buildInlineGrepBody(spec.body, DIR);
+  let body = buildInlineGrepBody(patch(spec.body), DIR);
   body = replaceExact(
     body,
     `1. **Your input arrives in the next message, inline**: draft_selections.json, articles_1.csv (the cited articles), and article_fulltext.json. The same files are also on disk under \`${DIR}/\`.`,

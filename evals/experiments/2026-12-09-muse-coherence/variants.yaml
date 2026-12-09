@@ -1,0 +1,26 @@
+# COHERENCE prompt variants on the 11 gate days, ember-max (see results.md, Step 2).
+description: COHERENCE prompt variants on the 11-day Muse band (see results.md)
+prompts:
+  - { id: "file://prompt-v-wim.ts", label: v-wim }
+  - { id: "file://prompt-v-evidence.ts", label: v-evidence }
+  - { id: "file://prompt-v-both.ts", label: v-both }
+providers:
+  - id: openai:responses:muse-ember-1.1
+    label: ember-max
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: max }, max_output_tokens: 64000 }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://band-assert.ts
+tests:
+  - { description: "day-300 planted", vars: { draft: /app/evals/fixtures/gate/day-300/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-300/planted/plants.json, today: "2026-09-18" } }
+  - { description: "day-345 planted", vars: { draft: /app/evals/fixtures/gate/day-345/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-345/planted/plants.json, today: "2026-11-02" } }
+  - { description: "day-349 planted", vars: { draft: /app/evals/fixtures/gate/day-349/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-349/planted/plants.json, today: "2026-11-06" } }
+  - { description: "day-353 planted", vars: { draft: /app/evals/fixtures/gate/day-353/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-353/planted/plants.json, today: "2026-11-10" } }
+  - { description: "day-354 planted", vars: { draft: /app/evals/fixtures/gate/day-354/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-354/planted/plants.json, today: "2026-11-11" } }
+  - { description: "day-355 planted", vars: { draft: /app/evals/fixtures/gate/day-355/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-355/planted/plants.json, today: "2026-11-12" } }
+  - { description: "day-356 planted", vars: { draft: /app/evals/fixtures/gate/day-356/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-356/planted/plants.json, today: "2026-11-13" } }
+  - { description: "day-357 planted", vars: { draft: /app/evals/fixtures/gate/day-357/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-357/planted/plants.json, today: "2026-11-14" } }
+  - { description: "day-358 planted", vars: { draft: /app/evals/fixtures/gate/day-358/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-358/planted/plants.json, today: "2026-11-15" } }
+  - { description: "day-360 planted", vars: { draft: /app/evals/fixtures/gate/day-360/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-360/planted/plants.json, today: "2026-11-17" } }
+  - { description: "day-361 planted", vars: { draft: /app/evals/fixtures/gate/day-361/planted/inputs/draft_selections.json, plants: /app/evals/fixtures/gate/day-361/planted/plants.json, today: "2026-11-18" } }
