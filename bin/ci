@@ -10,12 +10,15 @@ Usage:
     bin/ci --suite S Run one suite (ts, worker or scripts), as GitHub CI's jobs do
 """
 
+import fcntl
 import os
 import shlex
 import subprocess
 import sys
 import time
+from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 
 TS, WORKER, SCRIPTS = "ts", "worker", "scripts"
@@ -174,6 +177,23 @@ def selected_suites(args: list[str]) -> frozenset[str]:
     return frozenset({name})
 
 
+# One CI run at a time on this machine, across every worktree: parallel runs held the Mac's load at
+# 40-66 (docs/mistakes.md, 2026-09-23). NEWS_DIGEST_CI_LOCK moves the lock file.
+CI_LOCK = Path(os.environ.get("NEWS_DIGEST_CI_LOCK", Path.home() / "Library" / "Caches" / "news-digest-ci.lock"))
+
+
+@contextmanager
+def machine_lock(path: Path = CI_LOCK) -> Iterator[None]:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print(f"{YELLOW}CI: another run on this machine holds {path}; waiting for it{RESET}", flush=True)
+            fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
 def run_in_docker() -> int:
     """Run CI via docker compose, one container per suite, all in parallel."""
     args = sys.argv[1:]
@@ -203,15 +223,16 @@ def run_in_docker() -> int:
     commands = suite_commands(fix_mode, staged="--staged" in args, paths=present)
     full_run = suites == ALL_SUITES and not fix_mode and "--staged" not in args
     started = tree_stamp() if full_run else None
-    start = time.monotonic()
-    procs = {s: subprocess.Popen(commands[s], cwd=ROOT, **capture) for s in sorted(suites)}
+    with machine_lock():
+        start = time.monotonic()
+        procs = {s: subprocess.Popen(commands[s], cwd=ROOT, **capture) for s in sorted(suites)}
 
-    def wait(suite: str) -> tuple[bytes | None, float]:
-        out = procs[suite].communicate()[0]
-        return out, time.monotonic() - start
+        def wait(suite: str) -> tuple[bytes | None, float]:
+            out = procs[suite].communicate()[0]
+            return out, time.monotonic() - start
 
-    with ThreadPoolExecutor(len(procs)) as pool:
-        results = dict(zip(procs, pool.map(wait, procs)))
+        with ThreadPoolExecutor(len(procs)) as pool:
+            results = dict(zip(procs, pool.map(wait, procs)))
 
     for suite, (out, secs) in results.items():
         code = procs[suite].returncode
