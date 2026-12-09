@@ -26,6 +26,20 @@ An arm qualifies for the judge seat only if all three hold:
 
 Otherwise the arm fails; the result is reported and nothing changes.
 
-## Results
+## Results: incomplete, no verdict
 
-(pending)
+Stopped at 2026-12-09 21:36Z after 17 of 220 calls: every later call got HTTP 429
+`organization_spend_limit_exceeded` ("Monthly spend limit reached") from api.meta.ai, so something on
+the key is billed (the first launch's spark-1.3 calls, or ember on this team's key: unknown without
+the billing page). Raising the limit is the user's decision.
+
+What the 17 calls show, not enough for the rule (it needs 11 fixtures x 5 reps per arm):
+
+| arm | fixture | planted: plants caught | clean: parseable |
+|---|---|---|---|
+| ember-max | day-300 | 3/3 in 5 of 5 reps | 4 of 4 |
+| ember-high | day-300 | 3/3 in 5 of 5 reps | 3 of 3 |
+| ember-high (smoke run) | day-361 | 3/3 in 1 of 1 | - |
+
+Tokens per call: ~85k prompt, ~37k completion (max) and ~36k (high).
+Resume: the promptfoo state is in `data/muse-judge/pfdb` (gitignored); mount it as PROMPTFOO_CONFIG_DIR and run `promptfoo eval --resume` once the key is usable again.
