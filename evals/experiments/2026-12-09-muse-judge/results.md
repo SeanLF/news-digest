@@ -26,20 +26,21 @@ An arm qualifies for the judge seat only if all three hold:
 
 Otherwise the arm fails; the result is reported and nothing changes.
 
-## Results: incomplete, no verdict
+## Results: both arms qualify (2026-12-09, 220 calls, $0)
 
-Stopped at 2026-12-09 21:36Z after 17 of 220 calls: every later call got HTTP 429
-`organization_spend_limit_exceeded` ("Monthly spend limit reached") from api.meta.ai, so something on
-the key is billed (the first launch's spark-1.3 calls, or ember on this team's key: unknown without
-the billing page). Raising the limit is the user's decision.
+After the spend limit was raised (the $1.08 billed was the dropped spark arm; ember was not billed), a
+fresh run: one rep at concurrency 40, then `--repeat 4`. Scored by a script over promptfoo's export;
+Claude's clean pass rates are its latest stored report per day (none stored for day-300).
 
-What the 17 calls show, not enough for the rule (it needs 11 fixtures x 5 reps per arm):
+| rule | ember-max | ember-high |
+|---|---|---|
+| 1. planted recall, pooled / fixtures >= 0.80 | 1.000 / 11 of 11 | 1.000 / 11 of 11 |
+| 2. unreadable of 110 | 0 | 0 |
+| 3. clean criterion 1, muse vs Claude 0.848 | 0.866 (+0.018) | 0.863 (+0.015) |
+| 3. clean criterion 2, muse vs Claude 0.970 | 0.948 (-0.022) | 0.937 (-0.033) |
 
-| arm | fixture | planted: plants caught | clean: parseable |
-|---|---|---|---|
-| ember-max | day-300 | 3/3 in 5 of 5 reps | 4 of 4 |
-| ember-high | day-300 | 3/3 in 5 of 5 reps | 3 of 3 |
-| ember-high (smoke run) | day-361 | 3/3 in 1 of 1 | - |
+Both arms pass all three. Max sits closer to Claude on criterion 2. Recall at the ceiling on every
+fixture says the plants are easy for this judge, not that it misses nothing.
 
-Tokens per call: ~85k prompt, ~37k completion (max) and ~36k (high).
-Resume: the promptfoo state is in `data/muse-judge/pfdb` (gitignored); mount it as PROMPTFOO_CONFIG_DIR and run `promptfoo eval --resume` once the key is usable again.
+Latency per call: ~2 min for most, ~5.5-7.5 min for the rest (~140k tokens a call). At concurrency 40
+the slow group is consistent with queueing at the 3M tokens/minute limit: ~21 calls a minute fit.
