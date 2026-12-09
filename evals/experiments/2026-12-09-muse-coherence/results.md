@@ -22,6 +22,16 @@ An arm is a usable proxy only if, over its 10 reps:
 If neither arm holds, COHERENCE variants are not screened on Ember; the result is reported and
 nothing changes. If one holds, prompt variants are screened on it, each against this same band.
 
-## Results
+## Results: both arms qualify (2026-12-09, 20 calls, $0)
 
-(pending)
+| arm | recall 8/8 | false drops (per rep) | unparseable | latency |
+|---|---|---|---|---|
+| ember-max | 10 of 10 | 0 x4, 1 x6 | 0 | 91-158 s |
+| ember-high | 10 of 10 | 0 x3, 1 x7 | 0 | 88-136 s |
+
+Both pass all three rules, and drop fewer clean fields than Claude's band (1-3). ~70k tokens a call;
+20 calls at concurrency 20 took under 3 minutes.
+
+Limits: one fixture, and recall sits at the ceiling, so this band can show that a variant breaks
+recall but cannot rank variants that keep it. It measures nothing about Claude's cost, which comes
+from its tool turns: a variant screened here for cost still needs a Claude run to show the saving.

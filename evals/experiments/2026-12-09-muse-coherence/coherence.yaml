@@ -1,0 +1,16 @@
+# Muse as a screening proxy for COHERENCE on planted278 (see results.md).
+description: Muse as a screening proxy for COHERENCE on the planted278 band
+prompts: [file://prompt.ts]
+providers:
+  - id: openai:responses:muse-ember-1.1
+    label: ember-max
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: max }, max_output_tokens: 64000 }
+  - id: openai:responses:muse-ember-1.1
+    label: ember-high
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: high }, max_output_tokens: 64000 }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assert.ts
+tests:
+  - { description: planted278 planted, vars: { draft: /app/evals/fixtures/coherence-planted/planted278/draft_selections.json, key: /app/evals/fixtures/coherence-planted/planted278_key.json, maxFalseDrops: 3 } }
