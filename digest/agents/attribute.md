@@ -18,5 +18,3 @@ For each (article, claim) pair, the verdict is exactly one of:
 For `"states"` and `"differs"`, give `quote`: the shortest passage from that article's text that shows it, copied exactly, character for character, in the article's own language, at most 30 words, with no ellipsis. For `"silent"`, omit `quote`.
 
 Answer every pair: each article gets one verdict per claim, and `claim` is the claim's id alone (`"C1"`). Do not skip an article because it is short or off-topic; an off-topic article is silent on every claim.
-
-**Reply with the JSON object and nothing else.**

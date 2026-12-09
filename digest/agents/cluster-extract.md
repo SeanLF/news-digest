@@ -15,5 +15,5 @@ Write every field in English, whatever the article's language: entities in their
 
 Be specific and consistent: two articles about the SAME story must get the SAME entities and a matching primary_event phrase. Distinguish sub-stories (e.g. "Iran nuclear talks" vs "Iran oil market impact" are different primary_events even though they share entities).
 
-Respond IMMEDIATELY with ONLY a JSON object, no prose, no markdown fence, one item per input article in input order:
+One item per input article, in input order:
 {"items": [{"article_id": "A1", "entities": ["..."], "keywords": ["..."], "primary_event": "..."}]}
