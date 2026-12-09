@@ -128,7 +128,7 @@ const NOUN_STOP = new Set(
 );
 
 const FUNCTION_WORDS = new Set(
-  `the a an in on at to for of and or but by from with as after before while if when where why how what which who whom whose this that these those it its his her their our we they he she i you some most many several both neither either each every all any no not more less few other such since until unless though although because so yet also only just even still however meanwhile instead then there here than about over under between among against during without within across into onto upon per via despite amid amidst nearly almost around roughly once now today yesterday tomorrow later earlier first last next new former ex one two three four five six seven eight nine ten`.split(
+  `the a an in on at to for of and or but by from with as after before while if when where why how what which who whom whose this that these those it its his her their our we they he she i you some most many several both neither either each every all any no not more less few other such since until unless though although because so yet also only just even still however meanwhile instead separately elsewhere additionally moreover furthermore likewise similarly nonetheless nevertheless overall finally then there here than about over under between among against during without within across into onto upon per via despite amid amidst nearly almost around roughly once now today yesterday tomorrow later earlier first last next new former ex one two three four five six seven eight nine ten`.split(
     /\s+/,
   ),
 );

@@ -71,6 +71,12 @@ describe("name specifics", () => {
     ).toEqual(["Iran", "Doha", "Iran"]);
   });
 
+  it("skips a sentence-opening adverb such as Separately or Elsewhere, which the cited text need not contain", () => {
+    expect(
+      namesIn("Separately, Iran left Doha. Elsewhere, talks resumed. Additionally, Oman").map((n) => n.text),
+    ).toEqual(["Iran", "Doha", "Oman"]);
+  });
+
   it("keeps a name with its connector as one specific and checks it without the title", () => {
     const [n] = namesIn("Talks in the Strait of Hormuz went on.", new Set(["talks"]));
     expect(n?.text).toBe("Strait of Hormuz");
