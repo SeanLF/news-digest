@@ -25,7 +25,7 @@ import {
   markup,
 } from "./chrome.ts";
 
-export const NEEDLES = {
+const NEEDLES = {
   head: "</head>",
   paper: '<div class="paper">',
   footerMeta: '<p class="footer-meta">',
@@ -54,7 +54,7 @@ const navHtml = (date: string, toggle: boolean): string =>
     ),
   );
 
-export const LEGACY_NAV_CSS = `.site-chrome{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--muted:color-mix(in srgb,currentColor 65%,transparent);--hair:color-mix(in srgb,currentColor 25%,transparent);--accent:#b1352a;--accent-ink:currentColor;--bg:transparent;margin:0 0 24px;}
+const LEGACY_NAV_CSS = `.site-chrome{--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--muted:color-mix(in srgb,currentColor 65%,transparent);--hair:color-mix(in srgb,currentColor 25%,transparent);--accent:#b1352a;--accent-ink:currentColor;--bg:transparent;margin:0 0 24px;}
 .site-chrome .topbar{margin-bottom:0;}`;
 const legacyNav = (date: string, main: boolean): string =>
   `<div class="site-chrome">${navHtml(date, false)}</div>${main ? '<div id="main" tabindex="-1"></div>' : ""}`;
@@ -74,7 +74,7 @@ const feedbackHtml = (date: string, email: string | undefined): string =>
     : "";
 
 const ARTICLE = /<article\b([^>]*)\bid="([^"]+)"[^>]*>\s*<h3\b[^>]*>([\s\S]*?)<\/h3>/g;
-export function storyRail(html: string): string {
+function storyRail(html: string): string {
   const stories = [...html.matchAll(ARTICLE)].map((m) => ({
     tier: /class="[^"]*\bbrief\b/.test(m[1]!) ? "sk" : "mk",
     id: m[2]!,

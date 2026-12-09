@@ -1,5 +1,5 @@
 const ID_RUN = String.raw`[AS]\d+(?:\s*(?:,|;|&|and)\s*[AS]\d+)*`;
-export const INTERNAL_ID_GROUP = new RegExp(String.raw`\s*(?:\[\s*${ID_RUN}\s*\]|\(\s*${ID_RUN}\s*\))`, "g");
+const INTERNAL_ID_GROUP = new RegExp(String.raw`\s*(?:\[\s*${ID_RUN}\s*\]|\(\s*${ID_RUN}\s*\))`, "g");
 const CLUSTER_REF = /\bclusters?\s+\d/i;
 
 export const leaksInternalId = (text: string): boolean =>

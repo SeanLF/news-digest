@@ -6,7 +6,7 @@ import { dataAttrs } from "./pages/chrome.ts";
 import { formatDayMonth, formatMonthYear } from "./text.ts";
 
 export const DEFAULT_LIMIT = 30;
-export const MAX_LIMIT = 100;
+const MAX_LIMIT = 100;
 
 export interface IssueRow extends Omit<IssueRowData, "sourceIds"> {
   sourceCount: number;
@@ -29,7 +29,7 @@ export function biasMap(cat: CatalogueEntry[]): Map<string, Bucket> {
   return m;
 }
 
-export function withBias(row: IssueRowData, bias: Map<string, Bucket>): IssueRow {
+function withBias(row: IssueRowData, bias: Map<string, Bucket>): IssueRow {
   const n = { l: 0, c: 0, r: 0 };
   for (const id of new Set(row.sourceIds)) {
     const b = bias.get(id);

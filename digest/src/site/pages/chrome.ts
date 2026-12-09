@@ -20,7 +20,7 @@ export const raw = (html: string) => ({ dangerouslySetInnerHTML: { __html: html 
 export const dataAttrs = (attrs: Record<string, string | number>): Record<string, string | number> => attrs;
 export const markup = (node: ReactNode): string => renderToStaticMarkup(node);
 export const documentMarkup = (node: ReactNode): string => `<!DOCTYPE html>${markup(node)}`;
-export const inlineScript = (body: string): ReactNode => h("script", raw(body));
+const inlineScript = (body: string): ReactNode => h("script", raw(body));
 export const inlineStyle = (body: string): ReactNode => h("style", raw(body));
 
 export type NavItem = [href: string, label: string];
@@ -69,7 +69,7 @@ export function Topbar({ nav, children }: { nav: NavItem[]; children?: ReactNode
   );
 }
 
-export function SiteFooter({ links, tagline }: { links: NavItem[]; tagline: string }): ReactNode {
+function SiteFooter({ links, tagline }: { links: NavItem[]; tagline: string }): ReactNode {
   return h(
     "footer",
     { className: "site-foot" },

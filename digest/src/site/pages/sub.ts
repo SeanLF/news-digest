@@ -6,8 +6,6 @@ import { formatDayMonthYear } from "../text.ts";
 import { feedbackCss, notFoundCss, searchCss, sourcesCss, statsCss } from "./blobs.ts";
 import { Brand, Document, type PageCtx, SubMasthead, dataAttrs, documentMarkup, subChrome } from "./chrome.ts";
 
-export { TAGLINE_ALL } from "./chrome.ts";
-
 const bold = { color: "var(--ink2)", fontWeight: 600 };
 
 export function notFoundPage(ctx: PageCtx, heading: string, message: string): string {

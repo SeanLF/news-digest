@@ -90,5 +90,3 @@ export const privacyUrl = (c: SiteConfig): string =>
   c.homepageUrl ? `${c.homepageUrl.replace(/\/+$/, "")}/privacy` : "/privacy";
 
 export const ogImageUrl = (c: SiteConfig): string => (c.digestDomain ? `https://${c.digestDomain}/og-image.png` : "");
-
-export const link = (c: SiteConfig, path: string): string => `${baseUrl(c)}${path}`;

@@ -23,7 +23,7 @@ declare module "hono" {
   }
 }
 
-export function contentSecurityPolicy(html: string, frameAncestors: string[] = []): string {
+function contentSecurityPolicy(html: string, frameAncestors: string[] = []): string {
   const scripts = new Set<string>();
   const styles = new Set<string>();
   for (const [, tag, attrs, body] of html.matchAll(INLINE)) {
@@ -45,7 +45,7 @@ export function contentSecurityPolicy(html: string, frameAncestors: string[] = [
   ].join("; ");
 }
 
-export const CORP = "cross-origin";
+const CORP = "cross-origin";
 
 const csp = (): MiddlewareHandler => async (c, next) => {
   await next();

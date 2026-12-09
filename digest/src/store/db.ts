@@ -26,7 +26,7 @@ export function utcText(v: string): string {
   if (Number.isNaN(d.getTime())) throw new Error(`not a timestamp: ${v}`);
   return d.toISOString().slice(0, 19).replace("T", " ");
 }
-export const OIDS = { INT8: 20, NUMERIC: 1700, DATE: 1082, TIMESTAMP: 1114, TIMESTAMPTZ: 1184 } as const;
+const OIDS = { INT8: 20, NUMERIC: 1700, DATE: 1082, TIMESTAMP: 1114, TIMESTAMPTZ: 1184 } as const;
 export const PARSERS: Record<number, (v: string) => unknown> = {
   [OIDS.INT8]: Number,
   [OIDS.NUMERIC]: Number,

@@ -1,9 +1,7 @@
 import type { StatsData } from "./data.ts";
 import { type Bucket, type CatalogueEntry, bucket, parkedIds } from "./sources.ts";
 
-export const clampDays = (days: number | undefined): number => Math.min(Math.max(days ?? 30, 1), 3650);
-
-export interface SourceHealth {
+interface SourceHealth {
   sourceId: string;
   total: number;
   successes: number;
@@ -95,7 +93,7 @@ export function statsJson(v: unknown, indent?: number): string {
   return JSON.stringify(walk(v), null, indent).replaceAll(new RegExp(`"${FLOAT_MARK}([^"]*)"`, "g"), "$1");
 }
 
-export interface SourceShare {
+interface SourceShare {
   name: string;
   count: number;
   sharePct: number;

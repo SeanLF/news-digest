@@ -18,7 +18,7 @@ export interface ThreadContext {
   delta?: string | null;
   url?: string | null;
 }
-export interface ReportingVaries {
+interface ReportingVaries {
   source?: string;
   angle?: string;
   bias?: string;
@@ -132,7 +132,6 @@ export const storyCounts = (s: Selections) => `${s.must_know.length} must-know Â
 
 export type Bucket = "l" | "c" | "r";
 export const BUCKET_ORDER: Bucket[] = ["l", "c", "r"];
-export const BUCKET_WORD: Record<Bucket, string> = { l: "left", c: "center", r: "right" };
 const KNOWN_CENTER = new Set([
   "",
   "center",

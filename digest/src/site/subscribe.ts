@@ -37,7 +37,7 @@ export function verifyToken(secret: string, token: string, nowUnix: number): str
   return text.slice(0, nl);
 }
 
-export const confirmationHtml = (
+const confirmationHtml = (
   digestName: string,
   confirmUrl: string,
 ): string => `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#1a1a1a;">
@@ -47,7 +47,7 @@ export const confirmationHtml = (
   <p style="font-size:13px;line-height:1.5;color:#888;margin:0;">If you didn't request this, just ignore this email — you won't be subscribed.</p>
 </div>`;
 
-export const confirmationText = (digestName: string, confirmUrl: string): string =>
+const confirmationText = (digestName: string, confirmUrl: string): string =>
   `Confirm your subscription\n\nConfirm you want the ${digestName} morning briefing in your inbox by opening this link:\n${confirmUrl}\n\nIf you didn't request this, just ignore this email — you won't be subscribed.\n`;
 
 export type Mail = { contacts: Pick<Resend["contacts"], "create">; emails: Pick<Resend["emails"], "send"> };

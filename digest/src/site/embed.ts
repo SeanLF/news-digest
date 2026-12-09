@@ -74,7 +74,7 @@ export function leaningOf(catalogue: CatalogueEntry[]): (outlet: string) => Lean
   return (outlet) => byName.get(decodeHTML(outlet).trim().toLowerCase()) ?? "u";
 }
 
-export const LOOKBACK = 7;
+const LOOKBACK = 7;
 
 export async function latestLead(
   data: SiteData,

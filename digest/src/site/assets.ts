@@ -10,12 +10,12 @@ export interface Assets {
   appleTouchIcon: Buffer;
 }
 
-export function fontHash(bytes: Uint8Array): string {
+function fontHash(bytes: Uint8Array): string {
   let h = 0xcbf29ce484222325n;
   for (const b of bytes) h = ((h ^ BigInt(b)) * 0x100000001b3n) & 0xffffffffffffffffn;
   return ((h ^ (h >> 32n)) & 0xffffffffn).toString(16).padStart(8, "0");
 }
-export const fontUrl = (hash: string): string => `/assets/fonts/source-serif-4.${hash}.woff2`;
+const fontUrl = (hash: string): string => `/assets/fonts/source-serif-4.${hash}.woff2`;
 
 export function loadAssets(designDir: string): Assets {
   const font = readFileSync(new URL("source-serif-4-latin.woff2", ASSET_DIR));

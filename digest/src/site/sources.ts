@@ -108,15 +108,3 @@ export function sourceRows(cat: CatalogueEntry[]): SourceRow[] {
       a.name.toLowerCase() < b.name.toLowerCase() ? -1 : a.name.toLowerCase() > b.name.toLowerCase() ? 1 : 0,
     );
 }
-
-export function sourcesMarkdown(cat: CatalogueEntry[]): string {
-  let out =
-    "# Sources\n\nBias and factuality are Media Bias/Fact Check ratings. Bias runs far-left, left, lean-left, center, lean-right, right, far-right.\n\n";
-  for (const s of cat.filter((c) => c.active)) {
-    out += `- **${s.name}** — bias: ${s.bias} · factuality: ${s.factuality}`;
-    if (s.region) out += ` · region: ${s.region}`;
-    if (s.perspective) out += ` · perspective: ${s.perspective.replaceAll("_", " ")}`;
-    out += ` · ${s.url}\n`;
-  }
-  return out;
-}

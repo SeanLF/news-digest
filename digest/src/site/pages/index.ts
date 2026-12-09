@@ -17,7 +17,7 @@ import {
   raw,
 } from "./chrome.ts";
 
-export const NOTICES: Record<string, { tone: "ok" | "bad"; text: string }> = {
+const NOTICES: Record<string, { tone: "ok" | "bad"; text: string }> = {
   subscribed: { tone: "ok", text: "Subscribed. The next issue will land in your inbox." },
   pending: {
     tone: "ok",
