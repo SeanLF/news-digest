@@ -11,8 +11,8 @@ the Agent SDK for model stages, Temporal for sequencing, signals and the run bud
 - `src/contracts` — the frozen contracts (spec §1) as zod: article ids, selections, coherence verdicts.
 - `src/store` — the artifact store: a pointer is `(run, name, sha256)`; `put` conflicts, never replaces.
 - `src/runner` — one model stage over the Agent SDK: tools scoped to Read and Grep, result as the final message.
-- `src/workflow` — `DigestWorkflow`, the three signals, identity per day, one 4 h budget, the 15 min hold of a run that fails a pre-send check (every run, through `HOLD_ALWAYS_THROUGH`, the cut-over hold).
-- `src/activities` — the activity interface plan A2 fills; stubs today.
+- `src/workflow` — `DigestWorkflow`, the three signals, identity per day, one 4 h budget, the 15 min hold of a run that fails a pre-send check.
+- `src/activities` — every stage with I/O; `real.ts` wires them for the worker.
 - `src/cli` — `start` (one workflow, waits for the result), `schedule` (create or update the daily schedule, at `DIGEST_RUN_AT`).
 
 ## Commands
@@ -26,56 +26,10 @@ mise run digest:retry                      # or digest:abort, for a run parked a
 mise run digest:schedule                   # create or update the daily schedule
 mise run dev:down                          # stop; keeps the volumes (docs/operations.md, "The dev stack")
 bash scripts/check-api-names.sh        # every library name used is declared in the installed types
-docker run --rm -v "$PWD":/src ghcr.io/google/osv-scanner:v2.6.0 scan source --lockfile /src/pnpm-lock.yaml   # the library gate CI runs
 ```
 
-## Footprint, local, stubs (2026-09-22, one workflow just completed)
+## Live smoke of the runner (one Haiku call)
 
 ```
-digest-digest-worker-1   134MiB / 512MiB
-digest-temporal-1        181.4MiB / 1GiB
-digest-postgres-1        107MiB / 512MiB
-digest-temporal-ui-1     18.33MiB
+docker compose run --rm --build --no-deps digest-worker node src/cli/smoke-stage.ts
 ```
-
-First end-to-end run on stubs: `{"runId":1,"stories":3,"broadcast":"sent"}`, 122 history events.
-
-## Live smoke of the runner (one Haiku call, ~$0.002)
-
-```
-docker compose run --rm --build --no-deps digest-worker node dist/cli/smoke-stage.js
-```
-
-2026-09-22: `{"structured":{"ok":true},"costUsd":0.0017,"numTurns":2}`. The worker authenticates with
-`CLAUDE_CODE_OAUTH_TOKEN` from the repo-root `.env`; a nested Claude Code session cannot run
-it on the host.
-
-## Port checks on run 300 (scratch DB `data/digest-a2.db`, `mise run digest:start --date 2026-09-18 -- --resume 300 --force`)
-
-| stage | result | archived (Python, run 300) |
-|---|---|---|
-| RECAP | $0.0465, 2.7 s, 1 turn; plausible, leads differently (known RECAP instability) | $0.042, 7 s |
-| CLUSTER | 17 batches, 0 lost, 0 title-only, $1.27, 44 s mean per batch at 4 concurrent; 302 clusters over 659 articles, 205 identical to the archived partition | $0.95, 179 s; 289 clusters |
-
-The join is exact (run 300's archived tags reproduce the archived 289 clusters in the test suite); the
-partition differences are extraction sampling. The first CLUSTER run refused every batch holding a Hacker
-News article because their summaries carry "Article URL: https://..."; the prompt now scrubs links, and
-scrubbing at prepare is owed on the Python side.
-
-## The curation span on run 300, all stages real (2026-09-22)
-
-RECAP, CLUSTER, SELECT, WRITE, PREHEADER, COHERENCE, REPAIR and ASSEMBLE ran as activities through the
-workflow on a scratch copy of the database (`--resume 300`), and the Python pipeline's `replay.py` (deleted
-since; its tree is at `e925e9d`) rendered the result with the scratch DB mounted read-only over
-`/app/data/digest.db`:
-
-```
-docker compose run --rm --build -v "$(pwd)/newsroom/src:/app/src:ro" -v "$(pwd)/data/digest-a2.db:/app/data/digest.db:ro" \
-  -e PYTHONPATH=/app/src -e THREADS_ENABLED=true --entrypoint /app/.venv/bin/python3 digest-newsroom /app/src/replay.py 300 --out /app/data/replay/run300-ts-<stamp>
-```
-
-16 stories assembled (5 must_know, 11 should_know), 0 dropped, 0 repaired, run-health clean, rendered by the
-Python renderer. Per stage: CLUSTER $1.27, SELECT $0.55-0.68, WRITE $1.18-1.49 for 16-17 stories, COHERENCE
-$0.67-0.70, PREHEADER $0.003, RECAP $0.05: about $3.8 for the span against the old band of $4.36-6.08, one
-sample, not yet a band. COHERENCE failed nothing with one Grep; the planted-defect band is what can say
-whether that is recall or satisficing.

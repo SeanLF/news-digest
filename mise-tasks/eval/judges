@@ -19,7 +19,7 @@ test -f evals/fixtures/gate/$fx/inputs/selections.json || {
   exit 2
 }
 test -f evals/fixtures/gate/$cfx/planted/plants.json || {
-  echo "no control evals/fixtures/gate/$cfx/planted/: fixture.js plant on it"
+  echo "no control evals/fixtures/gate/$cfx/planted/: node src/cli/fixture.ts plant on it"
   exit 2
 }
 run=judges.$(echo $fx | tr / -).$stamp

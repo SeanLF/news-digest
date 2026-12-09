@@ -2,8 +2,6 @@
 .env
 CLAUDE.local.md
 .claude/*
-!.claude/commands/
-!.claude/agents/
 !.claude/skills/
 
 # Runtime data
@@ -28,7 +26,7 @@ uv.lock
 digest-cloud.db
 scratch/
 
-# CycloneDX SBOMs emitted by bin/deploy; regenerable from the pushed image digest.
+# CycloneDX SBOMs emitted by mise run prod:deploy; regenerable from the pushed image digest.
 /sbom/
 
 digest/node_modules

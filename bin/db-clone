@@ -3,7 +3,7 @@
 # bin/analytics read it).
 # Usage: bin/db-clone [--live]
 #
-# Restores bin/backup-volumes' newest verified digest.pg.dump; --live (or no verified backup) takes a
+# Restores the newest verified digest.pg.dump under ~/Backups/seanfloyd-hetzner; --live (or no verified backup) takes a
 # pg_dump over the wire as digest_ro instead.
 # The clone is $DIGEST_CLONE_URL (default digest_clone in the dev stack's digest-pg, docker-compose.yml,
 # project ${COMPOSE_PROJECT_NAME:-news-digest}, started here if it is not running). It is built as

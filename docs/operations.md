@@ -89,7 +89,7 @@ mise run dev:down                     # stop; keeps the volumes
 ```
 
 A run's issue is dated the UTC day it starts (`runs.started_at`), whatever `DATE` says: `DATE` only
-names the workflow (`digest-DATE`, which approve and reject signal). So `digest-start` refuses a day
+names the workflow (`digest-DATE`, which approve and reject signal). So `mise run digest:start` refuses a day
 other than today unless it is a `--resume`, and the one-run-per-day guard asks about the day the run
 will be dated. A resume must name its day, so it never takes today's workflow id. To rehearse another day's news, import a clone taken that day; to run today again, use
 `--force`. The production schedule passes no date and is unchanged.
@@ -102,7 +102,7 @@ checkout):
   (`DEV_SITE_DOMAIN` overrides it). Also `http://127.0.0.1:8080`.
 - resend-fake: `http://resend-fake.<project>.orb.local:8025`, every email and broadcast caught, with
   `/api/messages` as JSON. Its contacts (the dev audience) and caught mail are kept on the
-  `resend-fake-data` volume, so a restart, `mise run dev:up` or `mise run dev:import` keeps them (`dev-import`
+  `resend-fake-data` volume, so a restart, `mise run dev:up` or `mise run dev:import` keeps them (`mise run dev:import`
   does not restart it at all); `mise run dev:mail-clear` empties them.
 - Temporal UI: `http://temporal.<project>.orb.local:8233`, also `127.0.0.1:8233`.
 
@@ -125,7 +125,7 @@ Several projects at once (worktrees): give each its own name and host ports, e.g
 shell, not `.env`). The OrbStack names follow the project. `mise run eval:band` recreates the worker on the
 band's copy with broadcasting off, so do not run it while a dev run is in flight.
 
-To compare one stage across models, efforts or prompts without rerunning the pipeline, `mise run eval:replay--config ...` replays it from a stored run's own artifacts through promptfoo (`digest/gate/replay.yaml`
+To compare one stage across models, efforts or prompts without rerunning the pipeline, `mise run eval:replay --config ...` replays it from a stored run's own artifacts through promptfoo (`digest/gate/replay.yaml`
 is the template): each provider is a variant, each test a run, each call a scratch copy of
 `digest_clone`, and `replay-assert.ts` scores the replay against the run's own artifact and holds it to
 the experiment's rule (`vars.rule`, written before the run). A SELECT replay with `from: cluster` reclusters the stored articles first, and with `from: prepare` reruns prepare from the run's `articles` table too, for a change upstream of SELECT; `node src/cli/refetch-summaries.ts <run>` on a copy of the clone restores summaries the old 500-character fetch cut, from the live feeds. `mise run eval:band` answers whether the issue
