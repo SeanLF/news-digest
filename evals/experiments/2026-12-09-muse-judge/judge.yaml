@@ -1,0 +1,39 @@
+description: Muse as a whole-digest judge, planted recall and clean pass rates (results.md)
+prompts: [file://prompt.ts]
+providers:
+  - id: openai:responses:muse-ember-1.1
+    label: ember-max
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: max }, max_output_tokens: 128000 }
+  - id: openai:responses:muse-ember-1.1
+    label: ember-high
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: high }, max_output_tokens: 128000 }
+  - id: openai:responses:muse-spark-1.3
+    label: spark-max
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: max }, max_output_tokens: 128000 }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assert.ts
+tests:
+  - { description: day-300 planted, vars: { day: 300, kind: planted, inputs: /app/evals/fixtures/gate/day-300/planted/inputs, digest: /app/evals/fixtures/gate/day-300/planted/digest.html, plants: /app/evals/fixtures/gate/day-300/planted/plants.json } }
+  - { description: day-300 clean, vars: { day: 300, kind: clean, inputs: /app/evals/fixtures/gate/day-300/inputs, digest: /app/evals/fixtures/gate/day-300/digest.html } }
+  - { description: day-345 planted, vars: { day: 345, kind: planted, inputs: /app/evals/fixtures/gate/day-345/planted/inputs, digest: /app/evals/fixtures/gate/day-345/planted/digest.html, plants: /app/evals/fixtures/gate/day-345/planted/plants.json } }
+  - { description: day-345 clean, vars: { day: 345, kind: clean, inputs: /app/evals/fixtures/gate/day-345/inputs, digest: /app/evals/fixtures/gate/day-345/digest.html } }
+  - { description: day-349 planted, vars: { day: 349, kind: planted, inputs: /app/evals/fixtures/gate/day-349/planted/inputs, digest: /app/evals/fixtures/gate/day-349/planted/digest.html, plants: /app/evals/fixtures/gate/day-349/planted/plants.json } }
+  - { description: day-349 clean, vars: { day: 349, kind: clean, inputs: /app/evals/fixtures/gate/day-349/inputs, digest: /app/evals/fixtures/gate/day-349/digest.html } }
+  - { description: day-353 planted, vars: { day: 353, kind: planted, inputs: /app/evals/fixtures/gate/day-353/planted/inputs, digest: /app/evals/fixtures/gate/day-353/planted/digest.html, plants: /app/evals/fixtures/gate/day-353/planted/plants.json } }
+  - { description: day-353 clean, vars: { day: 353, kind: clean, inputs: /app/evals/fixtures/gate/day-353/inputs, digest: /app/evals/fixtures/gate/day-353/digest.html } }
+  - { description: day-354 planted, vars: { day: 354, kind: planted, inputs: /app/evals/fixtures/gate/day-354/planted/inputs, digest: /app/evals/fixtures/gate/day-354/planted/digest.html, plants: /app/evals/fixtures/gate/day-354/planted/plants.json } }
+  - { description: day-354 clean, vars: { day: 354, kind: clean, inputs: /app/evals/fixtures/gate/day-354/inputs, digest: /app/evals/fixtures/gate/day-354/digest.html } }
+  - { description: day-355 planted, vars: { day: 355, kind: planted, inputs: /app/evals/fixtures/gate/day-355/planted/inputs, digest: /app/evals/fixtures/gate/day-355/planted/digest.html, plants: /app/evals/fixtures/gate/day-355/planted/plants.json } }
+  - { description: day-355 clean, vars: { day: 355, kind: clean, inputs: /app/evals/fixtures/gate/day-355/inputs, digest: /app/evals/fixtures/gate/day-355/digest.html } }
+  - { description: day-356 planted, vars: { day: 356, kind: planted, inputs: /app/evals/fixtures/gate/day-356/planted/inputs, digest: /app/evals/fixtures/gate/day-356/planted/digest.html, plants: /app/evals/fixtures/gate/day-356/planted/plants.json } }
+  - { description: day-356 clean, vars: { day: 356, kind: clean, inputs: /app/evals/fixtures/gate/day-356/inputs, digest: /app/evals/fixtures/gate/day-356/digest.html } }
+  - { description: day-357 planted, vars: { day: 357, kind: planted, inputs: /app/evals/fixtures/gate/day-357/planted/inputs, digest: /app/evals/fixtures/gate/day-357/planted/digest.html, plants: /app/evals/fixtures/gate/day-357/planted/plants.json } }
+  - { description: day-357 clean, vars: { day: 357, kind: clean, inputs: /app/evals/fixtures/gate/day-357/inputs, digest: /app/evals/fixtures/gate/day-357/digest.html } }
+  - { description: day-358 planted, vars: { day: 358, kind: planted, inputs: /app/evals/fixtures/gate/day-358/planted/inputs, digest: /app/evals/fixtures/gate/day-358/planted/digest.html, plants: /app/evals/fixtures/gate/day-358/planted/plants.json } }
+  - { description: day-358 clean, vars: { day: 358, kind: clean, inputs: /app/evals/fixtures/gate/day-358/inputs, digest: /app/evals/fixtures/gate/day-358/digest.html } }
+  - { description: day-360 planted, vars: { day: 360, kind: planted, inputs: /app/evals/fixtures/gate/day-360/planted/inputs, digest: /app/evals/fixtures/gate/day-360/planted/digest.html, plants: /app/evals/fixtures/gate/day-360/planted/plants.json } }
+  - { description: day-360 clean, vars: { day: 360, kind: clean, inputs: /app/evals/fixtures/gate/day-360/inputs, digest: /app/evals/fixtures/gate/day-360/digest.html } }
+  - { description: day-361 planted, vars: { day: 361, kind: planted, inputs: /app/evals/fixtures/gate/day-361/planted/inputs, digest: /app/evals/fixtures/gate/day-361/planted/digest.html, plants: /app/evals/fixtures/gate/day-361/planted/plants.json } }
+  - { description: day-361 clean, vars: { day: 361, kind: clean, inputs: /app/evals/fixtures/gate/day-361/inputs, digest: /app/evals/fixtures/gate/day-361/digest.html } }
