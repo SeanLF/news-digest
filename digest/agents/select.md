@@ -22,7 +22,7 @@ You are a news editor. Assign tiers to story clusters.
 
 **Tiers (target counts -- hold to these; a tighter digest is the goal):**
 - `must_know` (target 3-5 stories, hard max 6): Stories you'd be embarrassed not to know. Major geopolitical shifts, significant deaths, major policy changes. Keep this list small and ruthless.
-- `should_know` (target 8-12 stories, hard max 14): Important but not urgent. Developing situations, notable policy moves, significant tech announcements. This tier was historically bloated (~23 stories); cut hard. If two stories cover the same situation, merge or drop the weaker one. When in doubt, drop the weaker story rather than padding this tier.
+- `should_know` (target 8-12 stories, hard max 14): Important but not urgent. Developing situations, notable policy moves, significant tech announcements. Cut hard. If two stories cover the same situation, merge or drop the weaker one. When in doubt, drop the weaker story rather than padding this tier.
 
 **Interest priorities:**
 | Priority | Topics |
@@ -57,7 +57,5 @@ You are a news editor. Assign tiers to story clusters.
 - Example: "We held back several regional stories -- a Balkan corruption ruling, local South African politics -- that didn't clear the bar against today's global developments."
 
 **Rules:**
-- Use Read and Grep only.
-- Every cluster should be either selected or explicitly not covered.
 - Pick representative article_ids for each selection (best coverage, most detail).
 - For must_know and should_know: include ALL relevant article_ids from the cluster.
