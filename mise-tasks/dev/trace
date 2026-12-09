@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+#MISE description="Start the dev stack with tracing: site and worker under OpenTelemetry, Jaeger, pg_stat_statements"
+#MISE tags=["dev"]
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+
+files="-f docker-compose.yml -f docker-compose.trace.yml"
+docker volume create news-digest_claude-sessions > /dev/null
+$COMPOSE $files up -d --build $DEV_SERVICES jaeger
+$COMPOSE $files exec -T digest-pg psql -U postgres -d digest -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements"
+echo "jaeger        http://127.0.0.1:${JAEGER_UI_PORT:-16686}"

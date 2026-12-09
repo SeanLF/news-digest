@@ -1,0 +1,35 @@
+# Local tracing (mise run dev:trace): the site and worker from the dev image under OpenTelemetry's zero-code
+# Node instrumentation (http and pg spans to Jaeger), and pg_stat_statements on digest-pg. Used only with
+# docker-compose.yml, never by dev:up.
+x-otel: &otel
+  OTEL_TRACES_EXPORTER: otlp
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
+  OTEL_METRICS_EXPORTER: none
+  OTEL_LOGS_EXPORTER: none
+  OTEL_NODE_RESOURCE_DETECTORS: env,host,os
+
+services:
+  jaeger:
+    image: jaegertracing/jaeger:2.18.0@sha256:d2cbd047e44b50c11454820f84fd5f34c24a435e5301cf94fe026bf055db80b3
+    ports:
+      - "127.0.0.1:${JAEGER_UI_PORT:-16686}:16686"
+      - "127.0.0.1:${JAEGER_OTLP_PORT:-4318}:4318"
+
+  digest-pg:
+    command: ["postgres", "-c", "shared_preload_libraries=pg_stat_statements", "-c", "pg_stat_statements.track=all"]
+
+  digest-site:
+    build: { context: ., dockerfile: digest/Dockerfile, target: dev }
+    # The site's http server is an ESM `node:http` import: only the loader hook lets the http instrumentation see it.
+    command: ["node", "--no-warnings=ExperimentalWarning", "--experimental-loader=@opentelemetry/instrumentation/hook.mjs", "--import", "@opentelemetry/auto-instrumentations-node/register", "src/site/main.ts"]
+    mem_limit: 1g
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: digest-site
+
+  digest-worker:
+    build: { context: ., dockerfile: digest/Dockerfile, target: dev, args: { GIT_SHA: "${GIT_SHA:-dev}" } }
+    command: ["node", "--import", "@opentelemetry/auto-instrumentations-node/register", "src/worker.ts"]
+    environment:
+      <<: *otel
+      OTEL_SERVICE_NAME: digest-worker

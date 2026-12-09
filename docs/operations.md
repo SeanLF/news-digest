@@ -94,6 +94,21 @@ other than today unless it is a `--resume`, and the one-run-per-day guard asks a
 will be dated. A resume must name its day, so it never takes today's workflow id. To rehearse another day's news, import a clone taken that day; to run today again, use
 `--force`. The production schedule passes no date and is unchanged.
 
+### Tracing and query stats
+
+```bash
+mise run dev:trace   # the dev stack with the site and worker under OpenTelemetry, plus Jaeger; plain dev:up is untouched
+```
+
+Jaeger: `http://127.0.0.1:16686` (`JAEGER_UI_PORT`); services `digest-site` and `digest-worker`, one span per HTTP request and per Postgres query.
+`dev:trace` is `docker-compose.trace.yml` over `docker-compose.yml`: the `dev` image, `src/` run with
+`--import @opentelemetry/auto-instrumentations-node/register`, and `pg_stat_statements` in `digest-pg`. Run `dev:trace`
+again after `dev:import`, which recreates `digest-pg` without it. Top statements:
+
+```bash
+$COMPOSE exec digest-pg psql -U postgres -d digest -c "SELECT calls, round(total_exec_time) ms, query FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 20"
+```
+
 Where it answers (OrbStack domains, `<project>` being the compose project, `news-digest` in the main
 checkout):
 
