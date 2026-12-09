@@ -52,6 +52,7 @@
   "devDependencies": {
     "@electric-sql/pglite": "0.6.1",
     "@mozilla/readability": "0.6.0",
+    "@opentelemetry/auto-instrumentations-node": "0.84.1",
     "@temporalio/testing": "1.27.0",
     "@types/jsdom": "30.0.0",
     "@types/markdown-it": "14.2.0",
