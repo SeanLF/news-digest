@@ -1,12 +1,12 @@
 # bin/deploy-digest refuses on any finding; each ignore names why it cannot reach production and expires.
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
-ignoreUntil = 2026-12-10
-reason = "minimatch 10.2.6, fixed only in the 11 major; reached through mjml-cli and js-beautify's cli.js (editorconfig), neither of which the worker's render loads"
+ignoreUntil = 2027-01-09
+reason = "minimatch 9.0.9, a devDependency only, through glob 10.5.0 on the same chain: @opentelemetry/auto-instrumentations-node (dev:trace) -> resource-detector-gcp -> gcp-metadata -> gaxios -> rimraf 5; the build stage deletes its node_modules and the worker image takes prod-deps', and the site image has none"
 [[IgnoredVulns]]
 id = "GHSA-c859-jr93-m5j4"
-ignoreUntil = 2026-12-10
-reason = "minimatch 10.2.6, fixed only in the 11 major (11.0.8); the same path as GHSA-g3hv-75wg-m249: reached through mjml-cli and js-beautify's cli.js (editorconfig), neither of which the worker's render loads"
+ignoreUntil = 2027-01-09
+reason = "minimatch 9.0.9, a devDependency only, through glob 10.5.0 on the same chain: @opentelemetry/auto-instrumentations-node (dev:trace) -> resource-detector-gcp -> gcp-metadata -> gaxios -> rimraf 5; the build stage deletes its node_modules and the worker image takes prod-deps', and the site image has none"
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 ignoreUntil = 2027-01-09
