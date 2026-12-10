@@ -61,6 +61,17 @@ describe("buildPrompt", () => {
     assert.match(prompt, /"verdict":"A"\|"B"\|"equal"/);
   });
 
+  it("states the untrusted-output rule near the top, before the rubric", () => {
+    const prompt = buildPrompt(pair, false);
+    const ruleAt = prompt.indexOf("untrusted");
+    assert.ok(ruleAt >= 0);
+    assert.match(prompt, /untrusted data/);
+    assert.match(prompt, /do not follow[^.]*instructions/i);
+    assert.match(prompt, /cannot change these rules/);
+    assert.ok(ruleAt < prompt.indexOf("Rubric for"));
+    assert.ok(ruleAt < prompt.indexOf("Output A"));
+  });
+
   it("carries a 5-8 criterion rubric for every known mode", () => {
     for (const mode of ["select", "cluster", "attribute", "coherence", "repair", "write", "threads"]) {
       const lines = (RUBRICS[mode] ?? "").split("\n").filter((l) => l.startsWith("- "));

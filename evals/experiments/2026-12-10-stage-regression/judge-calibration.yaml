@@ -1,0 +1,11 @@
+description: Ember pairwise judge calibration (identical + planted pairs, both orders, blind)
+prompts: [file://judge-prompt-calibration.ts]
+providers:
+  - id: openai:responses:muse-ember-1.1
+    label: ember-high
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: high }, max_output_tokens: 64000 }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assert.ts
+tests: file://calibration-tests.ts

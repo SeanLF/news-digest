@@ -129,7 +129,7 @@ export function summariseModes(
   return [...byMode.values()].sort((x, y) => x.mode.localeCompare(y.mode));
 }
 
-function rowsOf(data: unknown): Record<string, unknown>[] {
+export function rowsOf(data: unknown): Record<string, unknown>[] {
   if (Array.isArray(data)) return data.filter((r): r is Record<string, unknown> => !!r && typeof r === "object");
   if (!data || typeof data !== "object") return [];
   const d = data as Record<string, unknown>;

@@ -53,3 +53,14 @@ export function loadPairs(startDir: string): Pair[] {
 export function loadPairsFrom(path: string): Pair[] {
   return JSON.parse(readFileSync(path, "utf8")) as Pair[];
 }
+
+export function calibrationPairsPath(startDir: string): string {
+  return join(exportDataDir(startDir), "calibration-pairs.json");
+}
+
+export function loadCalibrationPairs(startDir: string): Pair[] {
+  for (const dir of dataDirCandidates(startDir)) {
+    if (existsSync(join(dir, "calibration-pairs.json"))) return loadPairsFrom(join(dir, "calibration-pairs.json"));
+  }
+  throw new Error(`stage-regression calibration-pairs.json not found; tried: ${dataDirCandidates(startDir).join(", ")}`);
+}
