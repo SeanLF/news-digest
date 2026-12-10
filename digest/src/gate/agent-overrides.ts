@@ -19,8 +19,8 @@ export function overrideLabel(overrides: Overrides): string {
   return o.length ? `:${o.join(",")}` : "";
 }
 
-export function agentsWith(src: string, overrides: Overrides = {}): string {
-  const dir = mkdtempSync(join(tmpdir(), "agents-"));
+export function agentsWith(src: string, overrides: Overrides = {}, parent: string = tmpdir()): string {
+  const dir = mkdtempSync(join(parent, "agents-"));
   try {
     cpSync(src, dir, { recursive: true });
     for (const [stage, fields] of Object.entries(overrides)) {
