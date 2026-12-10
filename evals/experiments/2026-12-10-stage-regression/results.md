@@ -60,3 +60,15 @@ WRITE and threads are calibrated once their replay finishes.
 The calibration above ran Ember at effort high; Sean asked for max. A high calibration does not vouch
 for a max judge, so calibration is rerun at max and only the max calibration decides which modes Ember
 judges. The stage judge runs at max. The high run was stopped after a few seconds and is not used.
+
+### Calibration at max (the one that counts; 1,122 judgements, 12.5 min, $0)
+
+| mode | identical judged equal | planted: clean side wins | verdict |
+|---|---|---|---|
+| repair | 20/20 | 20/20 | trusted |
+| coherence | 19/20 | 20/20 | trusted |
+| cluster | 20/20 | 20/20 | trusted (18 of each matched by text: promptfoo redacted their ids again) |
+| attribute | 20/20 | 7/7 | trusted, on 7 plants |
+| select | 20/20 | 15/20 | not trusted: Opus judges a sample |
+
+Same verdicts as at high.
