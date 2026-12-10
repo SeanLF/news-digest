@@ -24,3 +24,4 @@
 {"date":"2026-12-10T00:19:52Z","sha":"a526ed2d","eval":"replay","config":"../evals/experiments/2026-12-09-select-input/replay.yaml","verdict":"pass","cost_usd":0.7,"calls":5}
 {"date":"2026-12-10T00:42:42Z","sha":"35e02d77","eval":"replay","config":"../evals/experiments/2026-12-09-select-input/replay.yaml","verdict":"pass","cost_usd":0.86,"calls":5}
 {"date":"2026-12-10T01:05:58Z","sha":"670baf2d","eval":"replay","config":"gate/attribute-planted.yaml","verdict":"fail","cost_usd":0.22,"calls":6}
+{"date":"2026-12-10T02:39:34Z","sha":"9c6692b8","eval":"replay","config":"../evals/experiments/2026-12-09-select-input/holdout.yaml","verdict":"pass","cost_usd":1.44,"calls":9}

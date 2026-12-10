@@ -62,3 +62,15 @@ The second attempt was designed after seeing run 378 fail, and tested on run 378
 not fitted to that run: replay SELECT on runs 379, 380 and 381 (3 reps each, `holdout.yaml`). Same rule,
 per run: no call fails, mean mustAgree >= 0.5, mean pickedAgree >= 0.25. If any run fails, #77 is
 reopened and the change is reverted before any deploy.
+
+### Result: passes on every held-out run ($1.39, 9 calls)
+
+`data/replay-20261210T023902Z-26001.json`. No call failed.
+
+| run | mustAgree (3 reps) | mean | pickedAgree (3 reps) | mean |
+|---|---|---|---|---|
+| 379 | 0.6, 0.6, 0.6 | 0.60 | 0.55, 0.50, 0.55 | 0.53 |
+| 380 | 1, 1, 1 | 1.00 | 0.81, 0.81, 0.81 | 0.81 |
+| 381 | 0.5, 0.75, 0.75 | 0.67 | 0.67, 0.72, 0.63 | 0.67 |
+
+Every run clears 0.5 and 0.25; the change is kept.
