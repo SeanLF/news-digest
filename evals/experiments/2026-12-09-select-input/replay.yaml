@@ -1,0 +1,13 @@
+# #77: SELECT's input with one cluster per line and no published column, run 378.
+# Run: mise run eval:replay --config ../evals/experiments/2026-12-09-select-input/replay.yaml --reps 5
+description: SELECT input format (#77), run 378
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-input, config: { mode: select } }
+tests:
+  - vars:
+      run: 378
+      rule: { failed: { max: 0 } }
+    assert:
+      - type: javascript
+        value: file://../../../digest/src/gate/replay-assert.ts
