@@ -32,3 +32,11 @@ and not others (index 9 for the cluster at position 8, 23 for 22; 10 and 177 cor
 per line under an opening `{"clusters":[` line invites counting lines, and the replay scores agreement
 on `cluster_index` (`replay-score.ts`). The next attempt is #77's own "later" item: give each cluster
 an explicit id in the file and in SELECT's output, so nothing depends on counting.
+
+## Second attempt: explicit cluster ids (rule written before any run)
+
+SELECT's copy of clusters.json gives each cluster `"cluster_id": "C<n>"` (position + 1), one cluster
+per line, and its article CSVs drop `published` (a526ed2d's change, re-applied). The model answers with
+`cluster_id`; the activity maps it back and stores `selected.json` with `cluster_index` as today, so
+the stored artifacts and every reader are unchanged. Same instrument, same control, same rule: pass if
+no call fails, mean mustAgree >= 0.5 and mean pickedAgree >= 0.25; fail: reverted.
