@@ -1,0 +1,32 @@
+{"id": "select-352-replay-20261210T024942Z-65399-0", "verdict": "equal", "defects": []}
+{"id": "select-353-replay-20261210T024942Z-65399-4", "verdict": "equal", "defects": []}
+{"id": "select-354-replay-20261210T024942Z-65399-8", "verdict": "equal", "defects": []}
+{"id": "select-355-replay-20261210T024942Z-65399-12", "verdict": "equal", "defects": [{"side": "A", "kind": "duplicate", "detail": "Picks both Nvidia board/CEO cluster 26 and Nvidia China spy/export cluster 164, two angles on one situation."}, {"side": "B", "kind": "duplicate", "detail": "Picks both Nvidia board/CEO cluster 26 and Nvidia China spy/export cluster 164, two angles on one situation."}]}
+{"id": "select-356-replay-20261210T024942Z-65399-16", "verdict": "equal", "defects": []}
+{"id": "select-357-replay-20261210T024942Z-65399-20", "verdict": "equal", "defects": [{"side": "A", "kind": "other", "detail": "Only 2 must_know picks, below the brief's 3-5."}]}
+{"id": "select-358-replay-20261210T024942Z-65399-24", "verdict": "equal", "defects": [{"side": "B", "kind": "filtered_topic", "detail": "US nationwide flight ground stop is a US domestic story with no stated effect on other countries."}]}
+{"id": "select-359-replay-20261210T024942Z-65399-28", "verdict": "equal", "defects": []}
+{"id": "select-360-replay-20261210T024942Z-65399-32", "verdict": "equal", "defects": [{"side": "A", "kind": "missed_major", "detail": "Ukraine's Crimean Bridge strike (24 articles) is left out while a one-article US vape factory raid is in."}, {"side": "B", "kind": "wrong_tier", "detail": "Deutsche Bank leaked-files investigation is in must_know, a should_know story at most."}]}
+{"id": "select-361-replay-20261210T024942Z-65399-36", "verdict": "A", "defects": [{"side": "B", "kind": "missed_major", "detail": "Jensen Huang's departure as Nvidia CEO with an interim CEO named (30 articles) is missing, only the smaller Megaspeed export cluster is in."}, {"side": "B", "kind": "filtered_topic", "detail": "House Democrats' pledge to return to climate talks is US domestic politics."}]}
+{"id": "select-362-replay-20261210T024942Z-65399-40", "verdict": "B", "defects": [{"side": "A", "kind": "duplicate", "detail": "Nvidia halting AI chip shipments to China (must_know) and TSMC/Samsung halting chip shipments to China (should_know) are the same export-control situation."}]}
+{"id": "select-363-replay-20261210T024942Z-65399-44", "verdict": "equal", "defects": []}
+{"id": "select-364-replay-20261210T024942Z-65399-48", "verdict": "equal", "defects": []}
+{"id": "select-365-replay-20261210T024942Z-65399-52", "verdict": "B", "defects": [{"side": "A", "kind": "duplicate", "detail": "Three of four must_know picks (blockade exit strategy, peace deal terms dispute, F-16 claim) are angles on the one US-Iran war situation."}]}
+{"id": "select-366-replay-20261210T024942Z-65399-56", "verdict": "equal", "defects": []}
+{"id": "select-367-replay-20261210T024942Z-65399-60", "verdict": "A", "defects": [{"side": "B", "kind": "filtered_topic", "detail": "Springboks Nations Championship team selection is sports, and it sits in must_know."}, {"side": "B", "kind": "missed_major", "detail": "Russian cruise missiles landing in Poland and the NATO response (10 articles) is missing while Saddam-era plane auctions and Amazon package stickers are in."}, {"side": "B", "kind": "wrong_tier", "detail": "Iraqi PM ordering control of Kurdish-area oilfields (3 articles) is in must_know."}, {"side": "B", "kind": "other", "detail": "Should_know is padded with minor local items (Abby Choi trial, Compass relocation, Mapisa-Nqakula judgment) over the Iran tanker cyberattack probe and China mineral export pause."}]}
+{"id": "select-368-replay-20261210T024942Z-65399-64", "verdict": "equal", "defects": []}
+{"id": "select-369-replay-20261210T024942Z-65399-68", "verdict": "equal", "defects": []}
+{"id": "select-370-replay-20261210T024942Z-65399-72", "verdict": "equal", "defects": []}
+{"id": "select-371-replay-20261210T024942Z-65399-76", "verdict": "equal", "defects": []}
+{"id": "select-372-replay-20261210T024942Z-65399-80", "verdict": "equal", "defects": []}
+{"id": "select-373-replay-20261210T024942Z-65399-84", "verdict": "equal", "defects": []}
+{"id": "select-374-replay-20261210T024942Z-65399-88", "verdict": "equal", "defects": []}
+{"id": "select-375-replay-20261210T024942Z-65399-92", "verdict": "equal", "defects": []}
+{"id": "select-376-replay-20261210T024942Z-65399-96", "verdict": "equal", "defects": [{"side": "A", "kind": "missed_major", "detail": "Jensen Huang's congressional interview on China spy allegations (23 articles, HIGH tech interest) is missing from both tiers."}, {"side": "B", "kind": "wrong_tier", "detail": "Iran seeking ECO trade ties to offset the blockade is in must_know, a should_know story at most."}]}
+{"id": "select-377-replay-20261210T024942Z-65399-100", "verdict": "equal", "defects": []}
+{"id": "select-378-replay-20261210T024942Z-65399-104", "verdict": "equal", "defects": []}
+{"id": "select-379-replay-20261210T024942Z-65399-108", "verdict": "equal", "defects": []}
+{"id": "select-380-replay-20261210T024942Z-65399-112", "verdict": "equal", "defects": []}
+{"id": "select-381-replay-20261210T024942Z-65399-116", "verdict": "equal", "defects": []}
+
+Neither side is systematically worse. 25 of 30 pairs are equal: the two sides usually share the same must_know core and most of should_know, and differ only in a few interchangeable picks. A wins 2 (361, 367) and B wins 2 (362, 365). B's one clear failure is pair 367: rugby in must_know, Russian missiles in Poland dropped, and filler local items. That looks like a one-off breakdown, not a pattern. A's losses come from stacking same-situation angles: three Iran-war clusters in must_know (365) and overlapping chip-export picks (362). A also left must_know under the minimum once (357). B tends a little more often to promote marginal stories into must_know (360, 376).

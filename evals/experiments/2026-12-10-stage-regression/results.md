@@ -72,3 +72,19 @@ judges. The stage judge runs at max. The high run was stopped after a few second
 | select | 20/20 | 15/20 | not trusted: Opus judges a sample |
 
 Same verdicts as at high.
+
+### SELECT, judged by Opus (the judge failed calibration on SELECT)
+
+All 30 pairs (runs 352-381), blind; verdicts in `opus-select-verdicts.jsonl`, the key in
+`opus-select-key.json`, opened only after.
+
+- Wins or ties for the new output: 29/30 (equal 26, new 3, production 1). Criterion 1 passes.
+- Pairs with a defect on the new side that production does not share: 4/30 (13%): runs 357 (2
+  must-know picks, below 3), 360 (a should-know story in must-know), 361 (Nvidia CEO departure
+  missed; a US-domestic story in), 376 (Huang's congressional interview missed). Criterion 2 (at most
+  5%) **fails as written**.
+- The rule set no baseline: counted the same way, production has a defect the new output does not in
+  6/30 pairs (358, 360, 362, 365, 367, 376). Opus: "Neither side is systematically worse."
+
+Per the rule SELECT's change is not deployed until fixed or reverted. The missing baseline is a flaw in
+the rule, not a reason to reinterpret it; the decision is Sean's.
