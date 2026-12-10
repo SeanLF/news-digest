@@ -13,6 +13,22 @@ run, today, main's input format): mustAgree 0.5, 0.5, 0.5, 1, 1; pickedAgree 0.2
 Pass if no call fails, mean mustAgree >= 0.5 and mean pickedAgree >= 0.25 (the control's lowest reps).
 Fail: the change is reverted before the next deploy.
 
-## Results
+## Results: fails, reverted ($0.70, 5 calls)
 
-(pending)
+`data/replay-20261210T001920Z-25514.json`, at a526ed2d. No call failed.
+
+| rep | mustAgree | pickedAgree |
+|---|---|---|
+| 0 | 0.20 | 0.26 |
+| 1 | 0 | 0.10 |
+| 2 | 0 | 0.04 |
+| 3 | 0 | 0.12 |
+| 4 | 0.50 | 0.67 |
+
+Means 0.14 and 0.24 against 0.5 and 0.25: the rule fails and a526ed2d is reverted.
+
+Why, from rep 0: SELECT's `article_ids` are right but its `cluster_index` is off by one on some picks
+and not others (index 9 for the cluster at position 8, 23 for 22; 10 and 177 correct). One cluster
+per line under an opening `{"clusters":[` line invites counting lines, and the replay scores agreement
+on `cluster_index` (`replay-score.ts`). The next attempt is #77's own "later" item: give each cluster
+an explicit id in the file and in SELECT's output, so nothing depends on counting.
