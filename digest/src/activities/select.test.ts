@@ -66,7 +66,6 @@ describe("select activity", () => {
     expect(JSON.parse(await store.get(p))).toEqual(good);
     expect(seen.files).toEqual(["articles_1.csv", "clusters.json", "recap.txt", "sources.csv", "weekly_recap.txt"]);
     expect(seen.articles).toContain("Article URL: [link]");
-    expect(seen.articles!.split("\n")[0]).toBe("article_id,source_id,title,summary");
     expect(seen.options?.tools).toEqual(["Read", "Grep"]);
     expect(seen.options?.effort).toBe("high");
     expect(seen.options?.outputFormat).toMatchObject({ type: "json_schema" });

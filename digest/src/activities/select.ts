@@ -45,8 +45,7 @@ export function selectActivity(deps: SelectDeps) {
       if (p) stored.set(name, await store.get(p));
     }
     const corpus = await loadCorpus(store, runId);
-    for (const [name, csv] of articleFiles(corpus, ["article_id", "source_id", "title", "summary"]))
-      stored.set(name, csv);
+    for (const [name, csv] of articleFiles(corpus)) stored.set(name, csv);
     const files = selectFiles(stored);
     const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "select.md"), "utf8"));
     const today = await store.runDate(runId);
