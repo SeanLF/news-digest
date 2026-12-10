@@ -114,3 +114,20 @@ efffacf3; `data/replay-20261210T040815Z-98384.json` there), judged by Opus again
 An unchanged rerun has a defect production lacks in 7/30 pairs, at least the 3/30 the rule set: the
 new output's 4/30 is within (below) what a rerun alone produces. Kept. The deployed code's first
 attempt failed every call (its checkout had no `.env`); rerun with the main `.env` linked for the run.
+
+#### Ember pairwise judge at max effort, five stages: scored, not yet ruled on
+
+8,970 judgements (1,495 pairs x 6), 1 h 37 min, 10 unparseable. Output kept out of git at
+`data/stage-regression/judge-five-max.json`; scored with `score.ts`.
+
+| stage | pairs | new wins | production wins | equal | new or equal |
+|---|---|---|---|---|---|
+| attribute | 449 | 94 | 59 | 296 | 86.9% |
+| cluster | 30 | 10 | 12 | 8 | 60.0% |
+| coherence | 854 | 220 | 612 | 22 | **28.3%** |
+| repair | 132 | 80 | 51 | 1 | 61.4% |
+| select | 30 | 14 | 8 | 8 | 73.3% |
+
+COHERENCE is under the rule's 40% bar; the others clear it. Not ruled on: the Opus review of the 742
+pairs production wins with a named defect has not run, and the review of the method (one judge
+family, losses-only escalation, one baseline rerun, no end-to-end replay) comes first.
