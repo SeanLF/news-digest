@@ -179,7 +179,7 @@ function IndexBody({ ctx, meta, scope, page, notice, markdownUrl }: IndexBodyPro
   }
   return h(
     "main",
-    { id: "main" },
+    { id: "main", tabIndex: -1 },
     h(HiddenPointer, { url: markdownUrl }),
     h(Notice, { notice }),
     hasIssues ? h(Toolbar, { meta, segment }) : null,

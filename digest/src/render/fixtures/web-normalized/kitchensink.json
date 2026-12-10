@@ -169,7 +169,8 @@
   {
    "tag": "main",
    "attrs": {
-    "id": "main"
+    "id": "main",
+    "tabindex": "-1"
    }
   },
   {
@@ -348,6 +349,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Full-spectrum bias bar: left, centre, and right outlets covering one story: 7 reports · 7 outlets · 2 left · 3 center · 2 right",
     "class": "spread"
    }
   },
@@ -819,6 +821,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Ongoing thread with a day counter and a left/right-only bar (no centre segment): 2 reports · 2 outlets · 1 left · 1 right",
     "class": "spread"
    }
   },
@@ -1020,6 +1023,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Single-source must-know with no why-it-matters block: 1 report · 1 outlet · 1 center",
     "class": "spread"
    }
   },
@@ -1179,6 +1183,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for An intentionally very long headline that runs well past a single line to verify text-wrap balancing and the tight leading on multi-line serif display headings in both email and web: 2 reports · 2 outlets · 1 center · 1 right",
     "class": "spread"
    }
   },
@@ -1473,6 +1478,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Should-know brief with a mixed left/centre/right bias bar: 3 reports · 3 outlets · 1 left · 1 center · 1 right",
     "class": "spread"
    }
   },
@@ -1733,6 +1739,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Second brief, single centre source: 1 report · 1 outlet · 1 center",
     "class": "spread"
    }
   },
@@ -1873,6 +1880,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for A third brief with a longer headline to check how briefs wrap and how the source line sits beneath a two-line compact heading: 2 reports · 2 outlets · 1 left · 1 center",
     "class": "spread"
    }
   },

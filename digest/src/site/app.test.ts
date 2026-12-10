@@ -530,8 +530,8 @@ describe("the top bar", () => {
 describe("landmarks (axe's region rule)", () => {
   it("puts the stats period toolbar inside <main>", async () => {
     const html = await (await get(testApp(withIssue()), "/stats")).text();
-    expect(html.indexOf('<main id="main">')).toBeGreaterThan(-1);
-    expect(html.indexOf('<div class="toolbar">')).toBeGreaterThan(html.indexOf('<main id="main">'));
+    expect(html.indexOf('<main id="main" tabindex="-1">')).toBeGreaterThan(-1);
+    expect(html.indexOf('<div class="toolbar">')).toBeGreaterThan(html.indexOf('<main id="main" tabindex="-1">'));
   });
 
   it("wraps the issue masthead in the page's one <header>", async () => {

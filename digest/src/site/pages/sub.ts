@@ -21,7 +21,7 @@ export function notFoundPage(ctx: PageCtx, heading: string, message: string): st
       },
       h(
         "main",
-        { id: "main", className: "narrow" },
+        { id: "main", className: "narrow", tabIndex: -1 },
         h("a", { className: "brandmark", href: "/" }, h(Brand, { name: ctx.cfg.digestName })),
         h("p", { className: "nf-code" }, "404"),
         h("h1", { className: "h1" }, heading),
@@ -193,7 +193,7 @@ export function sourcesPage(ctx: PageCtx, sources: SourceRow[]): string {
       }),
       h(
         "main",
-        { id: "main" },
+        { id: "main", tabIndex: -1 },
         method,
         spectrum,
         h(BiasSection, { rows: left, keyName: "l", anchor: "lean-left", label: "Lean left" }),
@@ -279,7 +279,7 @@ export function searchPage(ctx: PageCtx, query: string | undefined, results: Sea
           h("button", { className: "searchbtn", type: "submit" }, "Search"),
         ),
       ),
-      h("main", { id: "main" }, body),
+      h("main", { id: "main", tabIndex: -1 }, body),
     ),
   );
 }
@@ -749,7 +749,7 @@ export function statsPage(ctx: PageCtx, days: number, s: Stats, m: Metrics, name
       }),
       h(
         "main",
-        { id: "main" },
+        { id: "main", tabIndex: -1 },
         h(
           "div",
           { className: "toolbar" },
@@ -791,7 +791,7 @@ export function feedbackPage(ctx: PageCtx): string {
       },
       h(
         "main",
-        { id: "main", className: "narrow" },
+        { id: "main", className: "narrow", tabIndex: -1 },
         h("a", { className: "brandmark", href: "/" }, h(Brand, { name: ctx.cfg.digestName })),
         h("h1", { className: "h1" }, "Tell me what you ", h("em", null, "think")),
         h(

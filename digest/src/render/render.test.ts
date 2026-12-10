@@ -306,6 +306,12 @@ describe("the sources box", () => {
     expect(web).not.toContain('class="seg r"');
   });
 
+  it("names the sources toggle for its story, with the counts", () => {
+    expect(renderWeb(input(fairford))).toContain(
+      '<summary class="spread" aria-label="Sources for Arrests near air base: 2 reports · 3 outlets · 1 left · 1 center">',
+    );
+  });
+
   it("puts a republisher running the wire's headline on one line, its name the link", () => {
     const web = renderWeb(
       input(

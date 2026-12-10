@@ -5,11 +5,12 @@ import { describe, expect, it } from "vitest";
 import { loadAssets, renderEmail, renderWeb, type Selections } from "../render/render.ts";
 import type { IssueRowData, ThreadSummaryData } from "./data.ts";
 import { fakeData, testApp } from "./testing.ts";
+import * as blobs from "./pages/blobs.ts";
 
 const REPO = new URL("../../../", import.meta.url).pathname;
 const DATE = "2026-09-01";
 const OPTIONS: axe.RunOptions = {
-  runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+  runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
   rules: { "color-contrast": { enabled: false } },
 };
 
@@ -96,6 +97,41 @@ describe("accessibility", () => {
     const res = await testApp(data()).request(path);
     expect(res.status).toBe(200);
     expect(await violationsOf(await res.text(), OPTIONS)).toEqual([]);
+  });
+
+  it.each([...PATHS, "/feedback", "/no-such-page"])(
+    "%s gives #main tabindex=-1 so the skip link can move focus",
+    async (path) => {
+      const res = await testApp(data()).request(path);
+      expect(res.status).toBe(path === "/no-such-page" ? 404 : 200);
+      const main = new JSDOM(await res.text()).window.document.querySelector("#main");
+      expect(main?.getAttribute("tabindex")).toBe("-1");
+    },
+  );
+
+  it("gives the story rail a visible :focus-visible outline instead of outline:none", () => {
+    expect(blobs.railCss).not.toContain("outline:none");
+    expect(blobs.railCss).toMatch(
+      /\.rail a:focus-visible\{[^}]*outline:2px solid var\(--accent-ink\);outline-offset:2px/,
+    );
+  });
+
+  it("uses no undefined --ruby in the site CSS blobs", () => {
+    const css = Object.values(blobs)
+      .filter((v): v is string => typeof v === "string")
+      .join("\n");
+    expect(css).not.toContain("var(--ruby");
+    expect(blobs.skipLinkCss).toContain("var(--accent-ink)");
+  });
+
+  it.each([blobs.indexJs, blobs.threadsJs])("skips view transitions when reduced motion is preferred", (js) => {
+    expect(js).toContain("matchMedia('(prefers-reduced-motion: reduce)').matches");
+  });
+
+  it("keeps focus on the load-more control instead of moving it to the first new row", () => {
+    expect(blobs.indexJs).not.toContain("focusFirstNew");
+    expect(blobs.indexJs).not.toContain(".focus()");
+    expect(blobs.threadsJs).not.toContain(".focus()");
   });
 
   it("the rendered email passes axe's WCAG 2.1 A/AA rules, minus landmarks and contrast", async () => {

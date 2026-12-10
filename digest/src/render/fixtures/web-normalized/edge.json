@@ -169,7 +169,8 @@
   {
    "tag": "main",
    "attrs": {
-    "id": "main"
+    "id": "main",
+    "tabindex": "-1"
    }
   },
   {
@@ -373,6 +374,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Russia's \"$24 billion\" deal & <b>AFP</b> copy: a `code` {{ user.name }} test 🚀🚀: 4 reports · 4 outlets · 1 left · 1 center · 1 right · 1 unrated",
     "class": "spread"
    }
   },
@@ -807,6 +809,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Russia's \"$24 billion\" deal & <b>AFP</b> copy: a `code` {{ user.name }} test 🚀🚀: 1 report · 1 outlet · 1 left",
     "class": "spread"
    }
   },
@@ -1002,6 +1005,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for An exceptionally long headline built so that the sixty character slug cut lands on a hyphen-boundary: 2 reports · 2 outlets · 1 right · 1 unrated",
     "class": "spread"
    }
   },
@@ -1267,6 +1271,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Brief with a thread and a stray why: 2 reports · 2 outlets · 2 left",
     "class": "spread"
    }
   },
@@ -1493,6 +1498,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for ???: 1 report · 1 outlet · 1 right",
     "class": "spread"
    }
   },
@@ -1658,6 +1664,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Zürich café — 文A ■ İstanbul: 8 reports · 8 outlets · 1 left · 5 center · 2 right",
     "class": "spread"
    }
   },

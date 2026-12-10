@@ -154,7 +154,7 @@ export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean):
           [h("b", null, page.olderTotal), " earlier"],
         ],
       }),
-      h("main", { id: "main" }, body),
+      h("main", { id: "main", tabIndex: -1 }, body),
     ),
   );
 }
@@ -236,7 +236,7 @@ export function threadPage(ctx: PageCtx, id: number, d: ThreadDetail): string {
       ),
       h(
         "main",
-        { id: "main" },
+        { id: "main", tabIndex: -1 },
         ledger,
         h(
           "section",

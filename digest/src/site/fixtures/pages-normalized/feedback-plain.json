@@ -307,7 +307,8 @@
    "tag": "main",
    "attrs": {
     "class": "narrow",
-    "id": "main"
+    "id": "main",
+    "tabindex": "-1"
    }
   },
   {

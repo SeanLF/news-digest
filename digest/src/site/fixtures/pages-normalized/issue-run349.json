@@ -154,14 +154,14 @@
    "attrs": {}
   },
   {
-   "text": "/* pull the paper's top padding in now that a utility bar sits above the masthead */ .paper{padding-top:28px;} /* top utility bar */ .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px;} .topnav{font-family:var(--sans);font-size:13px;line-height:normal;display:flex;align-items:center;flex-wrap:nowrap;} .topnav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:24px;} .topnav a:hover{color:var(--accent-ink);} .topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .topnav .sep{color:var(--hair);padding:0 10px;} .topright{display:flex;align-items:center;gap:12px;} /* translate pill -- a quiet accent-outlined chip (matches the chrome surfaces' `.pill`) */ .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12px; color:var(--accent-ink);text-decoration:none;line-height:normal; border:1px solid var(--accent);border-radius:999px;padding:5px 12px; transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);} .pill .g{font-family:var(--serif);} .pill:hover{background:color-mix(in srgb,var(--accent) 12%,var(--bg));} .pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} /* theme toggle -- shared TOGGLE_BTN markup: two stacked glyphs crossfade on hover (current -> next-state), a visual echo of its \"Switch to {next}\" title. */ .toggle{font-family:var(--sans);font-size:12px;color:var(--muted);background:none; border:1px solid var(--hair);border-radius:6px;padding:6px 10px;cursor:pointer;line-height:normal; display:inline-flex;align-items:center;gap:6px;min-height:24px;} .toggle:hover{color:var(--accent-ink);border-color:var(--accent);} .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .tglyphs{position:relative;display:inline-flex;flex:none;width:1em;height:1em;font-size:13px;line-height:1;} .tglyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1; transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease);} .tg-next{opacity:0;transform:translateY(35%);} .toggle:hover .tg-cur{opacity:0;transform:translateY(-35%);} .toggle:hover .tg-next{opacity:1;transform:translateY(0);} /* Hide the pill once the reader is on Google's translate.goog proxy -- redundant there (Google's own language bar is the backstop). Two signals: Google's own translated-* class on <html>, and the via-proxy hostname flag (head script). */ html.translated-ltr .pill, html.translated-rtl .pill, .via-proxy .pill { display: none; } /* Feedback invitation -- its own line, clearly clickable, so it doesn't read as just another footer link. */ .footer-feedback { margin: 12px 0 4px; color: var(--muted); } .footer-feedback a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } @media (max-width:420px){.tword{display:none;}.toggle{padding:6px 9px;}} article{scroll-margin-top:28px;} .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:5;display:none;} @media (min-width:1040px){.rail{display:block;}} @media print{.rail{display:none !important;}} .rail ol{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:flex-end;} .rail li{--m:1;} .rail li.gap{height:10px;} .rail a{position:relative;display:block;width:44px;height:13px;outline:none;text-decoration:none;} .rail a::after{content:\"\";position:absolute;right:2px;top:5.5px;height:2px;border-radius:2px;width:calc(var(--w,12px) * var(--m)); background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width var(--dur-2) var(--ease),background var(--dur-2) var(--ease);} .rail .mk a{--w:18px;} .rail a[aria-current]{--w:28px;} .rail a[aria-current]::after{background:var(--ink);} .rail li:hover{--m:1.9;} .rail li:has(+ li:hover),.rail li:hover + li{--m:1.4;} .rail li:has(+ li + li:hover),.rail li:hover + li + li{--m:1.15;} .rail li:hover a::after,.rail a:focus-visible::after{background:var(--accent);} .rail a:focus-visible{--m:1.9;} .rail-tip{position:absolute;right:54px;top:50%;width:max-content;max-width:300px;padding:8px 12px 9px;border-radius:9px; background:color-mix(in srgb,var(--bg),var(--ink) 3%);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 10px 28px -10px rgba(0,0,0,.3); font-family:var(--serif);font-size:14px;line-height:1.32;text-wrap:balance;opacity:0;transform:translate(6px,-50%) scale(.98);transform-origin:right center; pointer-events:none;transition:opacity var(--dur-1) var(--ease),transform var(--dur-2) var(--ease);} .rail li:hover .rail-tip,.rail a:focus-visible .rail-tip{opacity:1;transform:translate(0,-50%);transition-delay:var(--stagger);} @media (prefers-reduced-motion:reduce){.rail a::after,.rail-tip{transition:none;}}"
+   "text": "/* pull the paper's top padding in now that a utility bar sits above the masthead */ .paper{padding-top:28px;} /* top utility bar */ .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:30px;} .topnav{font-family:var(--sans);font-size:13px;line-height:normal;display:flex;align-items:center;flex-wrap:nowrap;} .topnav a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:24px;} .topnav a:hover{color:var(--accent-ink);} .topnav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .topnav .sep{color:var(--hair);padding:0 10px;} .topright{display:flex;align-items:center;gap:12px;} /* translate pill -- a quiet accent-outlined chip (matches the chrome surfaces' `.pill`) */ .pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:12px; color:var(--accent-ink);text-decoration:none;line-height:normal; border:1px solid var(--accent);border-radius:999px;padding:5px 12px; transition:background var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease);} .pill .g{font-family:var(--serif);} .pill:hover{background:color-mix(in srgb,var(--accent) 12%,var(--bg));} .pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} /* theme toggle -- shared TOGGLE_BTN markup: two stacked glyphs crossfade on hover (current -> next-state), a visual echo of its \"Switch to {next}\" title. */ .toggle{font-family:var(--sans);font-size:12px;color:var(--muted);background:none; border:1px solid var(--hair);border-radius:6px;padding:6px 10px;cursor:pointer;line-height:normal; display:inline-flex;align-items:center;gap:6px;min-height:24px;} .toggle:hover{color:var(--accent-ink);border-color:var(--accent);} .toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .tglyphs{position:relative;display:inline-flex;flex:none;width:1em;height:1em;font-size:13px;line-height:1;} .tglyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1; transition:opacity var(--dur-2) var(--ease),transform var(--dur-2) var(--ease);} .tg-next{opacity:0;transform:translateY(35%);} .toggle:hover .tg-cur{opacity:0;transform:translateY(-35%);} .toggle:hover .tg-next{opacity:1;transform:translateY(0);} /* Hide the pill once the reader is on Google's translate.goog proxy -- redundant there (Google's own language bar is the backstop). Two signals: Google's own translated-* class on <html>, and the via-proxy hostname flag (head script). */ html.translated-ltr .pill, html.translated-rtl .pill, .via-proxy .pill { display: none; } /* Feedback invitation -- its own line, clearly clickable, so it doesn't read as just another footer link. */ .footer-feedback { margin: 12px 0 4px; color: var(--muted); } .footer-feedback a { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; } @media (max-width:420px){.tword{display:none;}.toggle{padding:6px 9px;}} article{scroll-margin-top:28px;} .rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:5;display:none;} @media (min-width:1040px){.rail{display:block;}} @media print{.rail{display:none !important;}} .rail ol{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:flex-end;} .rail li{--m:1;} .rail li.gap{height:10px;} .rail a{position:relative;display:block;width:44px;height:13px;text-decoration:none;} .rail a::after{content:\"\";position:absolute;right:2px;top:5.5px;height:2px;border-radius:2px;width:calc(var(--w,12px) * var(--m)); background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width var(--dur-2) var(--ease),background var(--dur-2) var(--ease);} .rail .mk a{--w:18px;} .rail a[aria-current]{--w:28px;} .rail a[aria-current]::after{background:var(--ink);} .rail li:hover{--m:1.9;} .rail li:has(+ li:hover),.rail li:hover + li{--m:1.4;} .rail li:has(+ li + li:hover),.rail li:hover + li + li{--m:1.15;} .rail li:hover a::after,.rail a:focus-visible::after{background:var(--accent);} .rail a:focus-visible{--m:1.9;outline:2px solid var(--accent-ink);outline-offset:2px;} .rail-tip{position:absolute;right:54px;top:50%;width:max-content;max-width:300px;padding:8px 12px 9px;border-radius:9px; background:color-mix(in srgb,var(--bg),var(--ink) 3%);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 10px 28px -10px rgba(0,0,0,.3); font-family:var(--serif);font-size:14px;line-height:1.32;text-wrap:balance;opacity:0;transform:translate(6px,-50%) scale(.98);transform-origin:right center; pointer-events:none;transition:opacity var(--dur-1) var(--ease),transform var(--dur-2) var(--ease);} .rail li:hover .rail-tip,.rail a:focus-visible .rail-tip{opacity:1;transform:translate(0,-50%);transition-delay:var(--stagger);} @media (prefers-reduced-motion:reduce){.rail a::after,.rail-tip{transition:none;}}"
   },
   {
    "tag": "style",
    "attrs": {}
   },
   {
-   "text": "@font-face{font-family:\"Source Serif 4\";font-style:normal;font-weight:380 640;font-display:swap;src:url(\"/assets/fonts/source-serif-4.ea1c5b2a.woff2\") format(\"woff2\");} .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 1000; padding: 0.75rem 1.5rem; background: var(--bg, #fafaf8); color: var(--ruby, #c45a3b); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif; font-size: 14px; text-decoration: none; border: 2px solid var(--ruby, #c45a3b); border-radius: 4px; } .skip-link:focus-visible { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; overflow: visible; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } html { scroll-behavior: auto; } }"
+   "text": "@font-face{font-family:\"Source Serif 4\";font-style:normal;font-weight:380 640;font-display:swap;src:url(\"/assets/fonts/source-serif-4.ea1c5b2a.woff2\") format(\"woff2\");} .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; z-index: 1000; padding: 0.75rem 1.5rem; background: var(--bg, #fafaf8); color: var(--accent-ink); font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif; font-size: 14px; text-decoration: none; border: 2px solid var(--accent-ink); border-radius: 4px; } .skip-link:focus-visible { position: fixed; left: 1rem; top: 1rem; width: auto; height: auto; overflow: visible; } @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } html { scroll-behavior: auto; } }"
   }
  ],
  "body": [
@@ -469,7 +469,8 @@
   {
    "tag": "main",
    "attrs": {
-    "id": "main"
+    "id": "main",
+    "tabindex": "-1"
    }
   },
   {
@@ -659,6 +660,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Tech rout spreads to Asia and Europe after S&P 500 falls 4.4% on fears of US AI curbs: 5 reports · 5 outlets · 2 left · 3 center",
     "class": "spread"
    }
   },
@@ -1093,6 +1095,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Iran says it sent US a nuclear proposal via Qatar, but ties talks to seven demands as tankers are hit in Hormuz: 5 reports · 6 outlets · 3 left · 2 center",
     "class": "spread"
    }
   },
@@ -1588,6 +1591,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Eisenkot wins 67 Knesset endorsements over Netanyahu; Herzog to name coalition-builder Sunday: 6 reports · 6 outlets · 4 left · 1 center · 1 right",
     "class": "spread"
    }
   },
@@ -2021,6 +2025,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Trump predicts 'big' Russia deal covering 'all of Europe' after meeting Putin envoy Dmitriev: 6 reports · 6 outlets · 2 left · 2 center · 2 right",
     "class": "spread"
    }
   },
@@ -2504,6 +2509,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Democrats plan Trump probes and eye 2028 as Trump keeps control of foreign policy: 7 reports · 7 outlets · 3 left · 2 center · 2 right",
     "class": "spread"
    }
   },
@@ -3029,6 +3035,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Bank of England raises rates for first time since 2023 and says more may come: 2 reports · 2 outlets · 1 center · 1 right",
     "class": "spread"
    }
   },
@@ -3238,6 +3245,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Paraguay's Peña resigns over Ueno bank collapse; lawmakers impeach him and reportedly refuse the resignation: 5 reports · 5 outlets · 2 left · 2 center · 1 right",
     "class": "spread"
    }
   },
@@ -3597,6 +3605,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Malaysian court orders Najib moved to house arrest, but attorney general suspends transfer: 4 reports · 4 outlets · 1 left · 2 center · 1 right",
     "class": "spread"
    }
   },
@@ -3898,6 +3907,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Defeated Brazilian candidate Flávio Bolsonaro says he will keep his escape secret; Milei adviser reportedly helped: 2 reports · 2 outlets · 1 left · 1 right",
     "class": "spread"
    }
   },
@@ -4111,6 +4121,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Putin receives Iran's security chief Rezaei, who delivers a message from Supreme Leader Khamenei: 5 reports · 6 outlets · 3 left · 1 center · 1 right",
     "class": "spread"
    }
   },
@@ -4484,6 +4495,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Xi heads into Shenzhen Apec summit with US truce likely to be extended and a purged party elite: 3 reports · 3 outlets · 2 left · 1 center",
     "class": "spread"
    }
   },
@@ -4716,6 +4728,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Putin orders seizure of Japan Tobacco's Russian business; Tokyo demands reversal: 5 reports · 5 outlets · 2 center · 3 right",
     "class": "spread"
    }
   },
@@ -5046,6 +5059,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for US extends suspension of export restrictions on Chinese firms: 2 reports · 2 outlets · 1 left · 1 right",
     "class": "spread"
    }
   },
@@ -5246,6 +5260,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Pope Leo leaves for 12-day South America tour weeks after lung cancer surgery: 7 reports · 7 outlets · 3 left · 2 center · 1 right · 1 unrated",
     "class": "spread"
    }
   },
@@ -5764,6 +5779,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for Meloni asks EU to settle who speaks for Europe in Ukraine talks after Stubb and Støre call Putin: 1 report · 1 outlet · 1 left",
     "class": "spread"
    }
   },
@@ -5904,6 +5920,7 @@
   {
    "tag": "summary",
    "attrs": {
+    "aria-label": "Sources for OpenAI drops NDAs for data center projects after midterm vote against expansion: 1 report · 1 outlet · 1 left",
     "class": "spread"
    }
   },

@@ -29,7 +29,7 @@ const EYEBROW = /<p class="eyebrow">([\s\S]*?)<\/p>/;
 const WHY = /<div class="why">[\s\S]*?<p>([\s\S]*?)<\/p><\/div>/;
 const VARIES = /<div class="varies">([\s\S]*?)<\/div>/;
 const ANGLE = /<p><b>([\s\S]*?):<\/b>\s*([\s\S]*?)<\/p>/g;
-const SPREAD = /<summary class="spread">([\s\S]*?)<\/summary>/;
+const SPREAD = /<summary class="spread"(?:\s+(?:[^>"']|"[^"]*"|'[^']*')*)?>([\s\S]*?)<\/summary>/;
 const SEG = /<span class="seg (l|c|r|u)" style="flex:(\d+)">/g;
 
 const asLeaning = (b: string | undefined): Leaning => (b === "l" || b === "c" || b === "r" ? b : "u");

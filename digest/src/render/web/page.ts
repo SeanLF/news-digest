@@ -128,7 +128,7 @@ export function IssuePage(p: PageProps): ReactNode {
         h(Masthead, p),
         h(
           "main",
-          { id: "main" },
+          { id: "main", tabIndex: -1 },
           h(Notice, { archive: p.archive }),
           h(
             "section",

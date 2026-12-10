@@ -40,18 +40,20 @@ function SourceRow({ row, withBacks }: { row: Row; withBacks: boolean }): ReactN
   );
 }
 
-export function SourcesBox({ story }: { story: Pick<Story, "sources" | "claims"> }): ReactNode {
+export function SourcesBox({ story }: { story: Pick<Story, "sources" | "claims" | "headline"> }): ReactNode {
   const grouped = groupReports(story.sources);
   if (!grouped.reports.length) return null;
   const claims = story.claims ?? [];
   const counts = tally(grouped.reports);
   const withBacks = claims.length > 0;
+  const countsText = `${countsLabel(grouped)} · ${counts.map(([b, n]) => `${n} ${REPORT_BUCKET_WORD[b]}`).join(" · ")}`;
+  const ariaLabel = story.headline ? `Sources for ${story.headline}: ${countsText}` : `Sources: ${countsText}`;
   return h(
     "details",
     { className: "srcbox" },
     h(
       "summary",
-      { className: "spread" },
+      { className: "spread", "aria-label": ariaLabel },
       h(
         "span",
         { className: "biasbar", "aria-hidden": "true" },

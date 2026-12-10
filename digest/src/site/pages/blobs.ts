@@ -205,8 +205,7 @@ export const indexJs = String.raw`(function(){
   var year=String(new Date().getFullYear());
   function issues(){ return ul.querySelectorAll('li.issue').length; }
   function announce(m){ if(statusNode) statusNode.textContent=m; }
-  function focusFirstNew(li){ if(!li) return; var a=li.querySelector('a'); if(a) a.focus(); } // the row <a> is already tabbable — don't add tabindex=-1 (would drop it from Tab order)
-  function swap(fn){ if(document.startViewTransition){ document.startViewTransition(fn); } else { fn(); } }
+  function swap(fn){ if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches){ document.startViewTransition(fn); } else { fn(); } }
   // Parse an <li> fragment (valid only inside a list context), splitting off the end sentinel.
   function parse(html){ var t=document.createElement('ul'); t.innerHTML=html;
     var s=t.querySelector('.more-sentinel'); var next=s?s.getAttribute('data-next-before'):null; if(s) s.remove();
@@ -228,14 +227,13 @@ export const indexJs = String.raw`(function(){
     a.setAttribute('aria-busy','true'); a.setAttribute('aria-disabled','true'); if(region) region.classList.remove('is-error');
     announce('Loading older issues…');
     fetch('/archive?before='+encodeURIComponent(cursor)+'&limit=30').then(function(r){ if(!r.ok) throw 0; return r.text(); })
-      .then(function(html){ var pr=parse(html); var first=pr.frag.querySelector('li.issue');
+      .then(function(html){ var pr=parse(html);
         // Post-append work runs INSIDE swap: View Transitions defer the DOM mutation, so counting/
-        // focusing/announcing outside the callback would read the pre-append (stale) state.
+        // announcing outside the callback would read the pre-append (stale) state.
         swap(function(){
           while(pr.frag.firstChild) ul.appendChild(pr.frag.firstChild);
           a.removeAttribute('aria-busy'); a.removeAttribute('aria-disabled');
           if(pr.next){ setLink(pr.next); announce('Showing '+issues()+' of '+total+' issues'); } else { endState(); }
-          focusFirstNew(first);
         }); })
       .catch(function(){ a.removeAttribute('aria-busy'); a.removeAttribute('aria-disabled');
         if(region) region.classList.add('is-error'); announce("Couldn’t load older issues. Tap to retry."); });
@@ -247,12 +245,11 @@ export const indexJs = String.raw`(function(){
     if(region) region.classList.remove('is-error');
     announce('Loading…');
     fetch(url).then(function(r){ if(!r.ok) throw 0; return r.text(); })
-      .then(function(html){ var pr=parse(html); var first=pr.frag.querySelector('li.issue');
+      .then(function(html){ var pr=parse(html);
         swap(function(){
           ul.innerHTML=''; while(pr.frag.firstChild) ul.appendChild(pr.frag.firstChild);
           if(keepLoadmore && pr.next){ setLink(pr.next); announce('Showing '+issues()+' of '+total+' issues'); }
           else { clearLink(); announce('Showing '+issues()+(keepLoadmore?' of '+total:'')+' issues'); }
-          focusFirstNew(first);
         }); })
       .catch(function(){ if(region) region.classList.add('is-error'); announce("Couldn’t load. Try again."); });
   }
@@ -387,7 +384,7 @@ export const threadsJs = String.raw`(function(){
   var total=parseInt(ul.getAttribute('data-total')||'0',10);
   function rows(){ return ul.querySelectorAll('li').length; }
   function announce(m){ if(statusNode) statusNode.textContent=m; }
-  function swap(fn){ if(document.startViewTransition){ document.startViewTransition(fn); } else { fn(); } }
+  function swap(fn){ if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches){ document.startViewTransition(fn); } else { fn(); } }
   function parse(html){ var t=document.createElement('ul'); t.innerHTML=html;
     var s=t.querySelector('.more-sentinel');
     var next=s?{ts:s.getAttribute('data-next-before'), id:s.getAttribute('data-next-id')}:null;
@@ -404,15 +401,14 @@ export const threadsJs = String.raw`(function(){
     if(region) region.classList.remove('is-error');
     announce('Loading older threads…');
     fetch('/threads/more?'+qs).then(function(r){ if(!r.ok) throw 0; return r.text(); })
-      .then(function(html){ var pr=parse(html); var first=pr.frag.querySelector('li');
-        // Inside swap(): View Transitions defer the mutation, so counting/focusing outside it
+      .then(function(html){ var pr=parse(html);
+        // Inside swap(): View Transitions defer the mutation, so counting outside it
         // would read the pre-append state.
         swap(function(){
           while(pr.frag.firstChild) ul.appendChild(pr.frag.firstChild);
           a.removeAttribute('aria-busy'); a.removeAttribute('aria-disabled');
           if(pr.next){ setLink(pr.next); announce('Showing '+rows()+' of '+total+' earlier threads'); }
           else { endState(); }
-          if(first){ var link=first.querySelector('a'); if(link) link.focus(); }
         }); })
       .catch(function(){ a.removeAttribute('aria-busy'); a.removeAttribute('aria-disabled');
         if(region) region.classList.add('is-error'); announce('Couldn’t load older threads. Tap to retry.'); });
@@ -509,11 +505,11 @@ export const skipLinkCss = String.raw`
     z-index: 1000;
     padding: 0.75rem 1.5rem;
     background: var(--bg, #fafaf8);
-    color: var(--ruby, #c45a3b);
+    color: var(--accent-ink);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     font-size: 14px;
     text-decoration: none;
-    border: 2px solid var(--ruby, #c45a3b);
+    border: 2px solid var(--accent-ink);
     border-radius: 4px;
 }
 .skip-link:focus-visible {
@@ -547,7 +543,7 @@ article{scroll-margin-top:28px;}
 .rail ol{list-style:none;margin:0;padding:6px 0;display:flex;flex-direction:column;align-items:flex-end;}
 .rail li{--m:1;}
 .rail li.gap{height:10px;}
-.rail a{position:relative;display:block;width:44px;height:13px;outline:none;text-decoration:none;}
+.rail a{position:relative;display:block;width:44px;height:13px;text-decoration:none;}
 .rail a::after{content:"";position:absolute;right:2px;top:5.5px;height:2px;border-radius:2px;width:calc(var(--w,12px) * var(--m));
   background:color-mix(in srgb,var(--ink) 22%,transparent);transition:width var(--dur-2) var(--ease),background var(--dur-2) var(--ease);}
 .rail .mk a{--w:18px;}
@@ -557,7 +553,7 @@ article{scroll-margin-top:28px;}
 .rail li:has(+ li:hover),.rail li:hover + li{--m:1.4;}
 .rail li:has(+ li + li:hover),.rail li:hover + li + li{--m:1.15;}
 .rail li:hover a::after,.rail a:focus-visible::after{background:var(--accent);}
-.rail a:focus-visible{--m:1.9;}
+.rail a:focus-visible{--m:1.9;outline:2px solid var(--accent-ink);outline-offset:2px;}
 .rail-tip{position:absolute;right:54px;top:50%;width:max-content;max-width:300px;padding:8px 12px 9px;border-radius:9px;
   background:color-mix(in srgb,var(--bg),var(--ink) 3%);color:var(--ink);box-shadow:0 0 0 1px var(--hair),0 10px 28px -10px rgba(0,0,0,.3);
   font-family:var(--serif);font-size:14px;line-height:1.32;text-wrap:balance;opacity:0;transform:translate(6px,-50%) scale(.98);transform-origin:right center;

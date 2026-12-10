@@ -407,7 +407,8 @@
   {
    "tag": "main",
    "attrs": {
-    "id": "main"
+    "id": "main",
+    "tabindex": "-1"
    }
   },
   {
