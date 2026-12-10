@@ -38,6 +38,7 @@ export default function attributePlantedAssert(output: string, context: { vars: 
   const s = scoreAttributePlanted(o.artifact ?? { stories: {} }, o.reference, plants);
   const identical = o.artifact ? scoreAttribute(o.artifact, o.reference).identical : 0;
   return {
+    score: o.failure ? 0 : plants.length ? s.recall : identical,
     pass: !o.failure && s.recall >= (context.vars.minRecall ?? 1),
     reason: o.failure
       ? `stage failed: ${o.failure.error} (in a run: ${o.failure.prodOnFailure})`
