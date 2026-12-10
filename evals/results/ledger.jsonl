@@ -20,3 +20,4 @@
 {"date":"2026-12-05T22:55:40Z","sha":"60df8fba+dirty","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.57,"calls":6}
 {"date":"2026-12-05T23:23:57Z","sha":"0c2c2d02","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.54,"calls":6}
 {"date":"2026-12-05T23:24:00Z","sha":"0c2c2d02+dirty","eval":"planted","config":"gate/planted.yaml","verdict":"pass","cost_usd":2.46,"calls":6}
+{"date":"2026-12-09T23:57:53Z","sha":"ba4461f4","eval":"replay","config":"../evals/experiments/2026-12-09-prompt-hygiene/replay.yaml","verdict":"pass","cost_usd":3.2,"calls":30}
