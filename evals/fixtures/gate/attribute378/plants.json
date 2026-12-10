@@ -1,0 +1,58 @@
+[
+  {
+    "story_id": "S7",
+    "field": "summary",
+    "text": "Many Republicans blamed the war for midterm defeat",
+    "article_id": "A448",
+    "donor_id": "A224"
+  },
+  {
+    "story_id": "S11",
+    "field": "summary",
+    "text": "Prior two months revised down by combined 78,000",
+    "article_id": "A439",
+    "donor_id": "A125"
+  },
+  {
+    "story_id": "S12",
+    "field": "summary",
+    "text": "9% overnight slump; crypto market below US$2 trillion",
+    "article_id": "A192",
+    "donor_id": "A199"
+  },
+  {
+    "story_id": "S9",
+    "field": "headline",
+    "text": "Eisenkot rebuffs Netanyahu's unity push",
+    "article_id": "A597",
+    "donor_id": "A165"
+  },
+  {
+    "story_id": "S13",
+    "field": "headline",
+    "text": "Chinese AI firms halt IPO plans after Shanghai chief's downfall",
+    "article_id": "A349",
+    "donor_id": "A196"
+  },
+  {
+    "story_id": "S2",
+    "field": "why_it_matters",
+    "text": "Pakistan placing hopes on mining; heavily fortified compound",
+    "article_id": "A24",
+    "donor_id": "A3"
+  },
+  {
+    "story_id": "S4",
+    "field": "summary",
+    "text": "Army arrested 13, five soldiers wounded",
+    "article_id": "A34",
+    "donor_id": "A170"
+  },
+  {
+    "story_id": "S10",
+    "field": "headline",
+    "text": "Lecornu prefers Article 49.3; RN ready not to block",
+    "article_id": "A224",
+    "donor_id": "A313"
+  }
+]

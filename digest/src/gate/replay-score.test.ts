@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import attributePlantedAssert from "./attribute-planted-assert.ts";
 import { breaches, scoreAttribute, scoreCluster, scoreCoherence, scoreSelect } from "./replay-score.ts";
 
 const claim = (s: string[], d: string[], text = "t") => ({
@@ -9,6 +10,8 @@ const claim = (s: string[], d: string[], text = "t") => ({
 });
 
 const pick = (cluster_index: number, ...article_ids: string[]) => ({ cluster_index, article_ids });
+const pl = (t: string, a: string) => ({ story_id: "S1", field: "summary", text: t, article_id: a, donor_id: "A9" });
+const ns = (v: object) => attributePlantedAssert(JSON.stringify(v), { vars: {} }).namedScores;
 
 describe("replay scores against the run's own artifact", () => {
   it("cluster: pairs kept from the reference, and pairs it lacks (lumping)", () => {
@@ -100,5 +103,27 @@ describe("replay scores against the run's own artifact", () => {
       "kept: no such score",
     ]);
     expect(breaches({ misses: 0 }, { misses: { max: 0 } })).toEqual([]);
+  });
+  it("attribute planted: caught only when the planted article is in neither supported_by nor differs, missing separately, collateral on other stories, and the assert's named scores (identical on a control)", () => {
+    const story = (...claims: ReturnType<typeof claim>[]) => ({ claims });
+    const ref = {
+      stories: {
+        S1: story(claim(["A1"], [], "p1"), claim(["A2"], [], "p2"), claim(["A3"], [], "p3")),
+        S2: story(claim(["A4", "A5"], [], "k"), claim(["A6"], [], "x")),
+      },
+    };
+    const out = {
+      stories: {
+        S1: story(claim([], [], "p1"), claim([], ["A3"], "p3")),
+        S2: story(claim(["A4"], [], "k"), claim([], [], "x")),
+      },
+    };
+    const plants = [pl("p1", "A1"), pl("p2", "A2"), pl("p3", "A3")];
+    expect(ns({ artifact: out, reference: ref, plants })).toMatchObject({
+      recall: 1 / 3,
+      collateral: 1 / 3,
+      missing: 1,
+    });
+    expect(ns({ artifact: ref, reference: ref })).toEqual({ recall: 1, collateral: 1, missing: 0, identical: 1 });
   });
 });

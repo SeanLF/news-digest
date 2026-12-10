@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { plantDefects } from "./plant.ts";
+import type { Article } from "../contracts/article.ts";
+import { corpusJsonFor } from "../store/test-db.ts";
+import { applyAttributePlants, plantDefects } from "./plant.ts";
 
 const draft = {
   must_know: [
@@ -60,5 +62,27 @@ describe("plantDefects", () => {
   });
   it("refuses more plants than there are fields instead of looping", () => {
     expect(() => plantDefects(draft, 1, 7)).toThrow(/6 must_know fields/);
+  });
+});
+
+const arts = (spec: Record<string, { title: string; summary?: string }>): Article[] =>
+  JSON.parse(
+    corpusJsonFor(Object.fromEntries(Object.entries(spec).map(([id, e]) => [id, { url: "u", ...e }]))),
+  ) as Article[];
+const aPlant = (a: string, d: string) => ({ story_id: "S1", field: "summary", text: "c", article_id: a, donor_id: d });
+describe("applyAttributePlants", () => {
+  it("gives the planted article the donor's title, summary and body in corpus and fulltext, and a donor with none removes them", () => {
+    const articles = arts({ A1: { title: "Old", summary: "os" }, A2: { title: "Donor", summary: "ds" } });
+    const ft = { A1: { text: "old body" }, A2: { text: "donor body" } };
+    const out = applyAttributePlants(articles, ft, [aPlant("A1", "A2")]);
+    const n = out.articles[0]!.ninjs;
+    expect([n.headlines[0]!.value, n.descriptions?.[0]?.value, n.bodies?.[0]?.value, out.fulltext["A1"]?.text]).toEqual(
+      ["Donor", "ds", "donor body", "donor body"],
+    );
+    articles[0]!.ninjs.bodies = [{ role: "main", contentType: "text/plain", value: "old body" }];
+    delete articles[1]!.ninjs.descriptions;
+    const bare = applyAttributePlants(articles, { A1: { text: "old body" } }, [aPlant("A1", "A2")]);
+    const b = bare.articles[0]!.ninjs;
+    expect([b.descriptions, b.bodies, bare.fulltext["A1"]?.text]).toEqual([undefined, undefined, undefined]);
   });
 });

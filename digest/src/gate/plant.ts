@@ -1,3 +1,4 @@
+import type { Article } from "../contracts/article.ts";
 import type { Selections } from "../contracts/selections.ts";
 
 export interface Plant {
@@ -9,7 +10,7 @@ export interface Plant {
   marker: string;
 }
 
-function rng(seed: number): () => number {
+export function rng(seed: number): () => number {
   let s = seed >>> 0;
   return () => {
     s = (s * 1664525 + 1013904223) >>> 0;
@@ -49,4 +50,26 @@ export function plantDefects(draft: Selections, seed: number, n: number): { draf
     plants.push({ storyIndex: i, field, kind, original, planted, marker });
   }
   return { draft: out, plants };
+}
+export type AttributePlant = { story_id: string; field: string; text: string; article_id: string; donor_id: string };
+export type FulltextMap = Record<string, { text?: string } & Record<string, unknown>>;
+export function applyAttributePlants(arts: readonly Article[], fulltext: FulltextMap, ps: readonly AttributePlant[]) {
+  const out = arts.map((a) => structuredClone(a));
+  const ft = structuredClone<FulltextMap>(fulltext);
+  const donors = new Map<string, Article>(arts.map((a) => [a.id, a]));
+  for (const p of ps) {
+    const target = out.find((a) => a.id === p.article_id);
+    if (!target) throw new Error(`plant article ${p.article_id} is not in the corpus`);
+    const donor = donors.get(p.donor_id);
+    if (!donor) throw new Error(`plant donor ${p.donor_id} is not in the corpus`);
+    target.ninjs.headlines = structuredClone(donor.ninjs.headlines);
+    if (donor.ninjs.descriptions) target.ninjs.descriptions = structuredClone(donor.ninjs.descriptions);
+    else delete target.ninjs.descriptions;
+    const body = fulltext[p.donor_id]?.text || donor.ninjs.bodies?.[0]?.value;
+    if (body) target.ninjs.bodies = [{ role: "main", contentType: "text/plain", value: body }];
+    else delete target.ninjs.bodies;
+    if (body) ft[p.article_id] = { ...ft[p.article_id], text: body };
+    else if (ft[p.article_id]) delete ft[p.article_id]!.text;
+  }
+  return { articles: out, fulltext: ft };
 }

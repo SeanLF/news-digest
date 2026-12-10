@@ -1,0 +1,7 @@
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../src/gate/replay-provider.ts, label: control, config: { mode: attribute } }
+  - { id: file://../src/gate/replay-provider.ts, label: planted, config: { mode: attribute, plants: ../evals/fixtures/gate/attribute378/plants.json } }
+tests:
+  - vars: { run: 378, minRecall: 0.875 }
+    assert: [{ type: javascript, value: file://../src/gate/attribute-planted-assert.ts }]
