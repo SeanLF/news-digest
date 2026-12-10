@@ -40,3 +40,18 @@ per line, and its article CSVs drop `published` (a526ed2d's change, re-applied).
 `cluster_id`; the activity maps it back and stores `selected.json` with `cluster_index` as today, so
 the stored artifacts and every reader are unchanged. Same instrument, same control, same rule: pass if
 no call fails, mean mustAgree >= 0.5 and mean pickedAgree >= 0.25; fail: reverted.
+
+### Result: passes, kept (35e02d77; $0.86, 5 calls)
+
+`data/replay-20261210T004205Z-47483.json`. No call failed.
+
+| rep | mustAgree | pickedAgree |
+|---|---|---|
+| 0 | 0.75 | 0.72 |
+| 1 | 0.50 | 0.61 |
+| 2 | 1 | 0.58 |
+| 3 | 0.50 | 0.76 |
+| 4 | 1 | 0.61 |
+
+Means 0.75 and 0.66 against 0.5 and 0.25 (and above today's control, 0.70 and 0.46). Explicit ids
+remove the counting the first attempt invited; run 378's SELECT input is 1,141 lines instead of 2,951.
