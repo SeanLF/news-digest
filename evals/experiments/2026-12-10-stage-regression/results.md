@@ -26,3 +26,17 @@ A stage that fails: its change is reverted or fixed before the deploy; the other
 ## Results
 
 (pending)
+
+## Judge calibration first (rule written before any judge call, 2026-12-10)
+
+promptfoo's LLM-as-a-judge guide: calibrate the judge on labelled examples before trusting it. The
+labels here are planted, not taste:
+- identical pairs: a real output against itself; the right verdict is "equal";
+- planted pairs: a real output against a copy with one planted defect (an added sentence with a number
+  no source has; one supported sentence deleted; for SELECT, the largest must-know story dropped); the
+  right verdict is the clean side, naming the defect's kind.
+At least 20 pairs of each kind per mode judged, same 6 judgements per pair, same majority.
+
+The judge is trusted for a mode if the clean side wins at least 90% of its planted pairs and at least
+80% of its identical pairs come out "equal". A mode whose judge fails is not judged by Ember; Opus
+judges a sample of its pairs instead. The judge prompt also gains promptfoo's untrusted-output rule.
