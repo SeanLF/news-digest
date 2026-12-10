@@ -1,0 +1,99 @@
+# REPAIR replay on every past run with a repair model call (85 runs, 243-380), 1 replay each.
+# Hard check only: no failure and every requested story covered. kindMatch and refAgree are
+# reported in namedScores, not pass bars. A run whose stored inputs do not load in today's
+# format comes back skipped (namedScores.skipped = 1, pass true), not as a failure.
+# Run: mise run eval:replay --config ../evals/experiments/2026-12-10-repair-replay/replay.yaml --reps 1
+description: REPAIR replay on past runs, coverage hard check, agreement reported
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: repair, config: { mode: repair } }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../../digest/src/gate/replay-assert.ts
+tests:
+  - vars: { run: 243, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 244, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 245, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 246, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 249, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 252, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 254, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 256, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 259, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 261, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 262, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 263, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 266, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 268, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 271, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 276, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 277, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 278, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 279, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 280, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 282, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 284, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 285, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 286, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 287, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 288, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 290, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 292, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 293, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 294, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 295, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 296, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 297, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 298, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 303, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 304, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 305, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 306, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 307, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 308, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 309, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 311, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 312, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 313, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 314, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 315, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 317, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 318, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 320, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 321, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 323, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 324, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 326, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 327, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 328, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 329, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 330, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 331, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 332, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 334, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 335, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 336, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 338, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 340, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 341, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 343, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 347, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 348, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 349, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 350, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 351, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 352, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 353, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 357, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 358, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 360, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 361, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 364, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 368, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 373, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 375, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 376, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 377, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 379, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }
+  - vars: { run: 380, rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } }

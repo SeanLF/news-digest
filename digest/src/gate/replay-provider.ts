@@ -21,6 +21,7 @@ export const OUTPUT: Record<Mode, string> = {
   select: "selected.json",
   coherence: "coherence_report.json",
   attribute: "attribution.json",
+  repair: "repair_resolution.json",
 };
 
 async function admin(url: string, sql: string): Promise<void> {
@@ -82,22 +83,48 @@ export default class ReplayProvider {
     try {
       await admin(adminUrl, `CREATE DATABASE ${db} TEMPLATE ${template}`);
       const store = new ArtifactStore(url);
-      const refPtr = await store.find(run, OUTPUT[mode]);
-      if (!refPtr) throw new Error(`run ${run} has no ${OUTPUT[mode]} to compare against`);
-      const reference: unknown = JSON.parse(await store.get(refPtr));
-      const plants = this.config.plants ? (JSON.parse(readFileSync(this.config.plants, "utf8")) as P[]) : undefined;
-      if (plants) await applyPlantsToStore(store, run, plants);
       const t0 = Date.now();
-      const from = this.config.from;
-      const r = await replay(
-        mode,
-        store,
-        run,
-        agents,
-        from ? { from: from === "prepare" ? { stage: from, dbUrl: url } : { stage: from } } : {},
-      );
+      let reference: unknown = null;
+      let plants: P[] | undefined = undefined;
+      let r: Awaited<ReturnType<typeof replay>>;
+      try {
+        const refPtr = await store.find(run, OUTPUT[mode]);
+        if (!refPtr) throw new Error(`run ${run} has no ${OUTPUT[mode]} to compare against`);
+        reference = JSON.parse(await store.get(refPtr));
+        plants = this.config.plants ? (JSON.parse(readFileSync(this.config.plants, "utf8")) as P[]) : undefined;
+        if (plants) await applyPlantsToStore(store, run, plants);
+        const from = this.config.from;
+        r = await replay(
+          mode,
+          store,
+          run,
+          agents,
+          from ? { from: from === "prepare" ? { stage: from, dbUrl: url } : { stage: from } } : {},
+        );
+      } catch (e) {
+        if (mode !== "repair") throw e;
+        const skipped = e instanceof Error ? e.message : String(e);
+        return {
+          output: JSON.stringify({ mode, run, skipped, artifact: null, reference: reference ?? null }),
+          cost: 0,
+          latencyMs: Date.now() - t0,
+          metadata: {
+            usage: { calls: 0, costUsd: 0, tokens: {}, models: [], efforts: [], lostBatches: [] },
+            skipped,
+          },
+        };
+      }
       return {
-        output: JSON.stringify({ mode, run, artifact: r.artifact, failure: r.failure, reference, plants }),
+        output: JSON.stringify({
+          mode,
+          run,
+          artifact: r.artifact,
+          failure: r.failure,
+          reference,
+          plants,
+          ...(r.request ? { request: r.request } : {}),
+          ...(r.stories ? { stories: r.stories } : {}),
+        }),
         cost: r.usage.costUsd,
         latencyMs: Date.now() - t0,
         metadata: { usage: r.usage },

@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 import attributePlantedAssert from "./attribute-planted-assert.ts";
-import { breaches, scoreAttribute, scoreCluster, scoreCoherence, scoreSelect } from "./replay-score.ts";
+import replayAssert from "./replay-assert.ts";
+import {
+  breaches,
+  score,
+  scoreAttribute,
+  scoreCluster,
+  scoreCoherence,
+  scoreRepair,
+  scoreSelect,
+} from "./replay-score.ts";
 
 const claim = (s: string[], d: string[], text = "t") => ({
   field: "summary",
@@ -133,5 +142,132 @@ describe("replay scores against the run's own artifact", () => {
     expect(scoreOf({ artifact: out, reference: ref, plants: [pl("p1", "A1"), pl("p2", "A2")] })).toBe(0.5);
     expect(scoreOf({ artifact: out, reference: ref })).toBe(0.5);
     expect(scoreOf({ artifact: null, reference: ref, failure: { error: "x", prodOnFailure: "y" } })).toBe(0);
+  });
+});
+
+const repairRequest = [
+  {
+    story_id: "S1",
+    article_ids: ["A1"],
+    failed_fields: ["summary"],
+    reason: "summary: Friday absent",
+    failure_kinds: { summary: "contradicted" },
+    fields: { headline: "Talks", summary: "Talks resume on Friday", why_it_matters: "W" },
+  },
+  {
+    story_id: "S2",
+    article_ids: ["A2"],
+    failed_fields: ["headline"],
+    reason: "headline: 9% absent",
+    failure_kinds: { headline: "unsupported" },
+    fields: { headline: "Yen jumps 9% on Tuesday", summary: "S", why_it_matters: "W" },
+  },
+];
+const repaired = (story_id: string, article_ids: string[], patched_fields: Record<string, string>) => ({
+  story_id,
+  article_ids,
+  status: "repaired",
+  recheck_pass: true,
+  patched_fields,
+});
+const repairOut = {
+  results: [
+    repaired("S1", ["A1"], { summary: "Talks resume on Thursday" }),
+    repaired("S2", ["A2"], { headline: "Yen jumps" }),
+  ],
+};
+const repairRefOld = {
+  results: [
+    {
+      article_ids: ["A1"],
+      status: "repaired",
+      recheck_pass: true,
+      patched_fields: { summary: "Talks resume on Thursday" },
+    },
+    { article_ids: ["A2"], status: "repaired", recheck_pass: true, patched_fields: { headline: "Yen jumps" } },
+  ],
+};
+
+describe("repair replay scores", () => {
+  it("repair: a contradicted claim corrected and an unsupported claim deleted score fully, for a new-shape and an old-shape reference", () => {
+    const perfect = { failed: 0, storiesCovered: 1, kindMatch: 1, refAgree: 1 };
+    expect(scoreRepair(repairOut, repairOut, repairRequest)).toEqual(perfect);
+    expect(scoreRepair(repairOut, repairRefOld, repairRequest)).toEqual(perfect);
+    expect(score("repair", repairOut, repairRefOld, repairRequest).scores).toEqual(perfect);
+  });
+
+  it("repair: deleting a contradicted claim is a kind and reference mismatch, unless the stored repair deleted it too", () => {
+    const deleted = {
+      results: [repaired("S1", ["A1"], { summary: "Talks resume" }), repaired("S2", ["A2"], { headline: "Yen jumps" })],
+    };
+    expect(scoreRepair(deleted, repairOut, repairRequest)).toEqual({
+      failed: 0,
+      storiesCovered: 1,
+      kindMatch: 0.5,
+      refAgree: 0.5,
+    });
+    expect(scoreRepair(deleted, deleted, repairRequest)).toMatchObject({ kindMatch: 1, refAgree: 1 });
+    const explicit = {
+      results: [
+        { story_id: "S1", summary: "Talks resume on Thursday", action: "deleted_unsupported" },
+        { story_id: "S2", headline: "Yen jumps 9%", action: "corrected" },
+      ],
+    };
+    expect(scoreRepair(explicit, repairOut, repairRequest)).toMatchObject({ kindMatch: 0, refAgree: 0 });
+  });
+
+  it("repair: a guard_failed story is a failure and is not covered", () => {
+    const out = {
+      results: [
+        repaired("S1", ["A1"], { summary: "Talks resume on Thursday" }),
+        {
+          story_id: "S2",
+          article_ids: ["A2"],
+          status: "guard_failed",
+          recheck_pass: false,
+          patched_fields: {},
+          guard: "missing",
+        },
+      ],
+    };
+    expect(scoreRepair(out, repairOut, repairRequest)).toEqual({
+      failed: 1,
+      storiesCovered: 0.5,
+      kindMatch: 0.5,
+      refAgree: 0.5,
+    });
+  });
+
+  it("repair: a failed call and a recorded fault both score nothing", () => {
+    const zero = { failed: 1, storiesCovered: 0, kindMatch: 0, refAgree: 0 };
+    expect(scoreRepair(null, repairOut, repairRequest)).toEqual(zero);
+    expect(scoreRepair({ fault: "529 overloaded", results: [] }, repairOut, repairRequest)).toEqual(zero);
+  });
+
+  it("repair assert: kindMatch and refAgree are reported, only failure and coverage decide, and a skipped run passes as skipped", () => {
+    const deleted = {
+      results: [repaired("S1", ["A1"], { summary: "Talks resume" }), repaired("S2", ["A2"], { headline: "Yen jumps" })],
+    };
+    const judged = replayAssert(
+      JSON.stringify({ mode: "repair", artifact: deleted, reference: repairOut, request: repairRequest }),
+      {
+        vars: { rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } },
+      },
+    );
+    expect(judged.pass).toBe(true);
+    expect(judged.score).toBe(0.5);
+    expect(judged.namedScores).toMatchObject({ failed: 0, storiesCovered: 1, kindMatch: 0.5, refAgree: 0.5 });
+    const skipped = replayAssert(
+      JSON.stringify({
+        mode: "repair",
+        skipped: "run 243 has no repair_resolution.json",
+        artifact: null,
+        reference: null,
+      }),
+      { vars: { rule: { failed: { max: 0 }, storiesCovered: { min: 1 } } } },
+    );
+    expect(skipped.pass).toBe(true);
+    expect(skipped.namedScores).toMatchObject({ skipped: 1 });
+    expect(skipped.reason).toMatch(/^skipped: run 243/);
   });
 });

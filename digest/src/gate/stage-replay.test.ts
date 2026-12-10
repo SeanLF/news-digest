@@ -24,6 +24,69 @@ async function selectInputs(run: number, withClusters = true): Promise<ArtifactS
   return store;
 }
 
+async function repairInputs(run: number): Promise<ArtifactStore> {
+  const store = new ArtifactStore(await freshDb([run]));
+  const csv = "article_id,source_id,title,published,summary\nA5,bbc,Deal,2026-09-18,Deal signed on Friday\n";
+  await store.put(run, "articles_1.csv", csv);
+  await store.put(run, "article_index.json", articleIndexFor(csv));
+  await store.put(run, "article_fulltext.json", JSON.stringify({ A5: "Deal text" }));
+  await store.put(
+    run,
+    "draft_s00.json",
+    JSON.stringify({
+      plan: { index: 0, tier: "must_know", storyIds: ["A5"], contextIds: ["A5"] },
+      story: {
+        headline: "Deal signed",
+        summary: "Deal signed on Friday",
+        why_it_matters: "Why it matters",
+        sources: [{ article_id: "A5" }],
+      },
+    }),
+  );
+  await store.put(
+    run,
+    "coherence_report.json",
+    JSON.stringify({
+      results: [
+        {
+          headline: "Deal signed",
+          article_ids: ["A5"],
+          pass: false,
+          reason: "summary: Friday is absent",
+          failed_fields: ["summary"],
+          failure_kinds: { summary: "unsupported" },
+          claims: [{ field: "summary", text: "signed on Friday", supported_by: ["A5"] }],
+        },
+      ],
+    }),
+  );
+  await store.put(
+    run,
+    "repair_resolution.json",
+    JSON.stringify({
+      input: "old",
+      results: [
+        { article_ids: ["A5"], status: "repaired", recheck_pass: true, patched_fields: { summary: "An old fix." } },
+      ],
+    }),
+  );
+  return store;
+}
+
+const okResult = (structured_output: unknown): SDKMessage =>
+  ({
+    type: "result",
+    subtype: "success",
+    result: "",
+    structured_output,
+    total_cost_usd: 0.1,
+    usage: {},
+    duration_ms: 5,
+    is_error: false,
+    num_turns: 1,
+    session_id: "s",
+  }) as unknown as SDKMessage;
+
 const hangs: SdkQuery = (({ options }: { options?: Options }) =>
   (async function* () {
     yield initMessage(options);
@@ -45,6 +108,7 @@ describe("stage replay", () => {
     expect(proxy("verdict")).toMatch(/startToCloseTimeout: "45 minutes"[\s\S]*maximumAttempts: 1 /);
     expect(proxy("attributing")).toMatch(/startToCloseTimeout: "10 minutes"[\s\S]*maximumAttempts: 1 /);
     expect(WORKFLOW).toMatch(/model\.select\(/);
+    expect(WORKFLOW).toMatch(/model\.repair\(/);
     expect(WORKFLOW).toMatch(/verdict\.coherence\(/);
     expect(WORKFLOW).toMatch(/attributing\.attribute\(/);
     expect(WORKFLOW).toMatch(/model\.extractBatch\(/);
@@ -53,7 +117,8 @@ describe("stage replay", () => {
       PROD_POLICY.coherence.timeoutMs,
       PROD_POLICY.cluster.timeoutMs,
       PROD_POLICY.attribute.timeoutMs,
-    ]).toEqual([45, 45, 45, 10].map((m) => m * 60_000));
+      PROD_POLICY.repair.timeoutMs,
+    ]).toEqual([45, 45, 45, 10, 45].map((m) => m * 60_000));
   });
 
   it("a missing input is the harness's failure: it throws instead of counting against the variant", async () => {
@@ -156,5 +221,65 @@ describe("stage replay", () => {
     const r = await replay("select", await selectInputs(501), 501, AGENTS, { query: hangs, timeoutMs: 200 });
     expect(r.failure?.error).toMatch(/abort/i);
     expect(Date.now() - t0).toBeLessThan(10_000);
+  });
+
+  it("a REPAIR replay tags an old coherence report, forces a rerun, and carries the request with each story before and after", async () => {
+    const calls: string[] = [];
+    const q: SdkQuery = (({ options }: { options?: Options }) =>
+      (async function* () {
+        yield initMessage(options);
+        const isRepair = JSON.stringify(options?.systemPrompt ?? "").includes("correction editor");
+        calls.push(isRepair ? "repair" : "recheck");
+        yield isRepair
+          ? okResult({ results: [{ story_id: "S1", summary: "Deal signed.", action: "deleted_unsupported" }] })
+          : okResult({
+              results: [{ story_id: "S1", headline: "Deal signed", article_ids: ["A5"], pass: true, reason: "ok" }],
+            });
+      })()) as unknown as SdkQuery;
+    const store = await repairInputs(508);
+    const r = await replay("repair", store, 508, AGENTS, { query: q });
+    expect(r.failure).toBeUndefined();
+    expect(calls).toEqual(["repair", "recheck"]);
+    expect(r.artifact).toMatchObject({
+      results: [{ story_id: "S1", status: "repaired", patched_fields: { summary: "Deal signed." } }],
+    });
+    expect(r.request).toEqual([
+      {
+        story_id: "S1",
+        article_ids: ["A5"],
+        failed_fields: ["summary"],
+        reason: "summary: Friday is absent",
+        failure_kinds: { summary: "unsupported" },
+        fields: { headline: "Deal signed", summary: "Deal signed on Friday", why_it_matters: "Why it matters" },
+      },
+    ]);
+    expect(r.stories).toEqual([
+      {
+        story_id: "S1",
+        article_ids: ["A5"],
+        request: {
+          story_id: "S1",
+          article_ids: ["A5"],
+          failed_fields: ["summary"],
+          reason: "summary: Friday is absent",
+          failure_kinds: { summary: "unsupported" },
+          fields: { headline: "Deal signed", summary: "Deal signed on Friday", why_it_matters: "Why it matters" },
+          claims: [{ field: "summary", text: "signed on Friday", supported_by: ["A5"] }],
+        },
+        before: { headline: "Deal signed", summary: "Deal signed on Friday", why_it_matters: "Why it matters" },
+        after: { headline: "Deal signed", summary: "Deal signed.", why_it_matters: "Why it matters" },
+      },
+    ]);
+    const tagged = JSON.parse(await store.content(508, "coherence_report.json")) as {
+      results: { story_id?: string }[];
+    };
+    expect(tagged.results[0]?.story_id).toBe("S1");
+    const again = await replay("repair", store, 508, AGENTS, { query: q });
+    expect(again.failure).toBeUndefined();
+    expect(calls).toEqual(["repair", "recheck", "repair", "recheck"]);
+  });
+
+  it("a REPAIR replay with no drafts is the harness's failure", async () => {
+    await expect(replay("repair", await selectInputs(509), 509, AGENTS)).rejects.toThrow(/draft_sNN/);
   });
 });

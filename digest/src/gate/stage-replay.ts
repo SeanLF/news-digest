@@ -5,9 +5,11 @@ import { clusterActivities, loadArticles } from "../activities/cluster.ts";
 import { prepareActivity } from "../activities/prepare.ts";
 import type { ExtractBatch } from "../activities/index.ts";
 import { coherenceActivity, draftFrom } from "../activities/coherence.ts";
+import { repairActivity } from "../activities/repair.ts";
 import { selectActivity } from "../activities/select.ts";
 import { SELECT_REQUIRED as SELECT_INPUTS } from "../render/model/select.ts";
-import { CoherenceReportSchema } from "../contracts/coherence.ts";
+import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
+import { buildRepairRequests, type RepairRequest, type ResolutionDoc } from "../contracts/repair.ts";
 import { tagStoredOutputs } from "./story-match.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
 import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
@@ -16,7 +18,7 @@ import type { UsageRow } from "../store/usage.ts";
 import { MODEL_FANOUT_LIMIT, mapBounded } from "../workflow/bounded.ts";
 import { MODEL_MAX_ATTEMPTS } from "../workflow/policy.ts";
 
-export const MODES = ["cluster", "select", "coherence", "attribute"] as const;
+export const MODES = ["cluster", "select", "coherence", "attribute", "repair"] as const;
 export type Mode = (typeof MODES)[number];
 
 const MIN = 60_000;
@@ -33,6 +35,11 @@ export const PROD_POLICY: Record<Mode, { timeoutMs: number; perCall: boolean; on
   },
   coherence: { timeoutMs: 45 * MIN, perCall: true, onFailure: "one attempt: the run parks for an operator" },
   attribute: { timeoutMs: 10 * MIN, perCall: false, onFailure: "one attempt: the issue ships without attribution" },
+  repair: {
+    timeoutMs: 45 * MIN,
+    perCall: true,
+    onFailure: `retried up to ${MODEL_MAX_ATTEMPTS} attempts (5, then 10 min apart), then the run parks for an operator`,
+  },
 };
 
 export interface Usage {
@@ -57,10 +64,43 @@ async function need(store: ArtifactStore, run: number, name: string): Promise<Po
 
 export type From = { stage: "prepare"; dbUrl: string } | { stage: "cluster" };
 
+export interface RepairStoryDetail {
+  story_id: string;
+  article_ids: string[];
+  request: RepairRequest & { claims: Claim[] };
+  before: RepairRequest["fields"];
+  after: RepairRequest["fields"];
+}
+
+interface RepairContext {
+  requests: RepairRequest[];
+  claims: Record<string, Claim[]>;
+}
+
+interface Prepared {
+  stage: () => Promise<Pointer>;
+  repair?: RepairContext;
+}
+
+function storyDetails(ctx: RepairContext, results: ResolutionDoc["results"]): RepairStoryDetail[] {
+  return ctx.requests.map((req) => {
+    const res = results.find((r) => r.story_id === req.story_id);
+    return {
+      story_id: req.story_id,
+      article_ids: req.article_ids,
+      request: { ...req, claims: ctx.claims[req.story_id] ?? [] },
+      before: { ...req.fields },
+      after: { ...req.fields, ...res?.patched_fields },
+    };
+  });
+}
+
 export interface Replayed {
   artifact: unknown;
   usage: Usage;
   failure?: { error: string; prodOnFailure: string };
+  request?: RepairRequest[];
+  stories?: RepairStoryDetail[];
 }
 
 export async function replay(
@@ -88,14 +128,29 @@ export async function replay(
     signal: () => whole ?? AbortSignal.timeout(timeoutMs),
     ...(test.query ? { query: test.query } : {}),
   };
-  const stage = await prepare(mode, deps, store, run, usage, test.from);
+  const prepared = await prepare(mode, deps, store, run, usage, test.from);
   let out: Pointer;
   try {
-    out = await stage();
+    out = await prepared.stage();
   } catch (e) {
-    return { artifact: null, usage, failure: { error: String(e), prodOnFailure: onFailure } };
+    return {
+      artifact: null,
+      usage,
+      failure: { error: String(e), prodOnFailure: onFailure },
+      ...(prepared.repair ? { request: prepared.repair.requests, stories: storyDetails(prepared.repair, []) } : {}),
+    };
   }
-  return { artifact: JSON.parse(await store.get(out)), usage };
+  const artifact: unknown = JSON.parse(await store.get(out));
+  return {
+    artifact,
+    usage,
+    ...(prepared.repair
+      ? {
+          request: prepared.repair.requests,
+          stories: storyDetails(prepared.repair, (artifact as ResolutionDoc).results ?? []),
+        }
+      : {}),
+  };
 }
 
 async function recluster(
@@ -126,6 +181,7 @@ const AGENT_FILE: Record<Mode, string> = {
   select: "select.md",
   coherence: "coherence.md",
   attribute: "attribute.md",
+  repair: "repair.md",
 };
 
 async function prepare(
@@ -135,7 +191,7 @@ async function prepare(
   run: number,
   usage: Usage,
   from?: From,
-): Promise<() => Promise<Pointer>> {
+): Promise<Prepared> {
   parseAgentSpec(readFileSync(join(deps.agentsDir, AGENT_FILE[mode]), "utf8"));
   if (from && mode !== "select") throw new Error(`a replay from ${from.stage} is a SELECT replay, not ${mode}`);
   if (from?.stage === "prepare") {
@@ -147,7 +203,7 @@ async function prepare(
   if (mode === "cluster") {
     const c = clusterActivities(deps);
     const { batches } = await c.planBatches(run);
-    return () => recluster(c, batches, run, usage);
+    return { stage: () => recluster(c, batches, run, usage) };
   }
   if (mode === "select") {
     for (const name of SELECT_INPUTS) await need(store, run, name);
@@ -155,19 +211,21 @@ async function prepare(
     if (from) {
       const c = clusterActivities(deps);
       const { batches } = await c.planBatches(run);
-      return async () =>
-        selectActivity(deps)(run, await recluster(c, batches, run, usage), recap, undefined, { force: true });
+      return {
+        stage: async () =>
+          selectActivity(deps)(run, await recluster(c, batches, run, usage), recap, undefined, { force: true }),
+      };
     }
     const clusters = await need(store, run, "clusters.json");
     JSON.parse(await store.get(clusters));
-    return () => selectActivity(deps)(run, clusters, recap, undefined, { force: true });
+    return { stage: () => selectActivity(deps)(run, clusters, recap, undefined, { force: true }) };
   }
   const ds = await drafts(store, run);
   if (ds.length === 0) throw new Error(`run ${run} has no draft_sNN.json`);
   if (mode === "coherence") {
     const fulltext = await need(store, run, "article_fulltext.json");
     await draftFrom(store, ds);
-    return () => coherenceActivity(deps)(run, ds, fulltext, undefined, true);
+    return { stage: () => coherenceActivity(deps)(run, ds, fulltext, undefined, true) };
   }
   const draft = await draftFrom(store, ds);
   const tagged = tagStoredOutputs(
@@ -175,8 +233,17 @@ async function prepare(
     JSON.parse(await store.get(await need(store, run, "coherence_report.json"))) as { results: [] },
     JSON.parse(await store.get(await need(store, run, "repair_resolution.json"))) as { results: [] },
   );
-  CoherenceReportSchema.parse(tagged.report);
+  const parsedReport = CoherenceReportSchema.parse(tagged.report);
   const report = await store.replace(run, "coherence_report.json", JSON.stringify(tagged.report));
   const repair = await store.replace(run, "repair_resolution.json", JSON.stringify(tagged.resolution));
-  return () => attributeActivity(deps)(run, ds, report, repair, true);
+  if (mode === "repair") {
+    const claims: Record<string, Claim[]> = {};
+    for (const r of parsedReport.results)
+      if (r.claims?.length) claims[r.story_id] = [...(claims[r.story_id] ?? []), ...r.claims];
+    return {
+      stage: () => repairActivity({ ...deps, maxAttempts: MODEL_MAX_ATTEMPTS })(run, ds, report, true),
+      repair: { requests: buildRepairRequests(draft, parsedReport), claims },
+    };
+  }
+  return { stage: () => attributeActivity(deps)(run, ds, report, repair, true) };
 }

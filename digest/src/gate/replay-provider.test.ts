@@ -5,10 +5,17 @@ import { describe, expect, it } from "vitest";
 import { ArtifactStore } from "../store/artifacts.ts";
 import { loadCorpus } from "../store/corpus.ts";
 import { articleIndexFor, migratedDb } from "../store/test-db.ts";
-import { applyPlantsToStore } from "./replay-provider.ts";
+import ReplayProvider, { applyPlantsToStore, OUTPUT } from "./replay-provider.ts";
 import { agentsWith } from "./agent-overrides.ts";
 
 describe("replay provider", () => {
+  it("mode repair compares against the stored repair resolution and takes no plants", () => {
+    expect(OUTPUT.repair).toBe("repair_resolution.json");
+    expect(new ReplayProvider({ config: { mode: "repair" } }).id()).toBe("replay:repair");
+    expect(() => new ReplayProvider({ config: { mode: "repair", plants: "x.json" } })).toThrow(
+      /only for mode attribute/,
+    );
+  });
   it("an override naming an unknown stage leaves no copied directory behind", () => {
     const parent = mkdtempSync(join(tmpdir(), "overrides-test-"));
     try {

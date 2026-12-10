@@ -139,10 +139,163 @@ export function scoreAttribute(out: Attribution, ref: Attribution): Scores {
   return { claims, identical: claims ? identical / claims : 1, differs, refDiffers };
 }
 
-export function score(mode: Mode, out: unknown, ref: unknown): { scores: Scores; missed?: string[]; extra?: string[] } {
+const REPAIR_FIELDS = ["headline", "summary", "why_it_matters"] as const;
+
+interface RepairResultLike {
+  story_id?: string;
+  article_ids?: string[];
+  action?: string;
+  status?: string;
+  patched_fields?: Partial<Record<string, string>>;
+  headline?: string;
+  summary?: string;
+  why_it_matters?: string;
+}
+interface RepairDocLike {
+  fault?: string;
+  results?: RepairResultLike[];
+}
+interface CanonRequest {
+  story_id?: string | undefined;
+  article_ids: string[];
+  failed_fields: string[];
+  failure_kinds: Partial<Record<string, string>>;
+  fields: Partial<Record<string, string>>;
+}
+const asRepairDoc = (x: unknown): RepairDocLike | undefined => (x !== null && typeof x === "object" ? x : undefined);
+const articleKeyOf = (ids: string[] | undefined): string => [...new Set(ids ?? [])].toSorted().join(",");
+const sameArticles = (a: string[] | undefined, b: string[] | undefined): boolean =>
+  !!a?.length && !!b?.length && articleKeyOf(a) === articleKeyOf(b);
+function patchedOf(r: RepairResultLike): Partial<Record<string, string>> {
+  if (r.patched_fields) return r.patched_fields;
+  const out: Partial<Record<string, string>> = {};
+  for (const f of REPAIR_FIELDS) if (typeof r[f] === "string") out[f] = r[f];
+  return out;
+}
+function canonFromDoc(doc: RepairDocLike | undefined): CanonRequest[] {
+  return (doc?.results ?? []).map((r) => ({
+    story_id: r.story_id,
+    article_ids: r.article_ids ?? [],
+    failed_fields: Object.keys(patchedOf(r)).toSorted(),
+    failure_kinds: {},
+    fields: {},
+  }));
+}
+function canonFromRequest(request: unknown): CanonRequest[] {
+  if (!Array.isArray(request) || !request.length) return [];
+  return (request as CanonRequest[]).map((r) => ({
+    story_id: r.story_id,
+    article_ids: [...new Set(r.article_ids ?? [])].toSorted(),
+    failed_fields: (r.failed_fields ?? []).filter((f) => f !== "reporting_varies"),
+    failure_kinds: r.failure_kinds ?? {},
+    fields: r.fields ?? {},
+  }));
+}
+const canonRequests = (
+  outDoc: RepairDocLike | undefined,
+  refDoc: RepairDocLike | undefined,
+  request: unknown,
+): CanonRequest[] => {
+  const explicit = canonFromRequest(request);
+  if (explicit.length) return explicit;
+  const fromRef = canonFromDoc(refDoc);
+  return fromRef.length ? fromRef : canonFromDoc(outDoc);
+};
+function findRepairResult(
+  results: RepairResultLike[],
+  canon: CanonRequest,
+  used: Set<number>,
+): RepairResultLike | undefined {
+  const find = (pred: (r: RepairResultLike) => boolean): number => results.findIndex((r, i) => !used.has(i) && pred(r));
+  let idx = canon.story_id ? find((r) => r.story_id === canon.story_id) : -1;
+  if (idx < 0) idx = find((r) => sameArticles(r.article_ids, canon.article_ids));
+  if (idx >= 0) used.add(idx);
+  return idx >= 0 ? results[idx] : undefined;
+}
+const normalizeAction = (raw: string | undefined): "correct" | "delete" | undefined => {
+  const v = (raw ?? "").toLowerCase();
+  if (v.includes("delet")) return "delete";
+  if (v.includes("correct")) return "correct";
+  return undefined;
+};
+const wordTokens = (text: string): string[] => text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+function actionOf(
+  r: RepairResultLike | undefined,
+  field: string,
+  original: string | undefined,
+): "correct" | "delete" | undefined {
+  if (!r) return undefined;
+  const patched = patchedOf(r)[field];
+  if (patched === undefined) return undefined;
+  const explicit = normalizeAction(r.action);
+  if (explicit) return explicit;
+  if (original === undefined) return undefined;
+  const before = new Set(wordTokens(original));
+  return wordTokens(patched).some((t) => !before.has(t)) ? "correct" : "delete";
+}
+
+export function scoreRepair(out: unknown, ref: unknown, request?: unknown): Scores {
+  const outDoc = asRepairDoc(out);
+  const refDoc = asRepairDoc(ref);
+  const canon = canonRequests(outDoc, refDoc, request);
+  if (!outDoc || outDoc.fault) return { failed: 1, storiesCovered: 0, kindMatch: 0, refAgree: 0 };
+  const outResults = outDoc.results ?? [];
+  const refResults = refDoc?.results ?? [];
+  let failed = outResults.some((r) => r.status === "guard_failed") ? 1 : 0;
+  const usedOut = new Set<number>();
+  const usedRef = new Set<number>();
+  const outMatched = canon.map((c) => findRepairResult(outResults, c, usedOut));
+  const refMatched = canon.map((c) => findRepairResult(refResults, c, usedRef));
+  const known = new Set(canon.flatMap((c) => (c.story_id ? [c.story_id] : [])));
+  let covered = 0,
+    agreed = 0,
+    kindTotal = 0,
+    kindHit = 0,
+    claimTotal = 0,
+    claimHit = 0;
+  canon.forEach((c, i) => {
+    const r = outMatched[i];
+    const refResult = refMatched[i];
+    if (r?.story_id && known.size && !known.has(r.story_id)) failed = 1;
+    const keys = r ? Object.keys(patchedOf(r)).toSorted() : [];
+    if (keys.length && keys.join() !== [...c.failed_fields].toSorted().join()) failed = 1;
+    if (r && r.status !== "guard_failed" && c.failed_fields.some((f) => patchedOf(r)[f] !== undefined)) covered++;
+    let storyAgree = true;
+    for (const f of c.failed_fields) {
+      const outAction = actionOf(r, f, c.fields[f]);
+      const refAction = actionOf(refResult, f, c.fields[f]);
+      if (outAction !== refAction) storyAgree = false;
+      const kind = c.failure_kinds[f];
+      const expected = kind === "contradicted" ? "correct" : kind === "unsupported" ? "delete" : undefined;
+      const hit = outAction !== undefined && (outAction === expected || outAction === refAction);
+      claimTotal++;
+      if (hit) claimHit++;
+      if (expected) {
+        kindTotal++;
+        if (hit) kindHit++;
+      }
+    }
+    if (storyAgree) agreed++;
+  });
+  if (!canon.length) return { failed, storiesCovered: 1, kindMatch: 1, refAgree: 1 };
+  return {
+    failed,
+    storiesCovered: covered / canon.length,
+    kindMatch: kindTotal ? kindHit / kindTotal : claimTotal ? claimHit / claimTotal : 1,
+    refAgree: agreed / canon.length,
+  };
+}
+
+export function score(
+  mode: Mode,
+  out: unknown,
+  ref: unknown,
+  request?: unknown,
+): { scores: Scores; missed?: string[]; extra?: string[] } {
   if (mode === "cluster") return { scores: scoreCluster(out as Clusters, ref as Clusters) };
   if (mode === "select") return { scores: scoreSelect(out as Selected, ref as Selected) };
   if (mode === "attribute") return { scores: scoreAttribute(out as Attribution, ref as Attribution) };
+  if (mode === "repair") return { scores: scoreRepair(out, ref, request) };
   const { missed, extra, ...scores } = scoreCoherence(out as Report, ref as Report);
   return { scores, missed, extra };
 }
