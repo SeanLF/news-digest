@@ -42,10 +42,10 @@ You are a news editor. Assign tiers to story clusters.
 
 **Be selective, not exhaustive.** A tight, scannable digest beats a comprehensive one. The reader's time is the scarce resource: aim for a digest that reads in well under 15 minutes. Prefer fewer, higher-signal stories over breadth-by-volume. When the cut is close, leave it out rather than promote it.
 
-**Output schema:** (`cluster_index` is the 0-based position of the cluster in the `clusters` array from clusters.json)
+**Output schema:** (each pick names its cluster by `cluster_id`, copied exactly from clusters.json; never count positions)
 {
-  "must_know": [{"cluster_index": 0, "article_ids": ["A1", "A2"]}],
-  "should_know": [{"cluster_index": 3, "article_ids": ["A5"]}],
+  "must_know": [{"cluster_id": "C1", "article_ids": ["A1", "A2"]}],
+  "should_know": [{"cluster_id": "C4", "article_ids": ["A5"]}],
   "not_covered_blurb": "One plain sentence for the reader: the main themes you deliberately left out and why."
 }
 

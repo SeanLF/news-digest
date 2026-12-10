@@ -3,7 +3,14 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ApplicationFailure } from "@temporalio/common";
-import { checkSelected, SelectedSchema, selectedJsonSchema } from "../contracts/selected.ts";
+import {
+  checkSelected,
+  ModelSelectedSchema,
+  modelSelectedJsonSchema,
+  resolveModelSelected,
+  SelectClustersSchema,
+  SelectedSchema,
+} from "../contracts/selected.ts";
 import { articleFiles } from "../render/model/articles.ts";
 import { SELECT_OPTIONAL, SELECT_REQUIRED, selectFiles } from "../render/model/select.ts";
 import { inputMessage } from "../render/model/message.ts";
@@ -45,8 +52,10 @@ export function selectActivity(deps: SelectDeps) {
       if (p) stored.set(name, await store.get(p));
     }
     const corpus = await loadCorpus(store, runId);
-    for (const [name, csv] of articleFiles(corpus)) stored.set(name, csv);
+    for (const [name, csv] of articleFiles(corpus, ["article_id", "source_id", "title", "summary"]))
+      stored.set(name, csv);
     const files = selectFiles(stored);
+    const clusterArticles = SelectClustersSchema.parse(JSON.parse(stored.get("clusters.json") ?? "")).clusters;
     const spec = parseAgentSpec(readFileSync(join(deps.agentsDir, "select.md"), "utf8"));
     const today = await store.runDate(runId);
     const key = stageInputKey(spec, today, new Map(files), inputMessage("<input>", note));
@@ -67,11 +76,12 @@ export function selectActivity(deps: SelectDeps) {
       const message = inputMessage(dir, note);
       deps.heartbeat?.();
       const selected = (structured: unknown) => {
-        const parsed = SelectedSchema.safeParse(structured);
+        const parsed = ModelSelectedSchema.safeParse(structured);
         if (!parsed.success) throw new Error(`select for run ${runId}: output does not match the schema`);
-        const problems = checkSelected(parsed.data, known);
+        const resolved = resolveModelSelected(parsed.data, clusterArticles);
+        const problems = checkSelected(resolved, known);
         if (problems.length) throw new Error(`select for run ${runId}: ${problems.join("; ")}`);
-        return parsed.data;
+        return resolved;
       };
       const r = await runStage(
         spec,
@@ -81,7 +91,7 @@ export function selectActivity(deps: SelectDeps) {
           runId,
           record: { onUsage: deps.onUsage, stage: "select", runId },
           accept: (out) => void selected(out.structured),
-          outputSchema: selectedJsonSchema(),
+          outputSchema: modelSelectedJsonSchema(),
           ...(deps.query ? { query: deps.query } : {}),
           ...(deps.heartbeat ? { heartbeat: deps.heartbeat } : {}),
           ...(deps.signal?.() ? { signal: deps.signal()! } : {}),

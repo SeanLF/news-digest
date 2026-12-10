@@ -130,7 +130,7 @@ describe("stage replay", () => {
           result: "",
           structured_output: extract
             ? { items: [{ article_id: "A1", entities: ["Sweden"], keywords: ["vote"], primary_event: "Swedish vote" }] }
-            : { must_know: [{ cluster_index: 0, article_ids: ["A1"] }], should_know: [] },
+            : { must_know: [{ cluster_id: "C1", article_ids: ["A1"] }], should_know: [] },
           total_cost_usd: 0.01,
           usage: {},
           duration_ms: 1,
