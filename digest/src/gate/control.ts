@@ -21,8 +21,9 @@ export function controlResult(
   runs: (JudgeVerdict[] | null)[],
 ): { caught: number; total: number; recall: number; pass: boolean } {
   const total = plants.length * runs.length;
-  let caught = 0;
-  for (const run of runs) for (const p of plants) if (run && catches(p, run)) caught++;
+  const perRep = runs.map((run) => plants.filter((p) => run !== null && catches(p, run)).length);
+  const caught = perRep.reduce((a, b) => a + b, 0);
   const recall = total ? caught / total : 0;
-  return { caught, total, recall, pass: total > 0 && recall >= CONTROL_MIN_RECALL };
+  const everyRep = perRep.every((c) => c / plants.length >= CONTROL_MIN_RECALL);
+  return { caught, total, recall, pass: total > 0 && everyRep };
 }

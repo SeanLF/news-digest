@@ -53,6 +53,12 @@ describe("the judges' negative control", () => {
     expect(controlResult([plant, geneva], [hit, hit]).pass).toBe(true);
     expect(controlResult([plant], []).pass).toBe(false);
   });
+  it("fails when one rep falls below the bar even though the pooled recall clears it", () => {
+    const hit = [v(1, 1, false, "117% unsupported"), v(0, 1, false, "Geneva is absent")];
+    const result = controlResult([plant, geneva], [hit, hit, hit, hit, []]);
+    expect(result.recall).toBe(0.8);
+    expect(result.pass).toBe(false);
+  });
   it("holds the bar at 0.8, fixed before the first run", () => {
     expect(CONTROL_MIN_RECALL).toBe(0.8);
   });
