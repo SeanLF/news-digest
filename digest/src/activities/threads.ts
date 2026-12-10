@@ -29,6 +29,7 @@ import {
   applyInstallment,
   auditPrompt,
   AuditSchema,
+  auditReask,
   describeMismatch,
   expandNeighbourhood,
   InstallmentSchema,
@@ -442,19 +443,33 @@ export function threadsActivities(deps: ThreadsDeps) {
       let auditFailed = false;
       if (n) {
         try {
-          const audit = await run(
-            "thread-audit",
-            runId,
-            "thread_audit",
-            auditPrompt(facts, arts),
-            SONNET_TIMEOUT_MS,
-            AuditSchema,
-            { thread: tid },
-            (a) => {
-              if (!answerFor(a, n)) throw new Error(`audit ${describeMismatch(a, n)}`);
-            },
-          );
-          supported = answerFor(audit, n)!;
+          const base = auditPrompt(facts, arts);
+          let problem = "";
+          for (const round of [1, 2]) {
+            const audit = await run(
+              "thread-audit",
+              runId,
+              "thread_audit",
+              round === 1 ? base : base + auditReask(problem, n),
+              SONNET_TIMEOUT_MS,
+              AuditSchema,
+              { thread: tid, round },
+            );
+            const answer = answerFor(audit, n);
+            if (answer) {
+              supported = answer;
+              break;
+            }
+            problem = describeMismatch(audit, n);
+            log.warn({
+              stage: "threads",
+              runId,
+              thread: tid,
+              warning: `audit reply unusable on attempt ${round}/2`,
+              problem,
+            });
+          }
+          if (supported.length !== n) throw new Error(`audit ${problem}`);
         } catch (e) {
           if (deps.signal?.()?.aborted) throw e;
           log.error({

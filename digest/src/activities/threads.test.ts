@@ -464,11 +464,23 @@ describe("threadSynthesis", () => {
     ]);
   });
 
-  it("fails open without a second call when the verdicts do not cover the claims, recorded as invalid", async () => {
-    const s = await linked({ synthesis: [installment], audit: [{ verdicts: [{ id: 1, supported: true }] }] });
+  it("re-asks once naming the mismatch when the verdicts do not cover the claims, and keeps the second answer", async () => {
+    const s = await linked({
+      synthesis: [installment],
+      audit: [{ verdicts: [{ id: 1, supported: true }] }, { verdicts: [1, 2].map((id) => ({ id, supported: true })) }],
+    });
+    expect(await s.acts.threadSynthesis(RUN, s.plan)).toEqual({ threadId: 1, auditFailed: false });
+    const audits = s.calls.filter((c) => c.stage === "audit");
+    expect(audits).toHaveLength(2);
+    expect(audits[1]!.prompt).toContain("Return EXACTLY 2 verdicts");
+    expect(s.usage.filter((u) => u.stage === "thread_audit").map((u) => u.outcome)).toEqual(["ok", "ok"]);
+  });
+
+  it("fails open after a second reply that still does not cover the claims", async () => {
+    const bad = { verdicts: [{ id: 1, supported: true }] };
+    const s = await linked({ synthesis: [installment], audit: [bad, bad] });
     expect(await s.acts.threadSynthesis(RUN, s.plan)).toEqual({ threadId: 1, auditFailed: true });
-    expect(s.calls.filter((c) => c.stage === "audit")).toHaveLength(1);
-    expect(s.usage.filter((u) => u.stage === "thread_audit").map((u) => u.outcome)).toEqual(["invalid"]);
+    expect(s.calls.filter((c) => c.stage === "audit")).toHaveLength(2);
   });
 
   it("a synthesis outside the schema is thrown for the retry policy, leaving nothing applied or kept", async () => {

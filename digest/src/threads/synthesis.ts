@@ -151,6 +151,9 @@ export function answerFor(audit: Audit, n: number): boolean[] | undefined {
   return claimIds(n).map((i) => byId.get(i)!);
 }
 
+export const auditReask = (problem: string, n: number): string =>
+  `\n\nIMPORTANT: an earlier attempt at these exact claims came back unusable (${problem}). Return EXACTLY ${n} verdicts, ids 1 through ${n}, one per CLAIM above, each carrying "supported": true or false.`;
+
 export function describeMismatch(audit: Audit, n: number): string {
   const ids = new Set(audit.verdicts.map((v) => v.id));
   const missing = claimIds(n).filter((i) => !ids.has(i));
