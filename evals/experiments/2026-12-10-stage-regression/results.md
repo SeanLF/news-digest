@@ -88,3 +88,14 @@ All 30 pairs (runs 352-381), blind; verdicts in `opus-select-verdicts.jsonl`, th
 
 Per the rule SELECT's change is not deployed until fixed or reverted. The missing baseline is a flaw in
 the rule, not a reason to reinterpret it; the decision is Sean's.
+
+### SELECT noise floor (rule written before any run, 2026-12-10)
+
+The 5% bar was set without measuring how often SELECT differs from production with no change at all.
+4/30 against production's 6/30 is no difference (Fisher exact p = 0.73). Measure the floor: replay
+SELECT with the deployed code (efffacf3) on runs 352-381, and have Opus judge it against production,
+blind, as above. Count pairs where the rerun has a defect production does not share.
+
+Keep SELECT's change if the unchanged rerun's count is at least 3/30 (the new output's 4/30 is then
+within what a rerun alone produces, allowing one for chance); revert it if the rerun's count is 0, 1
+or 2.
