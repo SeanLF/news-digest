@@ -40,3 +40,17 @@ At least 20 pairs of each kind per mode judged, same 6 judgements per pair, same
 The judge is trusted for a mode if the clean side wins at least 90% of its planted pairs and at least
 80% of its identical pairs come out "equal". A mode whose judge fails is not judged by Ember; Opus
 judges a sample of its pairs instead. The judge prompt also gains promptfoo's untrusted-output rule.
+
+### Calibration result (187 pairs, 1,122 Ember judgements, 11.5 min, $0)
+
+| mode | identical judged equal | planted: clean side wins | verdict |
+|---|---|---|---|
+| repair | 20/20 | 20/20 | trusted |
+| coherence | 18/20 | 20/20 | trusted |
+| cluster | 20/20 | 20/20 | trusted |
+| attribute | 19/20 | 7/7 | trusted (only 7 plants: its output has no running text to plant in) |
+| select | 20/20 | 15/20 | not trusted: Opus judges a sample of SELECT pairs instead |
+
+promptfoo wrote `[REDACTED]` for the `id` var of all 216 cluster rows (cause unknown); those rows were
+matched back to their pairs by the full A and B texts in the prompt, 36 of 36 uniquely.
+WRITE and threads are calibrated once their replay finishes.
