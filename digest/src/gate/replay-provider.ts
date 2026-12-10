@@ -14,14 +14,17 @@ interface Config {
   template?: string;
   agentsDir?: string;
   plants?: string;
+  stories?: number;
   from?: "prepare" | "cluster";
 }
-export const OUTPUT: Record<Mode, string> = {
+export const OUTPUT: Record<Mode, string | null> = {
   cluster: "clusters.json",
   select: "selected.json",
   coherence: "coherence_report.json",
   attribute: "attribution.json",
   repair: "repair_resolution.json",
+  write: null,
+  threads: "thread_installments.json",
 };
 
 async function admin(url: string, sql: string): Promise<void> {
@@ -53,6 +56,7 @@ export default class ReplayProvider {
   private readonly config: Required<Pick<Config, "mode" | "template" | "agentsDir">> & {
     overrides: Overrides;
     plants?: string;
+    stories?: number;
     from?: "prepare" | "cluster";
   };
   constructor(options: { config?: Partial<Config> } = {}) {
@@ -60,12 +64,15 @@ export default class ReplayProvider {
     if (!c.mode || !MODES.includes(c.mode))
       throw new Error(`replay provider needs config.mode, one of ${MODES.join(", ")}`);
     if (c.plants && c.mode !== "attribute") throw new Error("replay provider config.plants is only for mode attribute");
+    if (c.stories !== undefined && c.mode !== "write")
+      throw new Error("replay provider config.stories is only for mode write");
     this.config = {
       mode: c.mode,
       overrides: c.overrides ?? {},
       template: c.template ?? "digest_clone",
       agentsDir: c.agentsDir ?? new URL("../../agents/", import.meta.url).pathname,
       ...(c.plants ? { plants: c.plants } : {}),
+      ...(c.stories !== undefined ? { stories: c.stories } : {}),
       ...(c.from ? { from: c.from } : {}),
     };
   }
@@ -88,21 +95,20 @@ export default class ReplayProvider {
       let plants: P[] | undefined = undefined;
       let r: Awaited<ReturnType<typeof replay>>;
       try {
-        const refPtr = await store.find(run, OUTPUT[mode]);
-        if (!refPtr) throw new Error(`run ${run} has no ${OUTPUT[mode]} to compare against`);
-        reference = JSON.parse(await store.get(refPtr));
+        const outName = OUTPUT[mode];
+        const refPtr = outName ? await store.find(run, outName) : undefined;
+        if (outName && !refPtr) throw new Error(`run ${run} has no ${outName} to compare against`);
+        if (refPtr) reference = JSON.parse(await store.get(refPtr));
         plants = this.config.plants ? (JSON.parse(readFileSync(this.config.plants, "utf8")) as P[]) : undefined;
         if (plants) await applyPlantsToStore(store, run, plants);
         const from = this.config.from;
-        r = await replay(
-          mode,
-          store,
-          run,
-          agents,
-          from ? { from: from === "prepare" ? { stage: from, dbUrl: url } : { stage: from } } : {},
-        );
+        r = await replay(mode, store, run, agents, {
+          dbUrl: url,
+          ...(from ? { from: from === "prepare" ? { stage: from, dbUrl: url } : { stage: from } } : {}),
+          ...(this.config.stories !== undefined ? { stories: this.config.stories } : {}),
+        });
       } catch (e) {
-        if (mode !== "repair") throw e;
+        if (mode !== "repair" && mode !== "write" && mode !== "threads") throw e;
         const skipped = e instanceof Error ? e.message : String(e);
         return {
           output: JSON.stringify({ mode, run, skipped, artifact: null, reference: reference ?? null }),
@@ -120,8 +126,9 @@ export default class ReplayProvider {
           run,
           artifact: r.artifact,
           failure: r.failure,
-          reference,
+          reference: r.reference ?? reference,
           plants,
+          ...(r.context ? { context: r.context } : {}),
           ...(r.request ? { request: r.request } : {}),
           ...(r.stories ? { stories: r.stories } : {}),
         }),

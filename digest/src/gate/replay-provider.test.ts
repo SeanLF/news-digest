@@ -16,6 +16,17 @@ describe("replay provider", () => {
       /only for mode attribute/,
     );
   });
+  it("mode write takes a stories config and no plants, and mode threads compares against the stored installments", () => {
+    expect(OUTPUT.threads).toBe("thread_installments.json");
+    expect([
+      new ReplayProvider({ config: { mode: "write", stories: 2 } }).id(),
+      new ReplayProvider({ config: { mode: "threads" } }).id(),
+    ]).toEqual(["replay:write", "replay:threads"]);
+    expect(() => new ReplayProvider({ config: { mode: "select", stories: 2 } })).toThrow(/only for mode write/);
+    expect(() => new ReplayProvider({ config: { mode: "write", stories: 2, plants: "x.json" } })).toThrow(
+      /only for mode attribute/,
+    );
+  });
   it("an override naming an unknown stage leaves no copied directory behind", () => {
     const parent = mkdtempSync(join(tmpdir(), "overrides-test-"));
     try {

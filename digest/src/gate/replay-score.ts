@@ -286,6 +286,15 @@ export function scoreRepair(out: unknown, ref: unknown, request?: unknown): Scor
   };
 }
 
+export function scoreWrite(out: unknown): Scores {
+  const stories = (out as { stories?: unknown } | null)?.stories;
+  return { failed: Array.isArray(stories) && stories.length ? 0 : 1 };
+}
+
+export function scoreThreads(out: unknown): Scores {
+  return { failed: Array.isArray(out) ? 0 : 1 };
+}
+
 export function score(
   mode: Mode,
   out: unknown,
@@ -296,6 +305,8 @@ export function score(
   if (mode === "select") return { scores: scoreSelect(out as Selected, ref as Selected) };
   if (mode === "attribute") return { scores: scoreAttribute(out as Attribution, ref as Attribution) };
   if (mode === "repair") return { scores: scoreRepair(out, ref, request) };
+  if (mode === "write") return { scores: scoreWrite(out) };
+  if (mode === "threads") return { scores: scoreThreads(out) };
   const { missed, extra, ...scores } = scoreCoherence(out as Report, ref as Report);
   return { scores, missed, extra };
 }

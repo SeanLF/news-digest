@@ -1,0 +1,39 @@
+# WRITE (2 seeded stories/run) and threads on runs 352-381; hard check only. Run: mise run eval:replay --config ../evals/experiments/2026-12-10-stage-regression/replay-write-threads.yaml --reps 1
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: write-new, config: { mode: write, stories: 2 } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: threads-new, config: { mode: threads } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 352 }
+  - vars: { run: 353 }
+  - vars: { run: 354 }
+  - vars: { run: 355 }
+  - vars: { run: 356 }
+  - vars: { run: 357 }
+  - vars: { run: 358 }
+  - vars: { run: 359 }
+  - vars: { run: 360 }
+  - vars: { run: 361 }
+  - vars: { run: 362 }
+  - vars: { run: 363 }
+  - vars: { run: 364 }
+  - vars: { run: 365 }
+  - vars: { run: 366 }
+  - vars: { run: 367 }
+  - vars: { run: 368 }
+  - vars: { run: 369 }
+  - vars: { run: 370 }
+  - vars: { run: 371 }
+  - vars: { run: 372 }
+  - vars: { run: 373 }
+  - vars: { run: 374 }
+  - vars: { run: 375 }
+  - vars: { run: 376 }
+  - vars: { run: 377 }
+  - vars: { run: 378 }
+  - vars: { run: 379 }
+  - vars: { run: 380 }
+  - vars: { run: 381 }

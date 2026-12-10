@@ -3,22 +3,26 @@ import { join } from "node:path";
 import { attributeActivity } from "../activities/attribute.ts";
 import { clusterActivities, loadArticles } from "../activities/cluster.ts";
 import { prepareActivity } from "../activities/prepare.ts";
-import type { ExtractBatch } from "../activities/index.ts";
+import type { ExtractBatch, ThreadsReport } from "../activities/index.ts";
 import { coherenceActivity, draftFrom } from "../activities/coherence.ts";
 import { repairActivity } from "../activities/repair.ts";
 import { selectActivity } from "../activities/select.ts";
+import { THREAD_INSTALLMENTS, threadsActivities, threadsConfigFrom } from "../activities/threads.ts";
+import { draftName, writeActivities } from "../activities/write.ts";
+import { storyIdOf, type StoryPlan } from "../contracts/plan.ts";
 import { SELECT_REQUIRED as SELECT_INPUTS } from "../render/model/select.ts";
 import { CoherenceReportSchema, type Claim } from "../contracts/coherence.ts";
 import { buildRepairRequests, type RepairRequest, type ResolutionDoc } from "../contracts/repair.ts";
 import { tagStoredOutputs } from "./story-match.ts";
 import { parseAgentSpec } from "../runner/prompt.ts";
-import { ArtifactStore, type Pointer } from "../store/artifacts.ts";
+import { ArtifactStore, sha256, type Pointer } from "../store/artifacts.ts";
+import { openDb } from "../store/db.ts";
 import type { SdkQuery } from "../runner/run-stage.ts";
 import type { UsageRow } from "../store/usage.ts";
 import { MODEL_FANOUT_LIMIT, mapBounded } from "../workflow/bounded.ts";
 import { MODEL_MAX_ATTEMPTS } from "../workflow/policy.ts";
 
-export const MODES = ["cluster", "select", "coherence", "attribute", "repair"] as const;
+export const MODES = ["cluster", "select", "coherence", "attribute", "repair", "write", "threads"] as const;
 export type Mode = (typeof MODES)[number];
 
 const MIN = 60_000;
@@ -40,6 +44,12 @@ export const PROD_POLICY: Record<Mode, { timeoutMs: number; perCall: boolean; on
     perCall: true,
     onFailure: `retried up to ${MODEL_MAX_ATTEMPTS} attempts (5, then 10 min apart), then the run parks for an operator`,
   },
+  write: {
+    timeoutMs: 45 * MIN,
+    perCall: true,
+    onFailure: `retried up to ${MODEL_MAX_ATTEMPTS} attempts (5, then 10 min apart), then the run fails`,
+  },
+  threads: { timeoutMs: 15 * MIN, perCall: true, onFailure: "the issue ships without thread context" },
 };
 
 export interface Usage {
@@ -80,7 +90,17 @@ interface RepairContext {
 interface Prepared {
   stage: () => Promise<Pointer>;
   repair?: RepairContext;
+  write?: WriteContext;
+  assemble?: () => Promise<unknown>;
 }
+
+type WriteStoryOut = { story_id: string; draft: unknown };
+interface WriteContext {
+  reference: { stories: WriteStoryOut[] };
+  context: Record<string, { article_ids: string[] }>;
+}
+const pickPlans = (plans: StoryPlan[], run: number, count: number): StoryPlan[] =>
+  plans.toSorted((a, b) => (sha256(`${run}:${a.index}`) < sha256(`${run}:${b.index}`) ? -1 : 1)).slice(0, count);
 
 function storyDetails(ctx: RepairContext, results: ResolutionDoc["results"]): RepairStoryDetail[] {
   return ctx.requests.map((req) => {
@@ -101,6 +121,8 @@ export interface Replayed {
   failure?: { error: string; prodOnFailure: string };
   request?: RepairRequest[];
   stories?: RepairStoryDetail[];
+  reference?: unknown;
+  context?: Record<string, { article_ids: string[] }>;
 }
 
 export async function replay(
@@ -108,7 +130,7 @@ export async function replay(
   store: ArtifactStore,
   run: number,
   agentsDir: string,
-  test: { query?: SdkQuery; timeoutMs?: number; from?: From } = {},
+  test: { query?: SdkQuery; timeoutMs?: number; from?: From; stories?: number; dbUrl?: string } = {},
 ): Promise<Replayed> {
   const usage: Usage = { calls: 0, costUsd: 0, tokens: {}, models: [], efforts: [], lostBatches: [] };
   const onUsage = (r: UsageRow) => {
@@ -127,8 +149,12 @@ export async function replay(
     onUsage,
     signal: () => whole ?? AbortSignal.timeout(timeoutMs),
     ...(test.query ? { query: test.query } : {}),
+    ...(test.dbUrl ? { dbUrl: test.dbUrl } : {}),
   };
-  const prepared = await prepare(mode, deps, store, run, usage, test.from);
+  const prepared = await prepare(mode, deps, store, run, usage, {
+    ...(test.from ? { from: test.from } : {}),
+    ...(test.stories !== undefined ? { stories: test.stories } : {}),
+  });
   let out: Pointer;
   try {
     out = await prepared.stage();
@@ -138,12 +164,14 @@ export async function replay(
       usage,
       failure: { error: String(e), prodOnFailure: onFailure },
       ...(prepared.repair ? { request: prepared.repair.requests, stories: storyDetails(prepared.repair, []) } : {}),
+      ...(prepared.write ? { reference: prepared.write.reference, context: prepared.write.context } : {}),
     };
   }
-  const artifact: unknown = JSON.parse(await store.get(out));
+  const artifact: unknown = prepared.assemble ? await prepared.assemble() : JSON.parse(await store.get(out));
   return {
     artifact,
     usage,
+    ...(prepared.write ? { reference: prepared.write.reference, context: prepared.write.context } : {}),
     ...(prepared.repair
       ? {
           request: prepared.repair.requests,
@@ -174,6 +202,7 @@ type Deps = {
   onUsage: (r: UsageRow) => void;
   signal: () => AbortSignal;
   query?: SdkQuery;
+  dbUrl?: string;
 };
 
 const AGENT_FILE: Record<Mode, string> = {
@@ -182,6 +211,8 @@ const AGENT_FILE: Record<Mode, string> = {
   coherence: "coherence.md",
   attribute: "attribute.md",
   repair: "repair.md",
+  write: "write.md",
+  threads: "thread-link.md",
 };
 
 async function prepare(
@@ -190,10 +221,15 @@ async function prepare(
   store: ArtifactStore,
   run: number,
   usage: Usage,
-  from?: From,
+  opts: { from?: From; stories?: number } = {},
 ): Promise<Prepared> {
-  parseAgentSpec(readFileSync(join(deps.agentsDir, AGENT_FILE[mode]), "utf8"));
-  if (from && mode !== "select") throw new Error(`a replay from ${from.stage} is a SELECT replay, not ${mode}`);
+  const from = opts.from;
+  for (const f of mode === "threads"
+    ? ["thread-link.md", "thread-synthesis.md", "thread-audit.md"]
+    : [AGENT_FILE[mode]])
+    parseAgentSpec(readFileSync(join(deps.agentsDir, f), "utf8"));
+  if (opts.from && mode !== "select")
+    throw new Error(`a replay from ${opts.from.stage} is a SELECT replay, not ${mode}`);
   if (from?.stage === "prepare") {
     for (const name of (await store.names(run)).filter((n) => /^(articles_\d+\.csv|article_index\.json)$/.test(n)))
       await store.quarantine(run, name);
@@ -219,6 +255,74 @@ async function prepare(
     const clusters = await need(store, run, "clusters.json");
     JSON.parse(await store.get(clusters));
     return { stage: () => selectActivity(deps)(run, clusters, recap, undefined, { force: true }) };
+  }
+  if (mode === "write") {
+    const selected = await need(store, run, "selected.json");
+    const clusters = await need(store, run, "clusters.json");
+    const w = writeActivities(deps);
+    const { plans } = await w.planStories(run, selected, clusters);
+    const picked = pickPlans(plans, run, opts.stories ?? 2);
+    const referenceStories = await Promise.all(
+      picked.map(async (p): Promise<WriteStoryOut> => {
+        const draft = JSON.parse(await store.get(await need(store, run, draftName(p.index)))) as { story?: unknown };
+        if (!draft.story || typeof draft.story !== "object")
+          throw new Error(`run ${run} has no usable ${draftName(p.index)} to compare against`);
+        return { story_id: storyIdOf(p), draft };
+      }),
+    );
+    const context = Object.fromEntries(picked.map((p) => [storyIdOf(p), { article_ids: p.storyIds }]));
+    const written: WriteStoryOut[] = [];
+    return {
+      write: { reference: { stories: referenceStories }, context },
+      assemble: async () => ({ stories: written }),
+      stage: async () => {
+        const settled = await mapBounded(picked, MODEL_FANOUT_LIMIT, (p) =>
+          w.writeStory(run, p, selected, undefined, true),
+        );
+        for (const [i, s] of settled.entries()) {
+          if (s.status === "rejected") throw s.reason;
+          written.push({ story_id: storyIdOf(picked[i]!), draft: JSON.parse(await store.get(s.value)) });
+        }
+        return (await store.find(run, draftName(picked[0]!.index)))!;
+      },
+    };
+  }
+  if (mode === "threads") {
+    for (const name of [
+      "selected.json",
+      "clusters.json",
+      "thread_assignments.json",
+      "thread_links.json",
+      THREAD_INSTALLMENTS,
+    ])
+      await need(store, run, name);
+    if (!Array.isArray(JSON.parse(await store.content(run, THREAD_INSTALLMENTS))))
+      throw new Error(`run ${run} has no usable ${THREAD_INSTALLMENTS} to compare against`);
+    if (!deps.dbUrl) throw new Error(`run ${run} threads replay needs the scratch database url`);
+    await openDb(deps.dbUrl).tx(async (t) => {
+      await t.run("DELETE FROM thread_question_resolutions WHERE resolved_run_id >= $1", [run]);
+      await t.run("DELETE FROM thread_questions WHERE raised_run_id >= $1", [run]);
+      await t.run("DELETE FROM thread_updates WHERE run_id >= $1", [run]);
+    }, `replay threads ${run}`);
+    const acts = threadsActivities({
+      ...deps,
+      dbUrl: deps.dbUrl,
+      config: threadsConfigFrom({ ...process.env, THREADS_ENABLED: "true", THREAD_LATEBIND: "true" }),
+      maxAttempts: MODEL_MAX_ATTEMPTS,
+    });
+    return {
+      stage: async () => {
+        const report: ThreadsReport = { outcomes: [], failures: [] };
+        const { plans } = await acts.threadsLink(run, true);
+        const settled = await mapBounded(plans, MODEL_FANOUT_LIMIT, (p) => acts.threadSynthesis(run, p));
+        settled.forEach((s, i) => {
+          if (s.status === "fulfilled") report.outcomes.push(s.value);
+          else report.failures.push({ threadId: plans[i]!.threadId, error: String(s.reason) });
+        });
+        await acts.threadsFinish(run, report);
+        return need(store, run, THREAD_INSTALLMENTS);
+      },
+    };
   }
   const ds = await drafts(store, run);
   if (ds.length === 0) throw new Error(`run ${run} has no draft_sNN.json`);

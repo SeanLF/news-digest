@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { initMessage } from "../runner/fake-init.ts";
 import type { Options, SDKMessage } from "@anthropic-ai/claude-agent-sdk";
 import { cpSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -98,6 +99,126 @@ const hangs: SdkQuery = (({ options }: { options?: Options }) =>
     yield undefined as unknown as SDKMessage;
   })()) as unknown as SdkQuery;
 
+async function putAll(store: ArtifactStore, run: number, files: [string, string][]) {
+  for (const [n, c] of files) await store.put(run, n, c);
+}
+
+async function writeInputs(run: number): Promise<ArtifactStore> {
+  const store = new ArtifactStore(await freshDb([run]));
+  const csv =
+    [
+      "article_id,source_id,title,published,summary",
+      ...[1, 2, 3, 4, 5, 6].map((i) => `A${i},bbc,T${i},2026-09-18,S${i}`),
+    ].join("\n") + "\n";
+  const clusters = [0, 1, 2].map((i) => ({ story: `s${i}`, article_ids: [`A${2 * i + 1}`, `A${2 * i + 2}`] }));
+  const drafts = [0, 1, 2].map((i) => {
+    const plan = {
+      index: i,
+      tier: i ? "should_know" : "must_know",
+      storyIds: [`A${2 * i + 1}`],
+      contextIds: clusters[i]!.article_ids,
+      clusterIndex: i,
+    };
+    const story = {
+      story_id: `S${i + 1}`,
+      headline: `Old ${i}`,
+      summary: "Old S",
+      why_it_matters: "Old W",
+      sources: [{ article_id: plan.storyIds[0] }],
+    };
+    return [`draft_s${String(i).padStart(2, "0")}.json`, JSON.stringify({ plan, story })] as [string, string];
+  });
+  const selected = {
+    must_know: [{ cluster_index: 0, article_ids: ["A1"] }],
+    should_know: [
+      { cluster_index: 1, article_ids: ["A3"] },
+      { cluster_index: 2, article_ids: ["A5"] },
+    ],
+  };
+  await putAll(store, run, [
+    ["articles_1.csv", csv],
+    ["article_index.json", articleIndexFor(csv)],
+    ["clusters.json", JSON.stringify({ clusters })],
+    ["selected.json", JSON.stringify(selected)],
+    ...drafts,
+  ]);
+  return store;
+}
+
+async function threadsInputs(run: number): Promise<{ store: ArtifactStore; dbUrl: string }> {
+  const dbUrl = await freshDb([298, 299, run, run + 1]);
+  const store = new ArtifactStore(dbUrl);
+  const csv =
+    [
+      "article_id,source_id,title,published,summary",
+      ...[1, 2, 3, 4].map((i) => `A${i},bbc,T${i},2026-09-18,S${i}`),
+    ].join("\n") + "\n";
+  const clusters = [
+    { story: "Iran talks in Geneva", article_ids: ["A1", "A2"] },
+    { story: "EU AI act", article_ids: ["A3", "A4"] },
+  ];
+  const selected = {
+    must_know: [{ cluster_index: 0, article_ids: ["A1", "A2"] }],
+    should_know: [{ cluster_index: 1, article_ids: ["A3", "A4"] }],
+  };
+  await putAll(store, run, [
+    ["articles_1.csv", csv],
+    ["article_index.json", articleIndexFor(csv)],
+    ["clusters.json", JSON.stringify({ clusters })],
+    ["selected.json", JSON.stringify(selected)],
+    ["thread_assignments.json", "[]"],
+    ["thread_links.json", "{}"],
+    ["thread_installments.json", "[]"],
+  ]);
+  const db = openDb(dbUrl);
+  const tid = (await db.one<{ id: number }>("INSERT INTO threads (created_run_id) VALUES (298) RETURNING id"))!.id;
+  const content = JSON.stringify({ whats_new: [{ fact: "Talks opened.", sources: ["A9"] }] });
+  await db.run(
+    "INSERT INTO thread_updates (thread_id, run_id, label, is_continuation, content) VALUES ($1,298,'Iran nuclear talks open',false,NULL),($1,299,'Iran nuclear talks',true,$2),($1,$3,'Iran talks in Geneva',true,$2),($1,$4,'Later label',true,$2)",
+    [tid, content, run, run + 1],
+  );
+  return { store, dbUrl };
+}
+
+function fakeStage(calls: { n: number }, seen: { stage: string; prompt: string }[]): SdkQuery {
+  return (({ prompt, options }: { prompt: string; options?: Options }) =>
+    (async function* () {
+      yield initMessage(options);
+      const system = typeof options?.systemPrompt === "string" ? options.systemPrompt : "";
+      if (system.includes("news writer")) {
+        calls.n++;
+        const sel = JSON.parse(readFileSync(join(options?.cwd ?? "", "selected.json"), "utf8")) as {
+          must_know: { article_ids: string[] }[];
+          should_know: { article_ids: string[] }[];
+        };
+        const article_id = sel.must_know[0]?.article_ids[0] ?? sel.should_know[0]!.article_ids[0]!;
+        const story = { headline: "New H", summary: "New S", why_it_matters: "New W", sources: [{ article_id }] };
+        yield okResult({ must_know: [story], should_know: [story] });
+        return;
+      }
+      const stage = system.includes("track ongoing") ? "link" : system.includes("EVOLVING") ? "synthesis" : "audit";
+      seen.push({ stage, prompt });
+      const installment = {
+        whats_new: [{ fact: "Talks resumed.", sources: ["A1"] }],
+        resolved: [{ question: "Will talks move?", how: "They did." }],
+        new_questions: [],
+        still_open: [],
+      };
+      yield okResult(
+        stage === "link"
+          ? {
+              links: [
+                { story: 0, thread: 1 },
+                { story: 1, thread: null },
+              ],
+            }
+          : stage === "synthesis"
+            ? installment
+            : { verdicts: [{ id: 1, supported: true }] },
+      );
+    })()) as unknown as SdkQuery;
+}
+
 describe("stage replay", () => {
   it("holds each mode to the workflow's proxy for that stage", () => {
     const proxy = (name: string) =>
@@ -112,13 +233,8 @@ describe("stage replay", () => {
     expect(WORKFLOW).toMatch(/verdict\.coherence\(/);
     expect(WORKFLOW).toMatch(/attributing\.attribute\(/);
     expect(WORKFLOW).toMatch(/model\.extractBatch\(/);
-    expect([
-      PROD_POLICY.select.timeoutMs,
-      PROD_POLICY.coherence.timeoutMs,
-      PROD_POLICY.cluster.timeoutMs,
-      PROD_POLICY.attribute.timeoutMs,
-      PROD_POLICY.repair.timeoutMs,
-    ]).toEqual([45, 45, 45, 10, 45].map((m) => m * 60_000));
+    expect(WORKFLOW).toMatch(/model\.writeStory\(/);
+    expect([PROD_POLICY.write.timeoutMs, PROD_POLICY.threads.timeoutMs]).toEqual([45, 15].map((m) => m * 60_000));
   });
 
   it("a missing input is the harness's failure: it throws instead of counting against the variant", async () => {
@@ -281,5 +397,47 @@ describe("stage replay", () => {
 
   it("a REPAIR replay with no drafts is the harness's failure", async () => {
     await expect(replay("repair", await selectInputs(509), 509, AGENTS)).rejects.toThrow(/draft_sNN/);
+  });
+
+  it("a WRITE replay rewrites a seeded sample of two stories with force and keeps the stored drafts as reference", async () => {
+    const store = await writeInputs(510);
+    const calls = { n: 0 };
+    const r = await replay("write", store, 510, AGENTS, { query: fakeStage(calls, []), stories: 2 });
+    expect(calls.n).toBe(2);
+    const expected = [0, 1, 2]
+      .map((i) => ({ i, rank: createHash("sha256").update(`510:${i}`).digest("hex") }))
+      .toSorted((a, b) => (a.rank < b.rank ? -1 : 1))
+      .slice(0, 2)
+      .map((x) => `S${x.i + 1}`);
+    expect(r.artifact).toMatchObject({
+      stories: expected.map((id) => ({ story_id: id, draft: { story: { headline: "New H" } } })),
+    });
+    const ref = r.reference as {
+      stories: { story_id: string; draft: { story: { headline: string }; plan: { storyIds: string[] } } }[];
+    };
+    expect(ref.stories.map((s) => s.story_id)).toEqual(expected);
+    expect(ref.stories.map((s) => s.draft.story.headline)).toEqual(
+      expected.map((id) => `Old ${Number(id.slice(1)) - 1}`),
+    );
+    expect(expected.map((id) => r.context?.[id])).toEqual(
+      ref.stories.map((s) => ({ article_ids: s.draft.plan.storyIds })),
+    );
+  });
+
+  it("a WRITE replay with no stored draft for a picked story is the harness's failure", async () => {
+    const store = await writeInputs(511);
+    for (const n of ["draft_s00.json", "draft_s01.json", "draft_s02.json"]) await store.quarantine(511, n);
+    await expect(replay("write", store, 511, AGENTS)).rejects.toThrow(/draft_s\d+\.json/);
+  });
+
+  it("a THREADS replay clears the run's and later thread rows, forces link synthesis and audit, and returns the new installments", async () => {
+    const { store, dbUrl } = await threadsInputs(512);
+    const seen: { stage: string; prompt: string }[] = [];
+    const r = await replay("threads", store, 512, AGENTS, { query: fakeStage({ n: 0 }, seen), dbUrl });
+    expect(seen.map((s) => s.stage)).toEqual(["link", "synthesis", "audit"]);
+    expect(seen[0]!.prompt).toContain("[1] Iran nuclear talks open -> Iran nuclear talks");
+    expect(r.artifact).toMatchObject([
+      { thread_id: 1, whats_new: [{ fact: "Talks resumed.", sources: ["A1"] }], cited_ids: ["A1"] },
+    ]);
   });
 });

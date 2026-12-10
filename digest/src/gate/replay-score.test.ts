@@ -145,6 +145,17 @@ describe("replay scores against the run's own artifact", () => {
   });
 });
 
+describe("write and threads replay scores", () => {
+  it("write and threads: only a missing artifact fails, and the assert passes a clean one under failed max 0", () => {
+    expect(score("write", { stories: [{ story_id: "S1", draft: {} }] }, []).scores).toEqual({ failed: 0 });
+    expect(score("threads", [{ thread_id: 1 }], []).scores).toEqual({ failed: 0 });
+    const judged = replayAssert(JSON.stringify({ mode: "threads", artifact: [], reference: [] }), {
+      vars: { rule: { failed: { max: 0 } } },
+    });
+    expect(judged).toMatchObject({ pass: true, namedScores: { failed: 0 } });
+  });
+});
+
 const repairRequest = [
   {
     story_id: "S1",
