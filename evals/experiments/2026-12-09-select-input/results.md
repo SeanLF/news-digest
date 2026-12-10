@@ -55,3 +55,10 @@ no call fails, mean mustAgree >= 0.5 and mean pickedAgree >= 0.25; fail: reverte
 
 Means 0.75 and 0.66 against 0.5 and 0.25 (and above today's control, 0.70 and 0.46). Explicit ids
 remove the counting the first attempt invited; run 378's SELECT input is 1,141 lines instead of 2,951.
+
+## Held-out runs (rule written before any run, 2026-12-10)
+
+The second attempt was designed after seeing run 378 fail, and tested on run 378 again. To check it is
+not fitted to that run: replay SELECT on runs 379, 380 and 381 (3 reps each, `holdout.yaml`). Same rule,
+per run: no call fails, mean mustAgree >= 0.5, mean pickedAgree >= 0.25. If any run fails, #77 is
+reopened and the change is reverted before any deploy.

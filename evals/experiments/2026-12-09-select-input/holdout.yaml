@@ -1,0 +1,14 @@
+# #77 on runs it was not built on: 379, 380, 381.
+# Run: mise run eval:replay --config ../evals/experiments/2026-12-09-select-input/holdout.yaml --reps 3
+description: SELECT cluster ids (#77), held-out runs
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-ids, config: { mode: select } }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../../digest/src/gate/replay-assert.ts
+tests:
+  - vars: { run: 379, rule: { failed: { max: 0 } } }
+  - vars: { run: 380, rule: { failed: { max: 0 } } }
+  - vars: { run: 381, rule: { failed: { max: 0 } } }
