@@ -11,6 +11,7 @@ import { parseAgentSpec } from "../runner/prompt.ts";
 import { runStage, type SdkQuery } from "../runner/run-stage.ts";
 import { artifactIn, putIn, quarantineIn, setIn, type ArtifactStore, type Pointer } from "../store/artifacts.ts";
 import { openDb, type Db, type Sql } from "../store/db.ts";
+import { loadCorpus } from "../store/corpus.ts";
 import { reusable, storeOutput } from "../store/reuse.ts";
 import type { UsageRow } from "../store/usage.ts";
 import {
@@ -225,8 +226,14 @@ export async function retractAbandoned(db: Db, runId: number): Promise<number[]>
 }
 
 async function articles(store: ArtifactStore, runId: number): Promise<Map<string, Art>> {
+  const bodies = new Map<string, string>(
+    (await loadCorpus(store, runId)).flatMap((a) => (a.ninjs.bodies?.[0] ? [[a.id, a.ninjs.bodies[0].value]] : [])),
+  );
   const arts = new Map<string, Art>();
-  for (const a of await loadArticles(store, runId)) arts.set(a.article_id, { title: a.title, summary: a.summary });
+  for (const a of await loadArticles(store, runId)) {
+    const body = bodies.get(a.article_id);
+    arts.set(a.article_id, { title: a.title, summary: a.summary, ...(body ? { body } : {}) });
+  }
   return arts;
 }
 interface StoredAssignment {

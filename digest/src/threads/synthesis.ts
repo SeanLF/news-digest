@@ -6,10 +6,11 @@ import { cited, cleanQuestions } from "./text.ts";
 export interface Art {
   title: string;
   summary: string;
+  body?: string;
 }
 export type Arts = ReadonlyMap<string, Art>;
 
-export const SUMMARY_CHARS = 400;
+const SUMMARY_CHARS = 400;
 const head = (s: string, n = SUMMARY_CHARS): string => {
   const cps = Array.from(s);
   return cps.length <= n ? s : cps.slice(0, n).join("");
@@ -90,7 +91,7 @@ export function bundle(articleIds: string[], arts: Arts): string {
   return articleIds
     .flatMap((a) => {
       const art = arts.get(a);
-      return art ? [`${a}: ${art.title}\n   ${head(art.summary)}`] : [];
+      return art ? [`${a}: ${art.title}\n   ${art.summary}${art.body ? `\n\n${art.body}` : ""}`] : [];
     })
     .join("\n\n");
 }
@@ -134,7 +135,7 @@ export function auditPrompt(whatsNew: unknown[], arts: Arts): string {
       const srcs = (typeof sources === "string" ? Array.from(sources) : sources)
         .flatMap((s) => {
           const a = typeof s === "string" ? arts.get(s) : undefined;
-          return a ? [`  [${s as string}] ${a.title}. ${head(a.summary)}`] : [];
+          return a ? [`  [${s as string}] ${a.title}. ${a.summary}${a.body ? `\n\n${a.body}` : ""}`] : [];
         })
         .join("\n");
       const fact = f["fact"] === undefined ? "" : typeof f["fact"] === "string" ? f["fact"] : JSON.stringify(f["fact"]);

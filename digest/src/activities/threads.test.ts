@@ -425,6 +425,21 @@ describe("threadSynthesis", () => {
     expect(s.usage.map((u) => u.stage)).toEqual(["thread_link", "thread_synthesis", "thread_audit"]);
   });
 
+  it("passes the corpus full text of today's articles to the synthesis and the audit", async () => {
+    const s = await linked({
+      synthesis: [installment],
+      audit: [{ verdicts: [1, 2].map((id) => ({ id, supported: true })) }],
+    });
+    const bodyA1 = `Geneva full text: negotiators confirmed the timetable in writing. ${"Detail. ".repeat(80)}END OF A1 TEXT`;
+    const bodyA2 = `Second day full text: the draft text changed overnight. ${"Clause. ".repeat(80)}END OF A2 TEXT`;
+    await s.store.put(RUN, "article_fulltext.json", JSON.stringify({ A1: { text: bodyA1 }, A2: { text: bodyA2 } }));
+    await s.acts.threadSynthesis(RUN, s.plan);
+    expect(s.calls.find((c) => c.stage === "synthesis")!.prompt).toContain(bodyA1);
+    const audit = s.calls.find((c) => c.stage === "audit")!;
+    expect(audit.prompt).toContain(bodyA1);
+    expect(audit.prompt).toContain(bodyA2);
+  });
+
   it("is idempotent: a retried attempt after the commit makes no call, adds no question, and keeps its audit health", async () => {
     const s = await linked({ synthesis: [installment], audit: [new Error("down")] });
     const first = await s.acts.threadSynthesis(RUN, s.plan);

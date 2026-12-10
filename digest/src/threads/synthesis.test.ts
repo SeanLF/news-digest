@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   answerFor,
   articleSignature,
+  auditPrompt,
+  bundle,
   describeMismatch,
   expandNeighbourhood,
   synthesisPrompt,
@@ -99,4 +101,21 @@ it("synthesisPrompt says so when the thread has no memory yet", () => {
   expect(synthesisPrompt([], [], ["A1"], arts({ A1: { title: "T", summary: "S" } }))).toBe(
     "RECENT UPDATES:\n(nothing yet -- this is the thread's first tracked day)\nOPEN QUESTIONS:\n(none yet)\n\nTODAY'S SOURCE ARTICLES:\nA1: T\n   S",
   );
+});
+
+describe("article text in the synthesis and audit prompts", () => {
+  it("shows a body longer than 400 characters whole in bundle() and auditPrompt()", () => {
+    const body = `${"negotiators agreed a ceasefire timetable. ".repeat(20)}FINAL CLAUSE`;
+    expect(body.length).toBeGreaterThan(400);
+    const a = arts({ A1: { title: "T", summary: "S", body } });
+    expect(bundle(["A1"], a)).toContain(body);
+    expect(auditPrompt([{ fact: "F", sources: ["A1"] }], a)).toContain(body);
+  });
+  it("shows a whole summary longer than 400 characters when the article has no body", () => {
+    const summary = `${"feed summary sentence. ".repeat(20)}FINAL FEED WORDS`;
+    expect(summary.length).toBeGreaterThan(400);
+    const a = arts({ A1: { title: "T", summary } });
+    expect(bundle(["A1"], a)).toContain(summary);
+    expect(auditPrompt([{ fact: "F", sources: ["A1"] }], a)).toContain(summary);
+  });
 });
