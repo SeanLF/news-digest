@@ -15,6 +15,16 @@ For each stage, the new arm passes if it has no failed call and its mean on the 
 (select mustAgree, cluster keeps, attribute identical) is at least the control arm's lowest rep.
 A stage that fails: its prompt commit is reverted before the next deploy.
 
-## Results
+## Results: all three stages pass ($3.20, 30 calls, 7.5 min)
 
-(pending)
+`data/replay-20261209T235650Z-49746.json`. No call failed in any arm.
+
+| stage | main score | control reps | control lowest | new reps | new mean |
+|---|---|---|---|---|---|
+| SELECT | mustAgree | 0.5, 0.5, 1, 1, 1 | 0.5 | 0.5, 0.5, 0.5, 1, 1 | 0.70 |
+| cluster-extract | keeps | 0.879-0.952 | 0.879 | 0.919-0.940 | 0.933 |
+| ATTRIBUTE | identical | 0.875-0.922 | 0.875 | 0.875-0.906 | 0.888 |
+
+Not in the rule, reported: SELECT's pickedAgree (agreement with run 378 on every picked story) averages
+0.46 on the new prompt against 0.60 on the control, with overlapping ranges (0.25-0.67 against
+0.53-0.71). It is the score to watch after the next deploy; WRITE and REPAIR remain unmeasured.
