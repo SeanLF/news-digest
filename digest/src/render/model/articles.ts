@@ -24,14 +24,17 @@ export function articleRows(articles: readonly Article[]): Record<string, string
   });
 }
 
-export function articleFiles(articles: readonly Article[]): Map<string, string> {
+export function articleFiles(
+  articles: readonly Article[],
+  columns: readonly (typeof ARTICLE_HEADER)[number][] = ARTICLE_HEADER,
+): Map<string, string> {
   const files = new Map<string, string>();
   const write = (rows: string[][]) =>
-    files.set(`articles_${files.size + 1}.csv`, stringify([[...ARTICLE_HEADER], ...rows], { record_delimiter: "\n" }));
+    files.set(`articles_${files.size + 1}.csv`, stringify([[...columns], ...rows], { record_delimiter: "\n" }));
   let current: string[][] = [];
   let tokens = 0;
   for (const r of articleRows(articles)) {
-    const row = ARTICLE_HEADER.map((k) => r[k]!);
+    const row = columns.map((k) => r[k]!);
     const t = estimateTokens(row.join(","));
     if (tokens + t > MAX_TOKENS_PER_FILE && current.length) {
       write(current);
