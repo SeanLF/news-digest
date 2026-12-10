@@ -54,3 +54,9 @@ judges a sample of its pairs instead. The judge prompt also gains promptfoo's un
 promptfoo wrote `[REDACTED]` for the `id` var of all 216 cluster rows (cause unknown); those rows were
 matched back to their pairs by the full A and B texts in the prompt, 36 of 36 uniquely.
 WRITE and threads are calibrated once their replay finishes.
+
+### Judge effort raised to max (2026-12-10, before any stage verdict)
+
+The calibration above ran Ember at effort high; Sean asked for max. A high calibration does not vouch
+for a max judge, so calibration is rerun at max and only the max calibration decides which modes Ember
+judges. The stage judge runs at max. The high run was stopped after a few seconds and is not used.
