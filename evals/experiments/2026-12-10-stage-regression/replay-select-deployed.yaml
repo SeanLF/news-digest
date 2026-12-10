@@ -1,0 +1,39 @@
+description: SELECT noise floor, deployed code efffacf3, runs 352-381
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-deployed, config: { mode: select } }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../../digest/src/gate/replay-assert.ts
+tests:
+  - vars: { run: 352, rule: { failed: { max: 0 } } }
+  - vars: { run: 353, rule: { failed: { max: 0 } } }
+  - vars: { run: 354, rule: { failed: { max: 0 } } }
+  - vars: { run: 355, rule: { failed: { max: 0 } } }
+  - vars: { run: 356, rule: { failed: { max: 0 } } }
+  - vars: { run: 357, rule: { failed: { max: 0 } } }
+  - vars: { run: 358, rule: { failed: { max: 0 } } }
+  - vars: { run: 359, rule: { failed: { max: 0 } } }
+  - vars: { run: 360, rule: { failed: { max: 0 } } }
+  - vars: { run: 361, rule: { failed: { max: 0 } } }
+  - vars: { run: 362, rule: { failed: { max: 0 } } }
+  - vars: { run: 363, rule: { failed: { max: 0 } } }
+  - vars: { run: 364, rule: { failed: { max: 0 } } }
+  - vars: { run: 365, rule: { failed: { max: 0 } } }
+  - vars: { run: 366, rule: { failed: { max: 0 } } }
+  - vars: { run: 367, rule: { failed: { max: 0 } } }
+  - vars: { run: 368, rule: { failed: { max: 0 } } }
+  - vars: { run: 369, rule: { failed: { max: 0 } } }
+  - vars: { run: 370, rule: { failed: { max: 0 } } }
+  - vars: { run: 371, rule: { failed: { max: 0 } } }
+  - vars: { run: 372, rule: { failed: { max: 0 } } }
+  - vars: { run: 373, rule: { failed: { max: 0 } } }
+  - vars: { run: 374, rule: { failed: { max: 0 } } }
+  - vars: { run: 375, rule: { failed: { max: 0 } } }
+  - vars: { run: 376, rule: { failed: { max: 0 } } }
+  - vars: { run: 377, rule: { failed: { max: 0 } } }
+  - vars: { run: 378, rule: { failed: { max: 0 } } }
+  - vars: { run: 379, rule: { failed: { max: 0 } } }
+  - vars: { run: 380, rule: { failed: { max: 0 } } }
+  - vars: { run: 381, rule: { failed: { max: 0 } } }

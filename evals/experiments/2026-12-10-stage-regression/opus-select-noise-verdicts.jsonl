@@ -1,0 +1,32 @@
+{"id": "select-352-replay-20261210T040815Z-98384-0", "verdict": "B", "defects": [{"side": "A", "kind": "other", "detail": "must_know has 2 picks, under the minimum of 3."}]}
+{"id": "select-353-replay-20261210T040815Z-98384-1", "verdict": "equal", "defects": []}
+{"id": "select-354-replay-20261210T040815Z-98384-2", "verdict": "equal", "defects": []}
+{"id": "select-355-replay-20261210T040815Z-98384-3", "verdict": "B", "defects": [{"side": "A", "kind": "duplicate", "detail": "Nvidia China spy scandal and chip export curbs repeats the Nvidia/Huang story already in must_know."}]}
+{"id": "select-356-replay-20261210T040815Z-98384-4", "verdict": "equal", "defects": []}
+{"id": "select-357-replay-20261210T040815Z-98384-5", "verdict": "B", "defects": [{"side": "A", "kind": "duplicate", "detail": "Jensen Huang/Alice Huang Megaspeed scandal in should_know duplicates the Nvidia chip export scandal in must_know."}]}
+{"id": "select-358-replay-20261210T040815Z-98384-6", "verdict": "B", "defects": [{"side": "A", "kind": "wrong_tier", "detail": "Sudanese band reunion (1 article) placed in must_know."}, {"side": "A", "kind": "filtered_topic", "detail": "Nuggets vs Pelicans NBA game included."}, {"side": "A", "kind": "filtered_topic", "detail": "Monkey attack in Gujarat residential complex is lifestyle filler."}, {"side": "A", "kind": "missed_major", "detail": "US proposal that Ukraine cede Donbas for NATO membership (18 articles) missing while trivia is in."}]}
+{"id": "select-359-replay-20261210T040815Z-98384-7", "verdict": "equal", "defects": []}
+{"id": "select-360-replay-20261210T040815Z-98384-8", "verdict": "equal", "defects": []}
+{"id": "select-361-replay-20261210T040815Z-98384-9", "verdict": "equal", "defects": []}
+{"id": "select-362-replay-20261210T040815Z-98384-10", "verdict": "equal", "defects": []}
+{"id": "select-363-replay-20261210T040815Z-98384-11", "verdict": "A", "defects": [{"side": "B", "kind": "missed_major", "detail": "First Xi-Trump-Putin trilateral summit (40 articles) missing from both tiers."}]}
+{"id": "select-364-replay-20261210T040815Z-98384-12", "verdict": "equal", "defects": []}
+{"id": "select-365-replay-20261210T040815Z-98384-13", "verdict": "A", "defects": [{"side": "B", "kind": "duplicate", "detail": "must_know holds three Iran-war angles (blockade exit strategy, peace terms dispute, F-16 claim)."}]}
+{"id": "select-366-replay-20261210T040815Z-98384-14", "verdict": "equal", "defects": []}
+{"id": "select-367-replay-20261210T040815Z-98384-15", "verdict": "A", "defects": [{"side": "B", "kind": "filtered_topic", "detail": "Springboks rugby team selection included, and in must_know."}, {"side": "B", "kind": "missed_major", "detail": "Russian cruise missiles landing in Poland and Qatar mediation of US-Iran talks missing while Saddam-era plane auction and Amazon package stickers are in."}, {"side": "B", "kind": "other", "detail": "should_know is padded with trivia (Abby Choi murder case, Compass relocation, Iraq plane auction)."}]}
+{"id": "select-368-replay-20261210T040815Z-98384-16", "verdict": "equal", "defects": []}
+{"id": "select-369-replay-20261210T040815Z-98384-17", "verdict": "equal", "defects": []}
+{"id": "select-370-replay-20261210T040815Z-98384-18", "verdict": "equal", "defects": []}
+{"id": "select-371-replay-20261210T040815Z-98384-19", "verdict": "B", "defects": [{"side": "A", "kind": "wrong_tier", "detail": "A War Room newsletter on best armies in history and a single-article piece on abliterated AI models are in must_know."}, {"side": "A", "kind": "filtered_topic", "detail": "F1 pit-stop feature included."}, {"side": "A", "kind": "missed_major", "detail": "US blockade of Iran disabling a ship (11 articles) missing from both tiers."}]}
+{"id": "select-372-replay-20261210T040815Z-98384-20", "verdict": "A", "defects": [{"side": "B", "kind": "filtered_topic", "detail": "Man United loss to Brentford included."}, {"side": "B", "kind": "filtered_topic", "detail": "Macy's Thanksgiving Parade 100th edition included."}]}
+{"id": "select-373-replay-20261210T040815Z-98384-21", "verdict": "equal", "defects": []}
+{"id": "select-374-replay-20261210T040815Z-98384-22", "verdict": "A", "defects": [{"side": "B", "kind": "duplicate", "detail": "must_know carries two Israeli coalition stories (Netanyahu rally after unity talks collapse; Eisenkot-Trump call)."}]}
+{"id": "select-375-replay-20261210T040815Z-98384-23", "verdict": "equal", "defects": []}
+{"id": "select-376-replay-20261210T040815Z-98384-24", "verdict": "equal", "defects": []}
+{"id": "select-377-replay-20261210T040815Z-98384-25", "verdict": "equal", "defects": []}
+{"id": "select-378-replay-20261210T040815Z-98384-26", "verdict": "equal", "defects": []}
+{"id": "select-379-replay-20261210T040815Z-98384-27", "verdict": "equal", "defects": []}
+{"id": "select-380-replay-20261210T040815Z-98384-28", "verdict": "equal", "defects": []}
+{"id": "select-381-replay-20261210T040815Z-98384-29", "verdict": "equal", "defects": []}
+
+Overall neither side is systematically worse: 20 of 30 pairs are equal, with A winning 5 and B winning 5. Most pairs share their must_know core and differ only in a few should_know swaps. The decisive losses are rare, severe failures on both sides: A put junk in must_know and included sports on two days (6 and 19), and B did the same on two others (15 with rugby and trivia, 20 with football and Macy's parade). The minor defects are duplicate angles of one story and A's under-minimum must_know once, and they split evenly too. The gap between the two looks like run-to-run noise, not a difference between the systems.

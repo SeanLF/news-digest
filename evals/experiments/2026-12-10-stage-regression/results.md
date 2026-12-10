@@ -99,3 +99,18 @@ blind, as above. Count pairs where the rerun has a defect production does not sh
 Keep SELECT's change if the unchanged rerun's count is at least 3/30 (the new output's 4/30 is then
 within what a rerun alone produces, allowing one for chance); revert it if the rerun's count is 0, 1
 or 2.
+
+#### Noise floor result: SELECT's change is kept
+
+Deployed code (efffacf3) rerun on runs 352-381 (`replay-select-deployed.yaml`, run from a checkout of
+efffacf3; `data/replay-20261210T040815Z-98384.json` there), judged by Opus against production, blind
+(`opus-select-noise-verdicts.jsonl`, key `opus-select-noise-key.json`).
+
+| against production | equal | rerun wins | production wins | rerun-only defects |
+|---|---|---|---|---|
+| deployed code, unchanged | 20 | 3 | 7 | 7/30 |
+| today's code | 26 | 3 | 1 | 4/30 |
+
+An unchanged rerun has a defect production lacks in 7/30 pairs, at least the 3/30 the rule set: the
+new output's 4/30 is within (below) what a rerun alone produces. Kept. The deployed code's first
+attempt failed every call (its checkout had no `.env`); rerun with the main `.env` linked for the run.
