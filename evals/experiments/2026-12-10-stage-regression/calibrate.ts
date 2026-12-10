@@ -137,9 +137,20 @@ function repairTarget(root: unknown): TextTarget | undefined {
   return undefined;
 }
 
+function writeStoryOf(entry: Rec): Rec {
+  const draft = asRec(entry["draft"]);
+  if (isRec(draft["story"])) return draft["story"];
+  if (isRec(entry["story"])) return entry["story"];
+  return entry;
+}
+
 function writeTarget(root: unknown): TextTarget | undefined {
   const rec = asRec(root);
-  const stories = [...asArray(rec["must_know"]), ...asArray(rec["should_know"])].filter(isRec);
+  const stories: Rec[] = Array.isArray(root)
+    ? root.filter(isRec).map(writeStoryOf)
+    : Array.isArray(rec["stories"])
+      ? rec["stories"].filter(isRec).map(writeStoryOf)
+      : [...asArray(rec["must_know"]), ...asArray(rec["should_know"])].filter(isRec);
   for (const field of ["summary", "headline", "why_it_matters"]) {
     const target = firstTextTarget(stories.map((s) => ({ value: s[field], set: (v: string) => { s[field] = v; } })));
     if (target) return target;
@@ -173,22 +184,68 @@ function attributeTarget(root: unknown): TextTarget | undefined {
   return undefined;
 }
 
-function threadsTarget(root: unknown): TextTarget | undefined {
+function factTextOf(entry: unknown): string {
+  if (typeof entry === "string") return entry;
+  if (isRec(entry)) return asStr(entry["fact"] ?? entry["text"]);
+  return "";
+}
+
+function threadsInstallmentRecs(root: unknown): Rec[] {
+  if (Array.isArray(root)) return root.filter(isRec);
   const rec = asRec(root);
-  const whatsNew = asArray(rec["whats_new"]);
-  for (let i = 0; i < whatsNew.length; i++) {
-    const entry = whatsNew[i];
-    if (typeof entry === "string" && entry.trim()) {
-      return { value: entry, set: (v) => { whatsNew[i] = v; } };
-    }
-    if (isRec(entry)) {
-      const field = typeof entry["fact"] === "string" && entry["fact"].trim() ? "fact" : "text";
-      if (typeof entry[field] === "string" && (entry[field] as string).trim()) {
-        return { value: entry[field] as string, set: (v) => { entry[field] = v; } };
-      }
-    }
+  const out: Rec[] = [];
+  if (Array.isArray(rec["whats_new"])) out.push(rec);
+  const raw = rec["installments"] ?? rec["thread_installments"];
+  if (Array.isArray(raw)) out.push(...raw.filter(isRec));
+  else if (isRec(raw)) out.push(...Object.values(raw).filter(isRec));
+  return out;
+}
+
+function threadsFactsList(root: unknown): unknown[] | undefined {
+  for (const inst of threadsInstallmentRecs(root)) {
+    const list = inst["whats_new"];
+    if (Array.isArray(list) && list.length) return list;
   }
   return undefined;
+}
+
+function factEntryLike(first: unknown, sentence: string): unknown {
+  if (typeof first === "string") return sentence;
+  if (isRec(first)) {
+    const out: Rec = {};
+    let seen = false;
+    for (const [k, v] of Object.entries(first)) {
+      if (k === "fact" || k === "text") {
+        out[k] = sentence;
+        seen = true;
+      } else if (k === "sources" || k === "article_ids" || k === "cited_ids" || k === "source") out[k] = [];
+      else out[k] = structuredClone(v);
+    }
+    if (!seen) out["fact"] = sentence;
+    return out;
+  }
+  return { fact: sentence, sources: [] };
+}
+
+function plantThreadsStructured(cloned: unknown, kind: PlantKind, opts: PlantOptions): unknown {
+  const list = threadsFactsList(cloned);
+  if (!list) return undefined;
+  if (kind === "unsupported_claim") {
+    list.push(factEntryLike(list[0], unsupportedSentence(opts.seed ?? "", opts.avoid ?? "")));
+    return cloned;
+  }
+  let best = -1;
+  let bestScore = -1;
+  list.forEach((entry, i) => {
+    const score = scoreSentence(factTextOf(entry));
+    if (score > bestScore) {
+      bestScore = score;
+      best = i;
+    }
+  });
+  if (best < 0) return undefined;
+  list.splice(best, 1);
+  return cloned;
 }
 
 function textTargetFor(mode: string, root: unknown): TextTarget | undefined {
@@ -201,8 +258,6 @@ function textTargetFor(mode: string, root: unknown): TextTarget | undefined {
       return coherenceTarget(root);
     case "attribute":
       return attributeTarget(root);
-    case "threads":
-      return threadsTarget(root);
     default:
       return undefined;
   }
@@ -254,6 +309,7 @@ export function plantStructured(mode: string, output: unknown, kind: PlantKind, 
     return cloned;
   }
   if (!TEXT_MODES.has(m) || kind === "broken_structure") return undefined;
+  if (m === "threads") return plantThreadsStructured(cloned, kind, opts);
   const target = textTargetFor(m, cloned);
   if (!target) return undefined;
   const planted = plantText(target.value, kind, opts);
@@ -383,6 +439,41 @@ function plantClusterRendered(lines: string[], kind: PlantKind): string | undefi
   return out.join("\n");
 }
 
+function plantThreadsRendered(lines: string[], kind: PlantKind, opts: PlantOptions): string | undefined {
+  const re = /^(\s*- whats_new: )(.*)$/;
+  interface FactLine { pos: number; prefix: string; core: string; suffix: string }
+  const parse = (pos: number): FactLine | undefined => {
+    const match = lines[pos]!.match(re);
+    if (!match) return undefined;
+    const rest = match[2]!;
+    const at = rest.lastIndexOf(" (sources:");
+    const suffix = at >= 0 && rest.endsWith(")") ? rest.slice(at) : "";
+    return { pos, prefix: match[1]!, core: suffix ? rest.slice(0, at) : rest, suffix };
+  };
+  const firstPos = lines.findIndex((l) => re.test(l));
+  if (firstPos < 0) return undefined;
+  const block: FactLine[] = [];
+  for (let pos = firstPos; pos < lines.length; pos++) {
+    const entry = parse(pos);
+    if (!entry) break;
+    block.push(entry);
+  }
+  if (!block.length) return undefined;
+  if (kind === "unsupported_claim") {
+    const sentence = unsupportedSentence(opts.seed ?? "", opts.avoid ?? "");
+    const first = block[0]!;
+    const line = first.suffix ? `${first.prefix}${sentence} (sources: (none))` : `${first.prefix}${sentence}`;
+    const out = [...lines];
+    out.splice(block[block.length - 1]!.pos + 1, 0, line);
+    return out.join("\n");
+  }
+  let best = block[0]!;
+  for (const entry of block.slice(1)) {
+    if (scoreSentence(entry.core) > scoreSentence(best.core)) best = entry;
+  }
+  return lines.filter((_, i) => i !== best.pos).join("\n");
+}
+
 export function plantRendered(mode: string, text: string, kind: PlantKind, opts: PlantOptions = {}): string | undefined {
   const m = normalizeMode(mode);
   const lines = text.split("\n");
@@ -401,20 +492,13 @@ export function plantRendered(mode: string, text: string, kind: PlantKind, opts:
   if (m === "attribute") {
     return plantInClaimLines(lines, /^(- \[[^\]]+\] )(.*)( — supported_by: .*)$/, kind, opts);
   }
-  const idx = lines.findIndex((l) => /^\s*- whats_new: /.test(l));
-  if (idx < 0) return undefined;
-  const match = lines[idx]!.match(/^(\s*- whats_new: )(.*)$/)!;
-  const suffix = match[2]!.match(/^.*?(\s*\(sources:[^)]*\))$/)?.[1] ?? "";
-  const core = suffix ? match[2]!.slice(0, -suffix.length) : match[2]!;
-  const planted = plantText(core, kind, opts);
-  if (planted === undefined) return undefined;
-  const out = [...lines];
-  out[idx] = `${match[1]}${planted}${suffix}`;
-  return out.join("\n");
+  if (m === "threads") return plantThreadsRendered(lines, kind, opts);
+  return undefined;
 }
 
+const ABSENT_TEXTS = new Set([ABSENT, "(thread absent)"]);
 const sideText = (pair: Pair): string | undefined =>
-  [pair.a, pair.b].find((s) => typeof s === "string" && s.trim() !== "" && s.trim() !== ABSENT);
+  [pair.a, pair.b].find((s) => typeof s === "string" && s.trim() !== "" && !ABSENT_TEXTS.has(s.trim()));
 
 function plantKindFor(mode: string, plantedSoFar: number): PlantKind {
   const m = normalizeMode(mode);
@@ -495,19 +579,22 @@ export function buildCalibrationPairs(realPairs: Pair[], opts: { perMode?: numbe
 function main(argv: string[]): void {
   const args = argv.slice(2);
   let outPath: string | undefined;
+  let inPath: string | undefined;
   let perMode = 20;
   const files: string[] = [];
   for (let i = 0; i < args.length; i++) {
     const a = args[i]!;
     if (a === "--out" && args[i + 1]) outPath = args[++i];
     else if (a.startsWith("--out=")) outPath = a.slice("--out=".length);
+    else if (a === "--in" && args[i + 1]) inPath = args[++i];
+    else if (a.startsWith("--in=")) inPath = a.slice("--in=".length);
     else if (a === "--per-mode" && args[i + 1]) perMode = Number(args[++i]);
     else if (a.startsWith("--per-mode=")) perMode = Number(a.slice("--per-mode=".length));
     else if (!a.startsWith("-")) files.push(a);
   }
   if (!Number.isInteger(perMode) || perMode < 1) throw new Error(`--per-mode must be a positive integer, got ${perMode}`);
   const dir = dirname(fileURLToPath(import.meta.url));
-  const input = files[0] ? resolve(files[0]) : pairsPath(dir);
+  const input = inPath ? resolve(inPath) : files[0] ? resolve(files[0]) : pairsPath(dir);
   const dest = outPath ? resolve(outPath) : calibrationPairsPath(dir);
   const realPairs = JSON.parse(readFileSync(input, "utf8")) as Pair[];
   const { pairs, skippedPlants, skippedIdentical } = buildCalibrationPairs(realPairs, { perMode });

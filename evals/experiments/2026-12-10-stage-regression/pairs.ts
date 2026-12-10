@@ -665,6 +665,7 @@ interface StorySlice {
   present: boolean;
   text: string;
   citedRaw: unknown[];
+  exactKey?: boolean;
 }
 
 const normalizeHeadline = (s: string): string => s.trim().toLowerCase().replaceAll(/\s+/g, " ");
@@ -775,10 +776,69 @@ function repairSlices(output: unknown): StorySlice[] {
     });
 }
 
-function storySlicesFor(mode: string, output: unknown): StorySlice[] {
+function contextEntryFor(context: unknown, key: string): Rec | undefined {
+  if (!isRec(context) || !key) return undefined;
+  const v = context[key];
+  if (Array.isArray(v)) return { article_ids: strList(v) };
+  if (isRec(v)) return v;
+  if (typeof v === "string" && /^A\d+$/.test(v)) return { article_ids: [v] };
+  return undefined;
+}
+
+function isIdMappingFor(context: unknown, key: string): boolean {
+  const entry = contextEntryFor(context, key);
+  return !!entry && ("article_ids" in entry || "cited_ids" in entry || "sources" in entry || "ids" in entry || "articleIds" in entry || "storyIds" in entry);
+}
+
+function writeSlices(output: unknown, context?: unknown): StorySlice[] {
+  return writeEntriesOf(output).map((e, i) => {
+    const headline = asStr(e.story["headline"]);
+    const sid = e.storyId;
+    const text = renderWriteStoryBlock(e.story, sid, e.legacy);
+    const citedRaw: unknown[] = [];
+    const ctxEntry = contextEntryFor(context, sid);
+    if (ctxEntry) citedRaw.push(ctxEntry);
+    const planIds = [...strList(e.plan["storyIds"]), ...strList(e.plan["story_ids"]), ...strList(e.plan["article_ids"])];
+    if (planIds.length) citedRaw.push({ article_ids: planIds });
+    citedRaw.push(e.story);
+    return {
+      matchKey: sid || normalizeHeadline(headline) || `story-${i}`,
+      byHeadline: !sid && !!normalizeHeadline(headline),
+      storyKey: sid,
+      order: i,
+      present: !!text,
+      text: text || "(story absent)",
+      citedRaw,
+      exactKey: !!sid,
+    };
+  });
+}
+
+function threadsSlices(output: unknown, context?: unknown): StorySlice[] {
+  return threadInstallmentsOf(output).map((e, i) => {
+    const lines = renderInstallment(e.inst, e.threadId ? `thread ${e.threadId}:` : undefined);
+    const citedRaw: unknown[] = [e.inst];
+    const ctxEntry = contextEntryFor(context, e.threadId);
+    if (ctxEntry) citedRaw.push(ctxEntry);
+    return {
+      matchKey: e.threadId || `thread-${i}`,
+      byHeadline: false,
+      storyKey: e.threadId,
+      order: i,
+      present: lines.length > 0,
+      text: lines.join("\n") || "(thread absent)",
+      citedRaw,
+      exactKey: !!e.threadId,
+    };
+  });
+}
+
+function storySlicesFor(mode: string, output: unknown, context?: unknown): StorySlice[] {
   if (mode === "attribute") return attributeSlices(output);
   if (mode === "coherence") return coherenceSlices(output);
   if (mode === "repair") return repairSlices(output);
+  if (mode === "write") return writeSlices(output, context);
+  if (mode === "threads") return threadsSlices(output, context);
   return [];
 }
 
@@ -799,12 +859,13 @@ function unionStorySlices(newSlices: StorySlice[], prodSlices: StorySlice[]): St
   }
   for (const s of prodSlices) {
     let u = byMatch.get(s.matchKey);
-    if (!u && !s.byHeadline && !/^S\d+$/.test(s.storyKey) && !/^S\d+$/.test(s.matchKey))
+    if (!u && !s.byHeadline && !s.exactKey && !/^S\d+$/.test(s.storyKey) && !/^S\d+$/.test(s.matchKey))
       u = out.find(
         (x) =>
           !x.prodSlice &&
           x.newSlice?.order === s.order &&
           !x.newSlice.byHeadline &&
+          !x.newSlice.exactKey &&
           !/^S\d+$/.test(x.newSlice.storyKey) &&
           !/^S\d+$/.test(x.newSlice.matchKey),
       );
@@ -829,8 +890,112 @@ function renderSources(sources: unknown): string {
     .join(", ");
 }
 
+function genericProseLines(key: string, value: unknown, indent: string): string[] {
+  if (typeof value === "string") {
+    const text = oneLine(value);
+    return text ? [`${indent}${key}: ${text}`] : [];
+  }
+  if (Array.isArray(value)) {
+    const lines: string[] = [];
+    for (const item of value) {
+      if (typeof item === "string") {
+        const text = oneLine(item);
+        if (text) lines.push(`${indent}${key}: ${text}`);
+      } else if (isRec(item)) {
+        const proseKey = ["angle", "text", "fact", "summary", "headline", "detail", "description", "content"].find(
+          (k) => typeof item[k] === "string" && asStr(item[k]).trim(),
+        );
+        if (!proseKey) continue;
+        const aid = asStr(item["article_id"]);
+        const source = asStr(item["source"]);
+        const bias = asStr(item["bias"]);
+        lines.push(
+          `${indent}${key}${aid ? ` [${aid}]` : ""}${source ? ` ${source}` : ""}: ${oneLine(item[proseKey])}${bias ? ` (bias: ${bias})` : ""}`,
+        );
+      }
+    }
+    return lines;
+  }
+  if (isRec(value)) {
+    const parts = Object.entries(value)
+      .filter(([k, v]) => typeof v === "string" && v.trim() && !/(^id$|_id$)/.test(k))
+      .map(([, v]) => oneLine(v));
+    return parts.length ? [`${indent}${key}: ${parts.join("; ")}`] : [];
+  }
+  return [];
+}
+
+interface WriteEntry {
+  storyId: string;
+  story: Rec;
+  plan: Rec;
+  entry: Rec;
+  legacy: boolean;
+}
+
+function writeEntryOf(entry: Rec, legacy: boolean): WriteEntry {
+  const draft = asRec(entry["draft"]);
+  const story = isRec(draft["story"]) ? draft["story"] : isRec(entry["story"]) ? entry["story"] : entry;
+  const plan = isRec(draft["plan"]) ? draft["plan"] : isRec(entry["plan"]) ? entry["plan"] : {};
+  return { storyId: asStr(entry["story_id"] ?? story["story_id"]), story, plan, entry, legacy };
+}
+
+function writeEntriesOf(output: unknown): WriteEntry[] {
+  if (Array.isArray(output)) return output.filter(isRec).map((entry) => writeEntryOf(entry, false));
+  const rec = asRec(output);
+  if (Array.isArray(rec["stories"])) return rec["stories"].filter(isRec).map((entry) => writeEntryOf(entry, false));
+  const out: WriteEntry[] = [];
+  for (const tier of ["must_know", "should_know"]) {
+    for (const entry of asArray(rec[tier]).filter(isRec)) out.push(writeEntryOf(entry, true));
+  }
+  return out;
+}
+
+function renderWriteStoryBlock(story: Rec, storyId: string, includeSources: boolean): string {
+  const lines: string[] = [];
+  if (storyId) lines.push(`- ${storyId}`);
+  const pushField = (label: string, value: unknown) => {
+    if (asStr(value)) lines.push(`  ${label}: ${oneLine(value)}`);
+  };
+  pushField("headline", story["headline"]);
+  pushField("summary", story["summary"]);
+  pushField("why_it_matters", story["why_it_matters"]);
+  if (includeSources) {
+    const sources = renderSources(story["sources"]);
+    if (sources) lines.push(`  sources: ${sources}`);
+  }
+  for (const rv of asArray(story["reporting_varies"])) {
+    if (typeof rv === "string") {
+      const text = oneLine(rv);
+      if (text) lines.push(`  reporting_varies: ${text}`);
+      continue;
+    }
+    const angle = asRec(rv);
+    const angleText = oneLine(angle["angle"] ?? angle["text"] ?? angle["fact"]);
+    if (!angleText) continue;
+    const aid = asStr(angle["article_id"]);
+    const source = asStr(angle["source"]);
+    lines.push(
+      `  reporting_varies${aid ? ` [${aid}]` : ""}${source ? ` ${source}` : ""}: ${angleText}${angle["bias"] ? ` (bias: ${asStr(angle["bias"])})` : ""}`,
+    );
+  }
+  const handled = new Set(["story_id", "headline", "summary", "why_it_matters", "reporting_varies", "sources"]);
+  for (const [key, value] of Object.entries(story)) {
+    if (handled.has(key)) continue;
+    lines.push(...genericProseLines(key, value, "  "));
+  }
+  return lines.join("\n");
+}
+
 function renderWrite(output: unknown): string {
   const rec = asRec(output);
+  if (Array.isArray(output) || Array.isArray(rec["stories"])) {
+    const blocks = writeEntriesOf(output)
+      .map((e) => renderWriteStoryBlock(e.story, e.storyId, false))
+      .filter(Boolean);
+    if (blocks.length) return blocks.join("\n");
+    return genericRender(output);
+  }
   const root = isRec(output) && (rec["must_know"] !== undefined || rec["should_know"] !== undefined) ? rec : null;
   if (!root) return genericRender(output);
   const lines: string[] = [];
@@ -859,21 +1024,78 @@ function renderWrite(output: unknown): string {
   return lines.join("\n") || genericRender(output);
 }
 
+function idListOf(v: unknown): string[] {
+  if (typeof v === "string") return v.trim() ? [v.trim()] : [];
+  return strList(v);
+}
+
+function proseStringList(v: unknown): string[] {
+  const out: string[] = [];
+  for (const item of asArray(v)) {
+    if (typeof item === "string") {
+      if (item.trim()) out.push(item);
+    } else if (isRec(item)) {
+      const text = asStr(item["question"] ?? item["text"] ?? item["fact"] ?? item["headline"]);
+      if (text.trim()) out.push(text);
+    }
+  }
+  return out;
+}
+
+interface ThreadInstallmentEntry {
+  threadId: string;
+  inst: Rec;
+}
+
+function threadInstallmentsOf(output: unknown): ThreadInstallmentEntry[] {
+  const toEntry = (inst: Rec, fallbackId = ""): ThreadInstallmentEntry => ({
+    threadId: asStr(inst["thread_id"] ?? inst["threadId"] ?? fallbackId),
+    inst,
+  });
+  if (Array.isArray(output)) return output.filter(isRec).map((inst) => toEntry(inst));
+  const rec = asRec(output);
+  const raw = rec["installments"] ?? rec["thread_installments"];
+  if (Array.isArray(raw)) return raw.filter(isRec).map((inst) => toEntry(inst));
+  if (isRec(raw)) return Object.entries(raw).filter(([, v]) => isRec(v)).map(([tid, v]) => toEntry(v as Rec, tid));
+  if (
+    rec["whats_new"] !== undefined ||
+    rec["resolved"] !== undefined ||
+    rec["new_questions"] !== undefined ||
+    rec["still_open"] !== undefined
+  ) {
+    return [toEntry(rec)];
+  }
+  return [];
+}
+
 function renderInstallment(inst: Rec, label?: string): string[] {
   const lines: string[] = [];
   if (label) lines.push(label);
   for (const w of asArray(inst["whats_new"])) {
     const rec = asRec(w);
     if (typeof w === "string") lines.push(`- whats_new: ${oneLine(w)}`);
-    else lines.push(`- whats_new: ${oneLine(rec["fact"] ?? rec["text"])} (sources: ${strList(rec["sources"]).join(", ") || "(none)"})`);
+    else {
+      const fact = oneLine(rec["fact"] ?? rec["text"] ?? rec["summary"] ?? rec["angle"]);
+      const sources = idListOf(rec["sources"] ?? rec["article_ids"]).join(", ");
+      lines.push(`- whats_new: ${fact} (sources: ${sources || "(none)"})`);
+    }
   }
   for (const r of asArray(inst["resolved"])) {
     const rec = asRec(r);
     if (typeof r === "string") lines.push(`- resolved: ${oneLine(r)}`);
-    else lines.push(`- resolved: ${oneLine(rec["question"])} — ${oneLine(rec["how"])}`);
+    else {
+      const question = oneLine(rec["question"] ?? rec["text"]);
+      const how = oneLine(rec["how"] ?? rec["answer"]);
+      lines.push(`- resolved: ${question}${how ? ` — ${how}` : ""}`);
+    }
   }
-  for (const q of strList(inst["new_questions"])) lines.push(`- new_question: ${oneLine(q)}`);
-  for (const q of strList(inst["still_open"])) lines.push(`- still_open: ${oneLine(q)}`);
+  for (const q of proseStringList(inst["new_questions"])) lines.push(`- new_question: ${oneLine(q)}`);
+  for (const q of proseStringList(inst["still_open"])) lines.push(`- still_open: ${oneLine(q)}`);
+  const handled = new Set(["thread_id", "threadId", "whats_new", "resolved", "new_questions", "still_open", "cited_ids"]);
+  for (const [key, value] of Object.entries(inst)) {
+    if (handled.has(key)) continue;
+    lines.push(...genericProseLines(key, value, "- "));
+  }
   return lines;
 }
 
@@ -898,17 +1120,9 @@ function renderThreads(output: unknown): string {
       lines.push(`thread ${asStr(tid)} ${isNew ? "new" : "continued"}${story ? ` — ${story}` : ""}${ids.length ? ` [${ids.join(", ")}]` : ""}`);
     }
   }
-  if (rec["whats_new"] !== undefined || rec["resolved"] !== undefined || rec["new_questions"] !== undefined) {
-    lines.push(...renderInstallment(rec));
-  }
-  const installments = rec["installments"] ?? rec["thread_installments"];
-  if (isRec(installments)) {
-    for (const [tid, v] of Object.entries(installments)) lines.push(...renderInstallment(asRec(v), `thread ${tid}:`));
-  } else if (Array.isArray(installments)) {
-    for (const v of installments) {
-      const inst = asRec(v);
-      lines.push(...renderInstallment(inst, inst["thread_id"] !== undefined ? `thread ${asStr(inst["thread_id"])}:` : undefined));
-    }
+  const installments = threadInstallmentsOf(output);
+  for (const { threadId, inst } of installments) {
+    lines.push(...renderInstallment(inst, threadId ? `thread ${threadId}:` : undefined));
   }
   const syntheses = rec["syntheses"] ?? rec["synthesis"];
   if (isRec(syntheses)) {
@@ -1021,8 +1235,8 @@ export interface BuildPairsOptions {
   loadRunContext?: (run: number) => RunContext | undefined;
 }
 
-const CONTEXT_MODES = new Set(["select", "cluster", "attribute", "coherence", "repair"]);
-const SOURCE_MODES = new Set(["attribute", "coherence", "repair"]);
+const CONTEXT_MODES = new Set(["select", "cluster", "attribute", "coherence", "repair", "write", "threads"]);
+const SOURCE_MODES = new Set(["attribute", "coherence", "repair", "write", "threads"]);
 
 export function buildPairs(
   sources: ReplaySource[],
@@ -1063,14 +1277,16 @@ export function buildPairs(
       const runNum = Number.isFinite(run) ? run : 0;
       const baseContext = renderContext(contextRaw);
       if (SOURCE_MODES.has(mode)) {
-        const unions = unionStorySlices(storySlicesFor(mode, artifact), storySlicesFor(mode, reference));
+        const unions = unionStorySlices(storySlicesFor(mode, artifact, contextRaw), storySlicesFor(mode, reference, contextRaw));
         if (unions.length) {
           for (const u of unions) {
             const storyKey = u.storyKey.replace(/[^A-Za-z0-9_-]+/g, "-");
             const storyId = `${mode}-${runNum}-${storyKey}-${rowIndex}`;
-            const newText = u.newSlice?.present ? u.newSlice.text : "(story absent)";
-            const prodText = u.prodSlice?.present ? u.prodSlice.text : "(story absent)";
+            const absentText = mode === "threads" ? "(thread absent)" : "(story absent)";
+            const newText = u.newSlice?.present ? u.newSlice.text : absentText;
+            const prodText = u.prodSlice?.present ? u.prodSlice.text : absentText;
             let context = baseContext;
+            if ((mode === "write" || mode === "threads") && isIdMappingFor(contextRaw, u.storyKey)) context = "";
             if (runCtx) {
               const cited = collectCitedIds([...(u.newSlice?.citedRaw ?? []), ...(u.prodSlice?.citedRaw ?? [])]);
               const used = newText.length + prodText.length + (context ? context.length + 2 : 0);

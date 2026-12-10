@@ -65,10 +65,32 @@ const coherenceStructured = {
 };
 
 const threadsStructured = {
-  whats_new: [{ fact: SUMMARY, sources: ["A1"] }],
-  resolved: [],
-  new_questions: [],
+  whats_new: [
+    { fact: "Alpha summary here.", sources: ["A1"] },
+    { fact: SUMMARY, sources: ["A1", "A2"] },
+    { fact: "Trade rose sharply.", sources: ["A2"] },
+  ],
+  resolved: [{ question: "When will talks resume?", how: "Geneva meeting set for Monday." }],
+  new_questions: ["Will the ceasefire hold?"],
   still_open: [],
+};
+
+const writeNewStructured = {
+  stories: [
+    {
+      story_id: "S1",
+      draft: {
+        plan: { storyIds: ["A1"], clusterIndex: 0, tier: "must_know" },
+        story: {
+          story_id: "S1",
+          headline: "Talks resume",
+          summary: SUMMARY,
+          why_it_matters: "A deal would reopen shipping.",
+          sources: [{ article_id: "A1" }],
+        },
+      },
+    },
+  ],
 };
 
 const selectStructured = {
@@ -150,10 +172,48 @@ describe("plantRendered", () => {
     assert.match(planted ?? "", /headline after: Old headline here\. Canada sent 12 ships\./);
   });
 
-  it("appends a threads defect before the sources suffix", () => {
+  it("deletes the most specific whole threads fact, keeping the other facts", () => {
     const rendered = renderOutput("threads", threadsStructured, undefined);
     const planted = plantRendered("threads", rendered, "lost_fact", {});
-    assert.match(planted ?? "", /whats_new: Alpha summary here\. Trade rose sharply\. \(sources: A1\)/);
+    assert.ok(planted);
+    assert.match(planted, /- whats_new: Alpha summary here\. \(sources: A1\)/);
+    assert.match(planted, /- whats_new: Trade rose sharply\. \(sources: A2\)/);
+    assert.doesNotMatch(planted, /Canada announced 12 ships/);
+    assert.equal(planted.split("\n").filter((l) => l.startsWith("- whats_new:")).length, 2);
+    assert.match(planted, /Will the ceasefire hold\?/);
+  });
+
+  it("appends a new threads fact with an unsupported number and no sources", () => {
+    const rendered = renderOutput("threads", threadsStructured, undefined);
+    const planted = plantRendered("threads", rendered, "unsupported_claim", { seed: "t-unsupported", avoid: "A1 A2 unrelated 4,718" });
+    assert.ok(planted);
+    const lines = planted.split("\n");
+    const factLines = lines.filter((l) => l.startsWith("- whats_new:"));
+    assert.equal(factLines.length, 4);
+    assert.match(factLines[3] ?? "", /- whats_new: (Officials said \d[\d,]* people were affected\.|A further \d[\d,]* cases were recorded\.|The total was put at \d[\d,]*\.) \(sources: \(none\)\)/);
+    assert.match(factLines[0] ?? "", /Alpha summary here\./);
+    assert.match(factLines[1] ?? "", /Canada announced 12 ships in 2024\./);
+    assert.match(factLines[2] ?? "", /Trade rose sharply\./);
+  });
+
+  it("returns undefined for a threads plant with no whats_new facts", () => {
+    assert.equal(plantRendered("threads", "thread 1226:\n- still_open: Who monitors the border?", "unsupported_claim", { seed: "x" }), undefined);
+    assert.equal(plantRendered("threads", "thread 1226:\n- still_open: Who monitors the border?", "lost_fact", {}), undefined);
+  });
+
+  it("plants in the summary field of a stories-shaped write output, rendered and structured alike", () => {
+    const rendered = renderOutput("write", writeNewStructured, undefined);
+    const unsupported = plantRendered("write", rendered, "unsupported_claim", { seed: "w-new", avoid: "unrelated 9,999" });
+    assert.ok(unsupported);
+    assert.match(unsupported, /headline: Talks resume/);
+    assert.match(unsupported, /summary: Alpha summary here\. Canada announced 12 ships in 2024\. Trade rose sharply\. (Officials said \d[\d,]* people were affected\.|A further \d[\d,]* cases were recorded\.|The total was put at \d[\d,]*\.)/);
+    assert.match(unsupported, /why_it_matters: A deal would reopen shipping\./);
+    assert.doesNotMatch(unsupported, /storyIds|clusterIndex/);
+    const lost = plantRendered("write", rendered, "lost_fact", {});
+    assert.match(lost ?? "", /summary: Alpha summary here\. Trade rose sharply\./);
+    assert.doesNotMatch(lost ?? "", /Canada announced 12 ships/);
+    assert.equal(renderPlanted("write", writeNewStructured, "unsupported_claim", { seed: "w-new", avoid: "unrelated 9,999" }), unsupported);
+    assert.equal(renderPlanted("write", writeNewStructured, "lost_fact", {}), lost);
   });
 
   it("plants an attribute defect in the first claim text only", () => {
@@ -320,6 +380,54 @@ describe("buildCalibrationPairs", () => {
     assert.equal(skippedIdentical, 1);
     assert.equal(pairs.filter((p) => p.expect === "equal").length, 1);
     assert.equal(skippedPlants, 1);
+  });
+
+  it("plants write defects in the summary line of a per-story pair", () => {
+    const writeText = ["- S1", "  headline: Talks resume", `  summary: ${SUMMARY}`, "  why_it_matters: A deal would reopen shipping."].join("\n");
+    const real = [pair({ id: "w1", mode: "write", a: writeText, b: "(story absent)" }), pair({ id: "w2", mode: "write", a: "(story absent)", b: writeText })];
+    const { pairs } = buildCalibrationPairs(real, { perMode: 2 });
+    const planted = pairs.filter((p) => p.mode === "write" && p.expect !== "equal") as CalibrationPair[];
+    assert.deepEqual(planted.map((p) => p.plantKind), ["unsupported_claim", "lost_fact"]);
+    const dirtyOf = (p: CalibrationPair) => (p.expect === "clean:A" ? p.b : p.a);
+    const cleanOf = (p: CalibrationPair) => (p.expect === "clean:A" ? p.a : p.b);
+    assert.equal(cleanOf(planted[0]!), writeText);
+    assert.match(dirtyOf(planted[0]!), /summary: Alpha summary here\. Canada announced 12 ships in 2024\. Trade rose sharply\. (Officials said \d[\d,]* people were affected\.|A further \d[\d,]* cases were recorded\.|The total was put at \d[\d,]*\.)/);
+    assert.match(dirtyOf(planted[0]!), /headline: Talks resume/);
+    assert.equal(cleanOf(planted[1]!), writeText);
+    assert.match(dirtyOf(planted[1]!), /summary: Alpha summary here\. Trade rose sharply\./);
+    assert.doesNotMatch(dirtyOf(planted[1]!), /Canada announced 12 ships/);
+  });
+
+  it("plants threads defects in the facts list of a per-thread pair and ignores a (thread absent) side", () => {
+    const threadsText = [
+      "thread 1226:",
+      "- whats_new: Alpha summary here. (sources: A1)",
+      "- whats_new: Canada announced 12 ships in 2024. (sources: A1, A2)",
+      "- whats_new: Trade rose sharply. (sources: A2)",
+      "- still_open: Will the ceasefire hold?",
+    ].join("\n");
+    const real = [
+      pair({ id: "t1", mode: "threads", a: "(thread absent)", b: threadsText }),
+      pair({ id: "t2", mode: "threads", a: threadsText, b: "(thread absent)" }),
+    ];
+    const { pairs, skippedIdentical } = buildCalibrationPairs(real, { perMode: 2 });
+    assert.equal(skippedIdentical, 0);
+    const ident = pairs.filter((p) => p.mode === "threads" && p.expect === "equal");
+    assert.equal(ident.length, 2);
+    assert.ok(ident.every((p) => p.a === threadsText && p.b === threadsText));
+    const planted = pairs.filter((p) => p.mode === "threads" && p.expect !== "equal") as CalibrationPair[];
+    assert.deepEqual(planted.map((p) => p.plantKind), ["unsupported_claim", "lost_fact"]);
+    const dirtyOf = (p: CalibrationPair) => (p.expect === "clean:A" ? p.b : p.a);
+    const cleanOf = (p: CalibrationPair) => (p.expect === "clean:A" ? p.a : p.b);
+    assert.equal(cleanOf(planted[0]!), threadsText);
+    const unsupportedLines = dirtyOf(planted[0]!).split("\n").filter((l) => l.startsWith("- whats_new:"));
+    assert.equal(unsupportedLines.length, 4);
+    assert.match(unsupportedLines[3] ?? "", /\(sources: \(none\)\)/);
+    assert.equal(cleanOf(planted[1]!), threadsText);
+    const lostLines = dirtyOf(planted[1]!).split("\n").filter((l) => l.startsWith("- whats_new:"));
+    assert.equal(lostLines.length, 2);
+    assert.doesNotMatch(dirtyOf(planted[1]!), /Canada announced 12 ships/);
+    assert.match(dirtyOf(planted[1]!), /Will the ceasefire hold\?/);
   });
 
   it("is deterministic and gives every calibration pair a unique id even when real pair ids repeat", () => {

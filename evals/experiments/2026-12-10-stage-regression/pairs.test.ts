@@ -345,6 +345,76 @@ describe("renderOutput threads", () => {
   });
 });
 
+describe("renderOutput write stories shape", () => {
+  const storiesArtifact = {
+    stories: [
+      {
+        story_id: "S4",
+        draft: {
+          plan: { index: 3, tier: "should_know", storyIds: ["A1", "A73"], contextIds: ["A1", "A73"], clusterIndex: 0 },
+          story: {
+            story_id: "S4",
+            headline: "New headline four",
+            summary: "New summary one. New summary two.",
+            why_it_matters: "New why it matters.",
+            deck: "New deck prose.",
+            sources: [{ article_id: "A1" }],
+            reporting_varies: [{ source: "AP", angle: "Frames it differently", bias: "Center", article_id: "A73" }],
+          },
+        },
+      },
+    ],
+  };
+
+  it("renders only reader-facing draft.story prose, with other prose fields, and no plan ids", () => {
+    const text = renderOutput("write", storiesArtifact, undefined);
+    assert.match(text, /S4/);
+    assert.match(text, /headline: New headline four/);
+    assert.match(text, /summary: New summary one\. New summary two\./);
+    assert.match(text, /why_it_matters: New why it matters\./);
+    assert.match(text, /deck: New deck prose\./);
+    assert.match(text, /reporting_varies \[A73\] AP: Frames it differently \(bias: Center\)/);
+    assert.doesNotMatch(text, /storyIds|contextIds|clusterIndex|should_know/);
+  });
+});
+
+describe("renderOutput threads installments array", () => {
+  it("renders each installment prose and facts with source ids, excluding cited_ids", () => {
+    const text = renderOutput(
+      "threads",
+      [
+        {
+          thread_id: 1226,
+          whats_new: [{ fact: "Delegates announced a ceasefire date.", sources: ["A44", "A102"] }],
+          resolved: [{ question: "When will talks resume?", how: "Geneva meeting set for Monday." }],
+          new_questions: ["Will the ceasefire hold?"],
+          still_open: ["Who monitors the border?"],
+          cited_ids: ["A44", "A102", "A999"],
+          note: "Extra installment prose.",
+        },
+        {
+          thread_id: 1347,
+          whats_new: [{ fact: "Markets fell on Monday.", sources: ["A7"] }],
+          resolved: [],
+          new_questions: [],
+          still_open: [],
+          cited_ids: ["A7"],
+        },
+      ],
+      undefined,
+    );
+    assert.match(text, /thread 1226:/);
+    assert.match(text, /- whats_new: Delegates announced a ceasefire date\. \(sources: A44, A102\)/);
+    assert.match(text, /- resolved: When will talks resume\? — Geneva meeting set for Monday\./);
+    assert.match(text, /- new_question: Will the ceasefire hold\?/);
+    assert.match(text, /- still_open: Who monitors the border\?/);
+    assert.match(text, /- note: Extra installment prose\./);
+    assert.match(text, /thread 1347:/);
+    assert.match(text, /Markets fell on Monday\./);
+    assert.doesNotMatch(text, /cited_ids|A999/);
+  });
+});
+
 const clusterInfo = (story: string, n: number) => ({
   story,
   article_ids: Array.from({ length: n }, (_, i) => `A${1000 + n * 100 + i}`),
@@ -693,6 +763,134 @@ describe("per-story splitting", () => {
     assert.ok([pairs[1]!.a, pairs[1]!.b].includes("(story absent)"));
     assert.match(pairs[1]!.a + pairs[1]!.b, /Prod fixed summary/);
     assert.match(pairs[1]?.context ?? "", /Title A2/);
+  });
+
+  it("splits write by story_id from draft.story, scoping sources to that story's plan and context ids", () => {
+    const artifact = {
+      stories: [
+        {
+          story_id: "S4",
+          draft: {
+            plan: { index: 3, tier: "should_know", storyIds: ["A1", "A73"], contextIds: ["A1", "A73"], clusterIndex: 0 },
+            story: { headline: "New headline four", summary: "New summary four.", sources: [{ article_id: "A1" }] },
+          },
+        },
+        {
+          story_id: "S11",
+          draft: {
+            plan: { storyIds: ["A31"], clusterIndex: 23 },
+            story: { headline: "New headline eleven", summary: "New summary eleven.", sources: [{ article_id: "A31" }] },
+          },
+        },
+      ],
+    };
+    const reference = {
+      stories: [
+        {
+          story_id: "S4",
+          draft: {
+            plan: { storyIds: ["A1", "A73"], clusterIndex: 0 },
+            story: { headline: "Prod headline four", summary: "Prod summary four.", why_it_matters: "Prod why four.", sources: [{ article_id: "A73" }] },
+          },
+        },
+        {
+          story_id: "S99",
+          draft: {
+            plan: { storyIds: ["A99"] },
+            story: { headline: "Prod headline ninety-nine", summary: "Prod summary ninety-nine.", sources: [{ article_id: "A99" }] },
+          },
+        },
+      ],
+    };
+    const context = {
+      S4: { article_ids: ["A1", "A73"] },
+      S11: { article_ids: ["A31"] },
+      S99: { article_ids: ["A99"] },
+    };
+    const ctx: RunContext = { clusters: [], articles: articlesFor("A1", "A73", "A31", "A99", "A2"), fulltext: new Map() };
+    const { pairs } = buildPairs(
+      [{ source: "replay-wri.json", data: [row({ mode: "write", run: 352, artifact, reference, context })] }],
+      { loadRunContext: () => ctx },
+    );
+    assert.deepEqual(
+      pairs.map((p) => p.id),
+      ["write-352-S4-0", "write-352-S11-0", "write-352-S99-0"],
+    );
+    const [s4, s11, s99] = pairs;
+    assert.match(s4!.a + s4!.b, /New headline four/);
+    assert.match(s4!.a + s4!.b, /Prod headline four/);
+    assert.match(s4!.a + s4!.b, /Prod why four\./);
+    assert.doesNotMatch(s4!.a + s4!.b, /storyIds|clusterIndex|contextIds/);
+    assert.match(s4?.context ?? "", /^Sources/m);
+    assert.match(s4?.context ?? "", /Title A1/);
+    assert.match(s4?.context ?? "", /Title A73/);
+    assert.doesNotMatch(s4?.context ?? "", /Title A31|Title A2|S11/);
+    assert.ok([s11?.a, s11?.b].includes("(story absent)"));
+    assert.match(s11!.a + s11!.b, /New headline eleven/);
+    assert.match(s11?.context ?? "", /Title A31/);
+    assert.doesNotMatch(s11?.context ?? "", /Title A1(?!1)/);
+    assert.ok([s99?.a, s99?.b].includes("(story absent)"));
+    assert.match(s99!.a + s99!.b, /Prod headline ninety-nine/);
+    assert.match(s99?.context ?? "", /Title A99/);
+  });
+
+  it("cites write sources from plan storyIds and story sources when the row carries no context mapping", () => {
+    const artifact = {
+      stories: [
+        {
+          story_id: "S5",
+          draft: {
+            plan: { storyIds: ["A5"] },
+            story: { headline: "H five", summary: "Summary five.", sources: [{ article_id: "A6" }] },
+          },
+        },
+      ],
+    };
+    const ctx: RunContext = { clusters: [], articles: articlesFor("A5", "A6", "A7"), fulltext: new Map() };
+    const { pairs } = buildPairs(
+      [{ source: "replay-wri.json", data: [row({ mode: "write", run: 352, artifact, reference: artifact })] }],
+      { loadRunContext: () => ctx },
+    );
+    assert.equal(pairs.length, 1);
+    assert.match(pairs[0]?.context ?? "", /Title A5/);
+    assert.match(pairs[0]?.context ?? "", /Title A6/);
+    assert.doesNotMatch(pairs[0]?.context ?? "", /Title A7/);
+  });
+
+  it("splits threads by thread_id, renders an absent side as (thread absent), and scopes sources to cited ids", () => {
+    const installment = (thread_id: number, fact: string, sources: string[], cited_ids: string[]) => ({
+      thread_id,
+      whats_new: [{ fact, sources }],
+      resolved: [],
+      new_questions: [`Question for ${thread_id}?`],
+      still_open: [],
+      cited_ids,
+    });
+    const art = [installment(1226, "New fact for thread 1226.", ["A44"], ["A44", "A99"]), installment(1317, "New fact only thread.", ["A31"], ["A31"])];
+    const ref = [installment(1226, "Prod fact for thread 1226.", ["A44"], ["A44", "A99"]), installment(1281, "Prod only thread fact.", ["A73"], ["A73"])];
+    const ctx: RunContext = { clusters: [], articles: articlesFor("A44", "A99", "A31", "A73", "A2"), fulltext: new Map() };
+    const { pairs } = buildPairs(
+      [{ source: "replay-thr.json", data: [row({ mode: "threads", run: 352, artifact: art, reference: ref })] }],
+      { loadRunContext: () => ctx },
+    );
+    assert.deepEqual(
+      pairs.map((p) => p.id),
+      ["threads-352-1226-0", "threads-352-1317-0", "threads-352-1281-0"],
+    );
+    const [t1226, t1317, t1281] = pairs;
+    assert.match(t1226!.a + t1226!.b, /New fact for thread 1226\./);
+    assert.match(t1226!.a + t1226!.b, /Prod fact for thread 1226\./);
+    assert.match(t1226!.a + t1226!.b, /thread 1226:/);
+    assert.match(t1226?.context ?? "", /Title A44/);
+    assert.match(t1226?.context ?? "", /Title A99/);
+    assert.doesNotMatch(t1226?.context ?? "", /Title A31|Title A2/);
+    assert.ok([t1317?.a, t1317?.b].includes("(thread absent)"));
+    assert.match(t1317!.a + t1317!.b, /New fact only thread\./);
+    assert.match(t1317?.context ?? "", /Title A31/);
+    assert.doesNotMatch(t1317?.context ?? "", /Title A44/);
+    assert.ok([t1281?.a, t1281?.b].includes("(thread absent)"));
+    assert.match(t1281!.a + t1281!.b, /Prod only thread fact\./);
+    assert.match(t1281?.context ?? "", /Title A73/);
   });
 
   it("keeps select as one pair per run", () => {
