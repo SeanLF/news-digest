@@ -104,6 +104,20 @@ it("synthesisPrompt says so when the thread has no memory yet", () => {
 });
 
 describe("article text in the synthesis and audit prompts", () => {
+  it("lists each cited article once in auditPrompt, however many claims cite it", () => {
+    const body = "B".repeat(900);
+    const a = new Map([["A1", { title: "T1", summary: "S1", body }]]);
+    const prompt = auditPrompt(
+      [
+        { fact: "F1", sources: ["A1"] },
+        { fact: "F2", sources: ["A1"] },
+      ],
+      a,
+    );
+    expect(prompt.split(body)).toHaveLength(2);
+    expect(prompt).toContain("CLAIM 2: F2\nCITED SOURCE(S): [A1]");
+  });
+
   it("shows a body longer than 400 characters whole in bundle() and auditPrompt()", () => {
     const body = `${"negotiators agreed a ceasefire timetable. ".repeat(20)}FINAL CLAUSE`;
     expect(body.length).toBeGreaterThan(400);

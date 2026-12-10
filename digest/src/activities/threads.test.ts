@@ -408,7 +408,7 @@ describe("threadSynthesis", () => {
     expect(synth.prompt).toContain("A1: Iran talks resume in Geneva\n   Negotiators met again. Full story at [link]");
     expect(synth.options.model).toBe("claude-haiku-5-5");
     expect(s.calls.find((c) => c.stage === "audit")!.prompt).toBe(
-      "CLAIM 1: Talks resumed in Geneva.\nCITED SOURCE(S):\n  [A1] Iran talks resume in Geneva. Negotiators met again. Full story at [link]\n\nCLAIM 2: A deal is imminent.\nCITED SOURCE(S):\n  [A2] Geneva round two for Iran deal. Second day of talks.",
+      "CLAIM 1: Talks resumed in Geneva.\nCITED SOURCE(S): [A1]\n\nCLAIM 2: A deal is imminent.\nCITED SOURCE(S): [A2]\n\nSOURCES:\n\n[A1] Iran talks resume in Geneva. Negotiators met again. Full story at [link]\n\n[A2] Geneva round two for Iran deal. Second day of talks.",
     );
     const content = JSON.parse(
       String(

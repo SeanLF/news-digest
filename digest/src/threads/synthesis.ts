@@ -126,22 +126,24 @@ export const AuditSchema = z.object({
 export type Audit = z.infer<typeof AuditSchema>;
 
 export function auditPrompt(whatsNew: unknown[], arts: Arts): string {
-  return whatsNew
-    .map((f, i) => {
-      if (!isObject(f)) throw new Error(`fact ${i + 1} is not an object`);
-      const sources = f["sources"] === undefined ? [] : f["sources"];
-      if (typeof sources !== "string" && !Array.isArray(sources))
-        throw new Error(`fact ${i + 1} has sources that are not a list`);
-      const srcs = (typeof sources === "string" ? Array.from(sources) : sources)
-        .flatMap((s) => {
-          const a = typeof s === "string" ? arts.get(s) : undefined;
-          return a ? [`  [${s as string}] ${a.title}. ${a.summary}${a.body ? `\n\n${a.body}` : ""}`] : [];
-        })
-        .join("\n");
-      const fact = f["fact"] === undefined ? "" : typeof f["fact"] === "string" ? f["fact"] : JSON.stringify(f["fact"]);
-      return `CLAIM ${i + 1}: ${fact}\nCITED SOURCE(S):\n${srcs || "  (none cited)"}`;
-    })
-    .join("\n\n");
+  const seen: string[] = [];
+  const claims = whatsNew.map((f, i) => {
+    if (!isObject(f)) throw new Error(`fact ${i + 1} is not an object`);
+    const sources = f["sources"] === undefined ? [] : f["sources"];
+    if (typeof sources !== "string" && !Array.isArray(sources))
+      throw new Error(`fact ${i + 1} has sources that are not a list`);
+    const ids = (typeof sources === "string" ? Array.from(sources) : sources).flatMap((s) =>
+      typeof s === "string" && arts.has(s) ? [s] : [],
+    );
+    for (const id of ids) if (!seen.includes(id)) seen.push(id);
+    const fact = f["fact"] === undefined ? "" : typeof f["fact"] === "string" ? f["fact"] : JSON.stringify(f["fact"]);
+    return `CLAIM ${i + 1}: ${fact}\nCITED SOURCE(S): ${ids.length ? ids.map((id) => `[${id}]`).join(" ") : "(none cited)"}`;
+  });
+  const sources = seen.map((id) => {
+    const a = arts.get(id)!;
+    return `[${id}] ${a.title}. ${a.summary}${a.body ? `\n\n${a.body}` : ""}`;
+  });
+  return `${claims.join("\n\n")}\n\nSOURCES:\n\n${sources.join("\n\n") || "(none)"}`;
 }
 
 const claimIds = (n: number): number[] => Array.from({ length: n }, (_, i) => i + 1);
