@@ -1,0 +1,11 @@
+description: Filtering WRITE's week of headlines (#79) - same-story lines per story, ember-high judge
+prompts: [file://judge-prompt.ts]
+providers:
+  - id: openai:responses:muse-ember-1.1
+    label: ember-high
+    config: { apiBaseUrl: "https://api.meta.ai/v1", apiKeyEnvar: MUSE_API_KEY, reasoning: { effort: high }, max_output_tokens: 64000 }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://assert.ts
+tests: file://tests.ts
