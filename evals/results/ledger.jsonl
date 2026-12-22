@@ -31,3 +31,14 @@
 {"date":"2026-12-22T03:52:48Z","sha":"552c8aef+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-thread-body/calibrate.yaml","verdict":"fail","cost_usd":1.66,"calls":60}
 {"date":"2026-12-22T03:53:26Z","sha":"552c8aef+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-thread-body/calibrate.yaml","verdict":"fail","cost_usd":1.61,"calls":60}
 {"date":"2026-12-22T03:53:26Z","sha":"552c8aef+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-thread-body/judge.yaml","verdict":"pass","cost_usd":8.36,"calls":320}
+{"date":"2026-12-22T04:11:25Z","sha":"960b91fa","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/calibrate.yaml","verdict":"fail","cost_usd":1.26,"calls":40}
+{"date":"2026-12-22T04:11:50Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/label-0.yaml","verdict":"pass","cost_usd":23.36,"calls":704}
+{"date":"2026-12-22T04:11:50Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/label-2.yaml","verdict":"pass","cost_usd":23.2,"calls":702}
+{"date":"2026-12-22T04:11:50Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/label-1.yaml","verdict":"pass","cost_usd":23.84,"calls":702}
+{"date":"2026-12-22T04:20:39Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/haiku-split.yaml","verdict":"pass","cost_usd":0.81,"calls":534}
+{"date":"2026-12-22T04:24:04Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/haiku-split-holdout.yaml","verdict":"pass","cost_usd":0.81,"calls":520}
+{"date":"2026-12-22T04:26:21Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/select-explore.yaml","verdict":"pass","cost_usd":16.31,"calls":90}
+{"date":"2026-12-22T04:39:22Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/label-picks-explore.yaml","verdict":"pass","cost_usd":20.89,"calls":688}
+{"date":"2026-12-22T04:43:19Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/trim-explore.yaml","verdict":"pass","cost_usd":0.41,"calls":344}
+{"date":"2026-12-22T04:45:01Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/trim-holdout.yaml","verdict":"pass","cost_usd":0.25,"calls":199}
+{"date":"2026-12-22T04:45:01Z","sha":"960b91fa+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-merged-clusters/label-picks-holdout.yaml","verdict":"pass","cost_usd":12.72,"calls":398}

@@ -1,0 +1,25 @@
+description: SELECT told clusters can be mixed, explore
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: control, config: { mode: select } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: variant, config: { mode: select, agentsDir: ../evals/experiments/2026-12-21-merged-clusters/agents-variant } }
+defaultTest:
+  assert:
+    - type: javascript
+      value: file://../../../digest/src/gate/replay-assert.ts
+tests:
+  - vars: { run: 353, rule: { failed: { max: 0 } } }
+  - vars: { run: 355, rule: { failed: { max: 0 } } }
+  - vars: { run: 357, rule: { failed: { max: 0 } } }
+  - vars: { run: 359, rule: { failed: { max: 0 } } }
+  - vars: { run: 361, rule: { failed: { max: 0 } } }
+  - vars: { run: 363, rule: { failed: { max: 0 } } }
+  - vars: { run: 365, rule: { failed: { max: 0 } } }
+  - vars: { run: 367, rule: { failed: { max: 0 } } }
+  - vars: { run: 369, rule: { failed: { max: 0 } } }
+  - vars: { run: 371, rule: { failed: { max: 0 } } }
+  - vars: { run: 373, rule: { failed: { max: 0 } } }
+  - vars: { run: 375, rule: { failed: { max: 0 } } }
+  - vars: { run: 377, rule: { failed: { max: 0 } } }
+  - vars: { run: 379, rule: { failed: { max: 0 } } }
+  - vars: { run: 381, rule: { failed: { max: 0 } } }
