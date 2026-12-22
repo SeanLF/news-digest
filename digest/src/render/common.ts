@@ -108,6 +108,8 @@ export function slugger(): (headline: string) => string {
   };
 }
 
+export const sourcesAnchor = (slug: string) => `${slug}_sources`;
+
 export const isSafeUrl = (url: string) => url.startsWith("http://") || url.startsWith("https://");
 function urlPath(url: string): string {
   const rest = url.replace(/^[A-Za-z][A-Za-z0-9+.-]*:/, "");

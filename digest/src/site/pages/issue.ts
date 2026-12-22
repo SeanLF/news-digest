@@ -12,6 +12,7 @@ import {
   railJs,
   reducedMotionCss,
   skipLinkCss,
+  sourcesJs,
   toggleJs,
 } from "./blobs.ts";
 import {
@@ -152,7 +153,7 @@ export function renderIssue(
       ? inject(html, NEEDLES.footerMeta, `${feedback}\n    ${NEEDLES.footerMeta}`, missed)
       : inject(html, NEEDLES.footer, `${feedback}\n  </footer>`, missed);
   }
-  const tail = `${rail ? `${rail}<script>${railJs}</script>` : ""}<script>${toggleJs}</script>`;
+  const tail = `${rail ? `${rail}<script>${railJs}</script>` : ""}${legacy ? "" : `<script>${sourcesJs}</script>`}<script>${toggleJs}</script>`;
   html = html.includes(NEEDLES.bodyEnd) ? html.replace(NEEDLES.bodyEnd, () => `${tail}</body>`) : `${html}${tail}`;
   return { html, missed };
 }

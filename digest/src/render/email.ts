@@ -5,6 +5,7 @@ import {
   lightTokens,
   readingTime,
   slugger,
+  sourcesAnchor,
   storyCounts,
   type Bucket,
   type RenderInput,
@@ -164,7 +165,7 @@ function parts(p: Palette) {
   const sources = (a: Story, slug: string, homepage: string) => {
     const g = groupReports(a.sources);
     if (!g.reports.length) return null;
-    const href = homepage ? `${homepage}#${slug}` : `#${slug}`;
+    const href = `${homepage}#${sourcesAnchor(slug)}`;
     return block(
       [
         txt(

@@ -51,7 +51,7 @@ export function FullStory({ story, slug, first }: StoryProps & { first: boolean 
           ...varies.map((rv) => h("p", null, h("b", null, `${rv.source ?? ""}:`), ` ${rv.angle ?? ""}`)),
         )
       : null,
-    h(SourcesBox, { story }),
+    h(SourcesBox, { story, slug }),
   );
 }
 
@@ -62,6 +62,6 @@ export function BriefStory({ story, slug }: StoryProps): ReactNode {
     h(Heading, { story, slug }),
     h(Eyebrow, { story }),
     h("p", { className: "summary" }, story.summary ?? ""),
-    h(SourcesBox, { story }),
+    h(SourcesBox, { story, slug }),
   );
 }

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { htmlEscape } from "escape-goat";
+import { JSDOM } from "jsdom";
 import { describe, expect, it } from "vitest";
 import { roundHalfEven, slugify } from "./common.ts";
 import {
@@ -353,10 +354,26 @@ describe("the sources box", () => {
     const email = await renderEmail(input(fairford));
     expect(text(email)).toContain("2 reports · 3 outlets");
     expect(email).toMatch(
-      /<a href="https:\/\/news\.example\/issues\/2026-09-18#arrests-near-air-base"[^>]*>Sources and coverage →<\/a>/,
+      /<a href="https:\/\/news\.example\/issues\/2026-09-18#arrests-near-air-base_sources"[^>]*>Sources and coverage →<\/a>/,
     );
     expect(text(email)).not.toContain("How reporting varies");
     expect(email).not.toMatch(/<td height="4"/);
+  });
+
+  it("links each story of the email to that story's closed sources box on the web", async () => {
+    const run349 = input(
+      JSON.parse(readFileSync(new URL("./fixtures/run349_selections.json", import.meta.url), "utf8")) as Selections,
+    );
+    const links = [...(await renderEmail(run349)).matchAll(/href="[^"#]*#([^"]+)"[^>]*>Sources and coverage/g)].map(
+      (m) => m[1],
+    );
+    const { document } = new JSDOM(renderWeb(run349)).window;
+    const boxes = [...document.querySelectorAll("article")].map(
+      (a) => a.querySelector("details.srcbox:not([open])")?.id,
+    );
+    expect(links.length).toBeGreaterThan(10);
+    expect(links).toEqual(boxes);
+    expect([...document.querySelectorAll("article")].map((a) => `${a.id}_sources`)).toEqual(boxes);
   });
 
   it("keeps how reporting varies on the web", () => {

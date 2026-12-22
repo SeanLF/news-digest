@@ -81,7 +81,7 @@ footer nav a{display:inline-block;padding:4px 0;}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 .spread-label{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
 .spread-label .n{color:var(--ink2);}
-.srcbox{margin:16px 0 0;}
+.srcbox{margin:16px 0 0;scroll-margin-top:28px;}
 @supports selector(::details-content){
   .srcbox{interpolate-size:allow-keywords;}
   .srcbox::details-content{block-size:0;overflow:clip;transition:block-size var(--dur-3) var(--ease),content-visibility var(--dur-3) var(--ease) allow-discrete;}

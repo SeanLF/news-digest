@@ -1,9 +1,11 @@
 import { createHash } from "node:crypto";
+import { JSDOM } from "jsdom";
 import { describe, expect, it, vi } from "vitest";
 import { log } from "../log.ts";
 import { makeToken } from "./subscribe.ts";
 import { fakeData, renderedIssue, testApp, testConfig } from "./testing.ts";
 import type { SiteData } from "./data.ts";
+import { sourcesJs } from "./pages/blobs.ts";
 
 const get = (app: ReturnType<typeof testApp>, path: string, headers: Record<string, string> = {}, method = "GET") =>
   app.request(path, { method, headers });
@@ -744,5 +746,33 @@ const threadStatus = async (days: number) => {
 describe("a thread page's status", () => {
   it("agrees with the index: ongoing from the second update", async () => {
     expect([await threadStatus(1), await threadStatus(2)]).toEqual(["Seen once", "Ongoing"]);
+  });
+});
+
+const boxOpenAt = (hash: string, thenHash?: string) => {
+  const { window } = new JSDOM(
+    `<article id="a"><h3>A</h3><details id="a_sources"><summary>s</summary><p>x</p></details></article>`,
+    { runScripts: "outside-only", url: `https://digest.example/issues/2026-09-01${hash}` },
+  );
+  (window as unknown as { eval: (code: string) => void }).eval(sourcesJs);
+  if (thenHash !== undefined) {
+    window.location.hash = thenHash;
+    window.dispatchEvent(new window.Event("hashchange"));
+  }
+  return window.document.querySelector("details")!.open;
+};
+
+describe("a link to a story's sources", () => {
+  it("opens the box, on arrival and from within the page", () => {
+    expect(boxOpenAt("#a_sources")).toBe(true);
+    expect(boxOpenAt("", "#a_sources")).toBe(true);
+  });
+  it.each(["#a", "", "#gone"])("leaves the box closed for %j, as links in sent emails expect", (hash) => {
+    expect(boxOpenAt(hash)).toBe(false);
+  });
+  it("is on the issue page, allowed by its policy", async () => {
+    const res = await get(testApp(withIssue()), "/issues/2026-09-01");
+    expect(await res.text()).toContain(`<script>${sourcesJs}</script>`);
+    expect(directive(res.headers.get("content-security-policy") ?? "", "script-src")).toContain(sha(sourcesJs));
   });
 });

@@ -1,5 +1,5 @@
 import { createElement as h, type ReactNode } from "react";
-import type { Story } from "../common.ts";
+import { sourcesAnchor, type Story } from "../common.ts";
 import {
   countsLabel,
   groupReports,
@@ -40,7 +40,12 @@ function SourceRow({ row, withBacks }: { row: Row; withBacks: boolean }): ReactN
   );
 }
 
-export function SourcesBox({ story }: { story: Pick<Story, "sources" | "claims" | "headline"> }): ReactNode {
+interface SourcesBoxProps {
+  story: Pick<Story, "sources" | "claims" | "headline">;
+  slug: string;
+}
+
+export function SourcesBox({ story, slug }: SourcesBoxProps): ReactNode {
   const grouped = groupReports(story.sources);
   if (!grouped.reports.length) return null;
   const claims = story.claims ?? [];
@@ -50,7 +55,7 @@ export function SourcesBox({ story }: { story: Pick<Story, "sources" | "claims" 
   const ariaLabel = story.headline ? `Sources for ${story.headline}: ${countsText}` : `Sources: ${countsText}`;
   return h(
     "details",
-    { className: "srcbox" },
+    { className: "srcbox", id: sourcesAnchor(slug) },
     h(
       "summary",
       { className: "spread", "aria-label": ariaLabel },

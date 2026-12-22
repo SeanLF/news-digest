@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { parseHTML } from "linkedom";
 import { describe, expect, it } from "vitest";
 import { loadAssets, renderEmail, type RenderInput, type Selections } from "./render.ts";
@@ -44,10 +44,10 @@ const input = (name: string): RenderInput => ({
 describe("the email's visible text and links match the recorded oracle", () => {
   for (const name of ["edge", "kitchensink", "run349"]) {
     it(`${name}: text and hrefs are those of the MJML render`, async () => {
-      const oracle = JSON.parse(
-        readFileSync(new URL(`./fixtures/email-text/${name}.json`, import.meta.url), "utf8"),
-      ) as { text: string; hrefs: string[] };
-      expect(visible(await renderEmail(input(name)))).toEqual(oracle);
+      const path = new URL(`./fixtures/email-text/${name}.json`, import.meta.url);
+      const actual = visible(await renderEmail(input(name)));
+      if (process.env["EMAIL_PARITY_WRITE"]) writeFileSync(path, `${JSON.stringify(actual, null, 1)}\n`);
+      expect(actual).toEqual(JSON.parse(readFileSync(path, "utf8")));
     });
   }
 });
