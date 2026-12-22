@@ -72,3 +72,7 @@ instructions. Whether reading them all gives better picks is not measured.
 
 Not tested: the stages together. Four times the flags means about four times the repairs, more cost and perhaps dropped stories, and
 a better writer may leave fewer errors to find. That needs WRITE, COHERENCE and REPAIR run in sequence. No model is changed here.
+
+The WRITE judge prefers shorter text: between the two 5.5 arms the shorter draft won 14 of 16 decided pairs, and 5.6 writes shorter
+(98 words against 106-107). 5.6 at medium also won 14 of the 15 pairs where its own draft was the longer, so the result holds.
+The three stages in sequence: `chain/rule.md`.

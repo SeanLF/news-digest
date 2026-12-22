@@ -1,0 +1,24 @@
+id: anthropic:claude-agent-sdk
+label: opus
+config:
+  model: claude-opus-5-5
+  apiKeyRequired: false
+  tools: []
+  output_format:
+    type: json_schema
+    schema:
+      type: object
+      required: [faults]
+      additionalProperties: false
+      properties:
+        faults:
+          type: array
+          items:
+            type: object
+            required: [field, quote, objection, size]
+            additionalProperties: false
+            properties:
+              field: { type: string }
+              quote: { type: string }
+              objection: { type: string }
+              size: { type: string, enum: [fact, wording] }
