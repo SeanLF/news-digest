@@ -18,6 +18,7 @@ export interface ThreadSummary {
 }
 export interface ThreadIndexPage {
   ongoing: ThreadSummary[];
+  seenOnce: ThreadSummary[];
   older: ThreadSummary[];
   olderTotal: number;
   nextBefore: { updatedAt: string; id: number } | null;
@@ -68,6 +69,8 @@ function storyAnchor(headlines: string[], pageAnchors: string[]): string | null 
   return pageAnchors.includes(slug) && !pageAnchors.includes(`${slug}-2`) ? slug : null;
 }
 
+export const isRecurring = (updateCount: number): boolean => updateCount >= 2;
+
 const summary = (t: ThreadSummaryData): ThreadSummary => ({
   id: t.id,
   label: t.label,
@@ -87,8 +90,10 @@ export async function threadIndex(
   const hasMore = raw.older.length > lim;
   const older = raw.older.slice(0, lim).map(summary);
   const last = older.at(-1);
+  const active = raw.ongoing.map(summary);
   return {
-    ongoing: raw.ongoing.map(summary),
+    ongoing: active.filter((t) => isRecurring(t.updateCount)),
+    seenOnce: active.filter((t) => !isRecurring(t.updateCount)),
     older,
     olderTotal: raw.olderTotal,
     nextBefore: hasMore && last ? { updatedAt: last.updatedAt, id: last.id } : null,

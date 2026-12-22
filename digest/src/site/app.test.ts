@@ -693,3 +693,56 @@ describe("a thread entry's link to its issue", () => {
     );
   });
 });
+
+const threadRow = (id: number, status: string, updateCount: number) => ({
+  id,
+  label: `Story ${id}`,
+  status,
+  updatedAt: "2026-09-22T10:00:00Z",
+  updateCount,
+  latestContent: null,
+});
+const sectionsOf = (html: string) =>
+  [...html.matchAll(/<h2>([^<]*)<\/h2><span class="ct">([^<]*)<\/span><\/div><ul class="threads"[\s\S]*?<\/ul>/g)].map(
+    (m) => [m[1], m[2], [...m[0].matchAll(/href="\/thread\/(\d+)"/g)].map((r) => Number(r[1]))],
+  );
+
+describe("the threads index", () => {
+  const app = testApp(
+    fakeData({
+      threadIndex: async () => ({
+        ongoing: [threadRow(1, "active", 1), threadRow(2, "active", 2), threadRow(3, "active", 1)],
+        older: [threadRow(4, "dormant", 1)],
+        olderTotal: 7,
+      }),
+    }),
+  );
+
+  it("calls a thread ongoing from its second update, as the issue does, and lists the rest as seen once", async () => {
+    const html = await (await get(app, "/threads")).text();
+    expect(sectionsOf(html)).toEqual([
+      ["Ongoing", "1 thread", [2]],
+      ["Seen once so far", "2 threads", [1, 3]],
+      ["Earlier", "7 threads", [4]],
+    ]);
+    expect(html.match(/<span class="st on">Ongoing<\/span>/g)).toHaveLength(1);
+    expect(html.match(/<span class="st dorm">Seen once<\/span>/g)).toHaveLength(2);
+  });
+  it("counts the three groups in its masthead", async () => {
+    const html = await (await get(app, "/threads")).text();
+    const stat = /<span class="stat">([\s\S]*?)<\/span><\/div>/.exec(html)![1]!.replaceAll(/<[^>]+>/g, "");
+    expect(stat).toBe("1 ongoing · 2 seen once · 7 earlier");
+  });
+});
+
+const threadStatus = async (days: number) => {
+  const all = [installment("2026-09-02", "Talks end", "x"), installment("2026-09-01", "Talks open", "y")];
+  const html = await (await get(threadApp(all.slice(0, days)), "/thread/1")).text();
+  return /<span class="status[^>]*>([^<]*)</.exec(html)![1];
+};
+
+describe("a thread page's status", () => {
+  it("agrees with the index: ongoing from the second update", async () => {
+    expect([await threadStatus(1), await threadStatus(2)]).toEqual(["Seen once", "Ongoing"]);
+  });
+});

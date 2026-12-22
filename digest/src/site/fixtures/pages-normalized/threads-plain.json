@@ -354,10 +354,29 @@
    "attrs": {}
   },
   {
-   "text": "2"
+   "text": "1"
   },
   {
    "text": "ongoing"
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "kw"
+   }
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "1"
+  },
+  {
+   "text": "seen once"
   },
   {
    "text": "·"
@@ -409,80 +428,15 @@
    }
   },
   {
-   "text": "2 threads"
+   "text": "1 thread"
   },
   {
    "tag": "ul",
    "attrs": {
     "class": "threads",
-    "data-total": "2",
+    "data-total": "1",
     "id": "ongoing-threads"
    }
-  },
-  {
-   "tag": "li",
-   "attrs": {}
-  },
-  {
-   "tag": "a",
-   "attrs": {
-    "href": "/thread/1"
-   }
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "aria-hidden": "true",
-    "class": "mk on"
-   }
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "class": "tl"
-   }
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "class": "lbl"
-   }
-  },
-  {
-   "text": "Running <story> & more"
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "class": "last"
-   }
-  },
-  {
-   "text": "The latest development."
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "class": "meta"
-   }
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "class": "st on"
-   }
-  },
-  {
-   "text": "Ongoing"
-  },
-  {
-   "tag": "span",
-   "attrs": {
-    "class": "upd"
-   }
-  },
-  {
-   "text": "11 Sep 2026 · 1 update"
   },
   {
    "tag": "li",
@@ -539,6 +493,105 @@
   },
   {
    "text": "12 Sep 2026 · 2 updates"
+  },
+  {
+   "tag": "section",
+   "attrs": {}
+  },
+  {
+   "tag": "div",
+   "attrs": {
+    "class": "sec-h"
+   }
+  },
+  {
+   "tag": "h2",
+   "attrs": {}
+  },
+  {
+   "text": "Seen once so far"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "ct"
+   }
+  },
+  {
+   "text": "1 thread"
+  },
+  {
+   "tag": "ul",
+   "attrs": {
+    "class": "threads",
+    "data-total": "1",
+    "id": "seen-once-threads"
+   }
+  },
+  {
+   "tag": "li",
+   "attrs": {}
+  },
+  {
+   "tag": "a",
+   "attrs": {
+    "href": "/thread/1"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "aria-hidden": "true",
+    "class": "mk dorm"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "tl"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "lbl"
+   }
+  },
+  {
+   "text": "Running <story> & more"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "last"
+   }
+  },
+  {
+   "text": "The latest development."
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "meta"
+   }
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "st dorm"
+   }
+  },
+  {
+   "text": "Seen once"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "upd"
+   }
+  },
+  {
+   "text": "11 Sep 2026 · 1 update"
   },
   {
    "tag": "section",
@@ -883,7 +936,7 @@
    }
   },
   {
-   "text": "A thread groups a running story's daily updates. Ongoing threads carry today's digest forward."
+   "text": "A thread groups a story's daily updates. It is ongoing from its second one."
   },
   {
    "tag": "script",

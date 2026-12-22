@@ -1,5 +1,11 @@
 import { createElement as h, Fragment, type ReactNode } from "react";
-import type { ThreadDetail, ThreadEntry, ThreadIndexPage, ThreadSummary } from "../threads.ts";
+import {
+  isRecurring,
+  type ThreadDetail,
+  type ThreadEntry,
+  type ThreadIndexPage,
+  type ThreadSummary,
+} from "../threads.ts";
 import { formatDayMonthYear } from "../text.ts";
 import { threadCss, threadsCss, threadsJs } from "./blobs.ts";
 import {
@@ -14,12 +20,12 @@ import {
   subChrome,
 } from "./chrome.ts";
 
-const statusParts = (status: string): [string, string] =>
-  status === "active" ? ["on", "Ongoing"] : ["dorm", "Dormant"];
+const statusParts = (status: string, updateCount: number): [string, string] =>
+  status !== "active" ? ["dorm", "Dormant"] : isRecurring(updateCount) ? ["on", "Ongoing"] : ["dorm", "Seen once"];
 const tsDate = (ts: string): string => formatDayMonthYear(ts.slice(0, 10));
 
 function ThreadRow({ t }: { t: ThreadSummary }): ReactNode {
-  const [cls, label] = statusParts(t.status);
+  const [cls, label] = statusParts(t.status, t.updateCount);
   return h(
     "li",
     null,
@@ -90,7 +96,7 @@ export const threadsFragment = (page: ThreadIndexPage): string =>
   markup(h(Fragment, null, ...page.older.map((t) => h(ThreadRow, { t })), h(Sentinel, { next: page.nextBefore })));
 
 export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean): string {
-  const empty = !page.ongoing.length && !page.older.length;
+  const empty = !page.ongoing.length && !page.seenOnce.length && !page.older.length;
   const more = page.nextBefore
     ? h(
         "div",
@@ -125,6 +131,12 @@ export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean):
         Fragment,
         null,
         h(ThreadSection, { rows: page.ongoing, label: "Ongoing", total: page.ongoing.length, id: "ongoing-threads" }),
+        h(ThreadSection, {
+          rows: page.seenOnce,
+          label: "Seen once so far",
+          total: page.seenOnce.length,
+          id: "seen-once-threads",
+        }),
         h(ThreadSection, { rows: page.older, label: "Earlier", total: page.olderTotal, id: "older-threads" }),
         more,
         back,
@@ -142,7 +154,7 @@ export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean):
           ctx.cfg,
           "threads",
           "/threads",
-          "A thread groups a running story's daily updates. Ongoing threads carry today's digest forward.",
+          "A thread groups a story's daily updates. It is ongoing from its second one.",
         ),
       },
       h(SubMasthead, {
@@ -151,6 +163,7 @@ export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean):
         kicker: [["Ongoing stories, tracked across days"]],
         stat: [
           [h("b", null, page.ongoing.length), " ongoing"],
+          [h("b", null, page.seenOnce.length), " seen once"],
           [h("b", null, page.olderTotal), " earlier"],
         ],
       }),
@@ -198,7 +211,7 @@ function TimelineEntry({ e }: { e: ThreadEntry }): ReactNode {
 }
 
 export function threadPage(ctx: PageCtx, id: number, d: ThreadDetail): string {
-  const [dot, statusLabel] = statusParts(d.status);
+  const [dot, statusLabel] = statusParts(d.status, d.entries.length);
   const [latest, ...earlier] = d.entries;
   const story = latest
     ? latest.facts.join(" ") || "No details were recorded for this update."

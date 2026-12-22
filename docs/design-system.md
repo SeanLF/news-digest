@@ -274,8 +274,9 @@ The column *is* the measure — no per-element `max-width`s.
   (`--ok`/`--warn`/`--accent-ink`) only where it means something.
 - **Roadmap tiles** — dashed border + faint warm tint + mono `Planned` badge + a note stating exactly
   what data each needs. Honest about un-instrumented metrics.
-- **Thread markers** — ongoing = filled `--accent` dot (the legit "live" accent use); dormant/closed
-  = hollow muted/faint (hue reserved, shape-coded).
+- **Thread markers** — ongoing = filled `--accent` dot (the legit "live" accent use), from a thread's
+  second update, as the issue's `ONGOING · day N`; seen once and dormant = hollow muted (hue reserved,
+  shape-coded).
 - **Feedback** — no form (Yes/No removed); warm mailto CTA (primary button) + "especially useful to
   hear" list, narrow 560px measure.
 

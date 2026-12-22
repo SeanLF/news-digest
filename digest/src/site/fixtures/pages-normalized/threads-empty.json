@@ -376,6 +376,25 @@
    "text": "0"
   },
   {
+   "text": "seen once"
+  },
+  {
+   "text": "·"
+  },
+  {
+   "tag": "span",
+   "attrs": {
+    "class": "kw"
+   }
+  },
+  {
+   "tag": "b",
+   "attrs": {}
+  },
+  {
+   "text": "0"
+  },
+  {
    "text": "earlier"
   },
   {
@@ -517,7 +536,7 @@
    }
   },
   {
-   "text": "A thread groups a running story's daily updates. Ongoing threads carry today's digest forward."
+   "text": "A thread groups a story's daily updates. It is ongoing from its second one."
   },
   {
    "tag": "script",
