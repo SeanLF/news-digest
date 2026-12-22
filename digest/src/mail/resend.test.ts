@@ -53,6 +53,7 @@ describe("resendClient", () => {
       html: "h",
       subject: "s",
     });
+    await vi.waitFor(() => expect(globalThis.fetch).toHaveBeenCalledOnce());
     ac.abort();
     expect((await p).error).not.toBeNull();
   });

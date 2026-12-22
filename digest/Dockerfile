@@ -10,7 +10,7 @@ WORKDIR /app/digest
 # pnpm only in the stages that install; the site and worker images carry none. Its store is a build
 # cache mount, so no layer keeps it.
 FROM base AS pnpm
-COPY --from=ghcr.io/pnpm/pnpm:12.27.0@sha256:2515234560bfc2bd1e938a659df1fcf4f34a526cbfae285a5cb70b836aa0f5fb /opt/pnpm /opt/pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12.30.1@sha256:3124aecab7198bf53e203bad0cb9bb21e07840bffaad6482737bc7ec28c4a448 /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 
 # Production dependencies only: pnpm's --prod installs no dev dependency and none of their platform
@@ -85,7 +85,7 @@ CMD ["node", "dist/worker/main.js"]
 # (Node and the Bun-built Claude CLI carry their own).
 FROM app AS dev
 USER root
-COPY --from=ghcr.io/pnpm/pnpm:12.27.0@sha256:2515234560bfc2bd1e938a659df1fcf4f34a526cbfae285a5cb70b836aa0f5fb /opt/pnpm /opt/pnpm
+COPY --from=ghcr.io/pnpm/pnpm:12.30.1@sha256:3124aecab7198bf53e203bad0cb9bb21e07840bffaad6482737bc7ec28c4a448 /opt/pnpm /opt/pnpm
 RUN for bin in pnpm pn pnpx pnx; do ln -s "/opt/pnpm/$bin" "/usr/local/bin/$bin"; done
 # Dev-stack CLIs run from src/ and some render emails, so this image carries every dependency, react included.
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir /pnpm/store

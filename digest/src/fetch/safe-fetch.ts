@@ -75,10 +75,15 @@ function send(
     o.lookup(hostname).then(
       (all) => {
         const bad = all.find((a) => !o.isAllowed(a.address));
-        if (bad) return cb(refused(`refused ${hostname}: resolves to ${bad.address}, not a public address`), "");
+        if (bad) {
+          cb(refused(`refused ${hostname}: resolves to ${bad.address}, not a public address`), "");
+          return;
+        }
         const fit = options.family ? all.filter((a) => a.family === options.family) : all;
-        if (fit.length === 0)
-          return cb(Object.assign(new Error(`${hostname} did not resolve`), { code: "ENOTFOUND" }), "");
+        if (fit.length === 0) {
+          cb(Object.assign(new Error(`${hostname} did not resolve`), { code: "ENOTFOUND" }), "");
+          return;
+        }
         if (options.all) cb(null, fit);
         else cb(null, fit[0]!.address, fit[0]!.family);
       },
