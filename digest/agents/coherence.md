@@ -1,7 +1,8 @@
 ---
 name: coherence
 description: Fact-checks each story's headline, summary, and why_it_matters against its cited sources. The production prompt verbatim; the activity derives the read-loop delivery production uses (Read only) from it.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
+effort: medium
 thinking: adaptive
 tools: Read, Grep
 ---
