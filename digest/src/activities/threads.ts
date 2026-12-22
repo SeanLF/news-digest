@@ -36,6 +36,7 @@ import {
   InstallmentSchema,
   offThread,
   synthesisPrompt,
+  topicOf,
   whatsNewOf,
   type Art,
   type Installment,
@@ -415,7 +416,18 @@ export function threadsActivities(deps: ThreadsDeps) {
       const ids = config.latebind
         ? expandNeighbourhood(plan.articleIds, arts, config.latebind.threshold, config.latebind.maxExtra)
         : plan.articleIds;
-      const prompt = synthesisPrompt(await ts.recentDeltas(tid), openNow, ids, arts);
+      let trace: Partial<LinkTrace> = {};
+      try {
+        trace = JSON.parse((await artifactIn(db, runId, THREAD_LINKS)) ?? "{}") as Partial<LinkTrace>;
+      } catch {
+        log.warn({
+          stage: "threads",
+          runId,
+          thread: tid,
+          warning: "thread_links.json unreadable; synthesis not told its topic, facts not checked for another story",
+        });
+      }
+      const prompt = synthesisPrompt(await ts.recentDeltas(tid), openNow, ids, arts, topicOf(trace, tid));
       const synthKey = stageInputKey(
         spec("thread-synthesis"),
         await store.runDate(runId),
@@ -489,17 +501,6 @@ export function threadsActivities(deps: ThreadsDeps) {
           auditFailed = true;
           supported = facts.map(() => true);
         }
-      }
-      let trace: Partial<LinkTrace> = {};
-      try {
-        trace = JSON.parse((await artifactIn(db, runId, THREAD_LINKS)) ?? "{}") as Partial<LinkTrace>;
-      } catch {
-        log.warn({
-          stage: "threads",
-          runId,
-          thread: tid,
-          warning: "thread_links.json unreadable; facts not checked for another story",
-        });
       }
       const others = new Set(
         (trace.stories ?? [])

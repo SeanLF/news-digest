@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   answerFor,
@@ -7,6 +8,7 @@ import {
   describeMismatch,
   expandNeighbourhood,
   synthesisPrompt,
+  topicOf,
   type Art,
 } from "./synthesis.ts";
 
@@ -97,10 +99,61 @@ describe("answerFor", () => {
   });
 });
 
-it("synthesisPrompt says so when the thread has no memory yet", () => {
+it("synthesisPrompt says no facts are on record, and never calls it the first day: only a continuing thread gets a synthesis", () => {
   expect(synthesisPrompt([], [], ["A1"], arts({ A1: { title: "T", summary: "S" } }))).toBe(
-    "RECENT UPDATES:\n(nothing yet -- this is the thread's first tracked day)\nOPEN QUESTIONS:\n(none yet)\n\nTODAY'S SOURCE ARTICLES:\nA1: T\n   S",
+    "RECENT UPDATES:\n(no earlier facts are on record for this thread)\nOPEN QUESTIONS:\n(none yet)\n\nTODAY'S SOURCE ARTICLES:\nA1: T\n   S",
   );
+});
+
+describe("the thread's topic on a day whose articles are mostly another story's", () => {
+  const trace = {
+    candidates: [
+      { thread_id: 7, label: "Harbour court sits", recent_labels: ["Fees rise at the port", "Harbour court sits"] },
+      { thread_id: 8, label: "Ferry strike", recent_labels: ["Ferry strike"] },
+    ],
+    stories: [
+      {
+        story_index: 0,
+        label: "Pilot on trial",
+        article_ids: ["A3"],
+        proposed_thread: 7,
+        refused: "already_claimed" as const,
+        outcome: "new" as const,
+      },
+      {
+        story_index: 1,
+        label: "Ministers seek new harbour court rules",
+        article_ids: ["A1", "A2"],
+        proposed_thread: 7,
+        refused: null,
+        outcome: "continued" as const,
+      },
+    ],
+  };
+  const mixed = arts({
+    A1: { title: "Ministers seek new harbour court rules", summary: "A draft was sent." },
+    A2: { title: "Pilot's trial opens at the harbour court", summary: "Witnesses spoke." },
+  });
+
+  it("topicOf takes the thread's own headlines and the story linked to it, not one refused it", () => {
+    expect(topicOf(trace, 7)).toEqual({
+      headlines: ["Fees rise at the port", "Harbour court sits"],
+      today: "Ministers seek new harbour court rules",
+    });
+  });
+  it("topicOf is empty for a thread the trace does not hold, or no trace", () => {
+    expect(topicOf(trace, 9)).toEqual({ headlines: [], today: undefined });
+    expect(topicOf({}, 7)).toEqual({ headlines: [], today: undefined });
+  });
+  it("synthesisPrompt opens with the thread and today's entry, under names thread-synthesis.md uses", () => {
+    const prompt = synthesisPrompt([], [], ["A1", "A2"], mixed, topicOf(trace, 7));
+    expect(prompt).toMatch(
+      /^THREAD: Fees rise at the port -> Harbour court sits\nTODAY'S ENTRY: Ministers seek new harbour court rules\n\nRECENT UPDATES:\n/,
+    );
+    const agent = readFileSync(new URL("../../agents/thread-synthesis.md", import.meta.url), "utf8");
+    const whatsNew = agent.split("\n").find((l) => l.startsWith("- whats_new:"));
+    expect(whatsNew).toContain("THREAD and TODAY'S ENTRY");
+  });
 });
 
 describe("article text in the synthesis and audit prompts", () => {
