@@ -1,0 +1,14 @@
+description: COHERENCE on planted errors, Sonnet 5.6 against 5.5
+prompts: ["planted278"]
+providers:
+  - { id: file://../../../digest/src/gate/checker-provider.ts, label: "55", config: { fixtureDir: ../evals/fixtures/coherence-planted/planted278, today: "2026-08-28", shape: read-loop } }
+  - { id: file://../../../digest/src/gate/checker-provider.ts, label: 56-medium, config: { fixtureDir: ../evals/fixtures/coherence-planted/planted278, today: "2026-08-28", shape: read-loop, overrides: { coherence: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../digest/src/gate/checker-provider.ts, label: 56-high, config: { fixtureDir: ../evals/fixtures/coherence-planted/planted278, today: "2026-08-28", shape: read-loop, overrides: { coherence: { model: claude-sonnet-5-6, effort: high } } } }
+tests:
+  - vars:
+      draft: ../evals/fixtures/coherence-planted/planted278/draft_selections.json
+      key: ../evals/fixtures/coherence-planted/planted278_key.json
+      maxFalseDrops: 3
+    assert:
+      - type: javascript
+        value: file://../../../digest/src/gate/planted-assert.ts

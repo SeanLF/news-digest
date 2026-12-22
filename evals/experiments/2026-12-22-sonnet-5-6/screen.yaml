@@ -1,0 +1,21 @@
+description: Sonnet 5.6 screen, four stages, runs 390 and 392
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-55, config: { mode: select } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-56-high, config: { mode: select, overrides: { select: { model: claude-sonnet-5-6, effort: high } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: select-56-medium, config: { mode: select, overrides: { select: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: coherence-55, config: { mode: coherence } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: coherence-56-high, config: { mode: coherence, overrides: { coherence: { model: claude-sonnet-5-6, effort: high } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: coherence-56-medium, config: { mode: coherence, overrides: { coherence: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: write-55, config: { mode: write, stories: 2 } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: write-56-high, config: { mode: write, stories: 2, overrides: { write: { model: claude-sonnet-5-6, effort: high } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: write-56-medium, config: { mode: write, stories: 2, overrides: { write: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: repair-55, config: { mode: repair } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: repair-56-high, config: { mode: repair, overrides: { repair: { model: claude-sonnet-5-6, effort: high } } } }
+  - { id: file://../../../digest/src/gate/replay-provider.ts, label: repair-56-medium, config: { mode: repair, overrides: { repair: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 390 }
+  - vars: { run: 392 }
