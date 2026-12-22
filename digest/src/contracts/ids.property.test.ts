@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, it } from "vitest";
 import { assertNoUrls, scrubUrls } from "./ids.ts";
 
@@ -28,16 +28,16 @@ const textWithUrls = fc
   .map(([a, u, b]) => `${a} ${u} ${b}`);
 
 describe("scrubUrls then assertNoUrls", () => {
-  it("never throws for any string", () => {
-    fc.assert(fc.property(fc.string(), (s) => assertNoUrls(scrubUrls(s))));
+  it("never throws for any string", async () => {
+    await fc.assert(fc.property(fc.string(), (s) => assertNoUrls(scrubUrls(s))));
   });
-  it("never throws for any unicode string", () => {
-    fc.assert(fc.property(fc.string({ unit: "binary" }), (s) => assertNoUrls(scrubUrls(s))));
+  it("never throws for any unicode string", async () => {
+    await fc.assert(fc.property(fc.string({ unit: "binary" }), (s) => assertNoUrls(scrubUrls(s))));
   });
-  it("never throws for text with a web URL embedded", () => {
-    fc.assert(fc.property(textWithUrls, (s) => assertNoUrls(scrubUrls(s))));
+  it("never throws for text with a web URL embedded", async () => {
+    await fc.assert(fc.property(textWithUrls, (s) => assertNoUrls(scrubUrls(s))));
   });
-  it("never throws for strings glued from URL-like pieces", () => {
-    fc.assert(fc.property(urlishPieces, (parts) => assertNoUrls(scrubUrls(parts.join("")))));
+  it("never throws for strings glued from URL-like pieces", async () => {
+    await fc.assert(fc.property(urlishPieces, (parts) => assertNoUrls(scrubUrls(parts.join("")))));
   });
 });

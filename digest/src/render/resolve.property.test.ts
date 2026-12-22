@@ -1,4 +1,4 @@
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import type { Selections, Source, Story } from "./common.ts";
 import { resolveArticleIds } from "./resolve.ts";
@@ -26,8 +26,8 @@ const selections: fc.Arbitrary<Selections> = fc.record({
 });
 
 describe("resolveArticleIds", () => {
-  it("leaves only sources that have a URL and an id in the index", () => {
-    fc.assert(
+  it("leaves only sources that have a URL and an id in the index", async () => {
+    await fc.assert(
       fc.property(selections, index, (sel, idx) => {
         const out = resolveArticleIds(sel, idx);
         for (const item of [...out.must_know, ...out.should_know])
@@ -38,8 +38,8 @@ describe("resolveArticleIds", () => {
       }),
     );
   });
-  it("keeps a story if and only if at least one of its sources is in the index", () => {
-    fc.assert(
+  it("keeps a story if and only if at least one of its sources is in the index", async () => {
+    await fc.assert(
       fc.property(selections, index, (sel, idx) => {
         const out = resolveArticleIds(sel, idx);
         for (const tier of ["must_know", "should_know"] as const) {

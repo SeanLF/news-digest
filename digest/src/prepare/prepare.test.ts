@@ -7,7 +7,7 @@ import { parse } from "csv-parse/sync";
 import { capAcrossSources, indexRow, prepareArticles, MAX_SUMMARY_LENGTH, MAX_TITLE_LENGTH } from "./prepare.ts";
 import { ArticleSchema, TRUNCATED } from "../contracts/article.ts";
 import { articleFiles } from "../render/model/articles.ts";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { canonicalUrl, escapeHtml, fitSummary, stripHtml, truncate } from "./text.ts";
 
 describe("prepare text helpers", () => {
@@ -308,8 +308,8 @@ describe("prepareArticles as a corpus", () => {
 describe("the corpus holds plain text and the model's CSV escapes it", () => {
   const unit = fc.constantFrom("a", "&", "<", ">", '"', "'", " ", "é", "amp;", "&amp;", "&#x27;", "x");
   const text = fc.array(unit, { minLength: 1, maxLength: 40 }).map((p) => p.join(""));
-  it("for any title and summary, corpus.json holds them unescaped and articles_1.csv holds them escaped exactly as before", () => {
-    fc.assert(
+  it("for any title and summary, corpus.json holds them unescaped and articles_1.csv holds them escaped exactly as before", async () => {
+    await fc.assert(
       fc.property(text, text, (title, summary) => {
         const out = prepareArticles(
           [src("hn")],

@@ -1,6 +1,6 @@
 import { parse } from "csv-parse/sync";
 import { stringify } from "csv-stringify/sync";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { ARTICLE_HEADER } from "../contracts/article.ts";
 import type { StoryPlan } from "../contracts/plan.ts";

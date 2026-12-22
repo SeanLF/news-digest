@@ -7,5 +7,5 @@
     "@openai/codex-sdk": "0.172.0",
     "promptfoo": "0.128.0"
   },
-  "packageManager": "pnpm@12.27.0"
+  "packageManager": "pnpm@12.30.1"
 }

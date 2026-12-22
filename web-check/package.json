@@ -6,5 +6,5 @@
     "@lhci/cli": "0.18.0",
     "pa11y-ci": "5.0.0"
   },
-  "packageManager": "pnpm@12.27.0"
+  "packageManager": "pnpm@12.30.1"
 }
