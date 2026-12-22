@@ -49,7 +49,7 @@ Two guards stop both pipelines from sending the same day:
 | `news-digest-temporal-bootstrap` | one-shot: namespace `news-digest` (30-day retention), `ensureSchedule`, pause state, missed-slot start | |
 | `news-digest-worker` | the TypeScript worker, queue `digest`; env `.env` then `worker.env`. Before it starts: the import (`refresh-staged-db` in staged, `import-digest-db` in temporal), then `node dist/cli/migrate.js` | 1280 MiB |
 | `news-digest-python` | the Python worker (fulltext), queue `python` | 448 MiB |
-| `news-digest-temporal-backup.timer` | nightly `pg_dump` of `temporal`, `temporal_visibility` and `digest` at 03:15 UTC, kept 14 days | |
+| `news-digest-temporal-backup.timer` | nightly `pg_dump` of `digest` at 03:15 UTC; the last few are kept | |
 
 - Everything sits on the docker network `news-digest-temporal`. The workers also join `digest-v6`:
   they fetch the feeds, and france24 answers only over IPv6.
@@ -438,8 +438,8 @@ Dumps land in `/opt/news-digest/temporal-dumps/` as `<db>-<UTC stamp>.dump` (cus
 - A dump counts only after the whole archive has been read back (`pg_restore -f /dev/null`).
   `pg_restore --list` reads only the table of contents: dumps cut off at 100 KB and at 30 MB of 55
   passed it, and the full read fails both (rehearsed 2026-09-23).
-- Temporal's stay on the box: its history is for forensics. `digest` is the record, so
-  `bin/backup-volumes` also streams a fresh dump of it to the Mac, daily and before every deploy.
+- Temporal's databases are not dumped: its history is for debugging. `digest` is the record, so
+  `bin/backup-volumes` also copies the newest dump of it to the Mac, daily.
 - Restoring `digest`: the steps are in the comment above `news_digest_temporal_backup_script` in
   `news-digest-temporal.tf` (worker stopped, restore into `digest_restore`, rename over, `pg-roles`,
   start).

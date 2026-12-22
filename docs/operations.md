@@ -21,8 +21,8 @@ hands HEAD to seanfloyd-infra's `bin/deploy-digest` (design: seanfloyd-infra
 `docs/2026-09-25-news-digest-kamal-design.md`), which checks this checkout is clean, at that SHA and on
 origin/main, and runs osv-scanner on its lockfiles; builds the three images here with Kamal and pushes them to the box's
 registry; refuses while a `DigestWorkflow` runs and when the schedule's next run is due within 25 min (the guard runs in
-the live worker); dumps Postgres alongside the Python worker's deploy; then deploys the worker and the
-site in parallel. The worker applies the product schema's dbmate migrations as it starts and is healthy
+the live worker); dumps Postgres on the box only when `digest/db/migrations` differs from the running
+version; then deploys the Python worker, the worker and the site in turn. The worker applies the product schema's dbmate migrations as it starts and is healthy
 only once it polls, so a failed migration fails the deploy with the old worker still running; its build
 is then made the current Temporal version, and one that never becomes current is rolled back.
 Migrations only add (a rollback runs old code on the new schema).
