@@ -261,8 +261,8 @@ The column *is* the measure — no per-element `max-width`s.
   bias-glyph + "N sources", and the split in words ("11 left · 5 center · 4 right") under the summary. Month dividers. Row = the digest's **preheader** (whole-issue summary),
   not a lead headline; sources bar = **whole-digest** spread. Hover wash; today row = `--accent-wash`.
 - **Single spectrum bar** (sources balance) — 7 equal segments, populated = solid bias colour + count
-  on the paper (never white-on-bar), empty fringe = 12–14% tint; labels below; caption states the
-  ceiling. Used at large size on sources, compact (shipped-vs-catalog) on stats.
+  on the paper (never white-on-bar), empty = 12–14% tint; labels below; each outlet sits under its
+  own rating, never folded; caption names the ratings no outlet holds. Used at large size on sources, compact (shipped-vs-catalog) on stats.
 - **Factuality = neutral ordinal meter** (▮▮▮/▮▮▯/▮▯▯) + mono label — NOT green/amber. One colour
   system per screen: colour is spent on the bias spectrum, so factuality stays monochrome.
 - **RAG health** (stats only — the one screen where the alarm axis belongs) — `✓/▲/▲/✕` glyph +

@@ -1,5 +1,6 @@
 import { createElement as h, Fragment, type ReactNode } from "react";
 import type { SearchHit } from "../data.ts";
+import { RATINGS, leaningLabel } from "../../render/reports.ts";
 import { type Metrics, type Stats } from "../stats.ts";
 import { type SourceRow, bucket } from "../sources.ts";
 import { formatDayMonthYear } from "../text.ts";
@@ -92,7 +93,6 @@ function BiasSection({
   anchor: string;
   label: string;
 }): ReactNode {
-  if (!rows.length) return null;
   return h(
     "section",
     { className: "sec", id: anchor },
@@ -101,7 +101,7 @@ function BiasSection({
       { className: "sec-h" },
       h("span", { className: `dot ${keyName}`, "aria-hidden": "true" }),
       h("h2", null, label),
-      h("span", { className: "ct" }, `${rows.length} outlets`),
+      h("span", { className: "ct" }, `${rows.length} outlet${rows.length === 1 ? "" : "s"}`),
     ),
     h("div", { className: "colhead" }, h("span", null, "Source"), h("span", { className: "r" }, "Factuality")),
     h("ul", { className: "srcs" }, ...rows.map((s) => h(SourceItem, { s }))),
@@ -111,10 +111,23 @@ function BiasSection({
 const lab = (n: number, anchor: string, label: string): ReactNode =>
   n > 0 ? h("a", { className: "on", href: `#${anchor}` }, label) : h("span", null, label);
 
+const anyOf = new Intl.ListFormat("en-GB", { type: "disjunction" });
+
+const ratingOf = (s: SourceRow): string => (RATINGS.includes(s.bias) ? s.bias : "center");
+
+function ratingGroups(sources: SourceRow[]) {
+  return RATINGS.map((bias) => ({
+    label: leaningLabel(bias),
+    anchor: bias === "center" ? "centre" : bias,
+    keyName: bucket(bias),
+    rows: sources.filter((s) => ratingOf(s) === bias),
+  }));
+}
+
 export function sourcesPage(ctx: PageCtx, sources: SourceRow[]): string {
-  const left = sources.filter((s) => bucket(s.bias) === "l");
-  const centre = sources.filter((s) => bucket(s.bias) === "c");
-  const right = sources.filter((s) => bucket(s.bias) === "r");
+  const groups = ratingGroups(sources);
+  const held = groups.filter((g) => g.rows.length);
+  const missing = groups.filter((g) => !g.rows.length).map((g) => g.label.toLowerCase());
   const feeds = sources.reduce((n, s) => n + s.feedCount, 0);
   const spectrum = h(
     "div",
@@ -122,45 +135,23 @@ export function sourcesPage(ctx: PageCtx, sources: SourceRow[]): string {
     h(
       "div",
       { className: "spec-counts", "aria-hidden": "true" },
-      h("span"),
-      h("span"),
-      h("span", null, left.length),
-      h("span", null, centre.length),
-      h("span", null, right.length),
-      h("span"),
-      h("span"),
+      ...groups.map((g) => h("span", null, g.rows.length || null)),
     ),
     h(
       "div",
       {
         className: "spec-bar2",
         role: "img",
-        "aria-label": `Bias distribution: ${left.length} lean-left, ${centre.length} centre, ${right.length} lean-right outlets; none far-left or far-right`,
+        "aria-label": `Outlets by rating: ${held.map((g) => `${g.rows.length} ${g.label.toLowerCase()}`).join(", ")}`,
       },
-      h("span", { className: "z e-l" }),
-      h("span", { className: "z e-l" }),
-      h("span", { className: "z on-l" }),
-      h("span", { className: "z on-c" }),
-      h("span", { className: "z on-r" }),
-      h("span", { className: "z e-r" }),
-      h("span", { className: "z e-r" }),
+      ...groups.map((g) => h("span", { className: `z ${g.rows.length ? "on" : "e"}-${g.keyName}` })),
     ),
-    h(
-      "div",
-      { className: "spec-labels" },
-      h("span", null, "Far left"),
-      h("span", null, "Left"),
-      lab(left.length, "lean-left", "Lean left"),
-      lab(centre.length, "centre", "Centre"),
-      lab(right.length, "lean-right", "Lean right"),
-      h("span", null, "Right"),
-      h("span", null, "Far right"),
-    ),
+    h("div", { className: "spec-labels" }, ...groups.map((g) => lab(g.rows.length, g.anchor, g.label))),
     h(
       "p",
       { className: "spec-cap" },
       h("b", { style: bold }, `${sources.length} outlets`),
-      " across the spectrum — none at the far-left or far-right extremes.",
+      ` across the spectrum${missing.length ? ` — none rated ${anyOf.format(missing)}` : ""}.`,
     ),
   );
   const method = h(
@@ -191,15 +182,7 @@ export function sourcesPage(ctx: PageCtx, sources: SourceRow[]): string {
         kicker: [["Bias & factuality"], ["rated by Media Bias/Fact Check"]],
         stat: [[h("b", null, sources.length), " outlets"], [h("b", null, feeds), " feeds"], ["across the spectrum"]],
       }),
-      h(
-        "main",
-        { id: "main", tabIndex: -1 },
-        method,
-        spectrum,
-        h(BiasSection, { rows: left, keyName: "l", anchor: "lean-left", label: "Lean left" }),
-        h(BiasSection, { rows: centre, keyName: "c", anchor: "centre", label: "Centre" }),
-        h(BiasSection, { rows: right, keyName: "r", anchor: "lean-right", label: "Lean right" }),
-      ),
+      h("main", { id: "main", tabIndex: -1 }, method, spectrum, ...held.map((g) => h(BiasSection, g))),
     ),
   );
 }
@@ -317,9 +300,9 @@ function Tile({
 }
 
 const BIAS = [
-  ["l", "Lean left"],
+  ["l", "Left"],
   ["c", "Centre"],
-  ["r", "Lean right"],
+  ["r", "Right"],
 ] as const;
 const LABEL_MIN_PCT = 10;
 
@@ -421,7 +404,7 @@ function sparkline(recent: Stats["recentRuns"]): ReactNode {
 }
 
 const aria = (w: string, p: [number, number, number]): string =>
-  `${w} mix: ${p[0]}% lean-left, ${p[1]}% centre, ${p[2]}% lean-right`;
+  `${w} mix: ${p[0]}% left, ${p[1]}% centre, ${p[2]}% right`;
 
 const SecHead = ({ title, count }: { title: string; count: string }): ReactNode =>
   h("div", { className: "sec-h" }, h("h2", null, title), h("span", { className: "ct" }, count));
@@ -450,10 +433,10 @@ function Balance({ m }: { m: Metrics }): ReactNode {
         ],
       }),
       h(Tile, {
-        value: `${m.bucketsSourced} of 7`,
+        value: `${m.ratingsSourced} of ${RATINGS.length}`,
         status: "",
-        label: "Spectrum buckets sourced",
-        sub: "left and right fold into lean-*",
+        label: "Bias ratings sourced",
+        sub: "from far left to far right",
       }),
       h(Tile, {
         value: `${m.factualityHighPct}%`,
@@ -478,9 +461,9 @@ function Balance({ m }: { m: Metrics }): ReactNode {
       { className: "note" },
       "The two bars compare the shipped mix against the catalog it draws from — they track closely, so the digest is balanced ",
       h("em", null, "relative to its shelf"),
-      ". Three buckets appear because left and right ",
-      h("b", { style: bold }, "fold into lean-left and lean-right"),
-      " here; the catalog does hold Left-rated outlets. What it holds none of is far-left or far-right, and that is a ",
+      ". Here ",
+      h("b", { style: bold }, "left includes lean left, and right includes lean right"),
+      "; the Sources page lists each outlet under its own rating. The catalog holds no far-left or far-right outlet, and that is a ",
       h("b", { style: bold }, "curation choice, not a quality law"),
       " — plenty of strongly-slanted outlets report accurately.",
     ),

@@ -154,6 +154,7 @@ const LEANING: Record<string, string> = {
 };
 export const leaningLabel = (leaning: string): string => LEANING[leaning] ?? leaning;
 const LEANING_ORDER = Object.keys(LEANING);
+export const RATINGS = LEANING_ORDER.filter((l) => l !== "unrated");
 const leaningRank = (l: string) => (LEANING_ORDER.includes(l) ? LEANING_ORDER.indexOf(l) : LEANING_ORDER.length);
 type Row = ReturnType<typeof reportRows>[number];
 export function leaningGroups(rows: Row[]): { leaning: string; bucket: ReportBucket; rows: Row[] }[] {

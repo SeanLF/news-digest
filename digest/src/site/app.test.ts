@@ -6,6 +6,7 @@ import { makeToken } from "./subscribe.ts";
 import { fakeData, renderedIssue, testApp, testConfig } from "./testing.ts";
 import type { SiteData } from "./data.ts";
 import { sourcesJs } from "./pages/blobs.ts";
+import type { CatalogueEntry } from "./sources.ts";
 
 const get = (app: ReturnType<typeof testApp>, path: string, headers: Record<string, string> = {}, method = "GET") =>
   app.request(path, { method, headers });
@@ -805,5 +806,82 @@ describe("the balance bar on the home page", () => {
     const html = await (await get(homeWith([]), "/")).text();
     expect(html).toContain('<span class="count">0 sources</span>');
     expect(html).not.toContain('class="split"');
+  });
+});
+
+const rated = (...biases: string[]): CatalogueEntry[] =>
+  biases.map((bias, i) => ({
+    id: `s${i}`,
+    name: `Outlet ${i}`,
+    url: `https://s${i}.example/rss`,
+    bias,
+    factuality: "high",
+    perspective: "western",
+    region: "Europe",
+    active: true,
+  }));
+
+const spectrum = async (...biases: string[]) => {
+  const html = await (await get(testApp(fakeData(), { catalogue: rated(...biases) }), "/sources")).text();
+  const { document } = new JSDOM(html).window;
+  const texts = (selector: string) => [...document.querySelectorAll(selector)].map((e) => e.textContent);
+  return {
+    counts: texts(".spec-counts span"),
+    links: [...document.querySelectorAll(".spec-labels a")].map((a) => [a.textContent, a.getAttribute("href")]),
+    sections: [...document.querySelectorAll("section.sec")].map((s) => [
+      s.id,
+      s.querySelector("h2")!.textContent,
+      s.querySelector(".ct")!.textContent,
+      s.querySelectorAll("li").length,
+    ]),
+    picture: document.querySelector(".spec-bar2")!.getAttribute("aria-label"),
+    caption: document.querySelector(".spec-cap")!.textContent,
+  };
+};
+
+describe("the Sources page's spectrum", () => {
+  it("counts and lists each outlet under its own rating", async () => {
+    expect(await spectrum("lean-left", "left", "center", "lean-left", "right")).toEqual({
+      counts: ["", "1", "2", "1", "", "1", ""],
+      links: [
+        ["Left", "#left"],
+        ["Lean left", "#lean-left"],
+        ["Centre", "#centre"],
+        ["Right", "#right"],
+      ],
+      sections: [
+        ["left", "Left", "1 outlet", 1],
+        ["lean-left", "Lean left", "2 outlets", 2],
+        ["centre", "Centre", "1 outlet", 1],
+        ["right", "Right", "1 outlet", 1],
+      ],
+      picture: "Outlets by rating: 1 left, 2 lean left, 1 centre, 1 right",
+      caption: "5 outlets across the spectrum — none rated far left, lean right or far right.",
+    });
+  });
+  it("names no gap when every rating is held", async () => {
+    const all = await spectrum("far-left", "left", "lean-left", "center", "lean-right", "right", "far-right");
+    expect(all.caption).toBe("7 outlets across the spectrum.");
+  });
+});
+
+describe("the stats page's balance", () => {
+  it("counts the ratings sourced as the Sources page lists them, and names the folded sides left and right", async () => {
+    const usage = ["s0", "s1", "s2"].map((sourceId) => ({ sourceId, tier: "must_know", count: 2 }));
+    const base = await fakeData().stats(30, new Date(0));
+    const app = testApp(fakeData({ stats: async () => ({ ...base, sourceUsage: usage }) }), {
+      catalogue: rated("left", "lean-left", "center", "lean-right"),
+    });
+    const { document } = new JSDOM(await (await get(app, "/stats")).text()).window;
+    const text = document.querySelector("main")!.textContent;
+    expect(text).toContain("3 of 7");
+    expect([...document.querySelectorAll(".ballegend .k")].map((k) => k.textContent)).toEqual([
+      "Left",
+      "Centre",
+      "Right",
+    ]);
+    expect(document.querySelector(".sbar")!.getAttribute("aria-label")).toBe(
+      "Shipped mix: 67% left, 33% centre, 0% right",
+    );
   });
 });

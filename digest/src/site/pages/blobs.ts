@@ -275,7 +275,7 @@ export const sourcesCss = String.raw`
 .spec-counts, .spec-labels{display:grid; grid-template-columns:repeat(7,minmax(0,1fr));}
 .spec-counts span{text-align:center; font-family:var(--serif); font-weight:600; font-size:18px; color:var(--ink);
   font-variant-numeric:tabular-nums; line-height:1; padding-bottom:6px;}
-.spec-bar2{display:grid; grid-template-columns:repeat(7,1fr); height:36px; border-radius:6px; overflow:hidden; border:1px solid var(--line);}
+.spec-bar2{display:grid; grid-template-columns:repeat(7,1fr); gap:2px; height:36px; border-radius:6px; overflow:hidden; border:1px solid var(--line);}
 .spec-bar2 .z{display:block;}
 .spec-bar2 .e-l{background:color-mix(in srgb, var(--bias-l) 13%, var(--paper));}
 .spec-bar2 .e-r{background:color-mix(in srgb, var(--bias-r) 13%, var(--paper));}

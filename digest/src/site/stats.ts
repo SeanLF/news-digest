@@ -1,4 +1,5 @@
 import type { StatsData } from "./data.ts";
+import { RATINGS } from "../render/reports.ts";
 import { type Bucket, type CatalogueEntry, bucket, parkedIds } from "./sources.ts";
 
 interface SourceHealth {
@@ -104,7 +105,7 @@ export interface Metrics {
   catalogPct: [number, number, number];
   jsd: number;
   factualityHighPct: number;
-  bucketsSourced: number;
+  ratingsSourced: number;
   totalShipped: number;
   hhi: number;
   effectiveN: number;
@@ -148,6 +149,7 @@ export function computeMetrics(s: Stats, cat: CatalogueEntry[]): Metrics {
   const totalShipped = [...perSource.values()].reduce((a, b) => a + b, 0);
 
   const shipped: [number, number, number] = [0, 0, 0];
+  const ratings = new Set<string>();
   let factHigh = 0;
   let factKnown = 0;
   const regionCounts = new Map<string, number>();
@@ -155,6 +157,7 @@ export function computeMetrics(s: Stats, cat: CatalogueEntry[]): Metrics {
     const m = meta.get(id);
     if (!m) continue;
     shipped[idx[bucket(m.bias)]] += count;
+    if (RATINGS.includes(m.bias)) ratings.add(m.bias);
     factKnown += count;
     if (m.factuality === "high" || m.factuality === "very-high") factHigh += count;
     const region = m.region || "Global";
@@ -185,7 +188,7 @@ export function computeMetrics(s: Stats, cat: CatalogueEntry[]): Metrics {
     catalogPct: pct3(catalog),
     jsd: jsd3(shipped, catalog),
     factualityHighPct: factKnown > 0 ? round((factHigh / factKnown) * 100) : 0,
-    bucketsSourced: shipped.filter((c) => c > 0).length,
+    ratingsSourced: ratings.size,
     totalShipped,
     hhi,
     effectiveN: hhi > 0 ? 1 / hhi : 0,

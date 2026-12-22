@@ -577,7 +577,7 @@
    }
   },
   {
-   "text": "Spectrum buckets sourced"
+   "text": "Bias ratings sourced"
   },
   {
    "tag": "span",
@@ -586,7 +586,7 @@
    }
   },
   {
-   "text": "left and right fold into lean-*"
+   "text": "from far left to far right"
   },
   {
    "tag": "span",
@@ -662,7 +662,7 @@
   {
    "tag": "div",
    "attrs": {
-    "aria-label": "Shipped mix: 49% lean-left, 51% centre, 0% lean-right",
+    "aria-label": "Shipped mix: 49% left, 51% centre, 0% right",
     "class": "sbar",
     "role": "img"
    }
@@ -671,7 +671,7 @@
    "tag": "span",
    "attrs": {
     "class": "on-l",
-    "data-tip": "49% · Lean left",
+    "data-tip": "49% · Left",
     "style": "flex-grow:49"
    }
   },
@@ -734,7 +734,7 @@
   {
    "tag": "div",
    "attrs": {
-    "aria-label": "Catalog mix: 47% lean-left, 39% centre, 14% lean-right",
+    "aria-label": "Catalog mix: 47% left, 39% centre, 14% right",
     "class": "sbar",
     "role": "img"
    }
@@ -743,7 +743,7 @@
    "tag": "span",
    "attrs": {
     "class": "on-l",
-    "data-tip": "47% · Lean left",
+    "data-tip": "47% · Left",
     "style": "flex-grow:47"
    }
   },
@@ -759,7 +759,7 @@
    "tag": "span",
    "attrs": {
     "class": "on-r",
-    "data-tip": "14% · Lean right",
+    "data-tip": "14% · Right",
     "style": "flex-grow:14"
    }
   },
@@ -819,7 +819,7 @@
    }
   },
   {
-   "text": "Lean left"
+   "text": "Left"
   },
   {
    "tag": "span",
@@ -849,7 +849,7 @@
    }
   },
   {
-   "text": "Lean right"
+   "text": "Right"
   },
   {
    "tag": "p",
@@ -868,7 +868,7 @@
    "text": "relative to its shelf"
   },
   {
-   "text": ". Three buckets appear because left and right"
+   "text": ". Here"
   },
   {
    "tag": "b",
@@ -877,10 +877,10 @@
    }
   },
   {
-   "text": "fold into lean-left and lean-right"
+   "text": "left includes lean left, and right includes lean right"
   },
   {
-   "text": "here; the catalog does hold Left-rated outlets. What it holds none of is far-left or far-right, and that is a"
+   "text": "; the Sources page lists each outlet under its own rating. The catalog holds no far-left or far-right outlet, and that is a"
   },
   {
    "tag": "b",
