@@ -61,6 +61,8 @@ interface InstallmentRow {
   issue_date: string | null;
   label: string;
   content: string | null;
+  headlines: string[];
+  page_anchors: string[];
 }
 type QuestionRow = Pick<RowOf<"thread_question_state">, "question"> & { content: string | null };
 interface HealthRow {
@@ -216,8 +218,14 @@ export function siteStore(db: Sql): SiteData {
       );
       if (!head) return undefined;
       const updates = await db.all<InstallmentRow>(
-        `SELECT to_char(r.started_at, 'YYYY-MM-DD') AS day, (SELECT max(i.issue_date)::text FROM issues i WHERE i.run_id = u.run_id) AS issue_date, u.label, u.content
+        `SELECT to_char(r.started_at, 'YYYY-MM-DD') AS day, d.issue_date::text AS issue_date, u.label, u.content,
+                ARRAY(SELECT DISTINCT s.headline FROM story_sources s
+                      WHERE s.run_id = u.run_id AND s.cluster_id = u.label AND s.tier IN ('must_know', 'should_know')) AS headlines,
+                ARRAY(SELECT m[1] FROM regexp_matches(
+                        (SELECT i.html FROM issues i WHERE i.issue_date = d.issue_date ORDER BY i.revision DESC LIMIT 1),
+                        '<article[^>]*\\sid="([^"]+)"', 'g') m) AS page_anchors
          FROM thread_updates u JOIN runs r ON r.id = u.run_id
+         CROSS JOIN LATERAL (SELECT max(i.issue_date) AS issue_date FROM issues i WHERE i.run_id = u.run_id) d
          WHERE u.thread_id = $1 AND ${PUBLISHED_UPDATE}
          ORDER BY u.run_id DESC`,
         [id],
@@ -237,6 +245,8 @@ export function siteStore(db: Sql): SiteData {
           issueDate: strOrNull(u.issue_date),
           story: str(u.label),
           content: strOrNull(u.content),
+          headlines: u.headlines,
+          pageAnchors: u.page_anchors,
         })),
         openQuestions: questions.map((q) => ({ question: String(q.question), raisedContent: strOrNull(q.content) })),
       };

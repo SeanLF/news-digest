@@ -168,7 +168,7 @@ function When({ e, label }: { e: ThreadEntry; label?: string }): ReactNode {
     e.issueDate
       ? h(
           "a",
-          { className: "issue", href: `/issues/${e.issueDate}` },
+          { className: "issue", href: `/issues/${e.issueDate}${e.anchor ? `#${e.anchor}` : ""}` },
           `→ in the ${formatDayMonthYear(e.issueDate)} issue`,
         )
       : null,

@@ -548,7 +548,16 @@ const under12 = (html: string) =>
 const oneThread = async () => ({
   label: "Talks",
   status: "active",
-  installments: [{ day: "2026-09-01", issueDate: "2026-09-01", story: "Talks open", content: "They met." }],
+  installments: [
+    {
+      day: "2026-09-01",
+      issueDate: "2026-09-01",
+      story: "Talks open",
+      content: "They met.",
+      headlines: [],
+      pageAnchors: [],
+    },
+  ],
   openQuestions: [{ question: "Will they meet again?", raisedContent: "They met." }],
 });
 
@@ -597,6 +606,8 @@ const installment = (day: string, headline: string, ...facts: string[]) => ({
   issueDate: day,
   story: headline,
   content: JSON.stringify({ whats_new: facts.map((fact) => ({ fact, sources: [] })) }),
+  headlines: [`${headline}, say envoys`],
+  pageAnchors: ["another-story"],
 });
 const threadApp = (installments: ReturnType<typeof installment>[]) =>
   testApp(
@@ -651,5 +662,34 @@ describe("the thread page's lead", () => {
     const mast = /<header class="mast">([\s\S]*?)<\/header>/.exec(html)![1]!;
     expect(mast).toContain("No details were recorded for this update.");
     expect(mast).toContain('href="/issues/2026-09-02"');
+  });
+});
+
+const issueLinks = async (over: { headlines?: string[]; pageAnchors?: string[] }) => {
+  const entry = { ...installment("2026-09-01", "Talks open", "They met."), ...over };
+  const html = await (await get(threadApp([entry, entry]), "/thread/1")).text();
+  return [...html.matchAll(/class="issue" href="([^"]+)"/g)].map((m) => m[1]);
+};
+const twice = (href: string) => [href, href];
+
+describe("a thread entry's link to its issue", () => {
+  it("lands on the story, in the lead and in the timeline", async () => {
+    expect(await issueLinks({ pageAnchors: ["another-story", "talks-open-say-envoys"] })).toEqual(
+      twice("/issues/2026-09-01#talks-open-say-envoys"),
+    );
+  });
+  it("goes to the top of the issue when the page has no such story", async () => {
+    expect(await issueLinks({ pageAnchors: ["another-story"] })).toEqual(twice("/issues/2026-09-01"));
+    expect(await issueLinks({ pageAnchors: [] })).toEqual(twice("/issues/2026-09-01"));
+  });
+  it("goes to the top of the issue when the run's story is unknown or one of several", async () => {
+    const pageAnchors = ["one", "two"];
+    expect(await issueLinks({ headlines: [], pageAnchors })).toEqual(twice("/issues/2026-09-01"));
+    expect(await issueLinks({ headlines: ["One", "Two"], pageAnchors })).toEqual(twice("/issues/2026-09-01"));
+  });
+  it("goes to the top of the issue when two stories on the page share the slug", async () => {
+    expect(await issueLinks({ headlines: ["One"], pageAnchors: ["one", "one-2"] })).toEqual(
+      twice("/issues/2026-09-01"),
+    );
   });
 });

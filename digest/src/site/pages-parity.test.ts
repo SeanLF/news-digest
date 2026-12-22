@@ -107,9 +107,18 @@ const richData = (): SiteData =>
                 issueDate: "2026-09-12",
                 story: "Talks resume",
                 content: whatsNew("They met.", "They agreed & parted."),
+                headlines: ["Talks resume in Oslo"],
+                pageAnchors: ["talks-resume-in-oslo"],
               },
-              { day: "2026-09-11", issueDate: null, story: "", content: null },
-              { day: "2026-09-10", issueDate: "2026-09-10", story: "Talks begin", content: whatsNew("They sat.") },
+              { day: "2026-09-11", issueDate: null, story: "", content: null, headlines: [], pageAnchors: [] },
+              {
+                day: "2026-09-10",
+                issueDate: "2026-09-10",
+                story: "Talks begin",
+                content: whatsNew("They sat."),
+                headlines: [],
+                pageAnchors: [],
+              },
             ],
             openQuestions: [
               { question: "What happens next?", raisedContent: null },
@@ -123,7 +132,14 @@ const richData = (): SiteData =>
                 label: "Single",
                 status: "dormant",
                 installments: [
-                  { day: "2026-09-01", issueDate: "2026-09-01", story: "Only one", content: whatsNew("One fact.") },
+                  {
+                    day: "2026-09-01",
+                    issueDate: "2026-09-01",
+                    story: "Only one",
+                    content: whatsNew("One fact."),
+                    headlines: [],
+                    pageAnchors: [],
+                  },
                 ],
                 openQuestions: [],
               }

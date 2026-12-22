@@ -123,6 +123,22 @@ describe("the site's reads", () => {
     expect(await store().mergedInto(999)).toBeUndefined();
   });
 
+  it("gives each update its story's headline and the anchors of the page served for its date", async () => {
+    await db.exec(`
+      UPDATE story_sources SET cluster_id = 'Ceasefire' WHERE run_id = 1 AND headline LIKE 'Ceasefire%';
+      UPDATE story_sources SET cluster_id = 'Chips' WHERE run_id = 1 AND headline LIKE 'Chips%';
+      INSERT INTO story_sources (run_id, headline, tier, cluster_id) VALUES (1, 'Never shown', NULL, 'Ceasefire');
+      UPDATE issues SET html = '<article id="superseded">' WHERE run_id = 1;
+      INSERT INTO issues (issue_date, revision, run_id, html) VALUES
+        ('2026-08-28', 2, 1, '<article class="first" id="ceasefire-holds-in-the-north"><p id="not-a-story"></p></article><article class="brief" id="chips-export-rules-tighten"></article>');
+    `);
+    const t = (await store().thread(10))!;
+    expect(t.installments.map((i) => [i.headlines, i.pageAnchors])).toEqual([
+      [[], []],
+      [["Ceasefire holds in the north"], ["ceasefire-holds-in-the-north", "chips-export-rules-tighten"]],
+    ]);
+  });
+
   it("windows the stats from the clock it is given, not the database's", async () => {
     const s = await store().stats(7, new Date("2026-09-01T00:00:00Z"));
     expect(s.sourceHealth).toEqual([

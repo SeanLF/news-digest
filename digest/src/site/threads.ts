@@ -1,4 +1,5 @@
 import { log } from "../log.ts";
+import { slugify } from "../render/common.ts";
 import { cleanFact, cleanQuestions, whatsNew } from "../threads/text.ts";
 import type { SiteData, ThreadIndexData, ThreadSummaryData } from "./data.ts";
 
@@ -24,6 +25,7 @@ export interface ThreadIndexPage {
 export interface ThreadEntry {
   day: string;
   issueDate: string | null;
+  anchor: string | null;
   headline: string;
   facts: string[];
 }
@@ -57,6 +59,13 @@ export function citedIds(content: string | null): string[] {
       ? (d.whats_new as unknown[]).flatMap(sourcesOf)
       : [];
   return listed.flatMap((s) => (typeof s === "string" && s.trim() ? [s.trim()] : []));
+}
+
+function storyAnchor(headlines: string[], pageAnchors: string[]): string | null {
+  const [headline] = headlines;
+  if (headline === undefined || headlines.length > 1) return null;
+  const slug = slugify(headline);
+  return pageAnchors.includes(slug) && !pageAnchors.includes(`${slug}-2`) ? slug : null;
 }
 
 const summary = (t: ThreadSummaryData): ThreadSummary => ({
@@ -111,6 +120,7 @@ export async function threadDetail(data: SiteData, requested: number): Promise<T
     entries: t.installments.map((i) => ({
       day: i.day,
       issueDate: i.issueDate,
+      anchor: storyAnchor(i.headlines, i.pageAnchors),
       headline: i.story,
       facts: factsFrom(i.content),
     })),

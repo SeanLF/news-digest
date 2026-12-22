@@ -75,7 +75,16 @@ const data = () =>
         ? {
             label: "A running story",
             status: "active",
-            installments: [{ day: DATE, issueDate: DATE, story: "A story", content: "What happened." }],
+            installments: [
+              {
+                day: DATE,
+                issueDate: DATE,
+                story: "A story",
+                content: "What happened.",
+                headlines: [],
+                pageAnchors: [],
+              },
+            ],
             openQuestions: [{ question: "What happens next?", raisedContent: "It is unclear." }],
           }
         : undefined,

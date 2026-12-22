@@ -36,10 +36,19 @@ export interface ThreadIndexData {
   olderTotal: number;
 }
 
+export interface ThreadInstallment {
+  day: string;
+  issueDate: string | null;
+  story: string;
+  content: string | null;
+  headlines: string[];
+  pageAnchors: string[];
+}
+
 export interface ThreadData {
   label: string;
   status: string;
-  installments: { day: string; issueDate: string | null; story: string; content: string | null }[];
+  installments: ThreadInstallment[];
   openQuestions: { question: string; raisedContent: string | null }[];
 }
 
