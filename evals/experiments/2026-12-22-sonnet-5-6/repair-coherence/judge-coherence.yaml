@@ -1,0 +1,4 @@
+description: "coherence judge, Sonnet 5.6 medium against 5.5, blind (rule.md)"
+prompts: [file://coherence-prompt.txt]
+providers: [file://opus-coherence.yaml]
+tests: file://judge-coherence-cases.yaml

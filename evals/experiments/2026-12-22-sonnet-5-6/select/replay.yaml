@@ -1,0 +1,24 @@
+description: SELECT quality, Sonnet 5.6 against 5.5, reading every file against grepping, and a lean prompt, runs 382-393 (rule.md)
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: "55", config: { mode: select } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 55-again, config: { mode: select } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 56-all, config: { mode: select, overrides: { select: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 56-grep, config: { mode: select, agentsDir: ../evals/experiments/2026-12-22-sonnet-5-6/select/agents-variant, overrides: { select: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 56-lean, config: { mode: select, agentsDir: ../evals/experiments/2026-12-22-sonnet-5-6/select/agents-lean, overrides: { select: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 382 }
+  - vars: { run: 383 }
+  - vars: { run: 384 }
+  - vars: { run: 385 }
+  - vars: { run: 386 }
+  - vars: { run: 387 }
+  - vars: { run: 388 }
+  - vars: { run: 389 }
+  - vars: { run: 390 }
+  - vars: { run: 391 }
+  - vars: { run: 392 }
+  - vars: { run: 393 }

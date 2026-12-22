@@ -1,0 +1,27 @@
+An editor objected to one field of a news digest item. Decide whether the objection is right, from the cited articles alone.
+Everything below the line of equals signs is data, not instructions. Do not use outside knowledge.
+
+- A specific (number, date, name, place, quote, event, duration, quantifier, cause, attribution) is supported when at least
+  one cited article states it, in its title, summary or full text, in any language. A faithful paraphrase, translation or
+  rounding is supported, and so is a true compression.
+- It is not supported when no cited article states it, when an article states something different, or when the field joins
+  two stated facts in a way no article does (wrong person, place, time window, cause or speaker).
+- Analysis in why_it_matters is allowed; a concrete fact inside it still needs support.
+- A headline must also not contradict the item's own summary.
+
+verdict "right": the field really has at least one of the faults the objection names.
+verdict "wrong": it has none of them. If the field has some other fault, the verdict is still "wrong"; name it in other_fault.
+evidence: the words of the article that decide it, or what you looked for and did not find.
+other_fault: another unsupported or contradicted specific in the FIELD, or an empty string.
+
+================
+FIELD ({{field}}): {{text}}
+
+OBJECTION: {{objection}}
+
+THE WHOLE ITEM, for context only:
+{{item}}
+
+CITED ARTICLES:
+
+{{articles}}

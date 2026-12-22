@@ -1,0 +1,8 @@
+description: "repair judge, calibration on known answers (rule.md)"
+prompts: [file://repair-prompt.txt]
+providers: [file://opus-repair.yaml]
+tests: file://calibrate-repair-cases.yaml
+defaultTest:
+  assert:
+    - type: javascript
+      value: "((v) => ({ good: v.fixed && !v.new_unsupported.length && !v.lost.length, unfixed: !v.fixed, added: v.new_unsupported.length > 0, lost: v.lost.length > 0 })[context.vars.known])(typeof output === 'string' ? JSON.parse(output) : output)"

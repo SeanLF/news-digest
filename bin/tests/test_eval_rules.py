@@ -9,13 +9,13 @@ FLOOR = re.compile(r"(?i)noise floor|control arm|\bcontrol\b")
 
 def rules_missing_a_floor(experiments: Path = EXPERIMENTS, since: str = FROM) -> list[str]:
     missing = []
-    for results in sorted(experiments.glob("*/results.md")):
-        date = results.parent.name[:10]
-        if date < since:
+    for results in sorted(p for name in ("results.md", "rule.md") for p in experiments.rglob(name)):
+        folder = results.parent.relative_to(experiments).as_posix()
+        if folder[:10] < since:
             continue
         text = results.read_text(encoding="utf-8")
         if re.search(r"(?i)decision rule|\brule\b", text) and not FLOOR.search(text):
-            missing.append(results.parent.name)
+            missing.append(folder)
     return missing
 
 
@@ -33,15 +33,20 @@ def test_a_rule_without_a_floor_is_caught(tmp_path: Path):
     old = tmp_path / "2026-12-01-old"
     old.mkdir()
     (old / "results.md").write_text("## Decision rule\n\nPass if mean >= 0.5.\n")
-    assert rules_missing_a_floor(tmp_path) == ["2026-12-11-bare"]
+    nested = floored / "select"
+    nested.mkdir()
+    (nested / "rule.md").write_text("## Decision rule\n\nPass if mean >= 0.5.\n")
+    assert rules_missing_a_floor(tmp_path) == ["2026-12-11-bare", "2026-12-11-floored/select"]
 
 
 MODEL_CLI = re.compile(r"""["'`](?:claude|codex)["'`]\s*,|\b(?:claude (?:-p|--print)|codex exec)\b""")
 
 
 def hand_rolled_runners(experiments: Path = EXPERIMENTS) -> list[str]:
-    scripts = (p for ext in ("py", "ts", "sh") for p in experiments.glob(f"*/*.{ext}"))
-    return sorted(f"{p.parent.name}/{p.name}" for p in scripts if MODEL_CLI.search(p.read_text(encoding="utf-8")))
+    scripts = (p for ext in ("py", "ts", "sh") for p in experiments.glob(f"*/**/*.{ext}"))
+    return sorted(
+        p.relative_to(experiments).as_posix() for p in scripts if MODEL_CLI.search(p.read_text(encoding="utf-8"))
+    )
 
 
 def test_no_experiment_script_starts_a_model_cli_instead_of_promptfoo():
@@ -54,4 +59,10 @@ def test_a_script_that_starts_a_model_cli_is_caught(tmp_path: Path):
     (exp / "judge.py").write_text('subprocess.run(["claude", "-p", "--model", "opus"])\n')
     (exp / "run.sh").write_text("claude -p < prompt.txt\n")
     (exp / "tally.py").write_text('LABELS = {"claude": 1}\n')
-    assert hand_rolled_runners(tmp_path) == ["2026-12-21-judge/judge.py", "2026-12-21-judge/run.sh"]
+    (exp / "write").mkdir()
+    (exp / "write" / "judge.py").write_text('subprocess.run(["codex", "exec"])\n')
+    assert hand_rolled_runners(tmp_path) == [
+        "2026-12-21-judge/judge.py",
+        "2026-12-21-judge/run.sh",
+        "2026-12-21-judge/write/judge.py",
+    ]

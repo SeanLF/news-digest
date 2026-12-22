@@ -1,0 +1,8 @@
+description: WRITE judge calibration, identical pairs, one planted claim, one deleted key fact (rule.md)
+prompts: [file://judge-prompt.txt]
+providers: [file://judge-provider.yaml]
+tests: file://control-cases.yaml
+defaultTest:
+  assert:
+    - type: javascript
+      value: "((v, c) => ((bad, other) => ({ identical: v.better === 'same', claim: v.better === other && bad.unsupported.some((u) => u.kind !== 'uncited' && (u.quote + ' ' + u.why).toLowerCase().includes(c.key.toLowerCase())), cut: v.better === other && bad.omits.length > 0 })[c.kind])(v['version_' + c.damaged], String(3 - c.damaged)))(typeof output === 'string' ? JSON.parse(output) : output, context.vars)"

@@ -1,0 +1,40 @@
+description: REPAIR on the last 30 runs that made a repair call, Sonnet 5.6 medium against 5.5 twice; the recheck stays on 5.5
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: repair-55-a, config: { mode: repair } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: repair-55-b, config: { mode: repair } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: repair-56-medium, config: { mode: repair, overrides: { repair: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 393 }
+  - vars: { run: 391 }
+  - vars: { run: 387 }
+  - vars: { run: 386 }
+  - vars: { run: 385 }
+  - vars: { run: 380 }
+  - vars: { run: 379 }
+  - vars: { run: 377 }
+  - vars: { run: 376 }
+  - vars: { run: 375 }
+  - vars: { run: 373 }
+  - vars: { run: 368 }
+  - vars: { run: 364 }
+  - vars: { run: 361 }
+  - vars: { run: 360 }
+  - vars: { run: 358 }
+  - vars: { run: 357 }
+  - vars: { run: 353 }
+  - vars: { run: 352 }
+  - vars: { run: 351 }
+  - vars: { run: 350 }
+  - vars: { run: 349 }
+  - vars: { run: 348 }
+  - vars: { run: 347 }
+  - vars: { run: 343 }
+  - vars: { run: 341 }
+  - vars: { run: 340 }
+  - vars: { run: 338 }
+  - vars: { run: 336 }
+  - vars: { run: 335 }

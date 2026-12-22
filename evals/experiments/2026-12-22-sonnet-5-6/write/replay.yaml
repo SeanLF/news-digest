@@ -1,0 +1,24 @@
+description: WRITE on Sonnet 5.5 (twice, the noise floor) against 5.6 medium, 5.6 high and 5.6 medium with the lean prompt (rule.md)
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: write-55-a, config: { mode: write, stories: 2 } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: write-55-b, config: { mode: write, stories: 2 } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: write-56-medium, config: { mode: write, stories: 2, overrides: { write: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: write-56-high, config: { mode: write, stories: 2, overrides: { write: { model: claude-sonnet-5-6, effort: high } } } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: write-56-medium-lean, config: { mode: write, stories: 2, agentsDir: ../evals/experiments/2026-12-22-sonnet-5-6/write/agents-lean, overrides: { write: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 382 }
+  - vars: { run: 383 }
+  - vars: { run: 384 }
+  - vars: { run: 385 }
+  - vars: { run: 386 }
+  - vars: { run: 387 }
+  - vars: { run: 388 }
+  - vars: { run: 389 }
+  - vars: { run: 390 }
+  - vars: { run: 391 }
+  - vars: { run: 392 }
+  - vars: { run: 393 }

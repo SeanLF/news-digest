@@ -1,0 +1,4 @@
+description: WRITE on Sonnet 5.6 against 5.5, blind pairs in both orders (rule.md)
+prompts: [file://judge-prompt.txt]
+providers: [file://judge-provider.yaml]
+tests: file://cases.yaml

@@ -1,0 +1,8 @@
+description: SELECT quality, judge calibration on planted pairs (rule.md)
+prompts: [file://judge-prompt.txt]
+providers: [file://opus.yaml]
+tests: file://calibration-cases.yaml
+defaultTest:
+  assert:
+    - type: javascript
+      value: "(typeof output === 'string' ? JSON.parse(output) : output).verdict === context.vars.expected"

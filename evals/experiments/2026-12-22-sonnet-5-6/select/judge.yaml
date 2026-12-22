@@ -1,0 +1,4 @@
+description: SELECT quality, blind pairwise judge, both orders (rule.md)
+prompts: [file://judge-prompt.txt]
+providers: [file://opus.yaml]
+tests: file://judge-cases.yaml

@@ -45,3 +45,15 @@
 {"date":"2026-12-22T05:09:39Z","sha":"28b424b3","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/screen.yaml","verdict":"pass","cost_usd":5.47,"calls":24}
 {"date":"2026-12-22T05:12:56Z","sha":"28b424b3+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/planted.yaml","verdict":"pass","cost_usd":7.06,"calls":15}
 {"date":"2026-12-22T05:20:27Z","sha":"9305bd1d","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/select-trace.yaml","verdict":"pass","cost_usd":1.27,"calls":4}
+{"date":"2026-12-22T05:30:05Z","sha":"e1185416","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/repair-coherence/calibrate-repair.yaml","verdict":"pass","cost_usd":2.25,"calls":54}
+{"date":"2026-12-22T05:30:05Z","sha":"e1185416","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/repair-coherence/calibrate-coherence.yaml","verdict":"pass","cost_usd":2.4,"calls":54}
+{"date":"2026-12-22T05:29:35Z","sha":"e1185416","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/select/calibrate.yaml","verdict":"pass","cost_usd":25.76,"calls":164}
+{"date":"2026-12-22T05:33:00Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/write/calibrate.yaml","verdict":"fail","cost_usd":4.61,"calls":60}
+{"date":"2026-12-22T05:29:36Z","sha":"e1185416","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/select/replay.yaml","verdict":"pass","cost_usd":26.39,"calls":120}
+{"date":"2026-12-22T05:31:07Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/repair-coherence/replay-coherence.yaml","verdict":"pass","cost_usd":13.45,"calls":36}
+{"date":"2026-12-22T05:36:01Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/write/replay.yaml","verdict":"pass","cost_usd":7.66,"calls":60}
+{"date":"2026-12-22T05:54:38Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/repair-coherence/judge-coherence.yaml","verdict":"pass","cost_usd":7.69,"calls":123}
+{"date":"2026-12-22T05:31:07Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/repair-coherence/replay-repair.yaml","verdict":"pass","cost_usd":8.1,"calls":90}
+{"date":"2026-12-22T05:54:39Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/write/judge.yaml","verdict":"pass","cost_usd":30.1,"calls":384}
+{"date":"2026-12-22T05:54:39Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/select/judge.yaml","verdict":"pass","cost_usd":51.26,"calls":288}
+{"date":"2026-12-22T05:58:19Z","sha":"e1185416+dirty","eval":"replay","config":"../evals/experiments/2026-12-22-sonnet-5-6/repair-coherence/judge-repair.yaml","verdict":"pass","cost_usd":17.61,"calls":270}

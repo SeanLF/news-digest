@@ -1,0 +1,22 @@
+description: COHERENCE on real drafts, Sonnet 5.6 medium against 5.5 twice, runs 382-393
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: coherence-55-a, config: { mode: coherence } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: coherence-55-b, config: { mode: coherence } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: coherence-56-medium, config: { mode: coherence, overrides: { coherence: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 382 }
+  - vars: { run: 383 }
+  - vars: { run: 384 }
+  - vars: { run: 385 }
+  - vars: { run: 386 }
+  - vars: { run: 387 }
+  - vars: { run: 388 }
+  - vars: { run: 389 }
+  - vars: { run: 390 }
+  - vars: { run: 391 }
+  - vars: { run: 392 }
+  - vars: { run: 393 }

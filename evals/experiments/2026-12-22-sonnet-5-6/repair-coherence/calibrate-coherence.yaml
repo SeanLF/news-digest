@@ -1,0 +1,8 @@
+description: "coherence judge, calibration on known answers (rule.md)"
+prompts: [file://coherence-prompt.txt]
+providers: [file://opus-coherence.yaml]
+tests: file://calibrate-coherence-cases.yaml
+defaultTest:
+  assert:
+    - type: javascript
+      value: "((v) => v.verdict === context.vars.known)(typeof output === 'string' ? JSON.parse(output) : output)"
