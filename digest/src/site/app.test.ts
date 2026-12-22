@@ -591,3 +591,65 @@ describe("small text", () => {
     );
   });
 });
+
+const installment = (day: string, headline: string, ...facts: string[]) => ({
+  day,
+  issueDate: day,
+  story: headline,
+  content: JSON.stringify({ whats_new: facts.map((fact) => ({ fact, sources: [] })) }),
+});
+const threadApp = (installments: ReturnType<typeof installment>[]) =>
+  testApp(
+    fakeData({
+      mergedInto: async () => null,
+      thread: async () => ({ label: "Talks", status: "active", installments, openQuestions: [] }),
+    }),
+  );
+
+describe("the thread page's lead", () => {
+  it("is labelled as the latest day's update, dated and linked to its issue, not as the story so far", async () => {
+    const html = await (
+      await get(
+        threadApp([
+          installment("2026-09-02", "Talks end", "They signed.", "They left."),
+          installment("2026-09-01", "Talks open", "They met."),
+        ]),
+        "/thread/1",
+      )
+    ).text();
+    expect(html).not.toContain("The story so far");
+    const mast = /<header class="mast">([\s\S]*?)<\/header>/.exec(html)![1]!;
+    expect(mast).toContain('<span class="date">Latest update · 2 Sep 2026</span>');
+    expect(mast).toContain('href="/issues/2026-09-02"');
+    expect(mast).toContain("They signed. They left.");
+  });
+  it("is not repeated by the timeline, which holds the earlier days", async () => {
+    const html = await (
+      await get(
+        threadApp([
+          installment("2026-09-02", "Talks end", "They signed."),
+          installment("2026-09-01", "Talks open", "They met."),
+        ]),
+        "/thread/1",
+      )
+    ).text();
+    const main = html.slice(html.indexOf('<main id="main"'));
+    expect(main).not.toContain("They signed.");
+    expect(main).toContain("They met.");
+    expect(main).toContain("Earlier updates");
+  });
+  it("stands alone when the thread has one update", async () => {
+    const html = await (
+      await get(threadApp([installment("2026-09-02", "Talks end", "They signed.")]), "/thread/1")
+    ).text();
+    expect(html).toContain("They signed.");
+    expect(html).not.toContain("Earlier updates");
+    expect(html).not.toContain('class="timeline"');
+  });
+  it("says so when the latest update recorded no facts, and still links its issue", async () => {
+    const html = await (await get(threadApp([installment("2026-09-02", "Talks end")]), "/thread/1")).text();
+    const mast = /<header class="mast">([\s\S]*?)<\/header>/.exec(html)![1]!;
+    expect(mast).toContain("No details were recorded for this update.");
+    expect(mast).toContain('href="/issues/2026-09-02"');
+  });
+});

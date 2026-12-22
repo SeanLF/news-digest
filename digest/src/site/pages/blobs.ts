@@ -431,7 +431,6 @@ export const threadCss = String.raw`
 h1{font-family:var(--serif); font-weight:600; font-size:30px; line-height:1.15; letter-spacing:-.01em; margin:0 0 16px; text-wrap:pretty;}
 @media (min-width:760px){ h1{font-size:34px;} }
 .sofar{font-family:var(--serif); font-size:18px; line-height:1.55; color:var(--ink2); margin:0; text-wrap:pretty;}
-.sofar .lead{font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--muted); margin-right:8px;}
 /* An editorial block, not an alert box: a full-width hairline rule + mono label, matching the
    page's ruled-section language. The label keeps the lone accent as a live-tracking signal. */
 .ledger{border-top:1px solid var(--line); padding:24px 0 0; margin:0 0 44px;}

@@ -412,8 +412,8 @@ Server-rendered Rust, fully yours to redesign; uses the **chrome token family** 
 JSON, `thread_questions` — all populated in prod: 176/269/445 rows):
 
 - **Masthead:** brand eyebrow `Sean's Daily Digest` → status row (status marker + mono span
-  `Tracking N days · N updates · since DD Mon`) → `<h1>` = thread label → **"the story so far"**
-  standfirst (serif muted; mono `THE STORY SO FAR` lead-in). 2px `--ink` rule.
+  `Tracking N days · N updates · since DD Mon`) → `<h1>` = thread label → the latest day's update
+  as a standfirst, under a mono `LATEST UPDATE · DD Mon` row that links its issue. 2px `--ink` rule.
 - **Status marker** (matches the index): ongoing = filled `--accent` **live-dot** (the one legit accent
   use); dormant = hollow `--muted` ring; closed = hollow `--muted` square. Shape-coded, hue reserved.
 - **"Still watching" ledger** — the distinctive element, placed high (forward-looking hook): a
@@ -426,10 +426,10 @@ JSON, `thread_questions` — all populated in prod: 176/269/445 rows):
   shows framing drift) → **what's new** facts (top-3 `whats_new`, each with numbered **source** links)
   → inline `qnote`s: `ANSWERED` (`--ok`, from a resolved question) / `NEW QUESTION` (`--muted`).
 - **Quiet days recede by muted colour** (italic muted headline), not opacity (banked AA lesson).
-- **PORT data notes:** (1) "story so far" has no persisted thread-level field — reuse the latest delta
-  or add a synthesis field. (2) fact sources cite opaque article IDs (`A185`) — resolve to outlet/URL
+- **PORT data notes:** (1) a synthesis of the whole thread has no persisted field — the page
+  shows the latest delta and labels it so. (2) fact sources cite opaque article IDs (`A185`) — resolve to outlet/URL
   via `article_index`/`shown_narratives` (mock uses placeholder outlets). (3) the page has **no OG tags
-  today** — add `og:type=article` + title=label + description=story-so-far (threads are shareable).
+  today** — add `og:type=article` + title=label + description=latest update (threads are shareable).
 
 ## Token source of truth + production delivery (port architecture, Path B)
 

@@ -159,11 +159,12 @@ export function threadsPage(ctx: PageCtx, page: ThreadIndexPage, deep: boolean):
   );
 }
 
-function TimelineEntry({ e }: { e: ThreadEntry }): ReactNode {
-  const when = h(
+function When({ e, label }: { e: ThreadEntry; label?: string }): ReactNode {
+  const day = formatDayMonthYear(e.day);
+  return h(
     "div",
     { className: "when" },
-    h("span", { className: "date" }, formatDayMonthYear(e.day)),
+    h("span", { className: "date" }, label ? `${label} · ${day}` : day),
     e.issueDate
       ? h(
           "a",
@@ -172,6 +173,10 @@ function TimelineEntry({ e }: { e: ThreadEntry }): ReactNode {
         )
       : null,
   );
+}
+
+function TimelineEntry({ e }: { e: ThreadEntry }): ReactNode {
+  const when = h(When, { e });
   if (!e.facts.length)
     return h(
       "li",
@@ -194,8 +199,10 @@ function TimelineEntry({ e }: { e: ThreadEntry }): ReactNode {
 
 export function threadPage(ctx: PageCtx, id: number, d: ThreadDetail): string {
   const [dot, statusLabel] = statusParts(d.status);
-  const story =
-    d.entries[0]?.facts.join(" ") || "This thread is being tracked; the first installment will appear here.";
+  const [latest, ...earlier] = d.entries;
+  const story = latest
+    ? latest.facts.join(" ") || "No details were recorded for this update."
+    : "This thread is being tracked; the first installment will appear here.";
   const since = d.entries.length ? formatDayMonthYear(d.entries.at(-1)!.day) : "";
   const n = d.entries.length;
   const count = `${n} update${n === 1 ? "" : "s"}`;
@@ -232,18 +239,21 @@ export function threadPage(ctx: PageCtx, id: number, d: ThreadDetail): string {
           h("span", { className: "span" }, ...meta),
         ),
         h("h1", null, d.label),
-        h("p", { className: "sofar" }, h("span", { className: "lead" }, "The story so far"), story),
+        latest ? h(When, { e: latest, label: "Latest update" }) : null,
+        h("p", { className: "sofar" }, story),
       ),
       h(
         "main",
         { id: "main", tabIndex: -1 },
         ledger,
-        h(
-          "section",
-          { "aria-labelledby": "tl" },
-          h("h2", { id: "tl", className: "tl-label" }, "How it developed"),
-          h("ol", { className: "timeline" }, ...d.entries.map((e) => h(TimelineEntry, { e }))),
-        ),
+        earlier.length
+          ? h(
+              "section",
+              { "aria-labelledby": "tl" },
+              h("h2", { id: "tl", className: "tl-label" }, "Earlier updates"),
+              h("ol", { className: "timeline" }, ...earlier.map((e) => h(TimelineEntry, { e }))),
+            )
+          : null,
         h("p", { className: "backlink" }, h("a", { href: "/threads" }, "← All threads")),
       ),
     ),
