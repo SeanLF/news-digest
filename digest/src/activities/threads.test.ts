@@ -403,7 +403,7 @@ describe("threadSynthesis", () => {
     expect(await s.acts.threadSynthesis(RUN, s.plan)).toEqual({ threadId: 1, auditFailed: false });
     const synth = s.calls.find((c) => c.stage === "synthesis")!;
     expect(synth.prompt).toContain(
-      "RECENT UPDATES:\n- Talks opened in Oman.\nOPEN QUESTIONS:\n- Will talks move to Geneva?",
+      "THREAD: Iran nuclear talks open -> Iran nuclear talks\nTODAY'S ENTRY: Iran talks in Geneva\n\nRECENT UPDATES:\n- Talks opened in Oman.\nOPEN QUESTIONS:\n- Will talks move to Geneva?",
     );
     expect(synth.prompt).toContain("A1: Iran talks resume in Geneva\n   Negotiators met again. Full story at [link]");
     expect(synth.options.model).toBe("claude-haiku-5-5");
@@ -533,7 +533,7 @@ describe("threadSynthesis", () => {
       expect(JSON.parse(await s.store.content(RUN, "thread_audit_t1.json"))).toMatchObject({ off_thread: 1 });
     }
   });
-  it("counts a story refused this thread as another story, and skips the check on an unreadable trace", async () => {
+  it("counts a story refused this thread as another story; an unreadable trace skips the check and the topic", async () => {
     const offEU = {
       ...installment,
       whats_new: [installment.whats_new[0], { fact: "The EU passed its AI act.", sources: ["A3"] }],
@@ -550,6 +550,7 @@ describe("threadSynthesis", () => {
     const t = await linked({ synthesis: [offEU], audit: [verdicts] });
     await t.store.replace(RUN, THREAD_LINKS, "{truncated");
     await t.acts.threadSynthesis(RUN, t.plan);
+    expect(t.calls.find((c) => c.stage === "synthesis")!.prompt).toMatch(/^RECENT UPDATES:/);
     expect(JSON.parse(await t.store.content(RUN, "thread_audit_t1.json"))).not.toHaveProperty("off_thread");
   });
   it("fails open when the audit cannot answer, keeping the facts and saying so", async () => {

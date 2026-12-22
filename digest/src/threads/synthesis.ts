@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { log } from "../log.ts";
+import type { LinkTrace } from "./link.ts";
 import type { ThreadStore } from "./store.ts";
 import { cited, cleanQuestions } from "./text.ts";
 
@@ -96,16 +97,33 @@ export function bundle(articleIds: string[], arts: Arts): string {
     .join("\n\n");
 }
 
+export interface Topic {
+  headlines: string[];
+  today: string | undefined;
+}
+
+export function topicOf(trace: Partial<LinkTrace>, threadId: number): Topic {
+  return {
+    headlines: trace.candidates?.find((c) => c.thread_id === threadId)?.recent_labels ?? [],
+    today: trace.stories?.find((s) => s.proposed_thread === threadId && s.refused === null)?.label,
+  };
+}
+
 export function synthesisPrompt(
   recentUpdates: string[],
   openQuestions: string[],
   articleIds: string[],
   arts: Arts,
+  topic: Topic = { headlines: [], today: undefined },
 ): string {
-  const updates =
-    recentUpdates.map((u) => `- ${u}`).join("\n") || "(nothing yet -- this is the thread's first tracked day)";
+  const about = [
+    ...(topic.headlines.length ? [`THREAD: ${topic.headlines.join(" -> ")}`] : []),
+    ...(topic.today ? [`TODAY'S ENTRY: ${topic.today}`] : []),
+  ];
+  const opening = about.length ? `${about.join("\n")}\n\n` : "";
+  const updates = recentUpdates.map((u) => `- ${u}`).join("\n") || "(no earlier facts are on record for this thread)";
   const questions = openQuestions.map((q) => `- ${q}`).join("\n") || "(none yet)";
-  return `RECENT UPDATES:\n${updates}\nOPEN QUESTIONS:\n${questions}\n\nTODAY'S SOURCE ARTICLES:\n${bundle(articleIds, arts)}`;
+  return `${opening}RECENT UPDATES:\n${updates}\nOPEN QUESTIONS:\n${questions}\n\nTODAY'S SOURCE ARTICLES:\n${bundle(articleIds, arts)}`;
 }
 
 export type Installment = Record<string, unknown>;
