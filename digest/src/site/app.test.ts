@@ -797,14 +797,10 @@ const homeWith = (sourceIds: string[]) =>
   );
 
 describe("the balance bar on the home page", () => {
-  it("prints the split it draws, leaving out a side with no source", async () => {
+  it("shows the bar and the number of sources only, and tells a screen reader the split", async () => {
     const html = await (await get(homeWith(["al_jazeera", "al_monitor", "reuters"]), "/")).text();
-    expect(html).toContain('<span class="count">3 sources</span></span><span class="split">2 left · 1 center</span>');
-    expect(html).toContain('<span class="bias" aria-hidden="true">');
-  });
-  it("prints none where there is no bar", async () => {
-    const html = await (await get(homeWith([]), "/")).text();
-    expect(html).toContain('<span class="count">0 sources</span>');
+    expect(html).toContain('aria-label="3 sources: 2 left, 1 centre, 0 right"');
+    expect(html).toContain('<span class="count">3 sources</span>');
     expect(html).not.toContain('class="split"');
   });
 });

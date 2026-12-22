@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);fon
 .e-spread{display:flex;flex-wrap:wrap;align-items:center;gap:.375rem .625rem;font-family:var(--mono);font-size:.75rem;color:var(--muted);margin:.75rem 0 0}
 .e-spread .biasbar{width:7.5rem;height:.25rem}`;
 
-const LEANING_WORD: Record<Leaning, string> = { l: "left", c: "center", r: "right", u: "unrated" };
+const LEANING_WORD: Record<Leaning, string> = { l: "left", c: "centre", r: "right", u: "unrated" };
 
 function EmbedDocument({
   ctx,

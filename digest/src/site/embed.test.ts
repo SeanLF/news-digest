@@ -73,13 +73,13 @@ describe("reading the lead from a rendered issue", () => {
       { leaning: "r", n: 1 },
     ]);
     expect(issue.lead!.counts).toBe("4 reports · 4 outlets");
-    expect(issue.lead!.split).toBe("2 left · 1 center · 1 right");
+    expect(issue.lead!.split).toBe("2 left · 1 centre · 1 right");
   });
 
   it("reads the split from an issue stored when it was hidden text", () => {
     const stored = render(ISSUE).replaceAll('<span class="vh"> · </span><span class="split">', '<span class="vh"> · ');
     expect(stored).not.toContain('class="split"');
-    expect(readIssue(stored).lead!.split).toBe("2 left · 1 center · 1 right");
+    expect(readIssue(stored).lead!.split).toBe("2 left · 1 centre · 1 right");
   });
 
   it("keeps the issue's brand and stylesheet", () => {
@@ -185,7 +185,7 @@ describe("GET /embed/lead", () => {
     );
     expect(html).toContain("Reuters<span");
     expect(html).not.toContain("A fourth angle");
-    expect(html).toContain("4 reports · 4 outlets · 2 left · 1 center · 1 right");
+    expect(html).toContain("4 reports · 4 outlets · 2 left · 1 centre · 1 right");
     expect(html).toContain('<link rel="canonical" href="https://digest.example/issues/2026-10-25"/>');
     expect(html).toContain('<meta name="robots" content="noindex"/>');
     expect(html).toContain("/assets/fonts/source-serif-4.");

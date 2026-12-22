@@ -169,7 +169,7 @@ export function leaningGroups(rows: Row[]): { leaning: string; bucket: ReportBuc
   }
   return groups.toSorted((a, b) => leaningRank(a.leaning) - leaningRank(b.leaning));
 }
-export const REPORT_BUCKET_WORD: Record<ReportBucket, string> = { l: "left", c: "center", r: "right", u: "unrated" };
+export const REPORT_BUCKET_WORD: Record<ReportBucket, string> = { l: "left", c: "centre", r: "right", u: "unrated" };
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export const countsLabel = (g: { reports: Report[]; outlets: number }) =>
   `${plural(g.reports.length, "report")} · ${plural(g.outlets, "outlet")}`;
