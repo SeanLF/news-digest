@@ -58,7 +58,7 @@ Tailscale-only route on the site.
 
 Clone only when you need the whole database offline -- analysis across many runs, or a dev stack on
 real data. `bin/db-clone` restores the newest verified `digest.pg.dump` backup (so it is **stale**
-until the next deploy or nightly dump; `--live` takes a `pg_dump` as `digest_ro` over the wire) into
+until the next daily copy; `--live` takes a `pg_dump` as `digest_ro` over the wire) into
 the local Postgres clone (`digest_clone` in the dev stack's `digest-pg`; `DIGEST_CLONE_URL` and
 `DIGEST_CLONE_NETWORK` point it elsewhere), building it as `digest_clone_new` and renaming it over
 the old one only once it verifies. `bin/usage`, `bin/trace` and `bin/analytics` read the clone
