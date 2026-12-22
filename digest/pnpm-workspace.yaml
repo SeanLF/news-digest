@@ -11,6 +11,11 @@ minimumReleaseAgeExclude:
   - "@anthropic-ai/claude-agent-sdk-linux-x64-musl@0.3.354"
   - "@anthropic-ai/claude-agent-sdk-win32-arm64@0.3.354"
   - "@anthropic-ai/claude-agent-sdk-win32-x64@0.3.354"
+# Advisories of 2026-12-22 the deploy's scan refuses; drop each once its parent asks for a fixed version (html-to-text and
+# linkedom still take htmlparser2 10; the Agent SDK's MCP SDK takes any hono 4).
+overrides:
+  htmlparser2@10.1.0>domutils: 4.1.2
+  "@modelcontextprotocol/sdk>hono": 4.13.27
 supportedArchitectures:
   resolve: [darwin-arm64, linux-arm64, linux-x64]
   fetch: [current]
