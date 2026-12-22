@@ -28,3 +28,6 @@
 {"date":"2026-12-10T02:56:32Z","sha":"7c83f9c0","eval":"replay","config":"../evals/experiments/2026-12-10-repair-replay/replay.yaml","verdict":"pass","cost_usd":4.25,"calls":85}
 {"date":"2026-12-10T02:49:46Z","sha":"616d7939","eval":"replay","config":"../evals/experiments/2026-12-10-stage-regression/replay-four.yaml","verdict":"pass","cost_usd":21.52,"calls":120}
 {"date":"2026-12-10T03:08:35Z","sha":"cf8000c0","eval":"replay","config":"../evals/experiments/2026-12-10-stage-regression/replay-write-threads.yaml","verdict":"pass","cost_usd":5.21,"calls":60}
+{"date":"2026-12-22T03:52:48Z","sha":"552c8aef+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-thread-body/calibrate.yaml","verdict":"fail","cost_usd":1.66,"calls":60}
+{"date":"2026-12-22T03:53:26Z","sha":"552c8aef+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-thread-body/calibrate.yaml","verdict":"fail","cost_usd":1.61,"calls":60}
+{"date":"2026-12-22T03:53:26Z","sha":"552c8aef+dirty","eval":"replay","config":"../evals/experiments/2026-12-21-thread-body/judge.yaml","verdict":"pass","cost_usd":8.36,"calls":320}

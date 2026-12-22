@@ -34,3 +34,24 @@ def test_a_rule_without_a_floor_is_caught(tmp_path: Path):
     old.mkdir()
     (old / "results.md").write_text("## Decision rule\n\nPass if mean >= 0.5.\n")
     assert rules_missing_a_floor(tmp_path) == ["2026-12-11-bare"]
+
+
+MODEL_CLI = re.compile(r"""["'`](?:claude|codex)["'`]\s*,|\b(?:claude (?:-p|--print)|codex exec)\b""")
+
+
+def hand_rolled_runners(experiments: Path = EXPERIMENTS) -> list[str]:
+    scripts = (p for ext in ("py", "ts", "sh") for p in experiments.glob(f"*/*.{ext}"))
+    return sorted(f"{p.parent.name}/{p.name}" for p in scripts if MODEL_CLI.search(p.read_text(encoding="utf-8")))
+
+
+def test_no_experiment_script_starts_a_model_cli_instead_of_promptfoo():
+    assert hand_rolled_runners() == []
+
+
+def test_a_script_that_starts_a_model_cli_is_caught(tmp_path: Path):
+    exp = tmp_path / "2026-12-21-judge"
+    exp.mkdir()
+    (exp / "judge.py").write_text('subprocess.run(["claude", "-p", "--model", "opus"])\n')
+    (exp / "run.sh").write_text("claude -p < prompt.txt\n")
+    (exp / "tally.py").write_text('LABELS = {"claude": 1}\n')
+    assert hand_rolled_runners(tmp_path) == ["2026-12-21-judge/judge.py", "2026-12-21-judge/run.sh"]
