@@ -153,7 +153,8 @@ li.issue > a:focus-visible{outline:2px solid var(--accent); outline-offset:-2px;
 .main .sumline{font-family:var(--serif); font-size:17px; font-weight:500; color:var(--ink); line-height:1.4; text-wrap:pretty; display:block; letter-spacing:-.004em;}
 li.issue > a:hover .sumline{color:var(--accent-ink);}
 .rt{display:flex; flex-direction:column; align-items:flex-end; gap:6px; white-space:nowrap;}
-.count{font-family:var(--mono); font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;}
+li.issue .split{grid-column:2;}
+.count, .split{font-family:var(--mono); font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums;}
 .bias{display:inline-flex; height:7px; width:52px; border-radius:2px; overflow:hidden;}
 .bias i{display:block; height:100%;}
 .bias .l{background:var(--bias-l);} .bias .c{background:var(--bias-c);} .bias .r{background:var(--bias-r);}
@@ -192,6 +193,7 @@ li.issue > a:hover .sumline{color:var(--accent-ink);}
   .idx{flex-direction:row; align-items:baseline; gap:8px; order:-1;}
   .idx .date::before{content:none;}
   .rt{flex-direction:row; align-items:center; gap:12px; justify-content:flex-start;}
+  li.issue .split{grid-column:auto;}
   .subband{flex-direction:column; align-items:stretch; gap:16px;}
   .subband form{flex-direction:column; flex:0 0 auto;} .subband input{flex:0 0 auto; width:100%;} .subband .btn{width:100%;}
 }

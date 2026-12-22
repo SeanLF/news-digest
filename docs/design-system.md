@@ -258,7 +258,7 @@ The column *is* the measure — no per-element `max-width`s.
   active = `--panel` pill + `--ink` text + tiny shadow. **Do not** fill the active segment with accent
   (white-on-accent is a legibility/reserve problem — this replaced it).
 - **Issue-numbered running order** (index) — grid `72px 1fr auto`: `#219`/date · summary(preheader) ·
-  bias-glyph + "N sources". Month dividers. Row = the digest's **preheader** (whole-issue summary),
+  bias-glyph + "N sources", and the split in words ("11 left · 5 center · 4 right") under the summary. Month dividers. Row = the digest's **preheader** (whole-issue summary),
   not a lead headline; sources bar = **whole-digest** spread. Hover wash; today row = `--accent-wash`.
 - **Single spectrum bar** (sources balance) — 7 equal segments, populated = solid bias colour + count
   on the paper (never white-on-bar), empty fringe = 12–14% tint; labels below; caption states the

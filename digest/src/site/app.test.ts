@@ -776,3 +776,34 @@ describe("a link to a story's sources", () => {
     expect(directive(res.headers.get("content-security-policy") ?? "", "script-src")).toContain(sha(sourcesJs));
   });
 });
+
+const homeWith = (sourceIds: string[]) =>
+  testApp(
+    fakeData({
+      indexMeta: async () => ({ total: 1, firstDate: "2026-09-01", newestDate: "2026-09-01", totalStories: 1 }),
+      archive: async () => [
+        {
+          date: "2026-09-01",
+          preheader: "p",
+          issueNo: 1,
+          must: 1,
+          should: 0,
+          isMonthStart: false,
+          sourceIds,
+        },
+      ],
+    }),
+  );
+
+describe("the balance bar on the home page", () => {
+  it("prints the split it draws, leaving out a side with no source", async () => {
+    const html = await (await get(homeWith(["al_jazeera", "al_monitor", "reuters"]), "/")).text();
+    expect(html).toContain('<span class="count">3 sources</span></span><span class="split">2 left · 1 center</span>');
+    expect(html).toContain('<span class="bias" aria-hidden="true">');
+  });
+  it("prints none where there is no bar", async () => {
+    const html = await (await get(homeWith([]), "/")).text();
+    expect(html).toContain('<span class="count">0 sources</span>');
+    expect(html).not.toContain('class="split"');
+  });
+});

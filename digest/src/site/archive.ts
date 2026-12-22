@@ -60,16 +60,29 @@ const round = (x: number): number => Math.sign(x) * Math.round(Math.abs(x));
 function IssueItem({ row, isToday }: { row: IssueRow; isToday: boolean }): ReactNode {
   const total = row.biasL + row.biasC + row.biasR;
   let bias: ReactNode = null;
+  let split: ReactNode = null;
   if (total > 0) {
     const lp = round((row.biasL / total) * 100);
     const cp = round((row.biasC / total) * 100);
     const rp = 100 - lp - cp;
+    const sides = [
+      [row.biasL, "left"],
+      [row.biasC, "center"],
+      [row.biasR, "right"],
+    ] as const;
+    split = h(
+      "span",
+      { className: "split" },
+      sides
+        .filter(([n]) => n > 0)
+        .map(([n, side]) => `${n} ${side}`)
+        .join(" · "),
+    );
     bias = h(
       "span",
       {
         className: "bias",
-        role: "img",
-        "aria-label": `${row.sourceCount} sources: ${row.biasL} left, ${row.biasC} center, ${row.biasR} right`,
+        "aria-hidden": "true",
       },
       h("i", { className: "l", style: { width: `${lp}%` } }),
       h("i", { className: "c", style: { width: `${cp}%` } }),
@@ -93,6 +106,7 @@ function IssueItem({ row, isToday }: { row: IssueRow; isToday: boolean }): React
       ),
       h("span", { className: "main" }, h("span", { className: "sumline" }, row.preheader)),
       h("span", { className: "rt" }, bias, h("span", { className: "count" }, `${row.sourceCount} sources`)),
+      split,
     ),
   );
 }

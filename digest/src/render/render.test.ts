@@ -306,6 +306,13 @@ describe("the sources box", () => {
     expect(web).not.toContain('class="seg r"');
   });
 
+  it("prints how the reports split by leaning beside the bar, not in its colours alone", () => {
+    const { document } = new JSDOM(renderWeb(input(fairford))).window;
+    const split = document.querySelector("summary.spread .split")!;
+    expect(split.textContent).toBe("1 left · 1 center");
+    expect(split.closest(".vh, [aria-hidden]")).toBeNull();
+  });
+
   it("names the sources toggle for its story, with the counts", () => {
     expect(renderWeb(input(fairford))).toContain(
       '<summary class="spread" aria-label="Sources for Arrests near air base: 2 reports · 3 outlets · 1 left · 1 center">',

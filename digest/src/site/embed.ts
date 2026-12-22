@@ -63,7 +63,7 @@ function readLead(html: string): Lead | undefined {
     })),
     segments: [...spread.matchAll(SEG)].map((s) => ({ leaning: asLeaning(s[1]), n: Number(s[2]) })),
     counts: text(/<span class="n">([\s\S]*?)<\/span>/.exec(spread)?.[1] ?? ""),
-    split: text(/<span class="vh">([\s\S]*?)<\/span>/.exec(spread)?.[1] ?? "").replace(/^·\s*/, ""),
+    split: text(/<span class="(?:split|vh)">\s*·?\s*([^<·\s][^<]*)<\/span>/.exec(spread)?.[1] ?? ""),
   };
 }
 

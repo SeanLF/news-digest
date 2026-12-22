@@ -51,7 +51,8 @@ export function SourcesBox({ story, slug }: SourcesBoxProps): ReactNode {
   const claims = story.claims ?? [];
   const counts = tally(grouped.reports);
   const withBacks = claims.length > 0;
-  const countsText = `${countsLabel(grouped)} · ${counts.map(([b, n]) => `${n} ${REPORT_BUCKET_WORD[b]}`).join(" · ")}`;
+  const split = counts.map(([b, n]) => `${n} ${REPORT_BUCKET_WORD[b]}`).join(" · ");
+  const countsText = `${countsLabel(grouped)} · ${split}`;
   const ariaLabel = story.headline ? `Sources for ${story.headline}: ${countsText}` : `Sources: ${countsText}`;
   return h(
     "details",
@@ -68,7 +69,8 @@ export function SourcesBox({ story, slug }: SourcesBoxProps): ReactNode {
         "span",
         { className: "spread-label" },
         h("span", { className: "n" }, countsLabel(grouped)),
-        h("span", { className: "vh" }, ` · ${counts.map(([b, n]) => `${n} ${REPORT_BUCKET_WORD[b]}`).join(" · ")}`),
+        h("span", { className: "vh" }, " · "),
+        h("span", { className: "split" }, split),
       ),
     ),
     h(
