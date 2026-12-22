@@ -1,0 +1,11 @@
+description: which files SELECT opens, 5.5 against 5.6, runs 390 and 392
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://trace-provider.ts, label: select-55, config: { mode: select } }
+  - { id: file://trace-provider.ts, label: select-56-medium, config: { mode: select, overrides: { select: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 390 }
+  - vars: { run: 392 }

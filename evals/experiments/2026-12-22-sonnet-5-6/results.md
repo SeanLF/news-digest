@@ -40,3 +40,10 @@ Every rep of every arm caught 8 of 8 with 1 false drop. The fixture is at its ce
 show a gain. Mean per call: 5.5 $0.468 and 87 s; 5.6 medium $0.418 and 90 s; 5.6 high $0.526 and 148 s. High buys nothing here.
 
 Still open: WRITE and SELECT quality, REPAIR on runs that needed one, COHERENCE on real drafts. No model is changed.
+
+### Why SELECT costs three times as much (`select-trace.yaml`, `trace.py`; runs 390 and 392, one call each)
+
+select.md says to read ALL `articles_*.csv`. 5.6 does: every file, 78,000-97,000 new tokens in one step. 5.5 does not: it reads
+the clusters, chooses candidates by name, and greps only those articles' rows (8,000-13,000 new tokens for everything after the
+clusters). Prices are equal; the difference is the article files. So today's SELECT leaves out most articles unread, against its
+instructions. Whether reading them all gives better picks is not measured.
