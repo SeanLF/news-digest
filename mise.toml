@@ -24,7 +24,7 @@ EVAL_MOUNTS = "-v {{config_root}}/evals/fixtures:/app/evals/fixtures:ro -v {{con
 # The commit an eval ran on, marked when digest/ or evals/ had uncommitted changes.
 EVAL_SHA = "{{exec(command='printf %s \"$(git rev-parse --short HEAD)$(git diff --quiet HEAD -- digest evals || echo +dirty)\"')}}"
 # The Codex CLI the judge runs, at the version of the @openai/codex-sdk it drives (bin/tests/test_codex_judge_pins.py).
-CODEX_VERSION = "0.169.1"
+CODEX_VERSION = "0.172.0"
 
 # An agent's --yes skips a confirm; the first run step (not a depends, which --skip-deps drops) asks for Touch ID.
 [vars]
