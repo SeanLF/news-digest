@@ -22,9 +22,9 @@
     },
     {
       "headline": "Ongoing thread with a day counter and a left/right-only bar (no centre segment)",
-      "summary": "This base summary should be REPLACED by the thread delta below.",
-      "why_it_matters": "Checks the Ongoing eyebrow, the delta-over-summary swap, and a two-colour bar with no centre.",
-      "thread": {"day": 13, "delta": "Day 13: the delta text replaces the base summary, so a returning reader sees what changed today rather than a generic re-describe of the story."},
+      "summary": "A thread day shows this summary under the Ongoing eyebrow.",
+      "why_it_matters": "Checks the Ongoing eyebrow and a two-colour bar with no centre.",
+      "thread": {"day": 13},
       "sources": [
         {"name": "Jacobin", "bias": "far-left", "url": "https://jacobin.com/2026/07/thread-story"},
         {"name": "The Daily Wire", "bias": "far-right", "url": "https://www.dailywire.com/news/thread-story"}
@@ -39,7 +39,7 @@
     },
     {
       "headline": "An intentionally very long headline that runs well past a single line to verify text-wrap balancing and the tight leading on multi-line serif display headings in both email and web",
-      "summary": "Quiet-day thread: the eyebrow shows but the base summary is kept because there is no delta today.",
+      "summary": "A second thread day, to show the eyebrow on another story.",
       "thread": {"day": 2},
       "why_it_matters": "",
       "sources": [

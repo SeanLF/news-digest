@@ -11,7 +11,6 @@ export interface ActiveThread {
 export interface RenderContext {
   thread_id: number;
   day: number;
-  delta: string;
 }
 
 export class ThreadStore {
@@ -83,14 +82,13 @@ export class ThreadStore {
     return row ? row.content : undefined;
   }
 
-  async renderContext(threadId: number, runId: number): Promise<RenderContext> {
+  async renderContext(threadId: number): Promise<RenderContext> {
     const r = await this.db.one<{ n: number }>("SELECT COUNT(*) AS n FROM thread_updates WHERE thread_id = $1", [
       threadId,
     ]);
     return {
       thread_id: threadId,
       day: r!.n,
-      delta: deltaFromFacts(whatsNew(await this.updateContent(threadId, runId))),
     };
   }
 

@@ -30,7 +30,6 @@ const input = (over: Partial<PreSendInput> = {}): PreSendInput => {
   return {
     selections,
     draft: { must_know: selections.must_know, should_know: selections.should_know },
-    threadContext: {},
     threadAuditFailures: 0,
     healthViolations: [],
     email: null,
@@ -82,16 +81,6 @@ describe("preSendFailures", () => {
     expect(preSendFailures(input({ selections: s }))).toEqual([
       "INTERNAL_ID_LEAK: 1 leak(s): must_know.claims.text 'A2' in 'Ceasefire holds'",
     ]);
-  });
-  it("a thread delta, which takes the summary's slot at render, is checked against its story's ids", () => {
-    const s = clean();
-    s.must_know[0]!.cluster_id = "ceasefire";
-    const ctx = { ceasefire: { delta: "New today, per A2, talks resumed." } };
-    expect(preSendFailures(input({ selections: s, threadContext: ctx }))).toEqual([
-      "INTERNAL_ID_LEAK: 1 leak(s): thread delta 'A2' in 'Ceasefire holds'",
-    ]);
-    s.must_know[1]!.cluster_id = "ceasefire";
-    expect(preSendFailures(input({ selections: s, threadContext: ctx }))).toEqual([]);
   });
   it("an empty headline or summary fails; a blanked why_it_matters is run-health's rule, not this one", () => {
     const s = clean();

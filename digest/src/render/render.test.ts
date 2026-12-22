@@ -179,8 +179,7 @@ describe("email and web show the same issue", () => {
     let wAt = 0;
     let eAt = 0;
     for (const s of [...sel.must_know, ...sel.should_know]) {
-      const body = (s.thread?.delta ?? "").trim() || (s.summary ?? "");
-      for (const field of [s.headline ?? "", body].filter((f) => !/\{\{[A-Z_]+\}\}/.test(f))) {
+      for (const field of [s.headline ?? "", s.summary ?? ""].filter((f) => !/\{\{[A-Z_]+\}\}/.test(f))) {
         const want = text(htmlEscape(field));
         const w = web.indexOf(want, wAt);
         const e = email.indexOf(want, eAt);

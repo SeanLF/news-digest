@@ -20,7 +20,6 @@ type DraftStory = { headline: string; sources: { article_id: string }[] };
 export interface PreSendInput {
   selections: Selections;
   draft: { must_know: DraftStory[]; should_know: DraftStory[] } | null;
-  threadContext: Record<string, { delta?: unknown }> | null;
   threadAuditFailures: number | null;
   healthViolations: string[];
   email: string | null;
@@ -47,12 +46,8 @@ export function preSendFailures(i: PreSendInput): string[] {
     for (const e of s.reporting_varies ?? [])
       for (const k of ["source", "angle", "bias"] as const) fields.push([`reporting_varies.${k}`, e[k]]);
     for (const c of s.claims ?? []) fields.push(["claims.text", c.text]);
-    const shared = stories.filter((o) => o.s.cluster_id === s.cluster_id).length > 1;
-    const delta = s.cluster_id !== undefined && !shared ? i.threadContext?.[s.cluster_id]?.delta : undefined;
     for (const [f, text] of fields)
       leaks.push(...leakedIds(text, ids).map((m) => `${tier}.${f} ${quote(m)} in ${quote(s.headline)}`));
-    if (typeof delta === "string")
-      leaks.push(...leakedIds(delta, ids).map((m) => `thread delta ${quote(m)} in ${quote(s.headline)}`));
   }
   if (leaks.length) out.push(`INTERNAL_ID_LEAK: ${leaks.length} leak(s): ${leaks.slice(0, 5).join(" | ")}`);
 
@@ -130,7 +125,6 @@ export async function readPreSend(
   if (raw === null) throw new Error(`run ${runId} has no current selections.json to check`);
   const selections = SelectionsSchema.parse(raw);
   const draft = (await artifact(db, runId, "draft_selections.json")) as PreSendInput["draft"];
-  const threadContext = (await artifact(db, runId, "thread_context.json")) as PreSendInput["threadContext"];
   const threadHealth = (await artifact(db, runId, "thread_health.json")) as { audit_failures?: unknown } | null;
   const auditFailures = threadHealth?.audit_failures;
   const health = await getRunHealth(db, runId, {
@@ -141,7 +135,6 @@ export async function readPreSend(
   return {
     selections,
     draft,
-    threadContext,
     threadAuditFailures: typeof auditFailures === "number" ? auditFailures : null,
     healthViolations: violations(health),
     email: await rawArtifact(db, runId, "email.html"),
