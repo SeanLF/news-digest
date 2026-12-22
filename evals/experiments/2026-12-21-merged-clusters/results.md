@@ -91,7 +91,7 @@ A second splitting pass after the join was being explored when the session ended
 The labels anchor on the cluster's name, and the published story is not always the event the cluster is named for. Against
 what was published (414 stories), the Haiku trim drops at least one cited source in 49 (11.8%), most of them in 20 (4.8%) and
 all of them in 7 (1.7%): the KMT story sits in a cluster named "PNG closes Taiwan office". "0 of 1,316 same dropped" only
-says Haiku agrees with Opus under the same prompt and the same wrong anchor. The commit title of c6750811 overstates it.
+says Haiku agrees with Opus under the same prompt and the same wrong anchor. The commit title of 17c85c84 overstates it.
 
 The same anchor inflates the other counts made with these labels: 46% of picked stories with a different article, and 29%
 of thread updates with a foreign fact. Neither is a measure of harm to a reader.
