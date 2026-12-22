@@ -1,0 +1,10 @@
+description: "threads phase on main, one run outside the test set; not judged"
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://provider.ts, label: main-a }
+defaultTest:
+  assert:
+    - type: javascript
+      value: "((o) => o.failures.length === 0)(JSON.parse(output))"
+tests:
+  - vars: { run: 381 }

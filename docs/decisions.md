@@ -181,3 +181,9 @@ delete above 5%. "What's new" stays on the thread page. A blind judge on 80 stor
 (`evals/experiments/2026-12-21-thread-body/`): the summary always reports the headline's claim (the thread's text missed
 it in 7) and always has something new; off-story sentences drop from 21 stories to 14, not to zero. Not addressed: the
 join that put both events in one cluster, a second event the writer folds in, and off-story facts on the thread page.
+- 2026-12-22: Sonnet 5.6 at medium effort writes, fact-checks and repairs; SELECT stays on 5.5 (5.6 cost three times as much there and
+chose no better). On 24 past issues in two sets, judged blind, 5.6 in all three steps left 9 and 14 confirmed errors, none serious,
+against 49-50 and 55-62 for production. Evidence: `evals/experiments/2026-12-22-sonnet-5-6/results.md`.
+- 2026-12-22: Thread synthesis is told which story its thread follows (the thread's headlines and today's), and leaves out facts of other
+stories. Facts of another story on thread pages fell from 43 to 4 and from 18 to 3 on two sets of 12 issues. Not addressed: a thread
+that has already drifted into two stories, and two stories of one day claiming the same thread.

@@ -1,0 +1,23 @@
+description: "WRITE, COHERENCE and REPAIR in sequence, Sonnet 5.6 medium against 5.5 second set (rule.md)"
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://provider.ts, label: writer-55-a, config: { write: {}, checks: { 55-a: {}, 55-c56: { coherence: { model: claude-sonnet-5-6, effort: medium }, repair: { model: claude-sonnet-5-6, effort: medium } } } } }
+  - { id: file://provider.ts, label: writer-55-b, config: { write: {}, checks: { 55-b: {} } } }
+  - { id: file://provider.ts, label: writer-56, config: { write: { write: { model: claude-sonnet-5-6, effort: medium } }, checks: { 56-c55: {}, 56-c56: { coherence: { model: claude-sonnet-5-6, effort: medium }, repair: { model: claude-sonnet-5-6, effort: medium } } } } }
+defaultTest:
+  assert:
+    - type: javascript
+      value: "((o) => !o.failure && Object.values(o.arms).every((a) => !a.failure))(JSON.parse(output))"
+tests:
+  - vars: { run: 354 }
+  - vars: { run: 355 }
+  - vars: { run: 356 }
+  - vars: { run: 357 }
+  - vars: { run: 358 }
+  - vars: { run: 359 }
+  - vars: { run: 360 }
+  - vars: { run: 361 }
+  - vars: { run: 362 }
+  - vars: { run: 363 }
+  - vars: { run: 364 }
+  - vars: { run: 365 }

@@ -1,0 +1,4 @@
+description: "thread facts, judge, blind (rule.md)"
+prompts: [file://facts-prompt.txt]
+providers: [file://opus-facts.yaml]
+tests: file://judge-facts-cases.yaml

@@ -1,0 +1,4 @@
+description: "thread links, judge, blind (rule.md)"
+prompts: [file://links-prompt.txt]
+providers: [file://opus-links.yaml]
+tests: file://judge-links-cases.yaml

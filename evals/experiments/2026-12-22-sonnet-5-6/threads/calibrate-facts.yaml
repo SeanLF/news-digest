@@ -1,0 +1,4 @@
+description: "thread facts, calibrate, blind (rule.md)"
+prompts: [file://facts-prompt.txt]
+providers: [file://opus-facts.yaml]
+tests: file://calibrate-facts-cases.yaml

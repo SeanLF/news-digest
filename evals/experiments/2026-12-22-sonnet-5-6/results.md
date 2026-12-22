@@ -71,8 +71,44 @@ instructions. Whether reading them all gives better picks is not measured.
   false flags ignored how many real errors an arm finds. That is a flaw in the rule, not a pass.
 
 Not tested: the stages together. Four times the flags means about four times the repairs, more cost and perhaps dropped stories, and
-a better writer may leave fewer errors to find. That needs WRITE, COHERENCE and REPAIR run in sequence. No model is changed here.
+a better writer may leave fewer errors to find. That needs WRITE, COHERENCE and REPAIR run in sequence: see that section below.
 
 The WRITE judge prefers shorter text: between the two 5.5 arms the shorter draft won 14 of 16 decided pairs, and 5.6 writes shorter
 (98 words against 106-107). 5.6 at medium also won 14 of the 15 pairs where its own draft was the longer, so the result holds.
 The three stages in sequence: `chain/rule.md`.
+
+## WRITE, COHERENCE and REPAIR in sequence (2026-12-22, `chain/rule.md`)
+
+Confirmed errors left in the finished stories, judged blind (audit, then three answers on each fault). Serious ones in brackets.
+
+| arm | runs 382-393 | runs 354-365 | dropped | $ an issue |
+|---|---|---|---|---|
+| production, twice | 50 (9), 49 (7) | 62 (5), 55 (16) | 0, 0; 1, 0 | 1.08-1.30 |
+| main on 5.5, twice | 38 (12), 44 (13) | 60 (11), 53 (11) | 0, 0; 0, 0 | 1.09-1.24 |
+| 5.6 checks and repairs | 19 (2) | 43 (2) | 1; 2 | 1.23, 1.36 |
+| 5.6 writes | 11 (2) | 22 (2) | 0; 0 | 1.28, 1.30 |
+| 5.6 does all three | 9 (0) | 14 (0) | 0; 1 | 1.27, 1.28 |
+
+By the rule every 5.6 arm passes on both sets, so the swap is proposed: 5.6 at medium for all three. Main against production: BETTER on
+the first set, NO WORSE on the second. Main's serious errors are 47 against production's 37 over both sets; the rule set no limit for
+them, production's own two arms have 5 and 16 on the same issues, and with 5.6 doing all three there are none. The judge is a Claude
+model.
+
+A checker prompt with fewer false alarms: `checker-precision/rule.md`. Lean passes there by a fraction of one error; it is not adopted,
+because with 5.6 writing the checker flags few stories and no replay has run lean in the sequence.
+
+## Threads (`threads/rule.md`)
+
+The judge found 33 of 33 planted faults and faulted 0 of 25 clean facts. Main against production, runs 382-393: PASS, fact errors 50
+against 56, link errors 9 against 9, good facts 286 against 258.
+
+Telling the synthesis its thread's topic (`fix/thread-topic`, cb98323a), both arms summed, against main:
+
+| | runs 382-393 | runs 354-365 |
+|---|---|---|
+| facts of another story | 43 to 4 | 18 to 3 |
+| unsupported facts | 10 to 16 | 17 to 14 |
+| good facts | 267 to 290 | 424 to 432 |
+| by the rule | UNCLEAR (unsupported) | BETTER |
+
+The first set decided nothing, so the second, on its own, decides: worth merging.

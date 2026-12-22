@@ -1,4 +1,4 @@
 description: "auditor on the finished stories, blind (rule.md)"
 prompts: [file://audit-prompt.txt]
 providers: [file://auditor.yaml]
-tests: file://audit-cases.yaml
+tests: file://second-audit-cases.yaml

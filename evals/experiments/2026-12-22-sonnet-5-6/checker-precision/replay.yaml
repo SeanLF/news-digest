@@ -1,0 +1,26 @@
+description: COHERENCE prompt precision, runs 340-353, 5.5 twice and 5.6 medium with today's, precise and lean prompts (rule.md)
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 55-a, config: { mode: coherence } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 55-b, config: { mode: coherence } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 56-today, config: { mode: coherence, overrides: { coherence: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 56-precise, config: { mode: coherence, agentsDir: ../evals/experiments/2026-12-22-sonnet-5-6/checker-precision/agents-precise, overrides: { coherence: { model: claude-sonnet-5-6, effort: medium } } } }
+  - { id: file://../../../../digest/src/gate/replay-provider.ts, label: 56-lean, config: { mode: coherence, agentsDir: ../evals/experiments/2026-12-22-sonnet-5-6/checker-precision/agents-lean, overrides: { coherence: { model: claude-sonnet-5-6, effort: medium } } } }
+defaultTest:
+  vars: { rule: { failed: { max: 0 } } }
+  assert: [{ type: javascript, value: file://../../../../digest/src/gate/replay-assert.ts }]
+tests:
+  - vars: { run: 340 }
+  - vars: { run: 341 }
+  - vars: { run: 342 }
+  - vars: { run: 343 }
+  - vars: { run: 344 }
+  - vars: { run: 345 }
+  - vars: { run: 346 }
+  - vars: { run: 347 }
+  - vars: { run: 348 }
+  - vars: { run: 349 }
+  - vars: { run: 350 }
+  - vars: { run: 351 }
+  - vars: { run: 352 }
+  - vars: { run: 353 }

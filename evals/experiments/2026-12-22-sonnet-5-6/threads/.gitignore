@@ -1,0 +1,3 @@
+# Draft, thread and feed text: the repo is public.
+*.jsonl
+*-cases.yaml

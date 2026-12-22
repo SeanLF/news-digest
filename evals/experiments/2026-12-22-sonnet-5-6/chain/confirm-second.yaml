@@ -1,4 +1,4 @@
 description: "objection judge on the auditor's faults, blind (rule.md)"
 prompts: [file://../repair-coherence/coherence-prompt.txt]
 providers: [file://../repair-coherence/opus-coherence.yaml]
-tests: file://confirm-cases.yaml
+tests: file://second-confirm-cases.yaml

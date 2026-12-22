@@ -1,0 +1,25 @@
+id: anthropic:claude-agent-sdk
+label: opus
+config:
+  model: claude-opus-5-5
+  apiKeyRequired: false
+  tools: []
+  output_format:
+    type: json_schema
+    schema:
+      type: object
+      required: [verdicts]
+      additionalProperties: false
+      properties:
+        verdicts:
+          type: array
+          items:
+            type: object
+            required: [id, evidence, supported, this_story, already_known]
+            additionalProperties: false
+            properties:
+              id: { type: integer }
+              evidence: { type: string }
+              supported: { type: boolean }
+              this_story: { type: boolean }
+              already_known: { type: boolean }

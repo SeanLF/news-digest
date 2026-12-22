@@ -1,4 +1,4 @@
 description: "auditor calibration: 27 planted faults (rule.md)"
 prompts: [file://audit-prompt.txt]
 providers: [file://auditor.yaml]
-tests: file://calibrate-cases.yaml
+tests: file://first-calibrate-cases.yaml

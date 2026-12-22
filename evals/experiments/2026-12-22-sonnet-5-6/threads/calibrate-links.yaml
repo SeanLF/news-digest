@@ -1,0 +1,4 @@
+description: "thread links, calibrate, blind (rule.md)"
+prompts: [file://links-prompt.txt]
+providers: [file://opus-links.yaml]
+tests: file://calibrate-links-cases.yaml

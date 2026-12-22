@@ -1,0 +1,4 @@
+description: "checker-precision judge, every flag of every arm, blind (rule.md)"
+prompts: [file://../repair-coherence/coherence-prompt.txt]
+providers: [file://../repair-coherence/opus-coherence.yaml]
+tests: file://judge-cases.yaml

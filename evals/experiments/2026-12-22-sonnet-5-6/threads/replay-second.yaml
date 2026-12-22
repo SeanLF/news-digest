@@ -1,0 +1,22 @@
+description: "threads phase on main, twice (rule.md)"
+prompts: ["run {{run}}"]
+providers:
+  - { id: file://provider.ts, label: main-a }
+  - { id: file://provider.ts, label: main-b }
+defaultTest:
+  assert:
+    - type: javascript
+      value: "((o) => o.failures.length === 0)(JSON.parse(output))"
+tests:
+  - vars: { run: 354 }
+  - vars: { run: 355 }
+  - vars: { run: 356 }
+  - vars: { run: 357 }
+  - vars: { run: 358 }
+  - vars: { run: 359 }
+  - vars: { run: 360 }
+  - vars: { run: 361 }
+  - vars: { run: 362 }
+  - vars: { run: 363 }
+  - vars: { run: 364 }
+  - vars: { run: 365 }

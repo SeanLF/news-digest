@@ -1,0 +1,10 @@
+export const OUT = process.env["OUT_DIR"] ?? new URL("./", import.meta.url).pathname;
+export const RUNS = Array.from({ length: 14 }, (_, i) => 340 + i);
+export const FLOOR = ["55-a", "55-b"];
+export const TODAY = "56-today";
+export const VARIANTS = ["56-precise", "56-lean"];
+export const ARMS = [...FLOOR, TODAY, ...VARIANTS];
+export const REPS = 3;
+export const ALLOWANCE_PCT = 5;
+export const FOUND_PCT = 90;
+export const MIN_RUNS = 12;

@@ -1,11 +1,12 @@
-// usage: node cases.ts calibrate | audit REPLAY.json | confirm AUDIT.json -> *-cases.yaml, and audit-key.jsonl (which arm is which)
+// usage: node cases.ts calibrate | audit REPLAY.json... | confirm AUDIT.json -> *-cases.yaml, and audit-key.jsonl (which arm is which)
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { articlesText, jsonl, loadRuns, outputs, plain } from "../repair-coherence/lib.ts";
 
 const HERE = new URL("./", import.meta.url).pathname;
-const [mode, path] = process.argv.slice(2);
-const save = (name: string, cases: unknown[]) => { writeFileSync(HERE + name, JSON.stringify(cases, null, 1)); console.log(`${name}: ${cases.length} cases`); };
+const SET = process.env["CHAIN_SET"] ?? "first";
+const [mode, path, ...more] = process.argv.slice(2);
+const save = (name: string, cases: unknown[]) => { writeFileSync(`${HERE}${SET}-${name}`, JSON.stringify(cases, null, 1)); console.log(`${name}: ${cases.length} cases`); };
 const lines = (s: any): [string, string, string[]][] => [
   ...["headline", "summary", "why_it_matters"].filter((f) => s[f]).map((f): [string, string, string[]] => [f, s[f], []]),
   ...((s.reporting_varies ?? []) as any[]).map((a): [string, string, string[]] => [`reporting_varies ${a.article_id}`, `${a.source}: ${a.angle}`, [a.article_id]]),
@@ -24,13 +25,20 @@ if (mode === "calibrate") {
   }));
 } else if (mode === "audit") {
   const runs = loadRuns();
-  const rows = outputs([path!]);
+  // A call that never reached a model has no output; its rerun is in a later file.
+  const rows = outputs([path!, ...more]).filter((r) => r.out);
   const cases = new Map<string, any>();
   const key: any[] = [];
   const bad = new Set<number>();
   for (const { out } of rows) if (out.failure || Object.values(out.arms).some((a: any) => a.failure)) bad.add(out.run);
+  const ARMS: Record<string, string[]> = { "writer-55-a": ["55-a", "55-c56"], "writer-55-b": ["55-b"], "writer-prod-a": ["prod-a"], "writer-prod-b": ["prod-b"], "writer-56": ["56-c55", "56-c56"] };
+  const seen = rows.map((r) => `${r.out.run} ${r.label}`);
+  const twice = seen.filter((s, i) => seen.indexOf(s) !== i);
+  const gaps = [...new Set(rows.map((r) => r.out.run))].flatMap((run) => Object.keys(ARMS).filter((l) => !seen.includes(`${run} ${l}`)).map((l) => `${run} ${l}`));
+  if (twice.length || gaps.length) throw new Error(`there twice: ${twice.join(", ") || "none"}; missing: ${gaps.join(", ") || "none"}`);
   for (const { label, out } of rows)
-    for (const [arm, a] of Object.entries(out.arms as Record<string, any>)) {
+    for (const arm of ARMS[label]!) {
+      const a = out.arms[arm] ?? { failure: out.failure ?? "no output for this arm" };
       key.push({ type: "arm", arm, run: out.run, used: !bad.has(out.run), failure: a.failure ?? out.failure ?? null, dropped: a.dropped ?? [], report: a.report, usage: a.usage, write: out.write, writer: label });
       if (bad.has(out.run)) continue;
       for (const s of a.stories) {
@@ -40,12 +48,12 @@ if (mode === "calibrate") {
         key.push({ type: "story", arm, run: out.run, story: s.story_id, state: s.state, case: id, words: item.split(/\s+/).length, fields: lines(s) });
       }
     }
-  writeFileSync(`${HERE}audit-key.jsonl`, key.map((k) => `${JSON.stringify(k)}\n`).join(""));
+  writeFileSync(`${HERE}${SET}-audit-key.jsonl`, key.map((k) => `${JSON.stringify(k)}\n`).join(""));
   save("audit-cases.yaml", [...cases.values()].sort((a, b) => (a.vars.case < b.vars.case ? -1 : 1)));
   if (bad.size) console.log("left out:", [...bad].join(", "));
 } else if (mode === "confirm") {
   const runs = loadRuns();
-  const key = readFileSync(`${HERE}audit-key.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+  const key = readFileSync(`${HERE}${SET}-audit-key.jsonl`, "utf8").trim().split("\n").map((l) => JSON.parse(l));
   const story = new Map(key.filter((k) => k.type === "story").map((k) => [k.case, k]));
   const cases: any[] = [];
   let unknown = 0;
@@ -59,4 +67,4 @@ if (mode === "calibrate") {
     }
   save("confirm-cases.yaml", cases);
   console.log(`faults naming no field of the item: ${unknown}`);
-} else throw new Error("usage: cases.ts calibrate | audit REPLAY.json | confirm AUDIT.json");
+} else throw new Error("usage: cases.ts calibrate | audit REPLAY.json... | confirm AUDIT.json");
