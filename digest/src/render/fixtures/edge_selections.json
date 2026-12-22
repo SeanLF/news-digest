@@ -4,7 +4,7 @@
   "must_know": [
     {
       "headline": "Russia's \"$24 billion\" deal & <b>AFP</b> copy: a `code` {{ user.name }} test 🚀🚀",
-      "summary": "Base summary the delta replaces.",
+      "summary": "Base summary: \"kept\" on a thread day & escaped.",
       "why_it_matters": "Because $1 & $& and $' matter; <script>alert(1)</script>",
       "reporting_varies": [
         {
@@ -22,7 +22,6 @@
       "thread": {
         "thread_id": 12,
         "day": 4,
-        "delta": "  Today's delta: \"new\" facts & more.  ",
         "url": "https://news.example/thread/12?a=1&b=2"
       },
       "sources": [
@@ -80,7 +79,6 @@
       "thread": {
         "thread_id": 7,
         "day": 2,
-        "delta": "",
         "url": "/thread/7"
       },
       "sources": [
@@ -98,8 +96,7 @@
       "cluster_id": "c-three",
       "thread": {
         "thread_id": 3,
-        "day": 1,
-        "delta": "ignored on day one?"
+        "day": 1
       },
       "sources": []
     },
@@ -131,7 +128,6 @@
       "thread": {
         "thread_id": 55,
         "day": 9,
-        "delta": "Brief delta.",
         "url": "https://news.example/thread/55"
       },
       "sources": [

@@ -15,7 +15,6 @@ export interface Source {
 export interface ThreadContext {
   thread_id?: number;
   day?: number;
-  delta?: string | null;
   url?: string | null;
 }
 interface ReportingVaries {

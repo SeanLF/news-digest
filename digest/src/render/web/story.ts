@@ -31,8 +31,6 @@ function Eyebrow({ story }: { story: Story }): ReactNode {
   );
 }
 
-const body = (story: Story) => (story.thread?.delta ?? "").trim() || (story.summary ?? "");
-
 export function FullStory({ story, slug, first }: StoryProps & { first: boolean }): ReactNode {
   const why = story.why_it_matters ?? "";
   const varies = story.reporting_varies ?? [];
@@ -41,7 +39,7 @@ export function FullStory({ story, slug, first }: StoryProps & { first: boolean 
     { ...(first ? { className: "first" } : null), id: slug },
     h(Heading, { story, slug, className: "head" }),
     h(Eyebrow, { story }),
-    h("p", { className: "lede" }, body(story)),
+    h("p", { className: "lede" }, story.summary ?? ""),
     why.trim()
       ? h("div", { className: "why" }, h("span", { className: "lbl" }, "Why it matters"), h("p", null, why))
       : null,
@@ -63,7 +61,7 @@ export function BriefStory({ story, slug }: StoryProps): ReactNode {
     { className: "brief", id: slug },
     h(Heading, { story, slug }),
     h(Eyebrow, { story }),
-    h("p", { className: "summary" }, body(story)),
+    h("p", { className: "summary" }, story.summary ?? ""),
     h(SourcesBox, { story }),
   );
 }

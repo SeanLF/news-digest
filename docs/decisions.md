@@ -173,3 +173,11 @@ ATTRIBUTE's input and the sources box for now.
 `cooldown: 3`), `saveExact` the exact pins, `supportedArchitectures` the macOS and Linux binaries the 18
 `optionalDependencies` pins kept in npm's lock, and `allowBuilds` the install scripts npm also never ran. A security fix
 inside the cooldown goes in `minimumReleaseAgeExclude` by exact version.
+- 2026-12-21: The issue always shows the writer's summary; a thread day adds only the "Ongoing · day N" link. Until now
+the thread's top three facts replaced the summary (080dbde8), text COHERENCE never saw and that came from the whole
+cluster. Run 394 led a Hezbollah rally story with the Beirut port blast. Over runs 307-393, 150 of 508 such paragraphs
+(29.5%, in 76 of 87 runs) held a fact citing none of the story's published sources; the rule set before counting was to
+delete above 5%. "What's new" stays on the thread page. A blind judge on 80 stories
+(`evals/experiments/2026-12-21-thread-body/`): the summary always reports the headline's claim (the thread's text missed
+it in 7) and always has something new; off-story sentences drop from 21 stories to 14, not to zero. Not addressed: the
+join that put both events in one cluster, a second event the writer folds in, and off-story facts on the thread page.

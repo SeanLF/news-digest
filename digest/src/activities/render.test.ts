@@ -76,7 +76,7 @@ describe("render activity", () => {
     expect(web).not.toContain("Ongoing");
     expect(await store.get(out.email)).toContain("View in browser");
   });
-  it("takes thread context and decoded links when their stages wrote them", async () => {
+  it("links a thread day to its thread and keeps the writer's summary as the body, and takes decoded links", async () => {
     const { store, selections, activity } = await setup();
     const threads = await store.put(
       300,
@@ -92,12 +92,15 @@ describe("render activity", () => {
     );
     const web = await store.get((await activity(300, selections, threads, gnews)).html);
     expect(web).toContain('<a href="https://news.example/thread/889"');
-    expect(web).toContain("Polls opened.");
+    expect(web).not.toContain("Polls opened.");
+    expect(web).toContain("Voting began.");
+    expect(await store.get((await store.find(300, EMAIL_OUTPUT))!)).not.toContain("Polls opened.");
     expect(web).toContain('<a href="https://www.reuters.com/world/russia-votes">Russia votes');
     const md = await store.get((await store.find(300, MARKDOWN_OUTPUT))!);
     expect(md).toContain("### Russia votes");
     expect(md).toContain("[Ongoing · day 2 ↗](https://news.example/thread/889)");
-    expect(md).toContain("Polls opened.");
+    expect(md).not.toContain("Polls opened.");
+    expect(md).toContain("Voting began.");
     expect(md).toContain("[Russia votes](https://www.reuters.com/world/russia-votes)");
   });
   it("is idempotent on its output: a retry renders at the first attempt's time and returns the same pointers", async () => {

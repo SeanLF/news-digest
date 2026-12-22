@@ -65,11 +65,6 @@ interface TxtOpts {
   extra?: CSSProperties;
 }
 
-const bodyOf = (a: Story) => {
-  const delta = (a.thread?.delta ?? "").trim();
-  return delta ? delta : (a.summary ?? "");
-};
-
 const link = (url: string, color: string, ...children: ReactNode[]) =>
   h(Link, { href: url, target: undefined, style: { color, textDecoration: "none" } }, ...children);
 const spacer = (height: string) => h("div", { style: { height, lineHeight: height } });
@@ -224,7 +219,7 @@ function parts(p: Palette) {
         [
           txt({ size: 25, color: p.ink, lh: "1.24", weight: "600", padding: "0 0 12px" }, a.headline ?? ""),
           threadEyebrow(a.thread ?? {}),
-          txt({ color: p.ink }, bodyOf(a)),
+          txt({ color: p.ink }, a.summary ?? ""),
         ],
         { padding: `24px ${SIDE} 0` },
       ),
@@ -237,7 +232,7 @@ function parts(p: Palette) {
       [
         txt({ size: 20, color: p.ink, lh: "1.3", weight: "600", padding: "0 0 4px" }, a.headline ?? ""),
         threadEyebrow(a.thread ?? {}, "0 0 4px"),
-        txt({}, bodyOf(a)),
+        txt({}, a.summary ?? ""),
       ],
       { padding: first ? `20px ${SIDE} 0` : `0 ${SIDE}` },
     ),

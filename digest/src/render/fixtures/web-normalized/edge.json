@@ -298,7 +298,7 @@
    }
   },
   {
-   "text": "Today's delta: \"new\" facts & more."
+   "text": "Base summary: \"kept\" on a thread day & escaped."
   },
   {
    "tag": "div",
@@ -940,7 +940,7 @@
    }
   },
   {
-   "text": "ignored on day one?"
+   "text": "A headline with no slug characters; no sources at all."
   },
   {
    "tag": "article",
@@ -1260,7 +1260,7 @@
    }
   },
   {
-   "text": "Brief delta."
+   "text": "Brief base summary."
   },
   {
    "tag": "details",

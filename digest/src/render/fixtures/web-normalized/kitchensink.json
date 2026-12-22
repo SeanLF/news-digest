@@ -788,7 +788,7 @@
    }
   },
   {
-   "text": "Day 13: the delta text replaces the base summary, so a returning reader sees what changed today rather than a generic re-describe of the story."
+   "text": "A thread day shows this summary under the Ongoing eyebrow."
   },
   {
    "tag": "div",
@@ -810,7 +810,7 @@
    "attrs": {}
   },
   {
-   "text": "Checks the Ongoing eyebrow, the delta-over-summary swap, and a two-colour bar with no centre."
+   "text": "Checks the Ongoing eyebrow and a two-colour bar with no centre."
   },
   {
    "tag": "details",
@@ -1172,7 +1172,7 @@
    }
   },
   {
-   "text": "Quiet-day thread: the eyebrow shows but the base summary is kept because there is no delta today."
+   "text": "A second thread day, to show the eyebrow on another story."
   },
   {
    "tag": "details",

@@ -597,7 +597,7 @@ export function threadsActivities(deps: ThreadsDeps) {
         for (const a of assignments)
           if (!a.is_new)
             contexts[a.story] = {
-              ...(await ts.renderContext(a.thread_id, runId)),
+              ...(await ts.renderContext(a.thread_id)),
               url: threadUrl(config.digestDomain, a.thread_id),
             };
         await setIn(t, runId, THREAD_CONTEXT, JSON.stringify(contexts, null, 2));

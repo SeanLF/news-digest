@@ -48,7 +48,7 @@ function story(a: Story, brief: boolean): string[] {
   const thread = a.thread ?? {};
   if ((thread.day ?? 0) >= 2)
     out.push(thread.url ? link(`Ongoing · day ${thread.day} ↗`, thread.url) : `Ongoing · day ${thread.day}`);
-  const body = (thread.delta ?? "").trim() || (a.summary ?? "");
+  const body = a.summary ?? "";
   if (body.trim()) out.push(text(body));
   if (!brief) {
     const why = a.why_it_matters ?? "";

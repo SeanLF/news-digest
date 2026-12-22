@@ -597,7 +597,6 @@ describe("threadsFinish", () => {
       "Iran talks in Geneva": {
         thread_id: 1,
         day: 3,
-        delta: "Talks resumed in Geneva. A deal is imminent.",
         url: "https://news.example/thread/1",
       },
     });
@@ -809,14 +808,17 @@ describe("resumes and records", () => {
       failures: [{ threadId: 1, error: "overloaded" }],
     });
     expect(JSON.parse(await s.store.content(RUN, THREAD_CONTEXT))).toMatchObject({
-      "Iran talks in Geneva": { delta: "" },
+      "Iran talks in Geneva": { day: 3 },
     });
     const outcome = await s.acts.threadSynthesis(RUN, plans[0]!);
     const p = await s.acts.threadsFinish(RUN, { outcomes: [outcome], failures: [] });
     expect(JSON.parse(await s.store.content(RUN, THREAD_HEALTH))).toMatchObject({ synthesized: 1, failures: [] });
     expect(JSON.parse(await s.store.get(p))).toMatchObject({
-      "Iran talks in Geneva": { delta: "Talks resumed in Geneva. A deal is imminent." },
+      "Iran talks in Geneva": { day: 3 },
     });
+    expect(JSON.parse(await s.store.content(RUN, THREAD_INSTALLMENTS))).toMatchObject([
+      { thread_id: 1, whats_new: installment.whats_new },
+    ]);
   });
   it("a phase that ran past its bound is recorded and leaves no context for the render", async () => {
     const s = await setup();
