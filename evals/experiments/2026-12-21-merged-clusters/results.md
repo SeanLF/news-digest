@@ -61,7 +61,7 @@ One call per picked story, the labelling prompt above, one rep, on the clusters 
 least half of the articles both Opus reps call "different" and at most 2% of those they call "same"; then once on the even
 runs' clusters. It shares the labeller's prompt, so agreement is an upper bound; a reading of its drops by hand decides.
 
-### Result: passes both
+### Result: passes both, but the test was wrong (see "Correction")
 
 | Haiku drops, by the label both Opus reps give | odd runs, 344 clusters | even runs 360-392, 199 stories (holdout) |
 |---|---|---|
@@ -85,3 +85,16 @@ every cluster SELECT sees and in 5.8% of stories cuts off two or more core artic
 needs a SELECT replay and a duplicates check. The trim cannot duplicate a story, since it only leaves articles out.
 
 A second splitting pass after the join was being explored when the session ended; it has no result.
+
+## Correction (2026-12-22 UTC): the trim is not proposed
+
+The labels anchor on the cluster's name, and the published story is not always the event the cluster is named for. Against
+what was published (414 stories), the Haiku trim drops at least one cited source in 49 (11.8%), most of them in 20 (4.8%) and
+all of them in 7 (1.7%): the KMT story sits in a cluster named "PNG closes Taiwan office". "0 of 1,316 same dropped" only
+says Haiku agrees with Opus under the same prompt and the same wrong anchor. The commit title of c6750811 overstates it.
+
+The same anchor inflates the other counts made with these labels: 46% of picked stories with a different article, and 29%
+of thread updates with a foreign fact. Neither is a measure of harm to a reader.
+
+Thread pages, from 31 days of proxy logs: 7,200 views from clients that do not name themselves bots, but only 59, from 31
+clients, by clients that also loaded a script or font. Scrapers explain most of the rest; cached assets make 59 a low count.
