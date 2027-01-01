@@ -60,9 +60,9 @@ describe("number specifics", () => {
     expect(supported("Le ministère de l’intérieur visé par deux piratages", "two hacks", "hit by two hacks")).toBe(
       true,
     );
-    expect(supported("Mindestens 20 Menschen sind bei der Explosion gestorben", "20 people", "20 people died")).toBe(
-      true,
-    );
+    expect(
+      supported("Mindestens 20 Menschen sind bei der Explosion in dem Werk gestorben", "20 people", "20 people died"),
+    ).toBe(true);
   });
 
   it("still wants the noun from an English article cited beside a German one", () => {
@@ -80,7 +80,38 @@ describe("number specifics", () => {
     expect(new Corpus([english, german]).supports(people!)).toBe(true);
   });
 
+  it("converts a duration only from a number that counts that unit, not one elsewhere in the sentence", () => {
+    const truce = "a 48-hour truce";
+    expect(supported("Two soldiers were killed on the third day of the truce", "48", truce)).toBe(false);
+    expect(supported("Shares fell 2% in a day", "48", truce)).toBe(false);
+    expect(supported("Two men were jailed after the worst attack in a decade", "20 year", "a 20-year term")).toBe(
+      false,
+    );
+  });
+
+  it("does not read personnel or personal as people", () => {
+    const claim = "The attack killed 12 people";
+    expect(supported("12 armoured personnel carriers were destroyed in the attack", "12 people", claim)).toBe(false);
+    expect(supported("He had 12 meetings and left for personal reasons", "12 people", claim)).toBe(false);
+  });
+
+  it("wants people, children or a unit of time in a German article too, not any noun with that number", () => {
+    const blast = "Die Explosion ereignete sich gegen 20 Uhr in der Stadt und vier Autos sind verbrannt";
+    expect(supported(blast, "20 people", "The blast killed 20 people")).toBe(false);
+    expect(supported(blast, "four children", "The blast killed four children")).toBe(false);
+  });
+
+  it("does not take an English title for a foreign one because of Los Angeles or Le Monde", () => {
+    expect(supported("Los Angeles police arrest two after chase", "Two officers", "Two officers died")).toBe(false);
+    const report = ground(
+      [{ index: 0, fields: { headline: "Two soldiers died" }, sources: ["A1"] }],
+      new Map([["A1", { title: "Two ministers resign amid budget row", summary: "", source: "Le Monde" }]]),
+    );
+    expect(report.unsupported.map((u) => u.specific)).toEqual(["Two soldiers"]);
+  });
+
   it("reads a thousands separator and a decimal comma", () => {
+    expect(supported("400 000 foyers étaient privés d’électricité", "400000", "power cut to 400,000 homes")).toBe(true);
     expect(supported("some 12,500 troops", "12500", "12500 troops")).toBe(true);
     expect(supported("ein Minus von 5,5 Prozent", "5.5%", "a 5.5% fall")).toBe(true);
   });
@@ -139,6 +170,15 @@ describe("name specifics", () => {
     expect(supported("NYT World: militants attack", "New York Times", "killed 34, the New York Times reports")).toBe(
       true,
     );
+  });
+
+  it("does not take the word no for the initials of New Orleans", () => {
+    expect(supported("there was no warning in Louisiana", "New Orleans", "homes flooded in New Orleans")).toBe(false);
+  });
+
+  it("takes a compound the article spells as one word", () => {
+    expect(supported("his reelection bid", "Re-election", "Re-election is his goal")).toBe(true);
+    expect(supported("antigovernment protests", "Anti-government", "Anti-government protests spread")).toBe(true);
   });
 
   it("checks only the name in a compound such as US-backed, and flags one whose name no cited article has", () => {

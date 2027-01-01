@@ -112,6 +112,7 @@ const FOREIGN_NUMBERS: Record<string, number> = Object.fromEntries(
 );
 const COUNTED: string[][] = [
   ["people", "person", "menschen", "personen", "personnes", "morts", "tote", "personas", "muertos"],
+  ["child", "children", "kinder", "kindern", "enfants", "ninos"],
   ["hour", "stunden", "heures", "horas"],
   ["day", "tage", "tagen", "jours", "dias"],
   ["week", "wochen", "semaines", "semanas"],
@@ -244,6 +245,7 @@ export function normalise(text: string): string {
     .replaceAll(/[“”„]/g, '"')
     .replaceAll(/[–—]/g, " - ")
     .replaceAll(/ | /g, " ")
+    .replaceAll(/(?<![\d.,])\d{1,3}(?: \d{3})+(?![\d.,]?\d)/g, (m) => m.replaceAll(" ", ""))
     .replaceAll(/percentage[ -]points?/gi, "points")
     .replaceAll(/\s?(?:per ?cent|percent|prozent|pourcent|por ciento)\b/gi, "%")
     .replaceAll(/(?<![\p{L}\p{N}])((?:\p{Lu}\.){2,})/gu, (m) => m.replaceAll(".", ""))
@@ -291,6 +293,7 @@ interface Found {
   value: number;
   percent: boolean;
   context: ReadonlySet<string>;
+  unit: string | undefined;
   foreign: boolean;
 }
 
@@ -447,6 +450,7 @@ function isForeign(part: string): boolean {
     .filter(Boolean);
   const count = (set: ReadonlySet<string>) => words.filter((w) => set.has(w)).length;
   const foreign = count(FOREIGN);
+  if (new Set(words.filter((w) => FOREIGN.has(w))).size < 2) return false;
   return foreign / words.length >= ENGLISH_MIN_SHARE && foreign > count(ENGLISH);
 }
 
@@ -455,14 +459,18 @@ export class Corpus {
   private readonly words = new Set<string>();
   private readonly prefixes = new Set<string>();
   private readonly initials = new Set<string>();
+  private readonly acronyms: ReadonlySet<string>;
   private readonly numbers: Found[] = [];
   private readonly dates = new Set<string>();
 
   readonly english: boolean;
   private readonly anyEnglish: boolean;
 
-  constructor(parts: string[]) {
-    this.text = normalise(parts.join("\n"));
+  constructor(parts: string[], sources: string[] = []) {
+    this.text = normalise([...sources, ...parts].join("\n"));
+    this.acronyms = new Set(
+      [...this.text.matchAll(/(?<![\p{L}\p{N}])\p{Lu}{2,}(?![\p{L}\p{N}])/gu)].map((m) => fold(m[0])),
+    );
     const folded = fold(this.text);
     let tokens = 0;
     let english = 0;
@@ -498,14 +506,21 @@ export class Corpus {
         const isWord = !/\d/.test(raw);
         const scale = m[2] ? SCALES[m[2].toLowerCase()]! : 1;
         const value = (isWord ? WORD_NUMBERS[raw.toLowerCase()]! : Number(raw)) * scale;
-        this.numbers.push({ value, percent: m[3] !== undefined, context: words, foreign });
+        const [unit] = context(sentence.slice(m.index + m[0].length));
+        this.numbers.push({ value, percent: m[3] !== undefined, context: words, unit, foreign });
       }
       for (const m of sentence.matchAll(ordinal))
-        this.numbers.push({ value: ORDINALS[m[1]!.toLowerCase()]!, percent: false, context: words, foreign });
+        this.numbers.push({
+          value: ORDINALS[m[1]!.toLowerCase()]!,
+          percent: false,
+          context: words,
+          unit: undefined,
+          foreign,
+        });
       if (!foreign) continue;
       for (const w of fold(sentence).split(/[^\p{L}]+/u))
         if (Object.hasOwn(FOREIGN_NUMBERS, w))
-          this.numbers.push({ value: FOREIGN_NUMBERS[w]!, percent: false, context: words, foreign });
+          this.numbers.push({ value: FOREIGN_NUMBERS[w]!, percent: false, context: words, unit: undefined, foreign });
     }
   }
 
@@ -514,7 +529,7 @@ export class Corpus {
     if (!spans) return false;
     return Object.entries(spans).some(([other, size]) => {
       const converted = (value * spans[unit]!) / size;
-      return this.numbers.some((n) => Math.abs(n.value - converted) <= 1e-9 && n.context.has(other));
+      return this.numbers.some((n) => !n.percent && Math.abs(n.value - converted) <= 1e-9 && n.unit === other);
     });
   }
 
@@ -542,15 +557,18 @@ export class Corpus {
     if (s.kind === "name") {
       const [only] = s.tokens;
       if (s.tokens.length === 1 && only && /^\p{Lu}[^-]*-(?:.*-)?\p{Ll}/u.test(only))
-        return only
-          .split("-")
-          .filter((part) => /^\p{Lu}/u.test(part))
-          .every((part) => this.hasToken(part));
+        return (
+          this.hasToken(only) ||
+          only
+            .split("-")
+            .filter((part) => /^\p{Lu}/u.test(part))
+            .every((part) => this.hasToken(part))
+        );
       const found = s.tokens.filter((t) => this.hasToken(t));
       if (found.length === s.tokens.length) return true;
       if (this.hasToken(s.tokens.at(-1)!) && found.length * 2 >= s.tokens.length) return true;
       const initials = s.tokens.map((t) => fold(t)[0]).join("");
-      return s.tokens.length >= 2 && this.words.has(initials);
+      return s.tokens.length >= 2 && this.acronyms.has(initials);
     }
     if (s.unit !== undefined && this.sameSpan(s.value, s.unit)) return true;
     const close = this.numbers.filter(
@@ -558,11 +576,14 @@ export class Corpus {
     );
     if (!close.length) return false;
     if (s.strong || !s.context.length) return true;
-    const nouns = [
-      ...s.context,
-      ...COUNTED.filter((group) => group.some((w) => s.context.includes(root(w)))).flatMap((group) => group.map(root)),
-    ];
-    return close.some((n) => (n.foreign && !this.anyEnglish) || nouns.some((w) => n.context.has(w)));
+    const translated = COUNTED.filter((group) => group.some((w) => s.context.includes(root(w)))).flatMap((group) =>
+      group.map(root),
+    );
+    return close.some((n) => {
+      if (s.context.some((w) => n.context.has(w))) return true;
+      if (!n.foreign) return false;
+      return translated.length ? translated.some((w) => n.context.has(w)) : !this.anyEnglish;
+    });
   }
 }
 
@@ -575,11 +596,10 @@ export function vocabulary(articles: ReadonlyMap<string, Article>): Set<string> 
 }
 
 export function corpusFor(ids: string[], articles: ReadonlyMap<string, Article>): Corpus {
+  const cited = ids.flatMap((id) => articles.get(id) ?? []);
   return new Corpus(
-    ids.flatMap((id) => {
-      const a = articles.get(id);
-      return a ? [[a.source ?? "", a.published ?? "", a.title, a.summary, a.fulltext ?? ""].join("\n")] : [];
-    }),
+    cited.map((a) => [a.published ?? "", a.title, a.summary, a.fulltext ?? ""].join("\n")),
+    cited.map((a) => a.source ?? ""),
   );
 }
 
