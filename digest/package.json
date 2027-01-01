@@ -32,7 +32,7 @@
     "csv-stringify": "6.9.0",
     "dbmate": "2.39.0",
     "entities": "9.0.0",
-    "escape-goat": "4.0.0",
+    "escape-goat": "5.0.0",
     "feedsmith": "3.1.0",
     "gnews-decoder": "0.1.0",
     "hono": "5.0.6",
@@ -86,5 +86,5 @@
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }

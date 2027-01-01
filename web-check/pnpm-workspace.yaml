@@ -6,3 +6,10 @@ supportedArchitectures:
   required: [darwin-arm64, linux-arm64, linux-x64]
 allowBuilds:
   puppeteer: false
+# cheerio 1.2.0 (pa11y-ci) still asks for the majors before these advisories' fixes; drop each once it moves.
+# Not domutils 4: css-select 5 calls its isTag, which 4 removed, so every selector throws.
+overrides:
+  parse5@^7: 8.1.1
+  parse5-htmlparser2-tree-adapter@^7: 8.0.2
+  parse5-parser-stream@^7: 8.1.1
+  css-what@^6: 8.1.0
