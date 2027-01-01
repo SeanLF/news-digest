@@ -46,6 +46,40 @@ describe("number specifics", () => {
     );
   });
 
+  it("takes a duration in hours as the same span in days, and years as decades, but not another span", () => {
+    expect(supported("the two-day ceasefire held", "48", "the 48-hour ceasefire")).toBe(true);
+    expect(supported("the three-day ceasefire held", "48", "the 48-hour ceasefire")).toBe(false);
+    expect(supported("serving a two-decade sentence", "20 year", "a 20-year sentence")).toBe(true);
+    expect(supported("serving a one-off sentence of two weeks", "20 year", "a 20-year sentence")).toBe(false);
+  });
+
+  it("matches a small count to a German, French or Spanish article by its value, since the noun is in another language", () => {
+    const german = "Das Objekt ist nach Angaben der Armee rund zwölf Kilometer südlich von der Stadt niedergegangen";
+    expect(supported(german, "12 km", "came down 12 km south")).toBe(true);
+    expect(supported(german, "11 km", "came down 11 km south")).toBe(false);
+    expect(supported("Le ministère de l’intérieur visé par deux piratages", "two hacks", "hit by two hacks")).toBe(
+      true,
+    );
+    expect(supported("Mindestens 20 Menschen sind bei der Explosion gestorben", "20 people", "20 people died")).toBe(
+      true,
+    );
+  });
+
+  it("still wants the noun from an English article cited beside a German one", () => {
+    const [n] = numbersIn("two hacks");
+    const german = "Die Armee hat nach dem Vorfall einen Suchtrupp in die Region entsandt";
+    expect(new Corpus([german, "The two ministers said that the system was hit"]).supports(n!)).toBe(false);
+  });
+
+  it("does not take a German article's four of something else for a count the English articles lack", () => {
+    const german = "Nach Angaben der Polizei sind vier weitere Menschen in der Stadt verletzt worden";
+    const english = "The rally in the capital ended and one person was killed";
+    const [officials] = numbersIn("four former officials");
+    const [people] = numbersIn("four people");
+    expect(new Corpus([english, german]).supports(officials!)).toBe(false);
+    expect(new Corpus([english, german]).supports(people!)).toBe(true);
+  });
+
   it("reads a thousands separator and a decimal comma", () => {
     expect(supported("some 12,500 troops", "12500", "12500 troops")).toBe(true);
     expect(supported("ein Minus von 5,5 Prozent", "5.5%", "a 5.5% fall")).toBe(true);
@@ -99,6 +133,38 @@ describe("name specifics", () => {
     expect(
       supported("WSJ World: Saudi economy shrinks", "Wall Street Journal", "the Wall Street Journal reported"),
     ).toBe(true);
+  });
+
+  it("keeps the New of a name inside a sentence, so the New York Times is the cited NYT", () => {
+    expect(supported("NYT World: militants attack", "New York Times", "killed 34, the New York Times reports")).toBe(
+      true,
+    );
+  });
+
+  it("checks only the name in a compound such as US-backed, and flags one whose name no cited article has", () => {
+    expect(supported("a truce brokered by the US", "US-backed", "a second US-backed truce")).toBe(true);
+    expect(supported("a truce brokered by Qatar", "US-backed", "a second US-backed truce")).toBe(false);
+  });
+
+  it("still flags a longer name ending in a compound, such as an outlet no article cites", () => {
+    expect(
+      supported(
+        "Straits Times: Israel opens an inquiry",
+        "Times of Israel-style",
+        "per Times of Israel-style reporting",
+      ),
+    ).toBe(false);
+  });
+
+  it("takes another spelling or name of the same person, city or company", () => {
+    expect(supported("President Volodymyr Zelenskiy said", "Zelensky", "told Zelensky")).toBe(true);
+    expect(supported("the port of Odessa", "Odesa", "strikes on Odesa")).toBe(true);
+    expect(supported("the new Chinese envoy", "China", "envoy of China")).toBe(true);
+    expect(supported("Taiwan's foreign ministry replied", "Taipei", "prompting Taipei to reply")).toBe(true);
+    expect(supported("Alphabet's Sundar Pichai", "Google", "the head of Google")).toBe(true);
+    expect(supported("Xi calls for peaceful ties", "President Xi Jinping", "while President Xi Jinping called")).toBe(
+      true,
+    );
   });
 
   it("lets a person's first name stand when the cited text has the surname, but not a surname it lacks", () => {

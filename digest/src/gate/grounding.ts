@@ -22,6 +22,7 @@ export type Specific =
       tolerance: number;
       strong: boolean;
       context: string[];
+      unit?: string;
     }
   | { kind: "date"; text: string; month: number; day: number }
   | { kind: "name"; text: string; tokens: string[] };
@@ -40,6 +41,11 @@ export interface GroundingReport {
   namesUnchecked: { story: number; names: number }[];
 }
 
+const FOREIGN = new Set(
+  "der die das und den dem ist im von mit auf ein eine nach le la les des du et est une pour dans par que el los las una por con para del en de".split(
+    " ",
+  ),
+);
 const ENGLISH = new Set("the and of to in that is was for on with said by from has have".split(" "));
 export const ENGLISH_MIN_SHARE = 0.08;
 
@@ -97,6 +103,26 @@ const WORD_NUMBERS: Record<string, number> = {
   ninety: 90,
   hundred: 100,
 };
+const FOREIGN_NUMBERS: Record<string, number> = Object.fromEntries(
+  [
+    "zwei drei vier funf sechs sieben acht neun zehn elf zwolf",
+    "deux trois quatre cinq six sept huit neuf dix onze douze",
+    "dos tres cuatro cinco seis siete ocho nueve diez once doce",
+  ].flatMap((words) => words.split(" ").map((word, i): [string, number] => [word, i + 2])),
+);
+const COUNTED: string[][] = [
+  ["people", "person", "menschen", "personen", "personnes", "morts", "tote", "personas", "muertos"],
+  ["hour", "stunden", "heures", "horas"],
+  ["day", "tage", "tagen", "jours", "dias"],
+  ["week", "wochen", "semaines", "semanas"],
+  ["month", "monate", "monaten", "mois", "meses"],
+  ["year", "jahre", "jahren", "ans", "annees", "anos"],
+  ["km", "kilometer", "kilometre", "kilometern", "kilometres", "kilometros"],
+];
+const SPANS: Record<string, number>[] = [
+  { hour: 1, day: 24, week: 168 },
+  { month: 1, year: 12, decade: 120 },
+];
 const SCALES: Record<string, number> = {
   bn: 1e9,
   billion: 1e9,
@@ -176,6 +202,12 @@ const ALIASES: string[][] = [
   ["emirati", "uae", "emirates"],
   ["turkish", "turkey", "turkiye", "turk", "turks"],
   ["kiev", "kyiv"],
+  ["odesa", "odessa"],
+  ["zelensky", "zelenskyy", "zelenskiy", "selenskyj", "zelenski"],
+  ["chinese", "china"],
+  ["taiwanese", "taiwan", "taipei"],
+  ["xi", "jinping"],
+  ["google", "alphabet"],
   ["gaza", "gazan", "gazans"],
   ["ai", "artificial intelligence", "intelligence artificielle", "inteligencia artificial", "kunstliche intelligenz"],
   ["monday", "montag", "lundi", "lunes"],
@@ -259,6 +291,7 @@ interface Found {
   value: number;
   percent: boolean;
   context: ReadonlySet<string>;
+  foreign: boolean;
 }
 
 function sentenceWords(sentence: string): Set<string> {
@@ -322,7 +355,9 @@ export function numbersIn(text: string): Specific[] {
     const tolerance = approx ? Math.max(value * 0.1, (unit * scale) / 2) : (unit * scale) / 2;
     const after = masked.slice(m.index + m[0].length, m.index + m[0].length + 40);
     const strong = isStrong(value, raw, percent, scale, isWord, /[$€£¥]/.test(m[0]));
-    const words = strong ? [] : context(after);
+    const following = context(after);
+    const words = strong ? [] : following;
+    const spanWord = following[0];
     out.push({
       kind: "number",
       text: words.length ? phrase(m[0], after, words[0]!) : m[0].trim(),
@@ -332,6 +367,7 @@ export function numbersIn(text: string): Specific[] {
       tolerance,
       strong,
       context: words,
+      ...(SPANS.some((spans) => spanWord !== undefined && spanWord in spans) ? { unit: spanWord } : {}),
     });
   }
   return out;
@@ -363,7 +399,9 @@ export function namesIn(text: string, common: ReadonlySet<string> = new Set()): 
   let pendingConnectors: string[] = [];
   const flush = () => {
     const first = run[0];
-    if (first && (FUNCTION_WORDS.has(fold(first.raw)) || (first.initial && common.has(fold(first.raw))))) run.shift();
+    const opensName = first && !first.initial && first.raw === "New" && run.length > 1;
+    if (first && !opensName && (FUNCTION_WORDS.has(fold(first.raw)) || (first.initial && common.has(fold(first.raw)))))
+      run.shift();
     while (run[0] && CONNECTORS.has(fold(run[0].raw))) run.shift();
     const tokens = run.map((r) => r.raw);
     if (tokens.length) {
@@ -403,6 +441,15 @@ export function specificsIn(text: string, common: ReadonlySet<string> = new Set(
   return [...numbersIn(text), ...namesIn(text, common)];
 }
 
+function isForeign(part: string): boolean {
+  const words = fold(part)
+    .split(/[^\p{L}]+/u)
+    .filter(Boolean);
+  const count = (set: ReadonlySet<string>) => words.filter((w) => set.has(w)).length;
+  const foreign = count(FOREIGN);
+  return foreign / words.length >= ENGLISH_MIN_SHARE && foreign > count(ENGLISH);
+}
+
 export class Corpus {
   readonly text: string;
   private readonly words = new Set<string>();
@@ -412,6 +459,7 @@ export class Corpus {
   private readonly dates = new Set<string>();
 
   readonly english: boolean;
+  private readonly anyEnglish: boolean;
 
   constructor(parts: string[]) {
     this.text = normalise(parts.join("\n"));
@@ -435,7 +483,13 @@ export class Corpus {
       for (let a = 0; a < caps.length; a++)
         for (let b = a + 2; b <= caps.length; b++) this.initials.add(caps.slice(a, b));
     }
-    const masked = maskDates(this.text, (month, day) => this.dates.add(`${month}-${day}`));
+    this.anyEnglish = parts.some((part) => part.trim() !== "" && !isForeign(normalise(part)));
+    for (const part of parts) this.readNumbers(normalise(part));
+  }
+
+  private readNumbers(part: string): void {
+    const foreign = isForeign(part);
+    const masked = maskDates(part, (month, day) => this.dates.add(`${month}-${day}`));
     const ordinal = new RegExp(String.raw`\b(${Object.keys(ORDINALS).join("|")})\b`, "gi");
     for (const sentence of masked.split(/(?<=[.!?])\s+|\n+/)) {
       const words = sentenceWords(sentence);
@@ -444,11 +498,24 @@ export class Corpus {
         const isWord = !/\d/.test(raw);
         const scale = m[2] ? SCALES[m[2].toLowerCase()]! : 1;
         const value = (isWord ? WORD_NUMBERS[raw.toLowerCase()]! : Number(raw)) * scale;
-        this.numbers.push({ value, percent: m[3] !== undefined, context: words });
+        this.numbers.push({ value, percent: m[3] !== undefined, context: words, foreign });
       }
       for (const m of sentence.matchAll(ordinal))
-        this.numbers.push({ value: ORDINALS[m[1]!.toLowerCase()]!, percent: false, context: words });
+        this.numbers.push({ value: ORDINALS[m[1]!.toLowerCase()]!, percent: false, context: words, foreign });
+      if (!foreign) continue;
+      for (const w of fold(sentence).split(/[^\p{L}]+/u))
+        if (Object.hasOwn(FOREIGN_NUMBERS, w))
+          this.numbers.push({ value: FOREIGN_NUMBERS[w]!, percent: false, context: words, foreign });
     }
+  }
+
+  private sameSpan(value: number, unit: string): boolean {
+    const spans = SPANS.find((s) => unit in s);
+    if (!spans) return false;
+    return Object.entries(spans).some(([other, size]) => {
+      const converted = (value * spans[unit]!) / size;
+      return this.numbers.some((n) => Math.abs(n.value - converted) <= 1e-9 && n.context.has(other));
+    });
   }
 
   private hasToken(token: string): boolean {
@@ -473,18 +540,29 @@ export class Corpus {
     if (mentions(this.text, s.text)) return true;
     if (s.kind === "date") return this.dates.has(`${s.month}-${s.day}`);
     if (s.kind === "name") {
+      const [only] = s.tokens;
+      if (s.tokens.length === 1 && only && /^\p{Lu}[^-]*-(?:.*-)?\p{Ll}/u.test(only))
+        return only
+          .split("-")
+          .filter((part) => /^\p{Lu}/u.test(part))
+          .every((part) => this.hasToken(part));
       const found = s.tokens.filter((t) => this.hasToken(t));
       if (found.length === s.tokens.length) return true;
       if (this.hasToken(s.tokens.at(-1)!) && found.length * 2 >= s.tokens.length) return true;
       const initials = s.tokens.map((t) => fold(t)[0]).join("");
       return s.tokens.length >= 2 && this.words.has(initials);
     }
+    if (s.unit !== undefined && this.sameSpan(s.value, s.unit)) return true;
     const close = this.numbers.filter(
       (n) => Math.abs(n.value - s.value) <= s.tolerance + 1e-9 && (!s.percent || n.percent),
     );
     if (!close.length) return false;
     if (s.strong || !s.context.length) return true;
-    return close.some((n) => s.context.some((w) => n.context.has(w)));
+    const nouns = [
+      ...s.context,
+      ...COUNTED.filter((group) => group.some((w) => s.context.includes(root(w)))).flatMap((group) => group.map(root)),
+    ];
+    return close.some((n) => (n.foreign && !this.anyEnglish) || nouns.some((w) => n.context.has(w)));
   }
 }
 
@@ -500,7 +578,7 @@ export function corpusFor(ids: string[], articles: ReadonlyMap<string, Article>)
   return new Corpus(
     ids.flatMap((id) => {
       const a = articles.get(id);
-      return a ? [a.source ?? "", a.published ?? "", a.title, a.summary, a.fulltext ?? ""] : [];
+      return a ? [[a.source ?? "", a.published ?? "", a.title, a.summary, a.fulltext ?? ""].join("\n")] : [];
     }),
   );
 }
